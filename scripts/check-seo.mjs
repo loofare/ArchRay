@@ -48,8 +48,20 @@ function resolveInternalTarget(rawRef) {
 }
 
 // 1. Check required GEO & technical SEO files
-for (const reqFile of ['robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt', 'llms-zh.txt', '_headers', '_redirects', 'manifest.webmanifest', '404.html', 'share.png', 'share-en.png', 'favicon.svg']) {
+for (const reqFile of ['robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt', 'llms-zh.txt', '_headers', '_redirects', 'manifest.webmanifest', '404.html', 'share.png', 'share-en.png', 'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'schema/v2/graph.json', 'schema/v2/view.json']) {
   if (!existsSync(path.join(SITE, reqFile))) fail(`Missing required site file: site/${reqFile}`);
+}
+
+// Published schema documents must stay in sync with the generated sources.
+for (const [src, pub] of [['graph.schema.json', 'schema/v2/graph.json'], ['view.schema.json', 'schema/v2/view.json']]) {
+  const srcPath = path.join(ROOT, 'schema', src);
+  const pubPath = path.join(SITE, pub);
+  if (existsSync(srcPath) && existsSync(pubPath)) {
+    const a = JSON.parse(readFileSync(srcPath, 'utf8'));
+    const b = JSON.parse(readFileSync(pubPath, 'utf8'));
+    if (JSON.stringify(a) !== JSON.stringify(b)) fail(`site/${pub} is stale — run \`npm run gen:site-schema\``);
+    if (b.$id !== `${ORIGIN}/${pub}`) fail(`site/${pub}: $id "${b.$id}" does not match its published URL`);
+  }
 }
 
 if (existsSync(path.join(SITE, 'en', 'index.html'))) {
@@ -59,6 +71,34 @@ if (existsSync(path.join(SITE, 'en', 'index.html'))) {
 const redirects = existsSync(path.join(SITE, '_redirects')) ? readFileSync(path.join(SITE, '_redirects'), 'utf8') : '';
 if (!/\/en\s+\/\s+301/.test(redirects) || !/\/en\/\s+\/\s+301/.test(redirects)) {
   fail('site/_redirects missing 301 rules for /en and /en/.');
+}
+
+const headersTxt = existsSync(path.join(SITE, '_headers')) ? readFileSync(path.join(SITE, '_headers'), 'utf8') : '';
+if (!/Strict-Transport-Security:\s*max-age=\d+/i.test(headersTxt)) {
+  fail('site/_headers missing Strict-Transport-Security (HSTS) for https canonicalisation.');
+}
+if (!/^\/assets\/\*/m.test(headersTxt) || !/immutable/.test(headersTxt)) {
+  fail('site/_headers missing immutable cache policy for /assets/*.');
+}
+
+// Scheme/host canonicalisation lives in worker.mjs; _redirects only handles paths.
+const wranglerCfg = readFileSync(path.join(ROOT, 'wrangler.jsonc'), 'utf8');
+if (!/"binding"\s*:\s*"ASSETS"/.test(wranglerCfg)) fail('wrangler.jsonc missing the ASSETS binding required by worker.mjs.');
+if (!/"run_worker_first"\s*:\s*true/.test(wranglerCfg)) fail('wrangler.jsonc must set run_worker_first so http→https and www→apex redirects run.');
+const workerSrc = existsSync(path.join(ROOT, 'worker.mjs')) ? readFileSync(path.join(ROOT, 'worker.mjs'), 'utf8') : '';
+if (!workerSrc) fail('worker.mjs missing — http/http-www requests would be served as duplicate 200s.');
+else {
+  const mod = await import(path.join(ROOT, 'worker.mjs'));
+  for (const [input, expected] of [
+    ['http://archray.dev/zh/?a=1', 'https://archray.dev/zh/?a=1'],
+    ['http://www.archray.dev/demo', 'https://archray.dev/demo'],
+    ['https://www.archray.dev/x?y=2', 'https://archray.dev/x?y=2'],
+    ['https://archray.dev/', null],
+    ['http://localhost:8788/demo', null]
+  ]) {
+    const got = mod.canonicalLocation(new URL(input));
+    if (got !== expected) fail(`worker.mjs canonicalLocation(${input}) = ${got}, expected ${expected}`);
+  }
 }
 
 // 2. Parse sitemap.xml
@@ -84,6 +124,18 @@ for (const file of htmlFiles) {
     const h1Count = (html.match(/<h1\b/gi) || []).length;
     if (h1Count !== 1) fail(`site/404.html expected 1 <h1>, got ${h1Count}`);
     continue;
+  }
+
+  // Googlebot stops fetching at 2 MB of decoded HTML; /demo must stay far below it and
+  // keep its h1 / noscript summary inside the fetched prefix.
+  if (rel === 'demo.html') {
+    const bytes = Buffer.byteLength(html);
+    if (bytes > 120 * 1024) fail(`site/demo.html is ${bytes} bytes — must stay under 120 KB (Googlebot 2 MB crawl limit)`);
+    const h1At = html.indexOf('<h1');
+    if (h1At === -1 || h1At > 32 * 1024) fail(`site/demo.html h1 sits at byte ${h1At} — expected within the first 32 KB`);
+    if (/<script type="module"[^>]*>[\s\S]*?\S[\s\S]*?<\/script>/i.test(html)) {
+      fail('site/demo.html must load its bundle from /assets/*.js, not inline it');
+    }
   }
 
   const expectedUrl = urlForFile(file);

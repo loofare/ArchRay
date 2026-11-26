@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://archray.dev/schema/v2/view.json",
+  "title": "ArchRay View State",
+  "type": "object",
+  "required": [
+    "viewVersion"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "viewVersion": {
+      "const": "1",
+      "type": "string"
+    },
+    "locale": {
+      "type": "string"
+    },
+    "theme": {
+      "anyOf": [
+        {
+          "const": "midnight",
+          "type": "string"
+        },
+        {
+          "const": "paper",
+          "type": "string"
+        },
+        {
+          "const": "blueprint",
+          "type": "string"
+        },
+        {
+          "const": "glass",
+          "type": "string"
+        }
+      ]
+    },
+    "projection": {
+      "anyOf": [
+        {
+          "const": "3d",
+          "type": "string"
+        },
+        {
+          "const": "2d",
+          "type": "string"
+        },
+        {
+          "const": "flat",
+          "type": "string"
+        },
+        {
+          "const": "iso",
+          "type": "string"
+        },
+        {
+          "const": "stack",
+          "type": "string"
+        }
+      ]
+    },
+    "lens": {
+      "anyOf": [
+        {
+          "const": "topology",
+          "type": "string"
+        },
+        {
+          "const": "health",
+          "type": "string"
+        },
+        {
+          "const": "replaceability",
+          "type": "string"
+        },
+        {
+          "const": "flow",
+          "type": "string"
+        }
+      ]
+    },
+    "focus": {
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+      "description": "Stable kebab/slug id. Never translated.",
+      "type": "string"
+    },
+    "collapsed": {
+      "type": "array",
+      "items": {
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+        "description": "Stable kebab/slug id. Never translated.",
+        "type": "string"
+      }
+    },
+    "layers": {
+      "description": "Canonical architecture layers to focus; empty means all.",
+      "type": "array",
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "motion": {
+      "description": "Ambient motion level; defaults to calm when the system asks for reduced motion.",
+      "anyOf": [
+        {
+          "const": "full",
+          "type": "string"
+        },
+        {
+          "const": "calm",
+          "type": "string"
+        },
+        {
+          "const": "off",
+          "type": "string"
+        }
+      ]
+    },
+    "hidden": {
+      "type": "array",
+      "items": {
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+        "description": "Stable kebab/slug id. Never translated.",
+        "type": "string"
+      }
+    },
+    "pinned": {
+      "description": "Manual position overrides in layout space.",
+      "type": "object",
+      "patternProperties": {
+        "^[A-Za-z0-9][A-Za-z0-9._:/-]*$": {
+          "type": "object",
+          "required": [
+            "x",
+            "y"
+          ],
+          "properties": {
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "scenario": {
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+      "description": "Stable kebab/slug id. Never translated.",
+      "type": "string"
+    },
+    "camera": {
+      "type": "object",
+      "required": [
+        "x",
+        "y",
+        "zoom"
+      ],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "zoom": {
+          "minimum": 0.1,
+          "maximum": 20,
+          "type": "number"
+        },
+        "rotate": {
+          "minimum": -30,
+          "maximum": 30,
+          "type": "number"
+        }
+      }
+    }
+  }
+}

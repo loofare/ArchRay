@@ -1,2 +1,15 @@
+# Cloudflare Workers static-asset redirects.
+# Scheme (http→https) and host (www→apex) canonicalisation cannot be expressed here —
+# that is handled in worker.mjs before the asset lookup.
+#
+# Deprecated English home page: English is the default language at /.
 /en / 301
 /en/ / 301
+# Short alias for the single comparison article (no /compare hub page exists yet).
+/compare /compare/mermaid-structurizr-eraser/ 301
+/compare/ /compare/mermaid-structurizr-eraser/ 301
+/zh/compare /zh/compare/mermaid-structurizr-eraser/ 301
+/zh/compare/ /zh/compare/mermaid-structurizr-eraser/ 301
+# There is no Chinese demo page; the sandbox is language-agnostic via ?locale=zh-CN.
+/zh/demo /demo?locale=zh-CN 301
+/zh/demo/ /demo?locale=zh-CN 301

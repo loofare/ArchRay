@@ -11,6 +11,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = path.join(ROOT, 'site');
 const ORIGIN = 'https://archray.dev';
 const LASTMOD = '2026-11-20';
+const DEMO_LASTMOD = '2026-11-26';
 const INSTALL_CMD_BASE = 'curl -fsSL https://github.com/loofare/ArchRay/releases/latest/download/install.sh | sh -s -- . ';
 
 function esc(value) {
@@ -210,7 +211,7 @@ const PAGES = [
     lang: 'en',
     kind: 'article',
     title: 'ArchRay vs Mermaid, Structurizr & Eraser (Comparison)',
-    description: 'Objective comparison of ArchRay vs Mermaid, Structurizr C4 DSL, Eraser DiagramGPT, and Excalidraw across source truth, layout determinism, 3D views, and offline privacy.',
+    description: 'ArchRay vs Mermaid, Structurizr C4 DSL, Eraser and Excalidraw compared on source truth, layout determinism, 3D views, and fully offline privacy.',
     h1: 'ArchRay vs Mermaid, Structurizr & Eraser',
     lead: 'Architectural diagrams only stay useful when they reflect real source code, survive scale beyond 15 nodes, and share without leaking private repository metadata.',
     tldr: 'Choose ArchRay when you want your AI coding agent (Claude Code, Cursor, Codex, Pi, or Antigravity) to verify real source code and produce an offline, single-file 3D/2D architecture map with file:line citations and ELK port routing. Choose Mermaid for quick README snippets, Structurizr for manually governed formal C4 models, and Excalidraw for freehand whiteboarding.',
@@ -584,7 +585,7 @@ const PAGES = [
     lang: 'en',
     kind: 'article',
     title: 'Cursor Codebase Visualization Guide (ArchRay)',
-    description: 'Add ArchRay to Cursor via .cursor/rules and slash commands to map unfamiliar repositories into interactive 3D/2D offline architecture diagrams with source citations.',
+    description: 'Add ArchRay to Cursor via .cursor/rules and slash commands to map unfamiliar repositories into interactive 3D/2D architecture diagrams with source citations.',
     h1: 'Cursor Codebase Visualization Guide',
     lead: 'Give Cursor Composer and Agent a deterministic architecture lens: map real modules, inspect coupling hotspots, and export shareable offline HTML maps.',
     tldr: 'Install ArchRay with `sh -s -- . cursor` to add `.cursor/rules/archray.mdc` and slash commands (`/archray`, `/archray-frontend`, `/archray-backend`, `/archray-data`). When triggered in a fresh Cursor Agent session, Cursor extracts verified repository facts into `.archray/graph.json` and builds a self-contained 3D/2D `.archray/index.html` viewer.',
@@ -900,7 +901,7 @@ const PAGES = [
     lang: 'en',
     kind: 'article',
     title: 'Offline Codebase Architecture Audit & Benchmarks',
-    description: 'How ArchRay maps 7,712-file monorepos (calcom/cal.com in 196ms) completely offline with zero source upload, measured vs estimate labels, and Windows UTF-8 safety.',
+    description: 'How ArchRay maps 7,712-file monorepos (cal.com in 196ms) fully offline with zero source upload, measured vs estimate labels, and Windows UTF-8 safety.',
     h1: 'Offline Codebase Architecture Audit & Real Benchmarks',
     lead: 'Inspecting enterprise repositories requires two non-negotiable guarantees: private source never touches external diagram servers, and large monorepos do not collapse into unreadable spiderwebs.',
     tldr: 'ArchRay runs layout and single-file HTML compilation 100% locally inside `.archray/tool` with zero telemetry and zero code upload. On the real `calcom/cal.com` monorepo (7,712 tracked files), ArchRay distilled 33 architectural modules and 75 edges across 7 layers in a 196ms ELK layout, separating measured facts from ≈ estimates and enforcing UTF-8 without BOM.',
@@ -1484,7 +1485,9 @@ function renderHtml(page) {
   <link rel="alternate" hreflang="en" href="${enUrl}" />
   <link rel="alternate" hreflang="zh-CN" href="${zhUrl}" />
   <link rel="alternate" hreflang="x-default" href="${enUrl}" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="alternate" type="text/markdown" href="${ORIGIN}/llms.txt" hreflang="en" title="LLM summary" />
   <link rel="alternate" type="text/markdown" href="${ORIGIN}/llms-zh.txt" hreflang="zh-CN" title="ArchRay 中文 LLM 完整文档" />
@@ -1581,7 +1584,9 @@ function buildSitemap() {
   const entries = [
     { loc: `${ORIGIN}/`, priority: '1.0', changefreq: 'weekly', pair: { en: '/', zh: '/zh/' } },
     { loc: `${ORIGIN}/zh/`, priority: '0.9', changefreq: 'weekly', pair: { en: '/', zh: '/zh/' } },
-    { loc: `${ORIGIN}/demo`, priority: '0.8', changefreq: 'monthly', pair: null }
+    // /demo was rebuilt on this date (bundle externalised to /assets/*), so its
+    // lastmod tracks scripts/seo-postprocess-demo.mjs rather than the guide batch.
+    { loc: `${ORIGIN}/demo`, priority: '0.8', changefreq: 'monthly', pair: null, lastmod: DEMO_LASTMOD }
   ];
 
   for (const p of PAIRS) {
@@ -1593,7 +1598,7 @@ function buildSitemap() {
     const alts = e.pair
       ? `\n    <xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}${e.pair.en}"/>\n    <xhtml:link rel="alternate" hreflang="zh-CN" href="${ORIGIN}${e.pair.zh}"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}${e.pair.en}"/>`
       : '';
-    return `  <url>\n    <loc>${e.loc}</loc>\n    <lastmod>${LASTMOD}</lastmod>\n    <changefreq>${e.changefreq}</changefreq>\n    <priority>${e.priority}</priority>${alts}\n  </url>`;
+    return `  <url>\n    <loc>${e.loc}</loc>\n    <lastmod>${e.lastmod ?? LASTMOD}</lastmod>\n    <changefreq>${e.changefreq}</changefreq>\n    <priority>${e.priority}</priority>${alts}\n  </url>`;
   }).join('\n');
 
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urlsXml}\n</urlset>\n`;
