@@ -5,12 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>大型 Monorepo 离线架构审计与实测基准（零源码外传）</title>
   <meta name="description" content="深入解析 ArchRay 如何在完全离线零上传条件下处理 7,712 文件大型 Monorepo（calcom/cal.com 196ms 排版）、实测与 ≈ 估算边界以及 v0.6.0 Windows UTF-8 乱码防护。" />
+  <meta name="keywords" content="离线架构图, Monorepo 架构可视化, cal.com 基准测试, 零上传代码分析, Windows 中文乱码" />
   <meta name="author" content="David Yin" />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
   <meta name="theme-color" content="#f9fafb" />
   <meta property="og:title" content="大型 Monorepo 离线架构审计与实测基准（零源码外传）" />
   <meta property="og:description" content="深入解析 ArchRay 如何在完全离线零上传条件下处理 7,712 文件大型 Monorepo（calcom/cal.com 196ms 排版）、实测与 ≈ 估算边界以及 v0.6.0 Windows UTF-8 乱码防护。" />
   <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2026-11-17" />
+  <meta property="article:modified_time" content="2026-11-30" />
+  <meta property="article:author" content="David Yin" />
+  <meta property="article:section" content="工程与隐私" />
   <meta property="og:url" content="https://archray.dev/zh/guides/offline-codebase-architecture-audit/" />
   <meta property="og:site_name" content="ArchRay" />
   <meta property="og:locale" content="zh_CN" />
@@ -32,11 +37,107 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/manifest.webmanifest" />
-  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" hreflang="en" title="LLM summary" />
-  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" hreflang="zh-CN" title="ArchRay 中文 LLM 完整文档" />
+  <link rel="alternate" type="application/atom+xml" href="https://archray.dev/zh/feed.xml" title="ArchRay 中文指南与更新" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" title="ArchRay LLM Summary (EN)" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-full.txt" title="ArchRay Full LLM Context (EN)" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" title="ArchRay 中文 LLM 完整文档" />
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://archray.dev/#website",
+      "url": "https://archray.dev/",
+      "name": "ArchRay",
+      "description": "AI 优先的分层空间架构可视化工具：从真实仓库源码生成可分层、可交互、可离线分享的 3D/2D 单文件 HTML 架构图。",
+      "inLanguage": [
+        "zh-CN",
+        "en"
+      ],
+      "publisher": {
+        "@id": "https://archray.dev/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://archray.dev/#person",
+      "name": "David Yin",
+      "url": "https://davidyin.dev",
+      "email": "hello@archray.dev",
+      "sameAs": [
+        "https://github.com/loofare"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://archray.dev/#software",
+      "name": "ArchRay",
+      "description": "AI 优先的架构可视化工具，装入项目后在 Claude Code、Cursor、Antigravity、Pi 或 Codex 中读取真实源码并构建零依赖、离线单文件 3D/2D 架构图，每个模块与依赖均附带文件与行号证据。",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "软件架构可视化与代码库分析",
+      "operatingSystem": "macOS, Linux, Windows",
+      "softwareVersion": "0.6.0",
+      "softwareRequirements": "Node.js 20+",
+      "datePublished": "2026-11-17",
+      "dateModified": "2026-11-30",
+      "url": "https://archray.dev/",
+      "image": "https://archray.dev/share.png",
+      "screenshot": "https://archray.dev/share.png",
+      "downloadUrl": "https://github.com/loofare/ArchRay/releases/latest",
+      "releaseNotes": "https://github.com/loofare/ArchRay/releases/tag/v0.6.0",
+      "codeRepository": "https://github.com/loofare/ArchRay",
+      "license": "https://opensource.org/license/mit",
+      "sameAs": [
+        "https://github.com/loofare/ArchRay"
+      ],
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@id": "https://archray.dev/#person"
+      },
+      "featureList": [
+        "L0-L9 十层 3D 空间透视与 2D Bento 确定性架构图",
+        "零依赖、零源码上传的离线单文件 HTML 交付",
+        "源码路径、文件与行号证据链（区分实测与静态估算）",
+        "架构健康度热点诊断与可替代性迁移 Prompt",
+        "原生集成 Claude Code、Cursor、Antigravity、Pi 与 Codex",
+        "离线内嵌 167 枚矢量品牌徽标与 212 条技术识别提示",
+        "无裁切全景 PNG 与离线二维码海报导出",
+        "项目内自包含更新（SHA-256 校验）与干净卸载"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://archray.dev/zh/guides/offline-codebase-architecture-audit/#webpage",
+      "url": "https://archray.dev/zh/guides/offline-codebase-architecture-audit/",
+      "name": "大型 Monorepo 离线架构审计与实测基准（零源码外传）",
+      "description": "深入解析 ArchRay 如何在完全离线零上传条件下处理 7,712 文件大型 Monorepo（calcom/cal.com 196ms 排版）、实测与 ≈ 估算边界以及 v0.6.0 Windows UTF-8 乱码防护。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-11-17",
+      "dateModified": "2026-11-30",
+      "isPartOf": {
+        "@id": "https://archray.dev/#website"
+      },
+      "about": {
+        "@id": "https://archray.dev/#software"
+      },
+      "breadcrumb": {
+        "@id": "https://archray.dev/zh/guides/offline-codebase-architecture-audit/#breadcrumb"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://archray.dev/share.png",
+        "width": 1200,
+        "height": 630
+      },
+      "mainEntity": {
+        "@id": "https://archray.dev/zh/guides/offline-codebase-architecture-audit/#article"
+      }
+    },
     {
       "@type": "TechArticle",
       "@id": "https://archray.dev/zh/guides/offline-codebase-architecture-audit/#article",
@@ -45,25 +146,16 @@
       "name": "大型 Monorepo 离线架构审计与实测基准（零源码外传）",
       "description": "深入解析 ArchRay 如何在完全离线零上传条件下处理 7,712 文件大型 Monorepo（calcom/cal.com 196ms 排版）、实测与 ≈ 估算边界以及 v0.6.0 Windows UTF-8 乱码防护。",
       "inLanguage": "zh-CN",
-      "datePublished": "2026-11-20",
-      "dateModified": "2026-11-20",
+      "datePublished": "2026-11-17",
+      "dateModified": "2026-11-30",
       "author": {
-        "@type": "Person",
-        "@id": "https://archray.dev/#person",
-        "name": "David Yin",
-        "url": "https://davidyin.dev"
+        "@id": "https://archray.dev/#person"
       },
       "publisher": {
-        "@type": "Person",
-        "@id": "https://archray.dev/#person",
-        "name": "David Yin",
-        "url": "https://davidyin.dev"
+        "@id": "https://archray.dev/#person"
       },
       "about": {
-        "@type": "SoftwareApplication",
-        "@id": "https://archray.dev/#software",
-        "name": "ArchRay",
-        "url": "https://archray.dev/"
+        "@id": "https://archray.dev/#software"
       },
       "isPartOf": {
         "@id": "https://archray.dev/#website"
@@ -71,12 +163,26 @@
       "mainEntityOfPage": {
         "@id": "https://archray.dev/zh/guides/offline-codebase-architecture-audit/#webpage"
       },
-      "image": {
-        "@type": "ImageObject",
-        "url": "https://archray.dev/share.png",
-        "width": 1200,
-        "height": 630
-      },
+      "articleSection": "工程与隐私",
+      "keywords": "离线架构图, Monorepo 架构可视化, cal.com 基准测试, 零上传代码分析, Windows 中文乱码",
+      "wordCount": 1098,
+      "proficiencyLevel": "Beginner to Intermediate",
+      "dependencies": "Node.js 20+",
+      "image": [
+        {
+          "@type": "ImageObject",
+          "url": "https://archray.dev/share.png",
+          "width": 1200,
+          "height": 630
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://archray.dev/images/demo-health-zh.webp",
+          "width": 1400,
+          "height": 840,
+          "caption": "健康度热点视图：可拖拽总览面板直达 6,200 行 order.service.ts 严重热点，并清晰区隔实测与 ≈ 静态估算值。"
+        }
+      ],
       "speakable": {
         "@type": "SpeakableSpecification",
         "cssSelector": [
@@ -131,12 +237,12 @@
           "name": "导出的高清整图 PNG 会不会像浏览器截图那样把两边切掉？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "不会。ArchRay 的整图 PNG 导出会根据所有节点和楼层的完整三维/二维世界坐标包围盒重新投影绘制，无论仓库多宽都能完整保留。"
+            "text": "不会。ArchRay 的整图 PNG 导出会根据所有节点和楼层的完整三维/二维世界坐标包围盒（getBBox()）以最高 2x 分辨率（9000px 上限）离屏重绘，无论仓库多宽都能完整保留。"
           }
         },
         {
           "@type": "Question",
-          "name": "`validate` 命令除了 JSON 格式还校验哪些规则？",
+          "name": "validate 命令除了 JSON 格式还校验哪些规则？",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "会基于 TypeBox 校验节点 ID 全局唯一性、边端点与流步骤引用完整性、双语仓库下所有字段的多语言对齐度，以及 UTF-8 无 BOM 与乱码损坏检查。"
@@ -147,7 +253,7 @@
           "name": "如何验证我手里生成的旧图是安全可靠的？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "可以在查看器右侧检查每个节点附带的 sourcePaths 文件路径，并用本地 `./.archray/archray validate .archray/graph.json` 复核引用一致性；未核实代码只靠文字描述生成的内容会被列为未知项。"
+            "text": "可以在查看器右侧检查每个节点附带的 sourcePaths 文件路径，并用本地 ./.archray/archray validate .archray/graph.json 复核引用一致性；未核实代码只靠文字描述生成的内容会被列为未知项。"
           }
         }
       ]
@@ -156,10 +262,11 @@
 }</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Alumni+Sans:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles/tokens.css?v=064" />
-  <link rel="stylesheet" href="/styles/site.css?v=064" />
-  <link rel="stylesheet" href="/styles/guides.css?v=064" />
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Alumni+Sans:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Alumni+Sans:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="/styles/tokens.css?v=065" />
+  <link rel="stylesheet" href="/styles/site.css?v=065" />
+  <link rel="stylesheet" href="/styles/guides.css?v=065" />
 </head>
 <body>
   <header class="site-header">
@@ -179,12 +286,13 @@
         <a href="/zh/">首页</a>
         <a href="/zh/guides/">指南合集</a>
         <a href="/zh/compare/mermaid-structurizr-eraser/">工具对比</a>
+        <a href="/zh/changelog/">更新日志</a>
         <a href="/demo?locale=zh-CN">实机沙盒</a>
         <a href="/zh/#install">一键安装</a>
       </nav>
 
       <div class="nav-tools">
-        <div class="lang-switch" role="group" aria-label="Language / 语言">
+        <div class="lang-switch" role="group" aria-label="语言切换">
           <a href="/guides/offline-codebase-architecture-audit/" class="lang-option" hreflang="en" lang="en">EN</a>
           <a href="/zh/guides/offline-codebase-architecture-audit/" class="lang-option is-active" aria-current="page" hreflang="zh-CN" lang="zh-CN">中文</a>
         </div>
@@ -222,23 +330,32 @@
     <p class="guide-lead">企业代码架构审查有两条底线：私有源码不能传给第三方画图 SaaS，面对几千个文件的 Monorepo 也不能铺成一团毫无层次的蜘蛛网。</p>
     <div class="guide-meta">
       <span>ArchRay v0.6.0</span>
-      <span>作者：David Yin · 更新 2026-11-20</span>
+      <span><a href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">作者：David Yin</a></span>
+      <span><time datetime="2026-11-30">更新于 2026-11-30</time></span>
       <span>MIT Open Source</span>
     </div>
     <section class="answer-box" aria-label="核心结论">
-      <p>ArchRay 在 `.archray/tool` 内完全本地离线完成图谱校验与单文件 HTML 构建，零遥测、零服务器外传。在真实开源大仓 `calcom/cal.com`（7,712 个跟踪文件）实测中，ArchRay 将架构收敛为 33 个核心模块、75 条边与 7 层，ELK 确定性布局仅耗时 196ms，同时清晰标出实测值与 ≈ 静态估算值并强制 UTF-8 无 BOM 校验。</p>
+      <div class="answer-box-label">核心结论 · 速览</div>
+      <p>ArchRay 在 <code>.archray/tool</code> 内完全本地离线完成图谱校验与单文件 HTML 构建，零遥测、零服务器外传。在真实开源大仓 <code>calcom/cal.com</code>（7,712 个跟踪文件）实测中，ArchRay 将架构收敛为 33 个核心模块、75 条边与 7 层，ELK 确定性布局仅耗时 196ms，同时清晰标出实测值与 <code>≈</code> 静态估算值并强制 UTF-8 无 BOM 校验。</p>
     </section>
+    
     <section id="benchmarks">
   <h2>1. 真实工程仓库实测数据</h2>
-  <p>以下基准均直接采集自真实工程仓库，而非拼接假图。高密子包在全景视角会自动折叠显示 `+N` 标记，需要时可单点或分层下钻：</p>
+  <p>以下基准均直接采集自真实工程仓库，而非拼接假图。高密子包在全景视角会自动折叠显示 <code>+N</code> 标记，需要时可单点或分层下钻：</p>
   
+  <figure class="guide-figure">
+  <img src="/images/demo-health-zh.webp" width="1400" height="840" loading="lazy" decoding="async" alt="ArchRay 健康度热点透镜：高亮 order.service.ts 6,200 行严重热点并区分实测与静态估算值" />
+  <figcaption>健康度热点视图：可拖拽总览面板直达 6,200 行 order.service.ts 严重热点，并清晰区隔实测与 ≈ 静态估算值。</figcaption>
+</figure>
   <div class="table-scroll">
   <table class="spec-table">
+    <caption>真实工程仓库的图谱规模、ELK 布局耗时与浏览器实测表现。</caption>
     <thead><tr><th scope="col">实测仓库</th><th scope="col">架构体量与模块数</th><th scope="col">布局与构建耗时</th><th scope="col">关键工程发现</th></tr></thead>
     <tbody>
-      <tr><th scope="row">calcom/cal.com (commit ae027bb)</th><td>7,712 跟踪文件 → 33 模块 · 75 边 · 7 层</td><td class="is-strong">Node ELK 布局 196ms · 60fps 流畅交互</td><td>高密子包默认 +N 自动折叠，标签零重叠</td></tr>
+      <tr><th scope="row">calcom/cal.com (commit ae027bb)</th><td>7,712 跟踪文件 → 33 模块 · 75 边 · 7 层</td><td class="is-strong">ELK 布局 196ms · 首屏 240ms · 60fps 交互</td><td>高密子包默认 +N 自动折叠，JS 堆内存约 17.1MB</td></tr>
       <tr><th scope="row">FreshMart Commerce（官网在线沙盒）</th><td>16 模块 · 19 边 · 5 层 · Checkout 6 步链路</td><td>本地毫秒级单文件交付</td><td>精确定位 6,200 行订单同步锁热点并生成 Passport → Clerk 迁移方案</td></tr>
-      <tr><th scope="row">SaaS Starter &amp; RealWorld</th><td>43–49 源文件</td><td>0.03s CLI 快速构建</td><td>清晰串起 App Router、Prisma、Stripe，并揪出硬编码 JWT_SECRET 回退风险</td></tr>
+      <tr><th scope="row">SaaS Starter &amp; RealWorld</th><td>43–49 源文件</td><td>0.03s CLI 快速构建 · 2.1 MB HTML</td><td>清晰串起 App Router、Prisma、Stripe，并揪出硬编码 JWT_SECRET 回退风险</td></tr>
+      <tr><th scope="row">sindresorhus/p-limit (a8a6fbe)</th><td>10 模块 · 14 边 · 3 链路</td><td>校验 0.03s · 构建 0.04s</td><td>验证纯工具库无需硬凑 Web 分层也能完整出图</td></tr>
     </tbody>
   </table>
 </div>
@@ -247,14 +364,16 @@
 <section id="privacy">
   <h2>2. 100% 离线零外传安全边界</h2>
   <p>在线 AI 画图平台通常需要把源码目录、接口关系传到平台云端再生成图片。ArchRay 彻底切断云端画图链路：</p>
-  <ul><li>官网零代码存储：archray.dev 本身是纯静态网站，没有任何接收源码或架构图谱的后端接口。</li><li>会话边界透明：源码审查仅发生在你主动授权使用的 AI 编程助手（如 Claude Code、Cursor、Codex）本地会话中。</li><li>纯本地便携交付：生成的 `.archray/index.html` 内嵌查看器、167 枚技术栈徽标及离线二维码海报生成器，内网隔离电脑也可通过 `file://` 直接打开。</li><li>仅在人为运行 `./.archray/archray update` 时只读连接 GitHub Releases 校验 SHA-256。</li></ul>
+  <ul><li>官网零代码存储：archray.dev 本身是纯静态网站，没有任何接收源码或架构图谱的后端接口。</li><li>会话边界透明：源码审查仅发生在你主动授权使用的 AI 编程助手（如 Claude Code、Cursor、Codex）本地会话中。</li><li>纯本地便携交付：生成的 <code>.archray/index.html</code> 内嵌查看器、167 枚技术栈徽标及离线二维码海报生成器，内网隔离电脑也可通过 <code>file://</code> 直接打开。</li><li>仅在人为运行 <code>./.archray/archray update</code> 时只读连接 GitHub Releases 校验 SHA-256（逐跳拒绝 HTTPS 降级 HTTP 重定向）。</li></ul>
+  
   
   
 </section>
 <section id="utf8-provenance">
   <h2>3. 实测与 ≈ 估算严格区隔 + v0.6.0 Windows 乱码防护</h2>
-  <p>ArchRay 拒绝用大模型猜的数字冒充监控指标。Graph v2 规范要求指标必须标注 `origin: &quot;measured&quot;`（实测）或 `estimated`（前端以 `≈` 前缀高亮呈现），不虚构 QPS、延时或运行时调用统计。</p>
-<p>同时自 v0.6.0 起，针对朋友在 Windows 环境下遇到的中文变 ??? 问题，CLI 在 `validate` 阶段新增“孤立问号占位与 U+FFFD 替换符”检测、支持自动解码 GB18030/UTF-16 编码文件，并在 Skill 规范中禁止用 PowerShell 默认编码重定向写入中文 JSON。</p>
+  <p>ArchRay 拒绝用大模型猜的数字冒充监控指标。Graph v2 规范要求指标必须标注 <code>origin: &quot;measured&quot;</code>（实测）或 <code>estimated</code>（前端以 <code>≈</code> 前缀高亮呈现），不虚构 QPS、延时或运行时调用统计。</p>
+<p>同时自 v0.6.0 起，针对 Windows 环境下容易出现的中文变 <code>???</code> 问题，CLI 在 <code>validate</code> 阶段新增“孤立问号占位与 U+FFFD 替换符”检测、支持自动解码 GB18030/UTF-16 编码文件，并在 Skill 规范中禁止用 PowerShell 默认编码重定向写入中文 JSON。</p>
+  
   
   
   <div class="code-block">
@@ -272,15 +391,15 @@
 </details>
 <details class="faq-item">
   <summary>导出的高清整图 PNG 会不会像浏览器截图那样把两边切掉？</summary>
-  <p>不会。ArchRay 的整图 PNG 导出会根据所有节点和楼层的完整三维/二维世界坐标包围盒重新投影绘制，无论仓库多宽都能完整保留。</p>
+  <p>不会。ArchRay 的整图 PNG 导出会根据所有节点和楼层的完整三维/二维世界坐标包围盒（<code>getBBox()</code>）以最高 2x 分辨率（9000px 上限）离屏重绘，无论仓库多宽都能完整保留。</p>
 </details>
 <details class="faq-item">
-  <summary>`validate` 命令除了 JSON 格式还校验哪些规则？</summary>
+  <summary><code>validate</code> 命令除了 JSON 格式还校验哪些规则？</summary>
   <p>会基于 TypeBox 校验节点 ID 全局唯一性、边端点与流步骤引用完整性、双语仓库下所有字段的多语言对齐度，以及 UTF-8 无 BOM 与乱码损坏检查。</p>
 </details>
 <details class="faq-item">
   <summary>如何验证我手里生成的旧图是安全可靠的？</summary>
-  <p>可以在查看器右侧检查每个节点附带的 sourcePaths 文件路径，并用本地 `./.archray/archray validate .archray/graph.json` 复核引用一致性；未核实代码只靠文字描述生成的内容会被列为未知项。</p>
+  <p>可以在查看器右侧检查每个节点附带的 <code>sourcePaths</code> 文件路径，并用本地 <code>./.archray/archray validate .archray/graph.json</code> 复核引用一致性；未核实代码只靠文字描述生成的内容会被列为未知项。</p>
 </details>
   </div>
 </section>
@@ -296,16 +415,16 @@
 </div>
     <section style="margin-top: 44px;">
   <h2>继续阅读相关指南</h2>
-  <div class="related-list"><a class="related-link" href="/zh/compare/mermaid-structurizr-eraser/">
+  <div class="related-list"><a class="related-link" href="/zh/guides/codebase-onboarding-health-migration/">
+  <span>接手陌生代码库：健康度热点与平替规划指南</span>
+  <span>查看详情 →</span>
+</a>
+<a class="related-link" href="/zh/guides/generate-architecture-diagram-from-codebase/">
+  <span>如何从真实仓库源码自动生成 3D/2D 架构图</span>
+  <span>查看详情 →</span>
+</a>
+<a class="related-link" href="/zh/compare/mermaid-structurizr-eraser/">
   <span>ArchRay 对比 Mermaid、Structurizr 与 Eraser</span>
-  <span>查看详情 →</span>
-</a>
-<a class="related-link" href="/zh/guides/claude-code-architecture-diagram/">
-  <span>Claude Code 生成 3D 架构图实战教程</span>
-  <span>查看详情 →</span>
-</a>
-<a class="related-link" href="/zh/guides/cursor-codebase-visualization/">
-  <span>Cursor 代码库空间可视化指南</span>
   <span>查看详情 →</span>
 </a>
 <a class="related-link" href="/zh/guides/architecture-layers-reference/">
@@ -330,14 +449,16 @@
         <a href="/zh/">首页</a>
         <a href="/zh/guides/">指南合集</a>
         <a href="/zh/compare/mermaid-structurizr-eraser/">工具对比</a>
+        <a href="/zh/changelog/">更新日志</a>
         <a href="/demo?locale=zh-CN">全屏沙盒</a>
         <a href="/llms-zh.txt">llms-zh.txt</a>
+        <a href="/zh/feed.xml">Atom 订阅</a>
         <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:hello@archray.dev">hello@archray.dev</a>
       </div>
     </div>
   </footer>
 
-  <script src="/guides.js?v=064"></script>
+  <script src="/guides.js?v=065" defer></script>
 </body>
 </html>

@@ -5,12 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cursor 代码库空间可视化指南（ArchRay 集成实战）</title>
   <meta name="description" content="在 Cursor 中安装 ArchRay 的 .cursor/rules 规则与斜杠指令，让 Agent 基于源码证据构建 3D 立体与 2D Bento 离线架构图。" />
+  <meta name="keywords" content="Cursor 代码可视化, Cursor 生成架构图, .cursor/rules archray.mdc, Cursor 代码库分析" />
   <meta name="author" content="David Yin" />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
   <meta name="theme-color" content="#f9fafb" />
   <meta property="og:title" content="Cursor 代码库空间可视化指南（ArchRay 集成实战）" />
   <meta property="og:description" content="在 Cursor 中安装 ArchRay 的 .cursor/rules 规则与斜杠指令，让 Agent 基于源码证据构建 3D 立体与 2D Bento 离线架构图。" />
   <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2026-11-17" />
+  <meta property="article:modified_time" content="2026-11-30" />
+  <meta property="article:author" content="David Yin" />
+  <meta property="article:section" content="AI 宿主教程" />
   <meta property="og:url" content="https://archray.dev/zh/guides/cursor-codebase-visualization/" />
   <meta property="og:site_name" content="ArchRay" />
   <meta property="og:locale" content="zh_CN" />
@@ -32,11 +37,107 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/manifest.webmanifest" />
-  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" hreflang="en" title="LLM summary" />
-  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" hreflang="zh-CN" title="ArchRay 中文 LLM 完整文档" />
+  <link rel="alternate" type="application/atom+xml" href="https://archray.dev/zh/feed.xml" title="ArchRay 中文指南与更新" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" title="ArchRay LLM Summary (EN)" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-full.txt" title="ArchRay Full LLM Context (EN)" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" title="ArchRay 中文 LLM 完整文档" />
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://archray.dev/#website",
+      "url": "https://archray.dev/",
+      "name": "ArchRay",
+      "description": "AI 优先的分层空间架构可视化工具：从真实仓库源码生成可分层、可交互、可离线分享的 3D/2D 单文件 HTML 架构图。",
+      "inLanguage": [
+        "zh-CN",
+        "en"
+      ],
+      "publisher": {
+        "@id": "https://archray.dev/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://archray.dev/#person",
+      "name": "David Yin",
+      "url": "https://davidyin.dev",
+      "email": "hello@archray.dev",
+      "sameAs": [
+        "https://github.com/loofare"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://archray.dev/#software",
+      "name": "ArchRay",
+      "description": "AI 优先的架构可视化工具，装入项目后在 Claude Code、Cursor、Antigravity、Pi 或 Codex 中读取真实源码并构建零依赖、离线单文件 3D/2D 架构图，每个模块与依赖均附带文件与行号证据。",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "软件架构可视化与代码库分析",
+      "operatingSystem": "macOS, Linux, Windows",
+      "softwareVersion": "0.6.0",
+      "softwareRequirements": "Node.js 20+",
+      "datePublished": "2026-11-17",
+      "dateModified": "2026-11-30",
+      "url": "https://archray.dev/",
+      "image": "https://archray.dev/share.png",
+      "screenshot": "https://archray.dev/share.png",
+      "downloadUrl": "https://github.com/loofare/ArchRay/releases/latest",
+      "releaseNotes": "https://github.com/loofare/ArchRay/releases/tag/v0.6.0",
+      "codeRepository": "https://github.com/loofare/ArchRay",
+      "license": "https://opensource.org/license/mit",
+      "sameAs": [
+        "https://github.com/loofare/ArchRay"
+      ],
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@id": "https://archray.dev/#person"
+      },
+      "featureList": [
+        "L0-L9 十层 3D 空间透视与 2D Bento 确定性架构图",
+        "零依赖、零源码上传的离线单文件 HTML 交付",
+        "源码路径、文件与行号证据链（区分实测与静态估算）",
+        "架构健康度热点诊断与可替代性迁移 Prompt",
+        "原生集成 Claude Code、Cursor、Antigravity、Pi 与 Codex",
+        "离线内嵌 167 枚矢量品牌徽标与 212 条技术识别提示",
+        "无裁切全景 PNG 与离线二维码海报导出",
+        "项目内自包含更新（SHA-256 校验）与干净卸载"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://archray.dev/zh/guides/cursor-codebase-visualization/#webpage",
+      "url": "https://archray.dev/zh/guides/cursor-codebase-visualization/",
+      "name": "Cursor 代码库空间可视化指南（ArchRay 集成实战）",
+      "description": "在 Cursor 中安装 ArchRay 的 .cursor/rules 规则与斜杠指令，让 Agent 基于源码证据构建 3D 立体与 2D Bento 离线架构图。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-11-17",
+      "dateModified": "2026-11-30",
+      "isPartOf": {
+        "@id": "https://archray.dev/#website"
+      },
+      "about": {
+        "@id": "https://archray.dev/#software"
+      },
+      "breadcrumb": {
+        "@id": "https://archray.dev/zh/guides/cursor-codebase-visualization/#breadcrumb"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://archray.dev/share.png",
+        "width": 1200,
+        "height": 630
+      },
+      "mainEntity": {
+        "@id": "https://archray.dev/zh/guides/cursor-codebase-visualization/#article"
+      }
+    },
     {
       "@type": "TechArticle",
       "@id": "https://archray.dev/zh/guides/cursor-codebase-visualization/#article",
@@ -45,25 +146,16 @@
       "name": "Cursor 代码库空间可视化指南（ArchRay 集成实战）",
       "description": "在 Cursor 中安装 ArchRay 的 .cursor/rules 规则与斜杠指令，让 Agent 基于源码证据构建 3D 立体与 2D Bento 离线架构图。",
       "inLanguage": "zh-CN",
-      "datePublished": "2026-11-20",
-      "dateModified": "2026-11-20",
+      "datePublished": "2026-11-17",
+      "dateModified": "2026-11-30",
       "author": {
-        "@type": "Person",
-        "@id": "https://archray.dev/#person",
-        "name": "David Yin",
-        "url": "https://davidyin.dev"
+        "@id": "https://archray.dev/#person"
       },
       "publisher": {
-        "@type": "Person",
-        "@id": "https://archray.dev/#person",
-        "name": "David Yin",
-        "url": "https://davidyin.dev"
+        "@id": "https://archray.dev/#person"
       },
       "about": {
-        "@type": "SoftwareApplication",
-        "@id": "https://archray.dev/#software",
-        "name": "ArchRay",
-        "url": "https://archray.dev/"
+        "@id": "https://archray.dev/#software"
       },
       "isPartOf": {
         "@id": "https://archray.dev/#website"
@@ -71,12 +163,26 @@
       "mainEntityOfPage": {
         "@id": "https://archray.dev/zh/guides/cursor-codebase-visualization/#webpage"
       },
-      "image": {
-        "@type": "ImageObject",
-        "url": "https://archray.dev/share.png",
-        "width": 1200,
-        "height": 630
-      },
+      "articleSection": "AI 宿主教程",
+      "keywords": "Cursor 代码可视化, Cursor 生成架构图, .cursor/rules archray.mdc, Cursor 代码库分析",
+      "wordCount": 646,
+      "proficiencyLevel": "Beginner to Intermediate",
+      "dependencies": "Node.js 20+",
+      "image": [
+        {
+          "@type": "ImageObject",
+          "url": "https://archray.dev/share.png",
+          "width": 1200,
+          "height": 630
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://archray.dev/images/demo-2d-zh.webp",
+          "width": 1400,
+          "height": 840,
+          "caption": "ArchRay 2D Bento 版图：ELK 确定性容器嵌套、平滑贝塞尔连线与右下角实时缩略图。"
+        }
+      ],
       "speakable": {
         "@type": "SpeakableSpecification",
         "cssSelector": [
@@ -105,7 +211,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Cursor 代码可视化",
+          "name": "Cursor 可视化教程",
           "item": "https://archray.dev/zh/guides/cursor-codebase-visualization/"
         }
       ]
@@ -113,27 +219,27 @@
     {
       "@type": "HowTo",
       "@id": "https://archray.dev/zh/guides/cursor-codebase-visualization/#howto",
-      "name": "在 Cursor 中使用 ArchRay 可视化代码库",
+      "name": "在 Cursor 中配置 ArchRay 可视化仓库架构",
       "inLanguage": "zh-CN",
       "totalTime": "PT2M",
       "step": [
         {
           "@type": "HowToStep",
           "position": 1,
-          "name": "在仓库根目录安装 Cursor 宿主集成",
-          "text": "运行 install.sh 并指定 `. cursor`（支持逗号拼接多宿主如 `claude,cursor`）。"
+          "name": "安装 Cursor 宿主规则与命令",
+          "text": "在项目根目录运行 install.sh，参数传入 . cursor（或 . claude,cursor 团队双宿主）。"
         },
         {
           "@type": "HowToStep",
           "position": 2,
-          "name": "开启新对话并触发 /archray",
-          "text": "输入 `/archray` 或直接发送自然语言“用 archray 分析真实源码生成 3D 架构图”。"
+          "name": "在 Cursor Agent 对话中输入 /archray",
+          "text": "使用 /archray 或直接说“用 archray 检查源码并生成 3D 架构图”。"
         },
         {
           "@type": "HowToStep",
           "position": 3,
-          "name": "免重扫切换图层与视觉主题",
-          "text": "直接打开 `.archray/index.html`，或在终端运行 `--layers`、`--style` 瞬时重切片。"
+          "name": "打开离线视图或按层快速过滤",
+          "text": "浏览器打开 .archray/index.html，或运行 ./.archray/archray build --layers ... 切换分层与样式。"
         }
       ]
     },
@@ -147,34 +253,26 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "团队里有人用 Claude Code、有人用 Cursor，配置会冲突吗？",
+          "name": "Claude Code 和 Cursor 可以在同一个仓库共存吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "完全兼容。使用 `--agent claude,cursor` 或 `all` 安装后，两个工具共用同一套 `.archray/graph.json` 数据契约与本地引擎，互不覆盖。"
+            "text": "可以。安装时传入 claude,cursor 或 all，两者生成和消费同一份 .archray/graph.json，图谱格式完全通用。"
           }
         },
         {
           "@type": "Question",
-          "name": "ArchRay 会额外安装占内存的 MCP 常驻进程吗？",
+          "name": "ArchRay 会拖慢 Cursor 的代码库索引或常驻后台进程吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "不会。它采用轻量 `.mdc` 规则 + 按需调用本地 CLI 的方式工作，平时零后台常驻资源开销。"
+            "text": "不会。ArchRay 不需要启动常驻 MCP Server，规则文件只是轻量 Markdown，CLI 仅在构建或校验图谱时按需执行毫秒级计算。"
           }
         },
         {
           "@type": "Question",
-          "name": "为什么导出的图里只有单语内容，点顶部 中/EN 开关没全部翻译？",
+          "name": "纯后端仓库执行 /archray-frontend 会直接报错中断吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "确保在 Cursor 生成阶段 `meta.locales` 为 `[\"zh-CN\", \"en\"]` 且所有层、节点、连线、健康度与流程均填写了双语字段；可让 Cursor 对照 `.archray/graph.schema.json` 补全后重建。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "如何验证 Cursor 环境下的 ArchRay 组件是否完整？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "在集成终端执行 `./.archray/archray doctor`，可一键自检 Node.js 版本、Schema 模板、167 枚内嵌矢量徽标与查看器构建包状态。"
+            "text": "不会卡死。预设指令检测到仓库缺少对应层时，会自动回退到真实存在的层重建图谱，并向你说明哪些层在当前项目不存在。"
           }
         }
       ]
@@ -183,10 +281,11 @@
 }</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Alumni+Sans:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles/tokens.css?v=064" />
-  <link rel="stylesheet" href="/styles/site.css?v=064" />
-  <link rel="stylesheet" href="/styles/guides.css?v=064" />
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Alumni+Sans:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Alumni+Sans:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="/styles/tokens.css?v=065" />
+  <link rel="stylesheet" href="/styles/site.css?v=065" />
+  <link rel="stylesheet" href="/styles/guides.css?v=065" />
 </head>
 <body>
   <header class="site-header">
@@ -206,12 +305,13 @@
         <a href="/zh/">首页</a>
         <a href="/zh/guides/">指南合集</a>
         <a href="/zh/compare/mermaid-structurizr-eraser/">工具对比</a>
+        <a href="/zh/changelog/">更新日志</a>
         <a href="/demo?locale=zh-CN">实机沙盒</a>
         <a href="/zh/#install">一键安装</a>
       </nav>
 
       <div class="nav-tools">
-        <div class="lang-switch" role="group" aria-label="Language / 语言">
+        <div class="lang-switch" role="group" aria-label="语言切换">
           <a href="/guides/cursor-codebase-visualization/" class="lang-option" hreflang="en" lang="en">EN</a>
           <a href="/zh/guides/cursor-codebase-visualization/" class="lang-option is-active" aria-current="page" hreflang="zh-CN" lang="zh-CN">中文</a>
         </div>
@@ -242,61 +342,71 @@
   </header>
 
   <main class="wrap guide-main">
-    <nav class="guide-crumb" aria-label="面包屑导航"><a href="/zh/">首页</a><span class="guide-crumb-sep" aria-hidden="true">/</span><a href="/zh/guides/">指南</a><span class="guide-crumb-sep" aria-hidden="true">/</span><span aria-current="page">Cursor 代码可视化</span></nav>
+    <nav class="guide-crumb" aria-label="面包屑导航"><a href="/zh/">首页</a><span class="guide-crumb-sep" aria-hidden="true">/</span><a href="/zh/guides/">指南</a><span class="guide-crumb-sep" aria-hidden="true">/</span><span aria-current="page">Cursor 可视化教程</span></nav>
     <div class="guide-shell">
   <article class="guide-article">
     <h1>Cursor 代码库空间可视化指南</h1>
-    <p class="guide-lead">给 Cursor Composer / Agent 装上空间架构透视镜：自动读取真实调用链路、定位高耦合热点，并输出可双击离线打开的单文件 HTML 图谱。</p>
+    <p class="guide-lead">给 Cursor Composer 和 Agent 装上一副“空间架构透视镜”：直读代码依赖、标出耦合热点、并导出可脱离 IDE 分享的单文件交互架构图。</p>
     <div class="guide-meta">
       <span>ArchRay v0.6.0</span>
-      <span>作者：David Yin · 更新 2026-11-20</span>
+      <span><a href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">作者：David Yin</a></span>
+      <span><time datetime="2026-11-30">更新于 2026-11-30</time></span>
       <span>MIT Open Source</span>
     </div>
     <section class="answer-box" aria-label="核心结论">
-      <p>在仓库根目录执行 `sh -s -- . cursor`（或 `claude,cursor`）安装后，Cursor 会获得 `.cursor/rules/archray.mdc` 规则与 `/archray`、`/archray-frontend` 等快捷指令。在 Agent 会话中触发后，即可产出经源码核验的 `.archray/graph.json` 与 3D/2D 交互式视图。</p>
+      <div class="answer-box-label">核心结论 · 速览</div>
+      <p>在仓库根目录执行 <code>sh -s -- . cursor</code>，会自动写入 <code>.cursor/rules/archray.mdc</code> 与斜杠命令（<code>/archray</code>、<code>/archray-frontend</code>、<code>/archray-backend</code>、<code>/archray-data</code>）。新开 Cursor 会话触发后，即可生成带源码依据的 <code>.archray/graph.json</code> 与离线 3D/2D <code>.archray/index.html</code>。</p>
     </section>
+    
     <section id="setup">
-  <h2>1. 部署 Cursor 规则与快捷命令</h2>
-  <p>执行安装命令后，ArchRay 会把 Cursor 专用规则文件放进 `.cursor/` 目录，把运行引擎放进 `.archray/tool`，完全独立于你的项目依赖。</p>
+  <h2>1. 一键写入 Cursor 规则与快捷命令</h2>
+  <p>如果团队成员混用 Claude Code 和 Cursor，安装时可直接用逗号拼接（<code>claude,cursor</code>），两套宿主共用同一份 <code>.archray/tool</code> 与语义规范：</p>
   
+  <figure class="guide-figure">
+  <img src="/images/demo-2d-zh.webp" width="1400" height="840" loading="lazy" decoding="async" alt="ArchRay 2D Bento 圆弧版图：分层嵌套容器、平滑贝塞尔连线与实时缩略图导航" />
+  <figcaption>ArchRay 2D Bento 版图：ELK 确定性容器嵌套、平滑贝塞尔连线与右下角实时缩略图。</figcaption>
+</figure>
   <div class="table-scroll">
   <table class="spec-table">
-    <thead><tr><th scope="col">生成的文件路径</th><th scope="col">在 Cursor 中的用途</th></tr></thead>
+    <caption>为 Cursor 安装 ArchRay 后生成的宿主页与 Schema 文件清单。</caption>
+    <thead><tr><th scope="col">写入宿主路径</th><th scope="col">在 Cursor 中的作用</th></tr></thead>
     <tbody>
-      <tr><th scope="row">.cursor/rules/archray.mdc</th><td>工程规范规则，引导 Cursor Agent 核对真实源码路径与行号后再建模</td></tr>
-      <tr><th scope="row">.cursor/commands/archray*.md</th><td>斜杠指令入口（/archray、/archray-frontend、/archray-backend、/archray-data）</td></tr>
-      <tr><th scope="row">.archray/graph.schema.json</th><td>v2 图谱结构与双语字段强校验文件</td></tr>
+      <tr><th scope="row">.cursor/rules/archray.mdc</th><td>持久化工程规则，规范 Agent 先核验真实源码再写入 Graph v2 JSON</td></tr>
+      <tr><th scope="row">.cursor/commands/archray*.md</th><td>提供 <code>/archray</code> 与分层短命令（<code>/archray-frontend</code>、<code>/archray-backend</code>、<code>/archray-data</code>）</td></tr>
+      <tr><th scope="row">.archray/tool/schema/graph.schema.json</th><td>TypeBox 强校验契约，彻底拦截无效节点、断边和坐标幻觉</td></tr>
     </tbody>
   </table>
 </div>
   <div class="code-block">
-  <div class="code-head"><span>为 Cursor（或同时为 Claude Code + Cursor）安装</span><button type="button" class="code-copy-btn" data-copy-code>复制</button></div>
+  <div class="code-head"><span>安装 Cursor（或 Claude + Cursor 协同）</span><button type="button" class="code-copy-btn" data-copy-code>复制</button></div>
   <pre><code>curl -fsSL https://github.com/loofare/ArchRay/releases/latest/download/install.sh | sh -s -- . cursor
-# 多编辑器协同团队可用逗号一次安装：
+# 多宿主共用一份仓库图谱：
 curl -fsSL https://github.com/loofare/ArchRay/releases/latest/download/install.sh | sh -s -- . claude,cursor</code></pre>
 </div>
 </section>
 <section id="workflow">
-  <h2>2. Cursor 对话触发与终端零损耗切片</h2>
-  <p>与 Claude Code 使用冒号不同，Cursor 命令文件采用连字符（例如 `/archray-frontend`），同时你也随时可以直接用中文自然语言向 Cursor Agent 发起指令。</p>
+  <h2>2. Cursor 触发语法与局部切片工作流</h2>
+  <p>注意 Cursor 预置命令使用短横线连接（如 <code>/archray-frontend</code>）；也可直接在 Composer / Agent 里用中文自然语言触发，因为 <code>.cursor/rules/archray.mdc</code> 已纳入工作区规则：</p>
+  
   
   
   <div class="code-block">
-  <div class="code-head"><span>在 Cursor 对话窗口触发 &amp; 在集成终端免 Token 重构建</span><button type="button" class="code-copy-btn" data-copy-code>复制</button></div>
-  <pre><code># 在 Cursor Chat / Agent 窗口中输入：
+  <div class="code-head"><span>在 Cursor 中触发与本地终端秒切皮肤</span><button type="button" class="code-copy-btn" data-copy-code>复制</button></div>
+  <pre><code># 在 Cursor 对话框输入：
 /archray
 
-# 只聚焦前端与客户端层：
+# 只审视前端及其一跳关联接口：
 /archray-frontend
 
-# 终端零大模型开销切换跨端组合与 Glass 风格：
+# 零 Token 消耗切换极光玻璃（Glass）主题与跨层切片：
 ./.archray/archray build .archray/graph.json --layers frontend,gateway,data --style glass --force --no-open</code></pre>
 </div>
 </section>
-<section id="team">
-  <h2>3. 适合重构与接手陌生工程的三大动作</h2>
-  <p>相比阅读大段纯文本总结，Cursor 开发者通常使用以下三步快速掌握新代码库：</p>
-  <ul><li>利用右上角「健康度」透镜直击单体巨型文件或硬编码兜底配置等热点模块，直查源码路径。</li><li>切换到「可替代性」透镜对比自研与托管替代方案的工作量，点击按钮直接把迁移 Prompt 复制回 Cursor Composer 执行改造。</li><li>将单文件 `.archray/index.html` 或导出海报发给产品/测试同事，对方无需安装 Cursor 即可在浏览器自由缩放查阅。</li></ul>
+<section id="why-cursor">
+  <h2>3. 为什么 Cursor 重度用户喜欢配合 ArchRay？</h2>
+  <p>重构老项目或跨模块排错时，纯文本对话很快会被上下滚动淹没。ArchRay 为 Cursor 补充了持久化空间地图：</p>
+  <ul><li>直观定位热点：用健康度视图把 6,200 行同步锁或硬编码密钥风险直接亮在模块卡片上，不必来回翻 grep 标签页。</li><li>平替方案直连 Composer：在可替代性面板比较完工作量与风险后，直接把迁移 Prompt 复制回 Cursor 让 Agent 执行改动。</li><li>跨部门无障碍分享：导出 <code>.archray/index.html</code> 或高清整图 PNG 发给产品、运维或未打开 Cursor 的同事。</li></ul>
+  
   
   
 </section>
@@ -304,20 +414,16 @@ curl -fsSL https://github.com/loofare/ArchRay/releases/latest/download/install.s
   <h2>常见问题</h2>
   <div class="guide-faq">
     <details class="faq-item" open>
-  <summary>团队里有人用 Claude Code、有人用 Cursor，配置会冲突吗？</summary>
-  <p>完全兼容。使用 `--agent claude,cursor` 或 `all` 安装后，两个工具共用同一套 `.archray/graph.json` 数据契约与本地引擎，互不覆盖。</p>
+  <summary>Claude Code 和 Cursor 可以在同一个仓库共存吗？</summary>
+  <p>可以。安装时传入 <code>claude,cursor</code> 或 <code>all</code>，两者生成和消费同一份 <code>.archray/graph.json</code>，图谱格式完全通用。</p>
 </details>
 <details class="faq-item">
-  <summary>ArchRay 会额外安装占内存的 MCP 常驻进程吗？</summary>
-  <p>不会。它采用轻量 `.mdc` 规则 + 按需调用本地 CLI 的方式工作，平时零后台常驻资源开销。</p>
+  <summary>ArchRay 会拖慢 Cursor 的代码库索引或常驻后台进程吗？</summary>
+  <p>不会。ArchRay 不需要启动常驻 MCP Server，规则文件只是轻量 Markdown，CLI 仅在构建或校验图谱时按需执行毫秒级计算。</p>
 </details>
 <details class="faq-item">
-  <summary>为什么导出的图里只有单语内容，点顶部 中/EN 开关没全部翻译？</summary>
-  <p>确保在 Cursor 生成阶段 `meta.locales` 为 `[&quot;zh-CN&quot;, &quot;en&quot;]` 且所有层、节点、连线、健康度与流程均填写了双语字段；可让 Cursor 对照 `.archray/graph.schema.json` 补全后重建。</p>
-</details>
-<details class="faq-item">
-  <summary>如何验证 Cursor 环境下的 ArchRay 组件是否完整？</summary>
-  <p>在集成终端执行 `./.archray/archray doctor`，可一键自检 Node.js 版本、Schema 模板、167 枚内嵌矢量徽标与查看器构建包状态。</p>
+  <summary>纯后端仓库执行 <code>/archray-frontend</code> 会直接报错中断吗？</summary>
+  <p>不会卡死。预设指令检测到仓库缺少对应层时，会自动回退到真实存在的层重建图谱，并向你说明哪些层在当前项目不存在。</p>
 </details>
   </div>
 </section>
@@ -333,16 +439,16 @@ curl -fsSL https://github.com/loofare/ArchRay/releases/latest/download/install.s
 </div>
     <section style="margin-top: 44px;">
   <h2>继续阅读相关指南</h2>
-  <div class="related-list"><a class="related-link" href="/zh/compare/mermaid-structurizr-eraser/">
-  <span>ArchRay 对比 Mermaid、Structurizr 与 Eraser</span>
+  <div class="related-list"><a class="related-link" href="/zh/guides/codebase-onboarding-health-migration/">
+  <span>接手陌生代码库：健康度热点与平替规划指南</span>
   <span>查看详情 →</span>
 </a>
 <a class="related-link" href="/zh/guides/claude-code-architecture-diagram/">
   <span>Claude Code 生成 3D 架构图实战教程</span>
   <span>查看详情 →</span>
 </a>
-<a class="related-link" href="/zh/guides/codex-pi-antigravity/">
-  <span>Codex、Pi 与 Antigravity 集成指南</span>
+<a class="related-link" href="/zh/compare/mermaid-structurizr-eraser/">
+  <span>ArchRay 对比 Mermaid、Structurizr 与 Eraser</span>
   <span>查看详情 →</span>
 </a>
 <a class="related-link" href="/zh/guides/architecture-layers-reference/">
@@ -353,7 +459,7 @@ curl -fsSL https://github.com/loofare/ArchRay/releases/latest/download/install.s
   </article>
   <aside class="guide-toc" aria-label="本文目录">
   <div class="guide-toc-title">本页目录</div>
-  <ul><li><a href="#setup">1. 部署 Cursor 规则与快捷命令</a></li><li><a href="#workflow">2. Cursor 对话触发与终端零损耗切片</a></li><li><a href="#team">3. 适合重构与接手陌生工程的三大动作</a></li><li><a href="#faq">常见问题</a></li></ul>
+  <ul><li><a href="#setup">1. 一键写入 Cursor 规则与快捷命令</a></li><li><a href="#workflow">2. Cursor 触发语法与局部切片工作流</a></li><li><a href="#why-cursor">3. 为什么 Cursor 重度用户喜欢配合 ArchRay？</a></li><li><a href="#faq">常见问题</a></li></ul>
 </aside>
 </div>
   </main>
@@ -367,14 +473,16 @@ curl -fsSL https://github.com/loofare/ArchRay/releases/latest/download/install.s
         <a href="/zh/">首页</a>
         <a href="/zh/guides/">指南合集</a>
         <a href="/zh/compare/mermaid-structurizr-eraser/">工具对比</a>
+        <a href="/zh/changelog/">更新日志</a>
         <a href="/demo?locale=zh-CN">全屏沙盒</a>
         <a href="/llms-zh.txt">llms-zh.txt</a>
+        <a href="/zh/feed.xml">Atom 订阅</a>
         <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:hello@archray.dev">hello@archray.dev</a>
       </div>
     </div>
   </footer>
 
-  <script src="/guides.js?v=064"></script>
+  <script src="/guides.js?v=065" defer></script>
 </body>
 </html>

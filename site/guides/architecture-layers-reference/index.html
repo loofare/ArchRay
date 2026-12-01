@@ -4,13 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ArchRay Reference: L0–L9 Layers, Node Kinds &amp; CLI</title>
-  <meta name="description" content="Complete ArchRay Graph v2 specification reference: 10 canonical layers (L0–L9), 19 node kinds, 14 edge protocols, 4 visual styles, and every CLI flag." />
+  <meta name="description" content="Complete ArchRay Graph v2 specification reference: 10 canonical layers (L0–L9), 19 node kinds, 14 edge protocols, 167 brand icons, and every CLI flag." />
+  <meta name="keywords" content="ArchRay L0-L9 layers, Graph v2 schema, ArchRay CLI flags, 19 node kinds, 14 protocols, view.json" />
   <meta name="author" content="David Yin" />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
   <meta name="theme-color" content="#f9fafb" />
   <meta property="og:title" content="ArchRay Reference: L0–L9 Layers, Node Kinds &amp; CLI" />
-  <meta property="og:description" content="Complete ArchRay Graph v2 specification reference: 10 canonical layers (L0–L9), 19 node kinds, 14 edge protocols, 4 visual styles, and every CLI flag." />
+  <meta property="og:description" content="Complete ArchRay Graph v2 specification reference: 10 canonical layers (L0–L9), 19 node kinds, 14 edge protocols, 167 brand icons, and every CLI flag." />
   <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2026-11-17" />
+  <meta property="article:modified_time" content="2026-11-30" />
+  <meta property="article:author" content="David Yin" />
+  <meta property="article:section" content="Specifications &amp; Reference" />
   <meta property="og:url" content="https://archray.dev/guides/architecture-layers-reference/" />
   <meta property="og:site_name" content="ArchRay" />
   <meta property="og:locale" content="en_US" />
@@ -21,7 +26,7 @@
   <meta property="og:image:alt" content="ArchRay share card: a 3D architecture X-ray of your codebase" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="ArchRay Reference: L0–L9 Layers, Node Kinds &amp; CLI" />
-  <meta name="twitter:description" content="Complete ArchRay Graph v2 specification reference: 10 canonical layers (L0–L9), 19 node kinds, 14 edge protocols, 4 visual styles, and every CLI flag." />
+  <meta name="twitter:description" content="Complete ArchRay Graph v2 specification reference: 10 canonical layers (L0–L9), 19 node kinds, 14 edge protocols, 167 brand icons, and every CLI flag." />
   <meta name="twitter:image" content="https://archray.dev/share-en.png" />
   <meta name="twitter:image:alt" content="ArchRay share card: a 3D architecture X-ray of your codebase" />
   <link rel="canonical" href="https://archray.dev/guides/architecture-layers-reference/" />
@@ -32,38 +37,125 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/manifest.webmanifest" />
-  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" hreflang="en" title="LLM summary" />
-  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" hreflang="zh-CN" title="ArchRay 中文 LLM 完整文档" />
+  <link rel="alternate" type="application/atom+xml" href="https://archray.dev/feed.xml" title="ArchRay Guides & Releases" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" title="ArchRay LLM Summary (EN)" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-full.txt" title="ArchRay Full LLM Context (EN)" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" title="ArchRay Full LLM Context (ZH)" />
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://archray.dev/#website",
+      "url": "https://archray.dev/",
+      "name": "ArchRay",
+      "description": "AI-first layered architecture visualiser that turns real repository source into offline 3D/2D single-file HTML maps with file-and-line evidence.",
+      "inLanguage": [
+        "en",
+        "zh-CN"
+      ],
+      "publisher": {
+        "@id": "https://archray.dev/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://archray.dev/#person",
+      "name": "David Yin",
+      "url": "https://davidyin.dev",
+      "email": "hello@archray.dev",
+      "sameAs": [
+        "https://github.com/loofare"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://archray.dev/#software",
+      "name": "ArchRay",
+      "description": "AI-first codebase architecture visualiser for Claude Code, Cursor, Antigravity, Pi, and Codex that builds offline single-file 3D/2D HTML architecture maps grounded in verified source paths.",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "Architecture visualization and codebase mapping",
+      "operatingSystem": "macOS, Linux, Windows",
+      "softwareVersion": "0.6.0",
+      "softwareRequirements": "Node.js 20+",
+      "datePublished": "2026-11-17",
+      "dateModified": "2026-11-30",
+      "url": "https://archray.dev/",
+      "image": "https://archray.dev/share-en.png",
+      "screenshot": "https://archray.dev/share-en.png",
+      "downloadUrl": "https://github.com/loofare/ArchRay/releases/latest",
+      "releaseNotes": "https://github.com/loofare/ArchRay/releases/tag/v0.6.0",
+      "codeRepository": "https://github.com/loofare/ArchRay",
+      "license": "https://opensource.org/license/mit",
+      "sameAs": [
+        "https://github.com/loofare/ArchRay"
+      ],
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@id": "https://archray.dev/#person"
+      },
+      "featureList": [
+        "L0-L9 layered 3D Spatial Atrium and 2D Bento architecture maps via deterministic ELK layout",
+        "Zero-upload offline single-file HTML (.archray/index.html)",
+        "Verified source paths and file:line evidence separating measured vs static estimates",
+        "Architecture health hotspots and replaceability migration prompts",
+        "Native integration for Claude Code, Cursor, Antigravity, Pi, and Codex",
+        "Offline embedded 167 vector brand logos and 212 tech classification hints",
+        "Unclipped full-bounds PNG export and offline QR share posters",
+        "Self-contained in-project SHA-256 update and clean uninstall"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://archray.dev/guides/architecture-layers-reference/#webpage",
+      "url": "https://archray.dev/guides/architecture-layers-reference/",
+      "name": "ArchRay Reference: L0–L9 Layers, Node Kinds & CLI",
+      "description": "Complete ArchRay Graph v2 specification reference: 10 canonical layers (L0–L9), 19 node kinds, 14 edge protocols, 167 brand icons, and every CLI flag.",
+      "inLanguage": "en",
+      "datePublished": "2026-11-17",
+      "dateModified": "2026-11-30",
+      "isPartOf": {
+        "@id": "https://archray.dev/#website"
+      },
+      "about": {
+        "@id": "https://archray.dev/#software"
+      },
+      "breadcrumb": {
+        "@id": "https://archray.dev/guides/architecture-layers-reference/#breadcrumb"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://archray.dev/share-en.png",
+        "width": 1200,
+        "height": 630
+      },
+      "mainEntity": {
+        "@id": "https://archray.dev/guides/architecture-layers-reference/#article"
+      }
+    },
     {
       "@type": "TechArticle",
       "@id": "https://archray.dev/guides/architecture-layers-reference/#article",
       "url": "https://archray.dev/guides/architecture-layers-reference/",
       "headline": "L0–L9 Layers, Node Kinds & Graph v2 Reference",
       "name": "ArchRay Reference: L0–L9 Layers, Node Kinds & CLI",
-      "description": "Complete ArchRay Graph v2 specification reference: 10 canonical layers (L0–L9), 19 node kinds, 14 edge protocols, 4 visual styles, and every CLI flag.",
+      "description": "Complete ArchRay Graph v2 specification reference: 10 canonical layers (L0–L9), 19 node kinds, 14 edge protocols, 167 brand icons, and every CLI flag.",
       "inLanguage": "en",
-      "datePublished": "2026-11-20",
-      "dateModified": "2026-11-20",
+      "datePublished": "2026-11-17",
+      "dateModified": "2026-11-30",
       "author": {
-        "@type": "Person",
-        "@id": "https://archray.dev/#person",
-        "name": "David Yin",
-        "url": "https://davidyin.dev"
+        "@id": "https://archray.dev/#person"
       },
       "publisher": {
-        "@type": "Person",
-        "@id": "https://archray.dev/#person",
-        "name": "David Yin",
-        "url": "https://davidyin.dev"
+        "@id": "https://archray.dev/#person"
       },
       "about": {
-        "@type": "SoftwareApplication",
-        "@id": "https://archray.dev/#software",
-        "name": "ArchRay",
-        "url": "https://archray.dev/"
+        "@id": "https://archray.dev/#software"
       },
       "isPartOf": {
         "@id": "https://archray.dev/#website"
@@ -71,12 +163,26 @@
       "mainEntityOfPage": {
         "@id": "https://archray.dev/guides/architecture-layers-reference/#webpage"
       },
-      "image": {
-        "@type": "ImageObject",
-        "url": "https://archray.dev/share-en.png",
-        "width": 1200,
-        "height": 630
-      },
+      "articleSection": "Specifications & Reference",
+      "keywords": "ArchRay L0-L9 layers, Graph v2 schema, ArchRay CLI flags, 19 node kinds, 14 protocols, view.json",
+      "wordCount": 629,
+      "proficiencyLevel": "Beginner to Intermediate",
+      "dependencies": "Node.js 20+",
+      "image": [
+        {
+          "@type": "ImageObject",
+          "url": "https://archray.dev/share-en.png",
+          "width": 1200,
+          "height": 630
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://archray.dev/images/layers-en-light.svg",
+          "width": 1120,
+          "height": 388,
+          "caption": "L0–L9 four-quadrant 3D spatial zoning: client/edge ingress, central service spine, async/AI left wing (-X), external SaaS orbit (+X), and storage/infra plinth."
+        }
+      ],
       "speakable": {
         "@type": "SpeakableSpecification",
         "cssSelector": [
@@ -131,7 +237,7 @@
           "name": "How are child modules grouped under a parent node?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Set `parent: \"<parent-id>\"` on child nodes inside the flat `nodes` array with globally unique IDs (e.g., `order/repo`). At overview zoom they auto-collapse cleanly into `+N` badges."
+            "text": "Set parent: \"<parent-id>\" on child nodes inside the flat nodes array with globally unique IDs (e.g., order/repo). At overview zoom they auto-collapse cleanly into +N badges."
           }
         },
         {
@@ -139,7 +245,7 @@
           "name": "Can I save a customized camera angle and filter state?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Use `view.json` import/export right inside the viewer top bar to save or share exact layer toggles, lens modes, theme selection, and camera coordinates."
+            "text": "Yes. Use view.json import/export right inside the viewer top bar to save or share exact layer toggles, lens modes, theme selection, and camera coordinates."
           }
         },
         {
@@ -147,7 +253,7 @@
           "name": "How many brand icons ship offline inside each built HTML file?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "167 vector brand icons derived from `@iconify-json/logos` paired with 212 technology classification rules in `knowledge/tech.json`—loaded with zero CDN calls."
+            "text": "167 vector brand icons derived from @iconify-json/logos paired with 212 technology classification rules in knowledge/tech.json—loaded with zero CDN calls."
           }
         }
       ]
@@ -156,10 +262,11 @@
 }</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Alumni+Sans:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles/tokens.css?v=064" />
-  <link rel="stylesheet" href="/styles/site.css?v=064" />
-  <link rel="stylesheet" href="/styles/guides.css?v=064" />
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Alumni+Sans:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Alumni+Sans:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="/styles/tokens.css?v=065" />
+  <link rel="stylesheet" href="/styles/site.css?v=065" />
+  <link rel="stylesheet" href="/styles/guides.css?v=065" />
 </head>
 <body>
   <header class="site-header">
@@ -179,12 +286,13 @@
         <a href="/">Home</a>
         <a href="/guides/">Guides</a>
         <a href="/compare/mermaid-structurizr-eraser/">Compare</a>
+        <a href="/changelog/">Changelog</a>
         <a href="/demo">Live Demo</a>
         <a href="/#install">Install</a>
       </nav>
 
       <div class="nav-tools">
-        <div class="lang-switch" role="group" aria-label="Language / 语言">
+        <div class="lang-switch" role="group" aria-label="Language">
           <a href="/guides/architecture-layers-reference/" class="lang-option is-active" aria-current="page" hreflang="en" lang="en">EN</a>
           <a href="/zh/guides/architecture-layers-reference/" class="lang-option" hreflang="zh-CN" lang="zh-CN">中文</a>
         </div>
@@ -219,21 +327,29 @@
     <div class="guide-shell">
   <article class="guide-article">
     <h1>L0–L9 Layers, Node Kinds &amp; Graph v2 Reference</h1>
-    <p class="guide-lead">Technical lookup for ArchRay’s canonical 10-layer taxonomy, deterministic 3D spatial zoning, node kinds, edge protocols, themes, and CLI subcommands.</p>
+    <p class="guide-lead">Technical lookup for ArchRay’s canonical 10-layer taxonomy, deterministic 3D spatial zoning, node kinds, edge protocols, themes, JSON schemas, and CLI subcommands.</p>
     <div class="guide-meta">
       <span>ArchRay v0.6.0</span>
-      <span>By David Yin · Updated 2026-11-20</span>
+      <span><a href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">By David Yin</a></span>
+      <span><time datetime="2026-11-30">Updated 2026-11-30</time></span>
       <span>MIT Open Source</span>
     </div>
     <section class="answer-box" aria-label="Direct answer">
-      <p>ArchRay Graph v2 organizes architecture into 10 canonical layers (`client`, `edge`, `gateway`, `service`, `async`, `data`, `ai`, `external`, `platform`, `observability`), 19 node kinds, and 14 edge protocols rendered across 4 visual themes (`tech`, `blueprint`, `glass`, `paper`) with 167 embedded vector logos and 212 technology classification hints.</p>
+      <div class="answer-box-label">Direct Answer · Key Takeaway</div>
+      <p>ArchRay Graph v2 organizes architecture into 10 canonical layers (<code>client</code>, <code>edge</code>, <code>gateway</code>, <code>service</code>, <code>async</code>, <code>data</code>, <code>ai</code>, <code>external</code>, <code>platform</code>, <code>observability</code>), 19 node kinds, and 14 edge protocols rendered across 4 visual themes (<code>tech</code>, <code>blueprint</code>, <code>glass</code>, <code>paper</code>) with 167 embedded vector logos and 212 technology classification hints.</p>
     </section>
+    <p style="margin-top: 16px; font-size: 0.9rem; color: var(--ink-muted);">Direct resources: <a href="/schema/v2/graph.json">Published Graph v2 Schema JSON</a> · <a href="/schema/v2/view.json">Published View v1 Schema JSON</a></p>
     <section id="layers">
   <h2>1. The 10 Canonical Architectural Layers (L0–L9)</h2>
   <p>Assigning a node to a canonical layer places it in a deterministic 3D zone (and clean Bento row in 2D) while unlocking single-layer and comma-separated CLI filtering with English or Chinese aliases:</p>
   
+  <figure class="guide-figure">
+  <img src="/images/layers-en-light.svg" width="1120" height="388" loading="lazy" decoding="async" alt="ArchRay L0-L9 Spatial 4-Quadrant Zoning &amp; CLI Layer Slicing (--layers)" />
+  <figcaption>L0–L9 four-quadrant 3D spatial zoning: client/edge ingress, central service spine, async/AI left wing (-X), external SaaS orbit (+X), and storage/infra plinth.</figcaption>
+</figure>
   <div class="table-scroll">
   <table class="spec-table">
+    <caption>Canonical L0–L9 layers, bilingual CLI/slash aliases, 3D spatial roles, and representative technologies.</caption>
     <thead><tr><th scope="col">Band</th><th scope="col">Canonical ID</th><th scope="col">CLI / Slash Aliases</th><th scope="col">3D Spatial Role &amp; Silhouette</th><th scope="col">Representative Tech</th></tr></thead>
     <tbody>
       <tr><th scope="row">L0</th><td>client</td><td>frontend, client, 前端, 客户端</td><td>Top Atrium · Tilted Screen Slab</td><td>Next.js, Vue 3, React Native, Electron</td></tr>
@@ -253,14 +369,16 @@
 </section>
 <section id="kinds-protocols">
   <h2>2. 19 Known Node Kinds &amp; 14 Protocols</h2>
-  <p>Known technologies (212 entries in `knowledge/tech.json`) resolve automatically against 167 embedded vector brand logos; unknown or custom components fall back crisply to role-based kind silhouettes:</p>
-  <ul><li>19 known node kinds: `client`, `cli`, `gateway`, `service`, `worker`, `function`, `library`, `module`, `database`, `cache`, `queue`, `storage`, `search`, `external-api`, `ai-model`, `config`, `group`, `saas`, `archive` (custom strings also permitted).</li><li>14 known edge protocols: `http`, `grpc`, `graphql`, `ws`, `sse`, `amqp`, `kafka`, `sql`, `redis`, `ipc`, `import`, `fs`, `llm`, `event`.</li><li>4 visual themes (`--style`): `tech` (default deep studio), `blueprint` (architectural cyan), `glass` (translucent frost), `paper` (high-contrast print light).</li><li>3 motion presets (`--motion`): `full`, `calm`, `off` (respecting `prefers-reduced-motion`).</li></ul>
+  <p>Known technologies (212 entries in <code>knowledge/tech.json</code>) resolve automatically against 167 embedded vector brand logos; unknown or custom components fall back crisply to role-based kind silhouettes:</p>
+  <ul><li>19 known node kinds: <code>client</code>, <code>cli</code>, <code>gateway</code>, <code>service</code>, <code>worker</code>, <code>function</code>, <code>library</code>, <code>module</code>, <code>database</code>, <code>cache</code>, <code>queue</code>, <code>storage</code>, <code>search</code>, <code>external-api</code>, <code>ai-model</code>, <code>config</code>, <code>group</code>, <code>saas</code>, <code>archive</code> (custom strings also permitted).</li><li>14 known edge protocols: <code>http</code>, <code>grpc</code>, <code>graphql</code>, <code>ws</code>, <code>sse</code>, <code>amqp</code>, <code>kafka</code>, <code>sql</code>, <code>redis</code>, <code>ipc</code>, <code>import</code>, <code>fs</code>, <code>llm</code>, <code>event</code>.</li><li>4 visual themes (<code>--style</code>): <code>tech</code> (default deep studio), <code>blueprint</code> (architectural cyan), <code>glass</code> (translucent frost), <code>paper</code> (high-contrast print light).</li><li>3 motion presets (<code>--motion</code>): <code>full</code>, <code>calm</code>, <code>off</code> (respecting <code>prefers-reduced-motion</code>).</li></ul>
+  
   
   
 </section>
 <section id="schema-example">
   <h2>3. Minimal Graph v2 JSON Example</h2>
-  <p>AI coding agents write semantic facts only—zero pixel coordinates are ever authored by hand in `.archray/graph.json`:</p>
+  <p>AI coding agents write semantic facts only—zero pixel coordinates are ever authored by hand in <code>.archray/graph.json</code>. Published JSON Schema contracts are hosted at <code>archray.dev/schema/v2/graph.json</code> and <code>archray.dev/schema/v2/view.json</code>:</p>
+  
   
   
   <div class="code-block">
@@ -276,28 +394,30 @@
   &quot;nodes&quot;: [
     { &quot;id&quot;: &quot;web&quot;, &quot;layer&quot;: &quot;client&quot;, &quot;kind&quot;: &quot;client&quot;, &quot;name&quot;: { &quot;en&quot;: &quot;Web App&quot;, &quot;zh-CN&quot;: &quot;Web 前端&quot; }, &quot;sourcePaths&quot;: [&quot;apps/web/src/app/page.tsx&quot;] },
     { &quot;id&quot;: &quot;api&quot;, &quot;layer&quot;: &quot;service&quot;, &quot;kind&quot;: &quot;service&quot;, &quot;name&quot;: { &quot;en&quot;: &quot;Order API&quot;, &quot;zh-CN&quot;: &quot;订单服务&quot; }, &quot;sourcePaths&quot;: [&quot;apps/api/src/order.ts&quot;] },
-    { &quot;id&quot;: &quot;pg&quot;, &quot;layer&quot;: &quot;data&quot;, &quot;kind&quot;: &quot;database&quot;, &quot;name&quot;: { &quot;en&quot;: &quot;PostgreSQL&quot;, &quot;zh-CN&quot;: &quot;PostgreSQL 主库&quot; }, &quot;tech&quot;: [&quot;PostgreSQL&quot;], &quot;sourcePaths&quot;: [&quot;prisma/schema.prisma&quot;] }
+    { &quot;id&quot;: &quot;pg&quot;, &quot;layer&quot;: &quot;data&quot;, &quot;kind&quot;: &quot;database&quot;, &quot;name&quot;: { &quot;en&quot;: &quot;PostgreSQL&quot;, &quot;zh-CN&quot;: &quot;PostgreSQL 主库&quot; }, &quot;techStack&quot;: [&quot;PostgreSQL&quot;], &quot;sourcePaths&quot;: [&quot;prisma/schema.prisma&quot;] }
   ],
   &quot;edges&quot;: [
-    { &quot;id&quot;: &quot;e1&quot;, &quot;from&quot;: &quot;web&quot;, &quot;to&quot;: &quot;api&quot;, &quot;protocol&quot;: &quot;http&quot; },
-    { &quot;id&quot;: &quot;e2&quot;, &quot;from&quot;: &quot;api&quot;, &quot;to&quot;: &quot;pg&quot;, &quot;protocol&quot;: &quot;sql&quot; }
+    { &quot;id&quot;: &quot;e1&quot;, &quot;source&quot;: &quot;web&quot;, &quot;target&quot;: &quot;api&quot;, &quot;protocol&quot;: &quot;http&quot; },
+    { &quot;id&quot;: &quot;e2&quot;, &quot;source&quot;: &quot;api&quot;, &quot;target&quot;: &quot;pg&quot;, &quot;protocol&quot;: &quot;sql&quot; }
   ]
 }</code></pre>
 </div>
 </section>
 <section id="cli-ref">
   <h2>4. Complete CLI Command Reference</h2>
-  <p>Run from the target repository root using `./.archray/archray` (or `.archray\archray.cmd` on Windows):</p>
+  <p>Run from the target repository root using <code>./.archray/archray</code> (or <code>.archray\archray.cmd</code> on Windows):</p>
+  
   
   <div class="table-scroll">
   <table class="spec-table">
+    <caption>All ArchRay CLI subcommands and primary options.</caption>
     <thead><tr><th scope="col">Command</th><th scope="col">Purpose &amp; Key Flags</th></tr></thead>
     <tbody>
       <tr><th scope="row">./.archray/archray doctor</th><td>Verify Node.js 20+, bundled assets, schemas &amp; icon packs</td></tr>
       <tr><th scope="row">./.archray/archray validate .archray/graph.json</th><td>Validate TypeBox schema, unique IDs, locale parity &amp; UTF-8 integrity</td></tr>
       <tr><th scope="row">./.archray/archray build &lt;graph.json&gt; [flags]</th><td>Compile single-file HTML (--layers, --style, --lang, --motion, --output, --force, --no-open)</td></tr>
       <tr><th scope="row">./.archray/archray update [--check]</th><td>Read-only check or SHA-256 verified tool update preserving graph/view/index</td></tr>
-      <tr><th scope="row">./.archray/archray uninstall [--dry-run] [--purge]</th><td>Preview or cleanly remove adapters and optionally `.archray/` artifacts</td></tr>
+      <tr><th scope="row">./.archray/archray uninstall [--dry-run] [--purge]</th><td>Preview or cleanly remove adapters and optionally <code>.archray/</code> artifacts</td></tr>
     </tbody>
   </table>
 </div>
@@ -312,15 +432,15 @@
 </details>
 <details class="faq-item">
   <summary>How are child modules grouped under a parent node?</summary>
-  <p>Set `parent: &quot;&lt;parent-id&gt;&quot;` on child nodes inside the flat `nodes` array with globally unique IDs (e.g., `order/repo`). At overview zoom they auto-collapse cleanly into `+N` badges.</p>
+  <p>Set <code>parent: &quot;&lt;parent-id&gt;&quot;</code> on child nodes inside the flat <code>nodes</code> array with globally unique IDs (e.g., <code>order/repo</code>). At overview zoom they auto-collapse cleanly into <code>+N</code> badges.</p>
 </details>
 <details class="faq-item">
   <summary>Can I save a customized camera angle and filter state?</summary>
-  <p>Yes. Use `view.json` import/export right inside the viewer top bar to save or share exact layer toggles, lens modes, theme selection, and camera coordinates.</p>
+  <p>Yes. Use <code>view.json</code> import/export right inside the viewer top bar to save or share exact layer toggles, lens modes, theme selection, and camera coordinates.</p>
 </details>
 <details class="faq-item">
   <summary>How many brand icons ship offline inside each built HTML file?</summary>
-  <p>167 vector brand icons derived from `@iconify-json/logos` paired with 212 technology classification rules in `knowledge/tech.json`—loaded with zero CDN calls.</p>
+  <p>167 vector brand icons derived from <code>@iconify-json/logos</code> paired with 212 technology classification rules in <code>knowledge/tech.json</code>—loaded with zero CDN calls.</p>
 </details>
   </div>
 </section>
@@ -336,7 +456,11 @@
 </div>
     <section style="margin-top: 44px;">
   <h2>Related Guides & Reference</h2>
-  <div class="related-list"><a class="related-link" href="/compare/mermaid-structurizr-eraser/">
+  <div class="related-list"><a class="related-link" href="/guides/generate-architecture-diagram-from-codebase/">
+  <span>Generate an Architecture Diagram From a Codebase</span>
+  <span>Read guide →</span>
+</a>
+<a class="related-link" href="/compare/mermaid-structurizr-eraser/">
   <span>ArchRay vs Mermaid, Structurizr &amp; Eraser</span>
   <span>Read guide →</span>
 </a>
@@ -344,12 +468,8 @@
   <span>Offline Codebase Architecture Audit &amp; Real Benchmarks</span>
   <span>Read guide →</span>
 </a>
-<a class="related-link" href="/guides/claude-code-architecture-diagram/">
-  <span>Claude Code Architecture Diagram Guide</span>
-  <span>Read guide →</span>
-</a>
-<a class="related-link" href="/guides/cursor-codebase-visualization/">
-  <span>Cursor Codebase Visualization Guide</span>
+<a class="related-link" href="/changelog/">
+  <span>ArchRay Changelog (v0.6.0) &amp; Compatibility</span>
   <span>Read guide →</span>
 </a></div>
 </section>
@@ -370,14 +490,16 @@
         <a href="/">Home</a>
         <a href="/guides/">Guides</a>
         <a href="/compare/mermaid-structurizr-eraser/">Compare</a>
+        <a href="/changelog/">Changelog</a>
         <a href="/demo">Live Demo</a>
         <a href="/llms.txt">llms.txt</a>
+        <a href="/feed.xml">Feed</a>
         <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:hello@archray.dev">hello@archray.dev</a>
       </div>
     </div>
   </footer>
 
-  <script src="/guides.js?v=064"></script>
+  <script src="/guides.js?v=065" defer></script>
 </body>
 </html>

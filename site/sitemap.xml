@@ -1,154 +1,415 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://archray.dev/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/"/>
+    <image:image>
+      <image:loc>https://archray.dev/share-en.png</image:loc>
+      <image:title>ArchRay — 3D Architecture Maps from Real Source Code</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://archray.dev/images/demo-3d-en.webp</image:loc>
+      <image:title>ArchRay 3D Spatial Atrium Preview</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://archray.dev/zh/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/"/>
+    <image:image>
+      <image:loc>https://archray.dev/share.png</image:loc>
+      <image:title>ArchRay — 从真实仓库源码生成可交互的 3D 架构图</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://archray.dev/images/demo-3d-zh.webp</image:loc>
+      <image:title>ArchRay 3D 空间全景预览</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://archray.dev/demo</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://archray.dev/share-en.png</image:loc>
+      <image:title>ArchRay Live 3D Sandbox — FreshMart Commerce</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://archray.dev/guides/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/guides/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/guides/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/guides/"/>
+    <image:image>
+      <image:loc>https://archray.dev/share-en.png</image:loc>
+      <image:title>ArchRay Guides &amp; Technical Reference</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://archray.dev/zh/guides/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/guides/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/guides/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/guides/"/>
+    <image:image>
+      <image:loc>https://archray.dev/share.png</image:loc>
+      <image:title>ArchRay 中文指南与技术参考</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://archray.dev/compare/mermaid-structurizr-eraser/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/compare/mermaid-structurizr-eraser/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/compare/mermaid-structurizr-eraser/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/compare/mermaid-structurizr-eraser/"/>
+    <image:image>
+      <image:loc>https://archray.dev/share-en.png</image:loc>
+      <image:title>ArchRay vs Mermaid, Structurizr &amp; Eraser</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://archray.dev/images/demo-3d-en.webp</image:loc>
+      <image:title>ArchRay 3D Spatial Atrium interactive architecture map of FreshMart Commerce (5 layers, 16 modules, 19 directed edges)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://archray.dev/zh/compare/mermaid-structurizr-eraser/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/compare/mermaid-structurizr-eraser/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/compare/mermaid-structurizr-eraser/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/compare/mermaid-structurizr-eraser/"/>
+    <image:image>
+      <image:loc>https://archray.dev/share.png</image:loc>
+      <image:title>ArchRay 对比 Mermaid、Structurizr 与 Eraser</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://archray.dev/images/demo-3d-zh.webp</image:loc>
+      <image:title>ArchRay 3D 空间全景架构图实景截图：鲜集电商（5 层、16 个模块、19 条有向边）</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://archray.dev/compare/plantuml-d2-icepanel/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/compare/plantuml-d2-icepanel/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/compare/plantuml-d2-icepanel/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/compare/plantuml-d2-icepanel/"/>
+    <image:image>
+      <image:loc>https://archray.dev/share-en.png</image:loc>
+      <image:title>ArchRay vs PlantUML, D2 &amp; IcePanel</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://archray.dev/images/demo-2d-en.webp</image:loc>
+      <image:title>ArchRay 2D Bento Map view with curved Bezier conduits, layer containment, and minimap</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://archray.dev/zh/compare/plantuml-d2-icepanel/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/compare/plantuml-d2-icepanel/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/compare/plantuml-d2-icepanel/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/compare/plantuml-d2-icepanel/"/>
+    <image:image>
+      <image:loc>https://archray.dev/share.png</image:loc>
+      <image:title>ArchRay 对比 PlantUML、D2 与 IcePanel</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://archray.dev/images/demo-2d-zh.webp</image:loc>
+      <image:title>ArchRay 2D Bento 圆弧版图：分层嵌套容器、平滑贝塞尔连线与实时缩略图导航</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://archray.dev/guides/generate-architecture-diagram-from-codebase/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/guides/generate-architecture-diagram-from-codebase/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/guides/generate-architecture-diagram-from-codebase/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/guides/generate-architecture-diagram-from-codebase/"/>
+    <image:image>
+      <image:loc>https://archray.dev/share-en.png</image:loc>
+      <image:title>Generate an Architecture Diagram From a Codebase</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://archray.dev/images/pipeline-en-light.svg</image:loc>
+      <image:title>ArchRay 4-stage pipeline: Real Source Repo -&gt; AI Coding Agent (/archray) -&gt; Deterministic ELK -&gt; Offline Single HTML</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://archray.dev/zh/guides/generate-architecture-diagram-from-codebase/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/guides/generate-architecture-diagram-from-codebase/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/guides/generate-architecture-diagram-from-codebase/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/guides/generate-architecture-diagram-from-codebase/"/>
+    <image:image>
+      <image:loc>https://archray.dev/share.png</image:loc>
+      <image:title>如何从真实仓库源码自动生成 3D/2D 架构图</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://archray.dev/images/pipeline-zh-light.svg</image:loc>
+      <image:title>ArchRay 四阶段工作流：真实仓库源码 -&gt; AI 编程助手 (/archray) -&gt; 确定性 ELK 布局 -&gt; 离线单文件 HTML</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://archray.dev/guides/codebase-onboarding-health-migration/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/guides/codebase-onboarding-health-migration/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/guides/codebase-onboarding-health-migration/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/guides/codebase-onboarding-health-migration/"/>
+    <image:image>
+      <image:loc>https://archray.dev/share-en.png</image:loc>
+      <image:title>Codebase Onboarding, Health Hotspots &amp; Migration Planning</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://archray.dev/images/demo-health-en.webp</image:loc>
+      <image:title>ArchRay Health Hotspots lens highlighting the 6,200 LOC order.service.ts critical hotspot and measured vs estimate provenance</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://archray.dev/images/demo-replace-en.webp</image:loc>
+      <image:title>ArchRay Replaceability lens previewing Passport to Clerk migration diff and AI migration prompt</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://archray.dev/zh/guides/codebase-onboarding-health-migration/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/guides/codebase-onboarding-health-migration/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/guides/codebase-onboarding-health-migration/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/guides/codebase-onboarding-health-migration/"/>
+    <image:image>
+      <image:loc>https://archray.dev/share.png</image:loc>
+      <image:title>接手陌生代码库：健康度热点与平替规划指南</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://archray.dev/images/demo-health-zh.webp</image:loc>
+      <image:title>ArchRay 健康度热点透镜：高亮 order.service.ts 6,200 行严重热点并区分实测与静态估算值</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://archray.dev/images/demo-replace-zh.webp</image:loc>
+      <image:title>ArchRay 可替代性平替透镜：预览 Passport 迁移至 Clerk 的拓扑差异与 AI 迁移提示词</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://archray.dev/guides/claude-code-architecture-diagram/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/guides/claude-code-architecture-diagram/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/guides/claude-code-architecture-diagram/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/guides/claude-code-architecture-diagram/"/>
+    <image:image>
+      <image:loc>https://archray.dev/share-en.png</image:loc>
+      <image:title>Claude Code Architecture Diagram Guide</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://archray.dev/images/pipeline-en-light.svg</image:loc>
+      <image:title>ArchRay 4-stage pipeline: Real Source Repo -&gt; AI Coding Agent (/archray) -&gt; Deterministic ELK -&gt; Offline Single HTML</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://archray.dev/zh/guides/claude-code-architecture-diagram/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/guides/claude-code-architecture-diagram/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/guides/claude-code-architecture-diagram/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/guides/claude-code-architecture-diagram/"/>
+    <image:image>
+      <image:loc>https://archray.dev/share.png</image:loc>
+      <image:title>Claude Code 生成 3D 架构图实战教程</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://archray.dev/images/pipeline-zh-light.svg</image:loc>
+      <image:title>ArchRay 四阶段工作流：真实仓库源码 -&gt; AI 编程助手 (/archray) -&gt; 确定性 ELK 布局 -&gt; 离线单文件 HTML</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://archray.dev/guides/cursor-codebase-visualization/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/guides/cursor-codebase-visualization/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/guides/cursor-codebase-visualization/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/guides/cursor-codebase-visualization/"/>
+    <image:image>
+      <image:loc>https://archray.dev/share-en.png</image:loc>
+      <image:title>Cursor Codebase Visualization Guide</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://archray.dev/images/demo-2d-en.webp</image:loc>
+      <image:title>ArchRay 2D Bento Map view with curved Bezier conduits, layer containment, and minimap</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://archray.dev/zh/guides/cursor-codebase-visualization/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/guides/cursor-codebase-visualization/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/guides/cursor-codebase-visualization/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/guides/cursor-codebase-visualization/"/>
+    <image:image>
+      <image:loc>https://archray.dev/share.png</image:loc>
+      <image:title>Cursor 代码库空间可视化指南</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://archray.dev/images/demo-2d-zh.webp</image:loc>
+      <image:title>ArchRay 2D Bento 圆弧版图：分层嵌套容器、平滑贝塞尔连线与实时缩略图导航</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://archray.dev/guides/codex-pi-antigravity/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/guides/codex-pi-antigravity/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/guides/codex-pi-antigravity/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/guides/codex-pi-antigravity/"/>
+    <image:image>
+      <image:loc>https://archray.dev/share-en.png</image:loc>
+      <image:title>Codex, Pi &amp; Antigravity Integration Guide</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://archray.dev/images/pipeline-en-light.svg</image:loc>
+      <image:title>ArchRay 4-stage pipeline: Real Source Repo -&gt; AI Coding Agent (/archray) -&gt; Deterministic ELK -&gt; Offline Single HTML</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://archray.dev/zh/guides/codex-pi-antigravity/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/guides/codex-pi-antigravity/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/guides/codex-pi-antigravity/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/guides/codex-pi-antigravity/"/>
+    <image:image>
+      <image:loc>https://archray.dev/share.png</image:loc>
+      <image:title>Codex、Pi 与 Antigravity 集成指南</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://archray.dev/images/pipeline-zh-light.svg</image:loc>
+      <image:title>ArchRay 四阶段工作流：真实仓库源码 -&gt; AI 编程助手 (/archray) -&gt; 确定性 ELK 布局 -&gt; 离线单文件 HTML</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://archray.dev/guides/offline-codebase-architecture-audit/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/guides/offline-codebase-architecture-audit/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/guides/offline-codebase-architecture-audit/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/guides/offline-codebase-architecture-audit/"/>
+    <image:image>
+      <image:loc>https://archray.dev/share-en.png</image:loc>
+      <image:title>Offline Codebase Architecture Audit &amp; Real Benchmarks</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://archray.dev/images/demo-health-en.webp</image:loc>
+      <image:title>ArchRay Health Hotspots lens highlighting the 6,200 LOC order.service.ts critical hotspot and measured vs estimate provenance</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://archray.dev/zh/guides/offline-codebase-architecture-audit/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/guides/offline-codebase-architecture-audit/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/guides/offline-codebase-architecture-audit/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/guides/offline-codebase-architecture-audit/"/>
+    <image:image>
+      <image:loc>https://archray.dev/share.png</image:loc>
+      <image:title>大型 Monorepo 离线架构审计与实测基准</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://archray.dev/images/demo-health-zh.webp</image:loc>
+      <image:title>ArchRay 健康度热点透镜：高亮 order.service.ts 6,200 行严重热点并区分实测与静态估算值</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://archray.dev/guides/architecture-layers-reference/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
+    <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/guides/architecture-layers-reference/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/guides/architecture-layers-reference/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/guides/architecture-layers-reference/"/>
+    <image:image>
+      <image:loc>https://archray.dev/share-en.png</image:loc>
+      <image:title>L0–L9 Layers, Node Kinds &amp; Graph v2 Reference</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://archray.dev/images/layers-en-light.svg</image:loc>
+      <image:title>ArchRay L0-L9 Spatial 4-Quadrant Zoning &amp; CLI Layer Slicing (--layers)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://archray.dev/zh/guides/architecture-layers-reference/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
+    <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/guides/architecture-layers-reference/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/guides/architecture-layers-reference/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/guides/architecture-layers-reference/"/>
+    <image:image>
+      <image:loc>https://archray.dev/share.png</image:loc>
+      <image:title>L0–L9 十层架构、节点类型与 CLI 技术参考</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://archray.dev/images/layers-zh-light.svg</image:loc>
+      <image:title>ArchRay L0-L9 空间四象限拓扑分层规范与 --layers 参数切片示意</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://archray.dev/changelog/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/changelog/"/>
+    <image:image>
+      <image:loc>https://archray.dev/share-en.png</image:loc>
+      <image:title>ArchRay Changelog (v0.6.0) &amp; Compatibility</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://archray.dev/zh/changelog/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/changelog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/changelog/"/>
+    <image:image>
+      <image:loc>https://archray.dev/share.png</image:loc>
+      <image:title>ArchRay 更新日志（v0.6.0）与宿主兼容性</image:title>
+    </image:image>
   </url>
 </urlset>

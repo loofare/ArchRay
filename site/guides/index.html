@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ArchRay Guides — Architecture Maps, Comparisons &amp; Specs</title>
   <meta name="description" content="Step-by-step ArchRay playbooks for Claude Code, Cursor, Codex, Pi, and Antigravity, plus tool comparisons, monorepo benchmarks, and Graph v2 reference." />
+  <meta name="keywords" content="ArchRay guides, codebase architecture diagram, Claude Code, Cursor, Codex, Mermaid comparison, Graph v2" />
   <meta name="author" content="David Yin" />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
   <meta name="theme-color" content="#f9fafb" />
   <meta property="og:title" content="ArchRay Guides — Architecture Maps, Comparisons &amp; Specs" />
   <meta property="og:description" content="Step-by-step ArchRay playbooks for Claude Code, Cursor, Codex, Pi, and Antigravity, plus tool comparisons, monorepo benchmarks, and Graph v2 reference." />
-  <meta property="og:type" content="article" />
+  <meta property="og:type" content="website" />
   <meta property="og:url" content="https://archray.dev/guides/" />
   <meta property="og:site_name" content="ArchRay" />
   <meta property="og:locale" content="en_US" />
@@ -32,59 +33,191 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/manifest.webmanifest" />
-  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" hreflang="en" title="LLM summary" />
-  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" hreflang="zh-CN" title="ArchRay 中文 LLM 完整文档" />
+  <link rel="alternate" type="application/atom+xml" href="https://archray.dev/feed.xml" title="ArchRay Guides & Releases" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" title="ArchRay LLM Summary (EN)" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-full.txt" title="ArchRay Full LLM Context (EN)" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" title="ArchRay Full LLM Context (ZH)" />
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebSite",
+      "@id": "https://archray.dev/#website",
+      "url": "https://archray.dev/",
+      "name": "ArchRay",
+      "description": "AI-first layered architecture visualiser that turns real repository source into offline 3D/2D single-file HTML maps with file-and-line evidence.",
+      "inLanguage": [
+        "en",
+        "zh-CN"
+      ],
+      "publisher": {
+        "@id": "https://archray.dev/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://archray.dev/#person",
+      "name": "David Yin",
+      "url": "https://davidyin.dev",
+      "email": "hello@archray.dev",
+      "sameAs": [
+        "https://github.com/loofare"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://archray.dev/#software",
+      "name": "ArchRay",
+      "description": "AI-first codebase architecture visualiser for Claude Code, Cursor, Antigravity, Pi, and Codex that builds offline single-file 3D/2D HTML architecture maps grounded in verified source paths.",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "Architecture visualization and codebase mapping",
+      "operatingSystem": "macOS, Linux, Windows",
+      "softwareVersion": "0.6.0",
+      "softwareRequirements": "Node.js 20+",
+      "datePublished": "2026-11-17",
+      "dateModified": "2026-11-30",
+      "url": "https://archray.dev/",
+      "image": "https://archray.dev/share-en.png",
+      "screenshot": "https://archray.dev/share-en.png",
+      "downloadUrl": "https://github.com/loofare/ArchRay/releases/latest",
+      "releaseNotes": "https://github.com/loofare/ArchRay/releases/tag/v0.6.0",
+      "codeRepository": "https://github.com/loofare/ArchRay",
+      "license": "https://opensource.org/license/mit",
+      "sameAs": [
+        "https://github.com/loofare/ArchRay"
+      ],
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@id": "https://archray.dev/#person"
+      },
+      "featureList": [
+        "L0-L9 layered 3D Spatial Atrium and 2D Bento architecture maps via deterministic ELK layout",
+        "Zero-upload offline single-file HTML (.archray/index.html)",
+        "Verified source paths and file:line evidence separating measured vs static estimates",
+        "Architecture health hotspots and replaceability migration prompts",
+        "Native integration for Claude Code, Cursor, Antigravity, Pi, and Codex",
+        "Offline embedded 167 vector brand logos and 212 tech classification hints",
+        "Unclipped full-bounds PNG export and offline QR share posters",
+        "Self-contained in-project SHA-256 update and clean uninstall"
+      ]
+    },
+    {
       "@type": "CollectionPage",
-      "@id": "https://archray.dev/guides/#article",
+      "@id": "https://archray.dev/guides/#webpage",
       "url": "https://archray.dev/guides/",
-      "headline": "ArchRay Guides & Technical Reference",
       "name": "ArchRay Guides — Architecture Maps, Comparisons & Specs",
+      "headline": "ArchRay Guides & Technical Reference",
       "description": "Step-by-step ArchRay playbooks for Claude Code, Cursor, Codex, Pi, and Antigravity, plus tool comparisons, monorepo benchmarks, and Graph v2 reference.",
       "inLanguage": "en",
-      "datePublished": "2026-11-20",
-      "dateModified": "2026-11-20",
-      "author": {
-        "@type": "Person",
-        "@id": "https://archray.dev/#person",
-        "name": "David Yin",
-        "url": "https://davidyin.dev"
-      },
-      "publisher": {
-        "@type": "Person",
-        "@id": "https://archray.dev/#person",
-        "name": "David Yin",
-        "url": "https://davidyin.dev"
-      },
-      "about": {
-        "@type": "SoftwareApplication",
-        "@id": "https://archray.dev/#software",
-        "name": "ArchRay",
-        "url": "https://archray.dev/"
-      },
+      "datePublished": "2026-11-17",
+      "dateModified": "2026-11-30",
       "isPartOf": {
         "@id": "https://archray.dev/#website"
       },
-      "mainEntityOfPage": {
-        "@id": "https://archray.dev/guides/#webpage"
+      "about": {
+        "@id": "https://archray.dev/#software"
       },
-      "image": {
+      "breadcrumb": {
+        "@id": "https://archray.dev/guides/#breadcrumb"
+      },
+      "primaryImageOfPage": {
         "@type": "ImageObject",
         "url": "https://archray.dev/share-en.png",
         "width": 1200,
         "height": 630
       },
+      "mainEntity": {
+        "@id": "https://archray.dev/guides/#itemlist"
+      },
       "speakable": {
         "@type": "SpeakableSpecification",
         "cssSelector": [
-          ".answer-box p",
-          ".guide-faq summary",
-          ".guide-faq p"
+          ".answer-box p"
         ]
       }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://archray.dev/guides/#itemlist",
+      "name": "ArchRay Guides & Technical Reference",
+      "numberOfItems": 10,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Generate an Architecture Diagram From a Codebase (Source to 3D/2D)",
+          "description": "End-to-end codebase-to-architecture workflow with real file:line citations, C4 hierarchical grouping, and verified repo metrics.",
+          "url": "https://archray.dev/guides/generate-architecture-diagram-from-codebase/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Codebase Onboarding, Health Hotspots & Migration Planning",
+          "description": "Audit unfamiliar repositories with 3 inspection lenses, measured vs ≈ estimates, and Passport-to-Clerk replaceability diffs.",
+          "url": "https://archray.dev/guides/codebase-onboarding-health-migration/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Offline Codebase Architecture Audit & Monorepo Benchmarks",
+          "description": "How ArchRay handles 7,712-file monorepos (calcom/cal.com in 196ms), zero-upload security, and Windows UTF-8 safety.",
+          "url": "https://archray.dev/guides/offline-codebase-architecture-audit/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "ArchRay vs Mermaid, Structurizr, Eraser & Draw.io",
+          "description": "Direct feature matrix comparing source truth, ELK layout determinism, 3D/2D views, file:line evidence, and offline security.",
+          "url": "https://archray.dev/compare/mermaid-structurizr-eraser/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "ArchRay vs PlantUML, D2 & IcePanel",
+          "description": "Compare text-first diagram DSLs (PlantUML, D2) and hosted C4 workspaces (IcePanel) against source-backed offline ArchRay maps.",
+          "url": "https://archray.dev/compare/plantuml-d2-icepanel/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Claude Code Architecture Diagram Guide (/archray)",
+          "description": "Install ArchRay into .claude/skills and .claude/commands, slice layers without re-scanning, and verify source citations.",
+          "url": "https://archray.dev/guides/claude-code-architecture-diagram/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "Cursor Codebase Visualization Guide (/archray)",
+          "description": "Wire .cursor/rules/archray.mdc and slash commands to explore large repositories visually in 3D and 2D Bento views.",
+          "url": "https://archray.dev/guides/cursor-codebase-visualization/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "Codex, Pi & Antigravity Integration Guide",
+          "description": "Use $archray in Codex, /skill:archray in Pi, or unified --agent all multi-host setup across teams.",
+          "url": "https://archray.dev/guides/codex-pi-antigravity/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "Canonical Layers (L0–L9), 19 Node Kinds & Graph v2 Reference",
+          "description": "Complete lookup for all 10 layers, 19 node kinds, 14 edge protocols, 167 logos, 212 hints, and CLI subcommands.",
+          "url": "https://archray.dev/guides/architecture-layers-reference/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "ArchRay Changelog (v0.6.0) & Host Compatibility",
+          "description": "Release history from v0.4.0 to v0.6.0, Windows UTF-8 encoding protection, and transparent per-host verification boundaries.",
+          "url": "https://archray.dev/changelog/"
+        }
+      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -108,10 +241,11 @@
 }</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Alumni+Sans:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles/tokens.css?v=064" />
-  <link rel="stylesheet" href="/styles/site.css?v=064" />
-  <link rel="stylesheet" href="/styles/guides.css?v=064" />
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Alumni+Sans:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Alumni+Sans:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="/styles/tokens.css?v=065" />
+  <link rel="stylesheet" href="/styles/site.css?v=065" />
+  <link rel="stylesheet" href="/styles/guides.css?v=065" />
 </head>
 <body>
   <header class="site-header">
@@ -131,12 +265,13 @@
         <a href="/">Home</a>
         <a href="/guides/" class="is-active">Guides</a>
         <a href="/compare/mermaid-structurizr-eraser/">Compare</a>
+        <a href="/changelog/">Changelog</a>
         <a href="/demo">Live Demo</a>
         <a href="/#install">Install</a>
       </nav>
 
       <div class="nav-tools">
-        <div class="lang-switch" role="group" aria-label="Language / 语言">
+        <div class="lang-switch" role="group" aria-label="Language">
           <a href="/guides/" class="lang-option is-active" aria-current="page" hreflang="en" lang="en">EN</a>
           <a href="/zh/guides/" class="lang-option" hreflang="zh-CN" lang="zh-CN">中文</a>
         </div>
@@ -174,14 +309,49 @@
     <p class="guide-lead">Practical playbooks for turning real repository source code into deterministic, offline 3D and 2D architecture maps across five AI coding agents.</p>
     <div class="guide-meta">
       <span>ArchRay v0.6.0</span>
-      <span>Updated 2026-11-20</span>
+      <span><a href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">By David Yin</a></span>
+      <span><time datetime="2026-11-30">Updated 2026-11-30</time></span>
       <span><a href="/demo">Open 3D Sandbox ↗</a></span>
     </div>
     <section class="answer-box" aria-label="Summary">
-      <p>Every guide here documents real commands, host file paths, and measured benchmarks from ArchRay v0.6.0. Use these playbooks to set up /archray in Claude Code, Cursor, Codex, Pi, or Antigravity, compare ArchRay against Mermaid and Structurizr, or slice your repo across L0–L9 layers.</p>
+      <div class="answer-box-label">Direct Summary · Key Takeaway</div>
+      <p>Every guide here documents real commands, host file paths, and measured benchmarks from ArchRay v0.6.0. Use these playbooks to generate architecture diagrams from source code, onboard onto legacy repos, compare ArchRay against Mermaid, Structurizr, PlantUML, and D2, or inspect the Graph v2 schema.</p>
     </section>
+    <p style="margin-top: 16px; font-size: 0.9rem; color: var(--ink-muted);">Direct resources: <a href="/schema/v2/graph.json">Graph v2 JSON Schema</a> · <a href="/schema/v2/view.json">View v1 JSON Schema</a> · <a href="/demo">Live 3D FreshMart Sandbox</a></p>
     <section class="hub-section">
-  <h2>Comparisons &amp; Architecture Audits</h2>
+  <h2>Core Workflows &amp; Onboarding</h2>
+  <ul class="hub-list" style="list-style:none;margin:0;padding:0;">
+    <li class="hub-row">
+  <a class="hub-row-link" href="/guides/generate-architecture-diagram-from-codebase/">
+    <div>
+      <span class="hub-row-title">Generate an Architecture Diagram From a Codebase (Source to 3D/2D)</span>
+      <span class="hub-row-desc">End-to-end codebase-to-architecture workflow with real file:line citations, C4 hierarchical grouping, and verified repo metrics.</span>
+    </div>
+    <span class="hub-row-arrow" aria-hidden="true">Read →</span>
+  </a>
+</li>
+<li class="hub-row">
+  <a class="hub-row-link" href="/guides/codebase-onboarding-health-migration/">
+    <div>
+      <span class="hub-row-title">Codebase Onboarding, Health Hotspots &amp; Migration Planning</span>
+      <span class="hub-row-desc">Audit unfamiliar repositories with 3 inspection lenses, measured vs ≈ estimates, and Passport-to-Clerk replaceability diffs.</span>
+    </div>
+    <span class="hub-row-arrow" aria-hidden="true">Read →</span>
+  </a>
+</li>
+<li class="hub-row">
+  <a class="hub-row-link" href="/guides/offline-codebase-architecture-audit/">
+    <div>
+      <span class="hub-row-title">Offline Codebase Architecture Audit &amp; Monorepo Benchmarks</span>
+      <span class="hub-row-desc">How ArchRay handles 7,712-file monorepos (calcom/cal.com in 196ms), zero-upload security, and Windows UTF-8 safety.</span>
+    </div>
+    <span class="hub-row-arrow" aria-hidden="true">Read →</span>
+  </a>
+</li>
+  </ul>
+</section>
+<section class="hub-section">
+  <h2>Architecture Diagram Tool Comparisons</h2>
   <ul class="hub-list" style="list-style:none;margin:0;padding:0;">
     <li class="hub-row">
   <a class="hub-row-link" href="/compare/mermaid-structurizr-eraser/">
@@ -193,10 +363,10 @@
   </a>
 </li>
 <li class="hub-row">
-  <a class="hub-row-link" href="/guides/offline-codebase-architecture-audit/">
+  <a class="hub-row-link" href="/compare/plantuml-d2-icepanel/">
     <div>
-      <span class="hub-row-title">Offline Codebase Architecture Audit &amp; Monorepo Benchmarks</span>
-      <span class="hub-row-desc">How ArchRay handles 7,712-file monorepos (calcom/cal.com in 196ms), tracks measured vs ≈ estimates, and enforces UTF-8 on Windows.</span>
+      <span class="hub-row-title">ArchRay vs PlantUML, D2 &amp; IcePanel</span>
+      <span class="hub-row-desc">Compare text-first diagram DSLs (PlantUML, D2) and hosted C4 workspaces (IcePanel) against source-backed offline ArchRay maps.</span>
     </div>
     <span class="hub-row-arrow" aria-hidden="true">Read →</span>
   </a>
@@ -236,13 +406,22 @@
   </ul>
 </section>
 <section class="hub-section">
-  <h2>Specifications &amp; Reference</h2>
+  <h2>Specifications, Schemas &amp; Releases</h2>
   <ul class="hub-list" style="list-style:none;margin:0;padding:0;">
     <li class="hub-row">
   <a class="hub-row-link" href="/guides/architecture-layers-reference/">
     <div>
       <span class="hub-row-title">Canonical Layers (L0–L9), 19 Node Kinds &amp; Graph v2 Reference</span>
-      <span class="hub-row-desc">Complete lookup for all 10 layers, 19 node kinds, 14 edge protocols, 4 visual themes, and every CLI subcommand.</span>
+      <span class="hub-row-desc">Complete lookup for all 10 layers, 19 node kinds, 14 edge protocols, 167 logos, 212 hints, and CLI subcommands.</span>
+    </div>
+    <span class="hub-row-arrow" aria-hidden="true">Read →</span>
+  </a>
+</li>
+<li class="hub-row">
+  <a class="hub-row-link" href="/changelog/">
+    <div>
+      <span class="hub-row-title">ArchRay Changelog (v0.6.0) &amp; Host Compatibility</span>
+      <span class="hub-row-desc">Release history from v0.4.0 to v0.6.0, Windows UTF-8 encoding protection, and transparent per-host verification boundaries.</span>
     </div>
     <span class="hub-row-arrow" aria-hidden="true">Read →</span>
   </a>
@@ -262,14 +441,16 @@
         <a href="/">Home</a>
         <a href="/guides/">Guides</a>
         <a href="/compare/mermaid-structurizr-eraser/">Compare</a>
+        <a href="/changelog/">Changelog</a>
         <a href="/demo">Live Demo</a>
         <a href="/llms.txt">llms.txt</a>
+        <a href="/feed.xml">Feed</a>
         <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:hello@archray.dev">hello@archray.dev</a>
       </div>
     </div>
   </footer>
 
-  <script src="/guides.js?v=064"></script>
+  <script src="/guides.js?v=065" defer></script>
 </body>
 </html>

@@ -5,12 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Claude Code Architecture Diagram Guide (/archray Skill)</title>
   <meta name="description" content="Install ArchRay into Claude Code to inspect repository source code and generate interactive 3D/2D offline HTML architecture maps via /archray." />
+  <meta name="keywords" content="Claude Code architecture diagram, /archray Claude Code skill, Claude Code codebase map, Claude Code slash command" />
   <meta name="author" content="David Yin" />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
   <meta name="theme-color" content="#f9fafb" />
   <meta property="og:title" content="Claude Code Architecture Diagram Guide (/archray Skill)" />
   <meta property="og:description" content="Install ArchRay into Claude Code to inspect repository source code and generate interactive 3D/2D offline HTML architecture maps via /archray." />
   <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2026-11-17" />
+  <meta property="article:modified_time" content="2026-11-30" />
+  <meta property="article:author" content="David Yin" />
+  <meta property="article:section" content="AI Coding Agent Playbooks" />
   <meta property="og:url" content="https://archray.dev/guides/claude-code-architecture-diagram/" />
   <meta property="og:site_name" content="ArchRay" />
   <meta property="og:locale" content="en_US" />
@@ -32,11 +37,107 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/manifest.webmanifest" />
-  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" hreflang="en" title="LLM summary" />
-  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" hreflang="zh-CN" title="ArchRay 中文 LLM 完整文档" />
+  <link rel="alternate" type="application/atom+xml" href="https://archray.dev/feed.xml" title="ArchRay Guides & Releases" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" title="ArchRay LLM Summary (EN)" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-full.txt" title="ArchRay Full LLM Context (EN)" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" title="ArchRay Full LLM Context (ZH)" />
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://archray.dev/#website",
+      "url": "https://archray.dev/",
+      "name": "ArchRay",
+      "description": "AI-first layered architecture visualiser that turns real repository source into offline 3D/2D single-file HTML maps with file-and-line evidence.",
+      "inLanguage": [
+        "en",
+        "zh-CN"
+      ],
+      "publisher": {
+        "@id": "https://archray.dev/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://archray.dev/#person",
+      "name": "David Yin",
+      "url": "https://davidyin.dev",
+      "email": "hello@archray.dev",
+      "sameAs": [
+        "https://github.com/loofare"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://archray.dev/#software",
+      "name": "ArchRay",
+      "description": "AI-first codebase architecture visualiser for Claude Code, Cursor, Antigravity, Pi, and Codex that builds offline single-file 3D/2D HTML architecture maps grounded in verified source paths.",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "Architecture visualization and codebase mapping",
+      "operatingSystem": "macOS, Linux, Windows",
+      "softwareVersion": "0.6.0",
+      "softwareRequirements": "Node.js 20+",
+      "datePublished": "2026-11-17",
+      "dateModified": "2026-11-30",
+      "url": "https://archray.dev/",
+      "image": "https://archray.dev/share-en.png",
+      "screenshot": "https://archray.dev/share-en.png",
+      "downloadUrl": "https://github.com/loofare/ArchRay/releases/latest",
+      "releaseNotes": "https://github.com/loofare/ArchRay/releases/tag/v0.6.0",
+      "codeRepository": "https://github.com/loofare/ArchRay",
+      "license": "https://opensource.org/license/mit",
+      "sameAs": [
+        "https://github.com/loofare/ArchRay"
+      ],
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@id": "https://archray.dev/#person"
+      },
+      "featureList": [
+        "L0-L9 layered 3D Spatial Atrium and 2D Bento architecture maps via deterministic ELK layout",
+        "Zero-upload offline single-file HTML (.archray/index.html)",
+        "Verified source paths and file:line evidence separating measured vs static estimates",
+        "Architecture health hotspots and replaceability migration prompts",
+        "Native integration for Claude Code, Cursor, Antigravity, Pi, and Codex",
+        "Offline embedded 167 vector brand logos and 212 tech classification hints",
+        "Unclipped full-bounds PNG export and offline QR share posters",
+        "Self-contained in-project SHA-256 update and clean uninstall"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://archray.dev/guides/claude-code-architecture-diagram/#webpage",
+      "url": "https://archray.dev/guides/claude-code-architecture-diagram/",
+      "name": "Claude Code Architecture Diagram Guide (/archray Skill)",
+      "description": "Install ArchRay into Claude Code to inspect repository source code and generate interactive 3D/2D offline HTML architecture maps via /archray.",
+      "inLanguage": "en",
+      "datePublished": "2026-11-17",
+      "dateModified": "2026-11-30",
+      "isPartOf": {
+        "@id": "https://archray.dev/#website"
+      },
+      "about": {
+        "@id": "https://archray.dev/#software"
+      },
+      "breadcrumb": {
+        "@id": "https://archray.dev/guides/claude-code-architecture-diagram/#breadcrumb"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://archray.dev/share-en.png",
+        "width": 1200,
+        "height": 630
+      },
+      "mainEntity": {
+        "@id": "https://archray.dev/guides/claude-code-architecture-diagram/#article"
+      }
+    },
     {
       "@type": "TechArticle",
       "@id": "https://archray.dev/guides/claude-code-architecture-diagram/#article",
@@ -45,25 +146,16 @@
       "name": "Claude Code Architecture Diagram Guide (/archray Skill)",
       "description": "Install ArchRay into Claude Code to inspect repository source code and generate interactive 3D/2D offline HTML architecture maps via /archray.",
       "inLanguage": "en",
-      "datePublished": "2026-11-20",
-      "dateModified": "2026-11-20",
+      "datePublished": "2026-11-17",
+      "dateModified": "2026-11-30",
       "author": {
-        "@type": "Person",
-        "@id": "https://archray.dev/#person",
-        "name": "David Yin",
-        "url": "https://davidyin.dev"
+        "@id": "https://archray.dev/#person"
       },
       "publisher": {
-        "@type": "Person",
-        "@id": "https://archray.dev/#person",
-        "name": "David Yin",
-        "url": "https://davidyin.dev"
+        "@id": "https://archray.dev/#person"
       },
       "about": {
-        "@type": "SoftwareApplication",
-        "@id": "https://archray.dev/#software",
-        "name": "ArchRay",
-        "url": "https://archray.dev/"
+        "@id": "https://archray.dev/#software"
       },
       "isPartOf": {
         "@id": "https://archray.dev/#website"
@@ -71,12 +163,26 @@
       "mainEntityOfPage": {
         "@id": "https://archray.dev/guides/claude-code-architecture-diagram/#webpage"
       },
-      "image": {
-        "@type": "ImageObject",
-        "url": "https://archray.dev/share-en.png",
-        "width": 1200,
-        "height": 630
-      },
+      "articleSection": "AI Coding Agent Playbooks",
+      "keywords": "Claude Code architecture diagram, /archray Claude Code skill, Claude Code codebase map, Claude Code slash command",
+      "wordCount": 514,
+      "proficiencyLevel": "Beginner to Intermediate",
+      "dependencies": "Node.js 20+",
+      "image": [
+        {
+          "@type": "ImageObject",
+          "url": "https://archray.dev/share-en.png",
+          "width": 1200,
+          "height": 630
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://archray.dev/images/pipeline-en-light.svg",
+          "width": 1120,
+          "height": 242,
+          "caption": "ArchRay decouples source reading (inside your AI coding agent) from deterministic ELK geometric layout and single-file HTML compilation."
+        }
+      ],
       "speakable": {
         "@type": "SpeakableSpecification",
         "cssSelector": [
@@ -121,19 +227,19 @@
           "@type": "HowToStep",
           "position": 1,
           "name": "Install ArchRay with the claude host target",
-          "text": "Run install.sh in your repository root with `. claude` to install .claude/skills/archray/ and .claude/commands/ alongside .archray/tool."
+          "text": "Run install.sh in your repository root with . claude to install .claude/skills/archray/ and .claude/commands/ alongside .archray/tool."
         },
         {
           "@type": "HowToStep",
           "position": 2,
           "name": "Open a fresh Claude Code session and run /archray",
-          "text": "Restart or open a new Claude Code terminal so newly installed slash commands register, then type `/archray`."
+          "text": "Restart or open a new Claude Code terminal so newly installed slash commands register, then type /archray."
         },
         {
           "@type": "HowToStep",
           "position": 3,
           "name": "Inspect slices, health hotspots, and export PNG/HTML",
-          "text": "Open `.archray/index.html` locally in your browser or run layer slices such as `/archray frontend,backend` without re-analyzing source."
+          "text": "Open .archray/index.html locally in your browser or run layer slices such as /archray frontend,backend without re-analyzing source."
         }
       ]
     },
@@ -150,7 +256,7 @@
           "name": "Do I have to re-install ArchRay for every repository?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Install once per target repository root so `.archray/` and `.claude/` stay scoped cleanly to that repo without polluting global Node modules or unrelated projects."
+            "text": "Install once per target repository root so .archray/ and .claude/ stay scoped cleanly to that repo without polluting global Node modules or unrelated projects."
           }
         },
         {
@@ -158,15 +264,15 @@
           "name": "Why must I open a new Claude Code session after running install.sh?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Claude Code scans `.claude/commands/` and skills when starting a session. Opening a fresh session guarantees `/archray` and its preset variants appear in autocomplete."
+            "text": "Claude Code scans .claude/commands/ and skills when starting a session. Opening a fresh session guarantees /archray and its preset variants appear in autocomplete."
           }
         },
         {
           "@type": "Question",
-          "name": "Does `/archray frontend,data` re-read the entire codebase with tokens?",
+          "name": "Does /archray frontend,data re-read the entire codebase with tokens?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Once `.archray/graph.json` is built, slicing layers runs deterministically in seconds through `./.archray/archray build --layers ...`—no extra full-repo re-scan required."
+            "text": "Once .archray/graph.json is built, slicing layers runs deterministically in seconds through ./.archray/archray build --layers ...—no extra full-repo re-scan required."
           }
         },
         {
@@ -174,7 +280,7 @@
           "name": "How do I remove ArchRay from a repository cleanly?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run `./.archray/archray uninstall --dry-run` to inspect all host files to remove, then `uninstall` (keeps your generated maps) or `uninstall --purge` (removes `.archray/` completely)."
+            "text": "Run ./.archray/archray uninstall --dry-run to inspect all host files to remove, then uninstall (keeps your generated maps) or uninstall --purge (removes .archray/ completely)."
           }
         }
       ]
@@ -183,10 +289,11 @@
 }</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Alumni+Sans:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles/tokens.css?v=064" />
-  <link rel="stylesheet" href="/styles/site.css?v=064" />
-  <link rel="stylesheet" href="/styles/guides.css?v=064" />
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Alumni+Sans:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Alumni+Sans:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="/styles/tokens.css?v=065" />
+  <link rel="stylesheet" href="/styles/site.css?v=065" />
+  <link rel="stylesheet" href="/styles/guides.css?v=065" />
 </head>
 <body>
   <header class="site-header">
@@ -206,12 +313,13 @@
         <a href="/">Home</a>
         <a href="/guides/">Guides</a>
         <a href="/compare/mermaid-structurizr-eraser/">Compare</a>
+        <a href="/changelog/">Changelog</a>
         <a href="/demo">Live Demo</a>
         <a href="/#install">Install</a>
       </nav>
 
       <div class="nav-tools">
-        <div class="lang-switch" role="group" aria-label="Language / 语言">
+        <div class="lang-switch" role="group" aria-label="Language">
           <a href="/guides/claude-code-architecture-diagram/" class="lang-option is-active" aria-current="page" hreflang="en" lang="en">EN</a>
           <a href="/zh/guides/claude-code-architecture-diagram/" class="lang-option" hreflang="zh-CN" lang="zh-CN">中文</a>
         </div>
@@ -246,21 +354,29 @@
     <div class="guide-shell">
   <article class="guide-article">
     <h1>Claude Code Architecture Diagram Guide</h1>
-    <p class="guide-lead">Turn Claude Code from a text-first coding assistant into an evidence-backed spatial architect with a single /archray slash command.</p>
+    <p class="guide-lead">Turn Claude Code from a text-first coding assistant into an evidence-backed spatial architect with a single <code>/archray</code> slash command.</p>
     <div class="guide-meta">
       <span>ArchRay v0.6.0</span>
-      <span>By David Yin · Updated 2026-11-20</span>
+      <span><a href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">By David Yin</a></span>
+      <span><time datetime="2026-11-30">Updated 2026-11-30</time></span>
       <span>MIT Open Source</span>
     </div>
     <section class="answer-box" aria-label="Direct answer">
-      <p>Install ArchRay targeting Claude Code once in your repo root (`sh -s -- . claude`), start a fresh Claude Code session, and run `/archray`. Claude reads real source files into `.archray/graph.json`, runs deterministic validation and ELK layout, and emits a zero-dependency `.archray/index.html` you can slice by layer (`/archray:frontend`, `/archray backend,data`) without re-scanning.</p>
+      <div class="answer-box-label">Direct Answer · Key Takeaway</div>
+      <p>Install ArchRay targeting Claude Code once in your repo root (<code>sh -s -- . claude</code>), start a fresh Claude Code session, and run <code>/archray</code>. Claude reads real source files into <code>.archray/graph.json</code>, runs deterministic validation and ELK layout, and emits a zero-dependency <code>.archray/index.html</code> you can slice by layer (<code>/archray:frontend</code>, <code>/archray backend,data</code>) without re-scanning.</p>
     </section>
+    
     <section id="install">
   <h2>1. Install ArchRay for Claude Code</h2>
-  <p>Run the self-contained installer from the root directory of the repository you want to map. Node.js 20+, curl, and tar are required (on Windows, use Git Bash or WSL). Application source code is never modified.</p>
+  <p>Run the self-contained installer from the root directory of the repository you want to map. Node.js 20+, <code>curl</code>, and <code>tar</code> are required (on Windows, use Git Bash or WSL). Application source code is never modified.</p>
   
+  <figure class="guide-figure">
+  <img src="/images/pipeline-en-light.svg" width="1120" height="242" loading="lazy" decoding="async" alt="ArchRay 4-stage pipeline: Real Source Repo -&gt; AI Coding Agent (/archray) -&gt; Deterministic ELK -&gt; Offline Single HTML" />
+  <figcaption>ArchRay decouples source reading (inside your AI coding agent) from deterministic ELK geometric layout and single-file HTML compilation.</figcaption>
+</figure>
   <div class="table-scroll">
   <table class="spec-table">
+    <caption>Files created inside the target repository when installing ArchRay for Claude Code.</caption>
     <thead><tr><th scope="col">Artifact Created</th><th scope="col">Purpose</th><th scope="col">Source Code Touched?</th></tr></thead>
     <tbody>
       <tr><th scope="row">.claude/skills/archray/</th><td>Claude Code skill rules &amp; v2 schema prompt</td><td>No</td></tr>
@@ -277,10 +393,12 @@
 </section>
 <section id="commands">
   <h2>2. Available Claude Code Slash Commands</h2>
-  <p>Open a new Claude Code session after installation so `.claude/commands/` is discovered cleanly. Type `/archray` for the full 10-layer map, or slice straight into specific subsystems once `.archray/graph.json` exists.</p>
+  <p>Open a new Claude Code session after installation so <code>.claude/commands/</code> is discovered cleanly. Type <code>/archray</code> for the full 10-layer map, or slice straight into specific subsystems once <code>.archray/graph.json</code> exists.</p>
+  
   
   <div class="table-scroll">
   <table class="spec-table">
+    <caption>Claude Code slash commands and canonical L0–L9 layer mappings.</caption>
     <thead><tr><th scope="col">Slash Command</th><th scope="col">Canonical Layers Highlighted</th><th scope="col">When to Use</th></tr></thead>
     <tbody>
       <tr><th scope="row">/archray or /archray:full</th><td>All present layers (L0–L9)</td><td>Initial full-repository onboarding &amp; architecture review</td></tr>
@@ -297,8 +415,9 @@
 </section>
 <section id="tips">
   <h2>3. Best Practices &amp; Windows UTF-8 Reliability</h2>
-  <p>Because Claude Code inspects real files before generating `.archray/graph.json`, results improve significantly when you verify two habits:</p>
-  <ul><li>Always verify with `./.archray/archray doctor` if Claude cannot find the CLI binary after moving folders.</li><li>On Windows PowerShell, avoid piping JSON through Out-File or Set-Content without UTF-8 encoding; ArchRay v0.6.0 guides Claude to use native UTF-8 file writes without BOM and automatically flags any accidental ? placeholder corruption during `validate`.</li><li>Re-style offline at zero LLM token cost: run `./.archray/archray build .archray/graph.json --style blueprint --lang en --force` in your terminal to switch between tech, blueprint, glass, and paper themes.</li></ul>
+  <p>Because Claude Code inspects real files before generating <code>.archray/graph.json</code>, results improve significantly when you verify two habits:</p>
+  <ul><li>Always verify with <code>./.archray/archray doctor</code> if Claude cannot find the CLI binary after moving folders.</li><li>On Windows PowerShell, avoid piping JSON through <code>Out-File</code> or <code>Set-Content</code> without UTF-8 encoding; ArchRay v0.6.0 guides Claude to use native UTF-8 file writes without BOM and automatically flags any accidental <code>?</code> placeholder corruption during <code>validate</code>.</li><li>Re-style offline at zero LLM token cost: run <code>./.archray/archray build .archray/graph.json --style blueprint --lang en --force</code> in your terminal to switch between <code>tech</code>, <code>blueprint</code>, <code>glass</code>, and <code>paper</code> themes.</li></ul>
+  
   
   
 </section>
@@ -307,19 +426,19 @@
   <div class="guide-faq">
     <details class="faq-item" open>
   <summary>Do I have to re-install ArchRay for every repository?</summary>
-  <p>Install once per target repository root so `.archray/` and `.claude/` stay scoped cleanly to that repo without polluting global Node modules or unrelated projects.</p>
+  <p>Install once per target repository root so <code>.archray/</code> and <code>.claude/</code> stay scoped cleanly to that repo without polluting global Node modules or unrelated projects.</p>
 </details>
 <details class="faq-item">
   <summary>Why must I open a new Claude Code session after running install.sh?</summary>
-  <p>Claude Code scans `.claude/commands/` and skills when starting a session. Opening a fresh session guarantees `/archray` and its preset variants appear in autocomplete.</p>
+  <p>Claude Code scans <code>.claude/commands/</code> and skills when starting a session. Opening a fresh session guarantees <code>/archray</code> and its preset variants appear in autocomplete.</p>
 </details>
 <details class="faq-item">
-  <summary>Does `/archray frontend,data` re-read the entire codebase with tokens?</summary>
-  <p>Once `.archray/graph.json` is built, slicing layers runs deterministically in seconds through `./.archray/archray build --layers ...`—no extra full-repo re-scan required.</p>
+  <summary>Does <code>/archray frontend,data</code> re-read the entire codebase with tokens?</summary>
+  <p>Once <code>.archray/graph.json</code> is built, slicing layers runs deterministically in seconds through <code>./.archray/archray build --layers ...</code>—no extra full-repo re-scan required.</p>
 </details>
 <details class="faq-item">
   <summary>How do I remove ArchRay from a repository cleanly?</summary>
-  <p>Run `./.archray/archray uninstall --dry-run` to inspect all host files to remove, then `uninstall` (keeps your generated maps) or `uninstall --purge` (removes `.archray/` completely).</p>
+  <p>Run <code>./.archray/archray uninstall --dry-run</code> to inspect all host files to remove, then <code>uninstall</code> (keeps your generated maps) or <code>uninstall --purge</code> (removes <code>.archray/</code> completely).</p>
 </details>
   </div>
 </section>
@@ -335,7 +454,11 @@
 </div>
     <section style="margin-top: 44px;">
   <h2>Related Guides & Reference</h2>
-  <div class="related-list"><a class="related-link" href="/compare/mermaid-structurizr-eraser/">
+  <div class="related-list"><a class="related-link" href="/guides/generate-architecture-diagram-from-codebase/">
+  <span>Generate an Architecture Diagram From a Codebase</span>
+  <span>Read guide →</span>
+</a>
+<a class="related-link" href="/compare/mermaid-structurizr-eraser/">
   <span>ArchRay vs Mermaid, Structurizr &amp; Eraser</span>
   <span>Read guide →</span>
 </a>
@@ -345,10 +468,6 @@
 </a>
 <a class="related-link" href="/guides/offline-codebase-architecture-audit/">
   <span>Offline Codebase Architecture Audit &amp; Real Benchmarks</span>
-  <span>Read guide →</span>
-</a>
-<a class="related-link" href="/guides/architecture-layers-reference/">
-  <span>L0–L9 Layers, Node Kinds &amp; Graph v2 Reference</span>
   <span>Read guide →</span>
 </a></div>
 </section>
@@ -369,14 +488,16 @@
         <a href="/">Home</a>
         <a href="/guides/">Guides</a>
         <a href="/compare/mermaid-structurizr-eraser/">Compare</a>
+        <a href="/changelog/">Changelog</a>
         <a href="/demo">Live Demo</a>
         <a href="/llms.txt">llms.txt</a>
+        <a href="/feed.xml">Feed</a>
         <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:hello@archray.dev">hello@archray.dev</a>
       </div>
     </div>
   </footer>
 
-  <script src="/guides.js?v=064"></script>
+  <script src="/guides.js?v=065" defer></script>
 </body>
 </html>

@@ -22,10 +22,12 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildDemoGraph, TODAY } from './seo-schema.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = path.join(ROOT, 'site');
 const FILE = path.join(SITE, 'demo.html');
+const FRESHMART_PATH = path.join(ROOT, 'examples', 'freshmart.graph.json');
 const ASSET_DIR = path.join(SITE, 'assets');
 const ASSET_PREFIX = 'demo.';
 const CANONICAL = 'https://archray.dev/demo';
@@ -44,6 +46,21 @@ const MIN_ASSET_BYTES = 64 * 1024;
 
 if (DESCRIPTION.length < 70 || DESCRIPTION.length > 165) {
   throw new Error(`demo description must be 70-165 characters, got ${DESCRIPTION.length}`);
+}
+
+function esc(value) {
+  return String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
+
+function enName(val) {
+  if (!val) return '';
+  if (typeof val === 'string') return val;
+  return val.en || val['zh-CN'] || '';
 }
 
 function removeBlock(html, start, end) {
@@ -83,6 +100,47 @@ function pruneAssets(keep) {
     if (kept.has(entry)) continue;
     unlinkSync(path.join(ASSET_DIR, entry));
   }
+}
+
+function buildNoscriptSummary() {
+  const graph = JSON.parse(readFileSync(FRESHMART_PATH, 'utf8'));
+  const layerLines = graph.layers.map((l) => `<code>${esc(enName(l.name))}</code> (${esc(l.id)})`).join(', ');
+  const moduleItems = graph.nodes.map((n) => {
+    const name = esc(enName(n.name));
+    const stack = (n.techStack || []).join(', ');
+    const src = (n.sourcePaths || []).join(', ');
+    const health = n.health?.level && n.health.level !== 'good'
+      ? ` · Health: <strong>${esc(n.health.level)}</strong> (${esc(enName(n.health.findings?.[0]?.text))})`
+      : '';
+    const swap = n.alternatives?.options?.length
+      ? ` · Alternatives: ${n.alternatives.options.map((o) => esc(enName(o.name))).join(', ')}`
+      : '';
+    return `        <li><strong>${name}</strong> (<code>${esc(n.layer)}</code> · ${esc(n.kind)}${stack ? ` · ${esc(stack)}` : ''})${src ? ` — <code>${esc(src)}</code>` : ''}${health}${swap}</li>`;
+  }).join('\n');
+
+  const flowItems = (graph.flows || []).map((f) => {
+    const steps = (f.steps || []).map((s) => `${esc(s.from)} → ${esc(s.to)} (${esc(enName(s.action))})`).join(' → ');
+    return `        <li><strong>${esc(enName(f.name))} Flow (${(f.steps || []).length} steps):</strong> ${steps}</li>`;
+  }).join('\n');
+
+  return [
+    `<noscript>`,
+    `    <main style="max-width:820px;margin:48px auto;padding:0 24px;font-family:system-ui,-apple-system,sans-serif;line-height:1.65;color:#111827;">`,
+    `      <h2>FreshMart Commerce — Interactive ArchRay Sandbox Overview</h2>`,
+    `      <p>This live viewer renders the bundled <code>examples/freshmart.graph.json</code> architecture graph (${graph.layers.length} layers, ${graph.nodes.length} modules, ${graph.edges.length} directed edges) as a 100% offline, single-file interactive 3D Spatial &amp; 2D Bento HTML diagram.</p>`,
+    `      <ul>`,
+    `        <li><strong>${graph.layers.length} Canonical Layers:</strong> ${layerLines}.</li>`,
+    `        <li><strong>Modes &amp; Lenses:</strong> Isometric 3D Spatial Atrium, Isometric Flat, and 2D Bento views with Topology, Health Hotspots, and Replaceability lenses.</li>`,
+    flowItems,
+    `      </ul>`,
+    `      <h3>Verified Modules &amp; Source Evidence (${graph.nodes.length} Modules)</h3>`,
+    `      <ul>`,
+    moduleItems,
+    `      </ul>`,
+    `      <p><a href="https://archray.dev/">ArchRay Home (EN)</a> · <a href="https://archray.dev/zh/">ArchRay 中文首页</a> · <a href="https://archray.dev/guides/">Guides</a> · <a href="https://archray.dev/compare/mermaid-structurizr-eraser/">Compare Tools</a> · <a href="https://archray.dev/compare/plantuml-d2-icepanel/">PlantUML &amp; D2 Comparison</a> · <a href="https://archray.dev/changelog/">Changelog</a> · <a href="https://github.com/loofare/ArchRay">GitHub Repository</a></p>`,
+    `    </main>`,
+    `  </noscript>`
+  ].join('\n');
 }
 
 const original = readFileSync(FILE, 'utf8');
@@ -152,58 +210,7 @@ if (styleMatch) {
 if (moduleSource !== null) jsUrl = emitAsset('demo.', moduleSource, 'js');
 pruneAssets([jsUrl, cssUrl]);
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'WebPage',
-      '@id': `${CANONICAL}#webpage`,
-      url: CANONICAL,
-      name: TITLE,
-      description: DESCRIPTION,
-      inLanguage: ['en', 'zh-CN'],
-      datePublished: '2026-11-17',
-      dateModified: '2026-11-26',
-      isPartOf: { '@id': 'https://archray.dev/#website' },
-      about: { '@id': 'https://archray.dev/#software' },
-      primaryImageOfPage: {
-        '@type': 'ImageObject',
-        url: 'https://archray.dev/share-en.png',
-        width: 1200,
-        height: 630
-      },
-      breadcrumb: { '@id': `${CANONICAL}#breadcrumb` }
-    },
-    {
-      '@type': 'BreadcrumbList',
-      '@id': `${CANONICAL}#breadcrumb`,
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'ArchRay', item: 'https://archray.dev/' },
-        { '@type': 'ListItem', position: 2, name: 'Live 3D Sandbox', item: CANONICAL }
-      ]
-    },
-    {
-      '@type': 'SoftwareApplication',
-      '@id': 'https://archray.dev/#software',
-      name: 'ArchRay',
-      applicationCategory: 'DeveloperApplication',
-      applicationSubCategory: 'Architecture visualization',
-      operatingSystem: 'macOS, Linux, Windows',
-      softwareVersion: '0.6.0',
-      url: 'https://archray.dev/',
-      image: 'https://archray.dev/share-en.png',
-      downloadUrl: 'https://github.com/loofare/ArchRay/releases/latest',
-      codeRepository: 'https://github.com/loofare/ArchRay',
-      license: 'https://opensource.org/license/mit',
-      isAccessibleForFree: true,
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'USD'
-      }
-    }
-  ]
-};
+const jsonLd = buildDemoGraph({ title: TITLE, description: DESCRIPTION, dateModified: TODAY });
 
 const headBlock = [
   HEAD_START,
@@ -215,7 +222,9 @@ const headBlock = [
   '  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />',
   '  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />',
   '  <link rel="manifest" href="/manifest.webmanifest" />',
-  '  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" title="LLM summary" />',
+  '  <link rel="alternate" type="application/atom+xml" href="https://archray.dev/feed.xml" title="ArchRay Guides &amp; Releases" />',
+  '  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" title="ArchRay LLM Summary (EN)" />',
+  '  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-full.txt" title="ArchRay Full LLM Context (EN)" />',
   `  <meta property="og:title" content="${TITLE}" />`,
   `  <meta property="og:description" content="${DESCRIPTION}" />`,
   '  <meta property="og:type" content="website" />',
@@ -235,20 +244,7 @@ const headBlock = [
   HEAD_END
 ].join('\n');
 
-const noscriptSummary = [
-  `<noscript>`,
-  `    <main style="max-width:760px;margin:48px auto;padding:0 24px;font-family:system-ui,-apple-system,sans-serif;line-height:1.65;color:#111827;">`,
-  `      <h2>FreshMart Commerce — Interactive ArchRay Sandbox Overview</h2>`,
-  `      <p>This live viewer renders the bundled <code>examples/freshmart.graph.json</code> architecture graph as a 100% offline, single-file interactive 3D Spatial &amp; 2D Bento HTML diagram.</p>`,
-  `      <ul>`,
-  `        <li><strong>5 Canonical Layers:</strong> Clients, Network &amp; edge, Application services, Async &amp; AI, and Data &amp; storage.</li>`,
-  `        <li><strong>Graph Scale:</strong> 16 verified modules, 19 directed edges, 1 Checkout flow (6 steps), and 1 Passport-to-Clerk migration scenario.</li>`,
-  `        <li><strong>Modes &amp; Lenses:</strong> Isometric 3D, Isometric Flat, and 2D Bento views with Topology, Health Hotspots, and Replaceability lenses.</li>`,
-  `      </ul>`,
-  `      <p><a href="https://archray.dev/">ArchRay Home (EN)</a> · <a href="https://archray.dev/zh/">ArchRay 中文首页</a> · <a href="https://archray.dev/guides/">Guides &amp; Comparisons</a> · <a href="https://github.com/loofare/ArchRay">GitHub Repository</a></p>`,
-  `    </main>`,
-  `  </noscript>`
-].join('\n');
+const noscriptSummary = buildNoscriptSummary();
 
 const bodyBlock = [
   BODY_START,
@@ -277,8 +273,6 @@ if (/<script type="module"[^>]*>[\s\S]*?\S[\s\S]*?<\/script>/.test(html)) throw 
 const htmlBytes = Buffer.byteLength(html);
 if (htmlBytes > MAX_HTML_BYTES) throw new Error(`demo.html is ${htmlBytes} bytes — must stay under ${MAX_HTML_BYTES} (crawl limit guard)`);
 if (htmlBytes < MIN_HTML_BYTES) throw new Error(`demo.html is only ${htmlBytes} bytes — extraction removed too much`);
-// The crawler-visible h1 must sit early in the document, well inside any fetch budget.
-// (~18 KB today: the JSON-LD block plus the inlined graph data precede <body>.)
 const h1Index = html.indexOf('<h1');
 if (h1Index === -1 || h1Index > 32 * 1024) throw new Error(`h1 sits at byte ${h1Index} — expected within the first 32 KB`);
 

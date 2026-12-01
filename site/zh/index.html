@@ -35,10 +35,12 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/manifest.webmanifest" />
-  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" hreflang="zh-CN" title="ArchRay 中文 LLM 完整文档" />
-  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" hreflang="en" title="LLM summary" />
-  <link rel="alternate" type="text/plain" href="https://archray.dev/llms-full.txt" hreflang="en" title="Full LLM context" />
-  <script type="application/ld+json">{
+  <link rel="alternate" type="application/atom+xml" href="https://archray.dev/zh/feed.xml" title="ArchRay 中文指南与更新" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" title="ArchRay 中文 LLM 完整文档" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" title="ArchRay LLM Summary (EN)" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-full.txt" title="ArchRay Full LLM Context (EN)" />
+  <script type="application/ld+json">
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -60,9 +62,9 @@
       "@id": "https://archray.dev/#person",
       "name": "David Yin",
       "url": "https://davidyin.dev",
+      "email": "hello@archray.dev",
       "sameAs": [
-        "https://github.com/loofare",
-        "https://davidyin.dev"
+        "https://github.com/loofare"
       ]
     },
     {
@@ -76,7 +78,7 @@
       "softwareVersion": "0.6.0",
       "softwareRequirements": "Node.js 20+",
       "datePublished": "2026-11-17",
-      "dateModified": "2026-11-20",
+      "dateModified": "2026-11-30",
       "url": "https://archray.dev/",
       "image": "https://archray.dev/share.png",
       "screenshot": "https://archray.dev/share.png",
@@ -85,8 +87,7 @@
       "codeRepository": "https://github.com/loofare/ArchRay",
       "license": "https://opensource.org/license/mit",
       "sameAs": [
-        "https://github.com/loofare/ArchRay",
-        "https://archray.dev/"
+        "https://github.com/loofare/ArchRay"
       ],
       "isAccessibleForFree": true,
       "offers": {
@@ -103,6 +104,7 @@
         "源码路径、文件与行号证据链（区分实测与静态估算）",
         "架构健康度热点诊断与可替代性迁移 Prompt",
         "原生集成 Claude Code、Cursor、Antigravity、Pi 与 Codex",
+        "离线内嵌 167 枚矢量品牌徽标与 212 条技术识别提示",
         "无裁切全景 PNG 与离线二维码海报导出",
         "项目内自包含更新（SHA-256 校验）与干净卸载"
       ]
@@ -115,7 +117,7 @@
       "description": "ArchRay 读取真实仓库源码，在 Claude Code、Cursor、Antigravity、Pi 或 Codex 里输入 /archray，生成可分层、可交互、可离线分享的 3D/2D 架构图，每个节点都带有文件与行号证据。",
       "inLanguage": "zh-CN",
       "datePublished": "2026-11-17",
-      "dateModified": "2026-11-20",
+      "dateModified": "2026-11-30",
       "isPartOf": {
         "@id": "https://archray.dev/#website"
       },
@@ -150,13 +152,7 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "ArchRay",
-          "item": "https://archray.dev/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "中文首页",
+          "name": "ArchRay 中文首页",
           "item": "https://archray.dev/zh/"
         }
       ]
@@ -172,13 +168,13 @@
         {
           "@type": "HowToStep",
           "position": 1,
-          "name": "安装 ArchRay 到目标仓库根目录",
+          "name": "第一步：复制安装命令，在项目根目录运行",
           "text": "运行 install.sh 安装命令并指定宿主（claude、cursor、antigravity、pi、codex 或 all），CLI 与 Skill 将自包含安装在 .archray/tool。"
         },
         {
           "@type": "HowToStep",
           "position": 2,
-          "name": "在 AI 编程助手会话中输入 /archray",
+          "name": "第二步：安装好后，在 AI 会话中输入 /archray",
           "text": "开启新会话运行 /archray（Codex 使用 $archray），AI 会通读仓库源码、提取模块与依赖证据到 .archray/graph.json，并由引擎确定性构建单文件 HTML。"
         },
         {
@@ -193,6 +189,9 @@
       "@type": "FAQPage",
       "@id": "https://archray.dev/zh/#faq",
       "inLanguage": "zh-CN",
+      "isPartOf": {
+        "@id": "https://archray.dev/zh/#webpage"
+      },
       "mainEntity": [
         {
           "@type": "Question",
@@ -204,7 +203,7 @@
         },
         {
           "@type": "Question",
-          "name": "ArchRay 会上传我的源码吗？",
+          "name": "会上传我的源码吗？",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "不会。分析发生在你授权使用的 AI 编程助手会话里，产物保存在本地 .archray 目录；HTML 是自包含离线文件。只有主动执行 update 时才会访问 GitHub Releases 读取版本和校验文件。"
@@ -212,7 +211,7 @@
         },
         {
           "@type": "Question",
-          "name": "ArchRay 支持哪些 AI 宿主？",
+          "name": "支持哪些 AI 宿主？",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "支持 Claude Code、Cursor、Antigravity、Pi 和 Codex。Claude/Cursor/Pi 使用 /archray，Codex 使用 $archray 或 /skills。安装时可用 --agent all 或逗号列表。"
@@ -220,7 +219,7 @@
         },
         {
           "@type": "Question",
-          "name": "如何安装和更新 ArchRay？",
+          "name": "如何安装和更新？",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "从 GitHub Releases 下载安装包或运行 bootstrap install.sh，安装到目标仓库根目录。安装后使用 ./.archray/archray update --check 检查，再用 update 应用更新；旧版 v0.4 需要一次 bootstrap 升级。"
@@ -274,21 +273,19 @@
             "text": "产物 .archray/index.html 内嵌全部渲染器、字体回退与 167 枚技术栈矢量徽标，直接发给同事双击即可打开。视图顶栏还内置“导出高清整图 PNG（不裁切画布外沿）”、“离线二维码海报”以及 view.json 视角导入导出。"
           }
         }
-      ],
-      "isPartOf": {
-        "@id": "https://archray.dev/zh/#webpage"
-      }
+      ]
     }
   ]
-}</script>
+}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Alumni+Sans:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript>
     <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Alumni+Sans:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet" />
   </noscript>
-  <link rel="stylesheet" href="/styles/tokens.css?v=064" />
-  <link rel="stylesheet" href="/styles/site.css?v=064" />
+  <link rel="stylesheet" href="/styles/tokens.css?v=065" />
+  <link rel="stylesheet" href="/styles/site.css?v=065" />
 </head>
 <body>
   <header class="site-header">
@@ -320,7 +317,7 @@
           <a href="/" class="lang-option" data-lang-switch="en" hreflang="en" lang="en" aria-label="English">EN</a>
           <a href="/zh/" class="lang-option is-active" aria-current="page" data-lang-switch="zh-CN" hreflang="zh-CN" lang="zh-CN" aria-label="中文">中文</a>
         </div>
-        <button type="button" class="pill-ctl" id="themeToggle" aria-label="Switch color theme">
+        <button type="button" class="pill-ctl" id="themeToggle" aria-label="切换深浅主题" data-i18n-aria="nav.themeAria">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="12" cy="12" r="4" />
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
@@ -379,7 +376,7 @@
 
               <!-- Floating Amber Callout Pins -->
               <!-- Interactive Split Specimen Card -->
-              <div class="compare-card" id="compareStage" style="--split: 50%;" role="slider" tabindex="0" aria-label="Drag to compare AI spaghetti diagram with ArchRay spatial architecture" aria-valuemin="8" aria-valuemax="92" aria-valuenow="50">
+              <div class="compare-card" id="compareStage" style="--split: 50%;" role="slider" tabindex="0" aria-label="拖动对比传统 AI 乱线图与 ArchRay 空间架构" data-i18n-aria="hero.compareAria" aria-valuemin="8" aria-valuemax="92" aria-valuenow="50">
                 <!-- AFTER (Underneath, revealed on Right): 1:1 Authentic Midnight 3D Viewer Stage across 3 Lenses -->
                 <div class="compare-layer compare-after-pane" aria-hidden="true">
                   <!-- SCENE 1: 3D Topology Lens (Clean Midnight 3D Stage, 10px-11.5px legible SVG type) -->
@@ -739,7 +736,7 @@
 
             <!-- Tactile Machined Lens Switcher + Live Caption -->
             <div class="hero-switcher-stack">
-              <div class="window-presets hero-presets" id="heroLensSwitcher" data-active-lens="3d" role="tablist" aria-label="Preview ArchRay viewer lenses">
+              <div class="window-presets hero-presets" id="heroLensSwitcher" data-active-lens="3d" role="tablist" aria-label="预览 ArchRay 视图透镜" data-i18n-aria="hero.lensGroupAria">
                 <button type="button" class="preset-btn is-active" data-hero-lens="3d" role="tab" aria-selected="true">
                   <span data-i18n="hero.lens3d">✦ 3D 空间全景</span>
                 </button>
@@ -794,7 +791,7 @@
         </div>
 
         <!-- One compact proof line; detailed repo evidence lives in the principles section. -->
-        <div class="hero-proof-line" aria-label="ArchRay proof points">
+        <div class="hero-proof-line" aria-label="ArchRay 核心证据" data-i18n-aria="proof.aria">
           <span><b>file:line</b><span data-i18n="proof.oneMeta">真实源码证据链，零臆测</span></span>
           <span><b>3D + 2D</b><span data-i18n="proof.twoMeta">确定性空间布局</span></span>
           <span><b>167+</b><span data-i18n="proof.threeMeta">离线单文件 · 向量徽标</span></span>
@@ -817,7 +814,7 @@
           <div class="window-chrome">
             <div class="traffic-lights" aria-hidden="true"><i></i><i></i><i></i></div>
             <div class="window-url">.archray/index.html · 100% Offline Single-File</div>
-            <div class="window-presets" role="group" aria-label="Sandbox view presets">
+            <div class="window-presets" role="group" aria-label="沙盒视角预设" data-i18n-aria="live.presetsAria">
               <button type="button" class="preset-btn is-active" data-demo-preset="3d" data-i18n="live.p3d">3D 空间全景</button>
               <button type="button" class="preset-btn" data-demo-preset="2d" data-i18n="live.p2d">2D Bento 版图</button>
               <button type="button" class="preset-btn" data-demo-preset="health" data-i18n="live.pHealth">健康度热点</button>
@@ -844,7 +841,7 @@
             <iframe
               id="demoFrame"
               class="demo-iframe"
-              src="/demo?locale=zh-CN"
+              src="/demo?locale=zh-CN&amp;projection=3d&amp;lens=topology"
               title="ArchRay Live Interactive 3D and 2D Architecture Demo"
               loading="lazy"
             ></iframe>
@@ -869,7 +866,7 @@
         <div class="studio-console">
           <!-- Command Composer: presets + live command, placed first -->
           <div class="command-composer">
-            <div class="combo-preset-bar" role="group" aria-label="Preset layer combinations">
+            <div class="combo-preset-bar" role="group" aria-label="预设分层组合" data-i18n-aria="console.presetsAria">
               <span class="combo-preset-label" data-i18n="console.presetLabel">选择视角：</span>
               <button type="button" class="combo-pill is-active" data-combo-preset="all" data-i18n="console.presetAll">全部层 (all)</button>
               <button type="button" class="combo-pill" data-combo-preset="frontend" data-i18n="console.presetFrontend">前端 (frontend)</button>
@@ -900,7 +897,7 @@
                 </label>
               </div>
 
-              <svg class="iso-stack-svg" id="isoStackSvg" viewBox="0 0 600 280" aria-label="Interactive 3D architectural layer stack"></svg>
+              <svg class="iso-stack-svg" id="isoStackSvg" viewBox="0 0 600 280" aria-label="交互式 3D 架构分层栈" data-i18n-aria="console.svgAria"></svg>
 
               <div class="chip-row" id="layerTechChips"></div>
             </div>
@@ -938,7 +935,7 @@
               <span class="console-mode-hint" data-i18n="console.modeHint">点击单层或开启“多选自由组合”，任意拼接前端+后端+AI+数据（自动保留一跳上下游）</span>
             </div>
 
-            <div class="keycap-deck" role="tablist" aria-label="10 canonical architecture layers">
+            <div class="keycap-deck" role="tablist" aria-label="10 个规范架构层" data-i18n-aria="console.deckAria">
               <div class="deck-bank">
                 <span class="bank-label">ENTRY · 接入</span>
                 <div class="bank-keys" id="bankEntry"></div>
@@ -981,7 +978,7 @@
           </div>
           <div class="detector-switch-pod" id="detectorSwitchPod" data-state="before">
             <button type="button" class="pod-side is-before is-active" id="detectorBtnBefore" data-i18n="detector.sideBefore">传统通病</button>
-            <button type="button" role="switch" id="detectorSwitch" class="switch-track is-breathing" aria-checked="false" aria-label="Toggle ArchRay resolved view">
+            <button type="button" role="switch" id="detectorSwitch" class="switch-track is-breathing" aria-checked="false" aria-label="切换 ArchRay 解法对比" data-i18n-aria="detector.switchAria">
               <span class="switch-thumb"><span class="switch-thumb-dot"></span></span>
             </button>
             <button type="button" class="pod-side is-after" id="detectorBtnAfter" data-i18n="detector.sideAfter">✦ ArchRay 解法</button>
@@ -1141,7 +1138,7 @@
               <h3 data-i18n="install.step1Title">第一步：复制安装命令，在项目根目录运行</h3>
             </div>
 
-            <div class="host-pills" role="tablist" aria-label="Select AI coding host">
+            <div class="host-pills" role="tablist" aria-label="选择 AI 编程宿主" data-i18n-aria="install.hostsAria">
               <button type="button" class="host-pill is-active" data-host="claude" role="tab" aria-selected="true">Claude Code</button>
               <button type="button" class="host-pill" data-host="cursor" role="tab" aria-selected="false">Cursor</button>
               <button type="button" class="host-pill" data-host="antigravity" role="tab" aria-selected="false">Antigravity</button>
@@ -1241,12 +1238,17 @@
           </details>
         </div>
 
-        <nav class="faq-resource-strip" aria-label="深度指南与工具对比">
+        <nav class="faq-resource-strip" aria-label="深度指南与工具对比" data-i18n-aria="faq.moreAria">
           <span class="faq-resource-label" data-i18n="faq.moreLabel">深入了解：</span>
-          <a href="/zh/guides/" data-href-en="/guides/" data-href-zh="/zh/guides/" data-i18n="faq.linkGuides">全部集成指南与技术参考</a>
-          <a href="/zh/compare/mermaid-structurizr-eraser/" data-href-en="/compare/mermaid-structurizr-eraser/" data-href-zh="/zh/compare/mermaid-structurizr-eraser/" data-i18n="faq.linkCompare">ArchRay vs Mermaid / Structurizr / Eraser</a>
-          <a href="/zh/guides/claude-code-architecture-diagram/" data-href-en="/guides/claude-code-architecture-diagram/" data-href-zh="/zh/guides/claude-code-architecture-diagram/" data-i18n="faq.linkClaude">Claude Code 生成架构图</a>
-          <a href="/zh/guides/cursor-codebase-visualization/" data-href-en="/guides/cursor-codebase-visualization/" data-href-zh="/zh/guides/cursor-codebase-visualization/" data-i18n="faq.linkCursor">Cursor 代码库可视化</a>
+          <a href="/zh/guides/" data-href-en="/guides/" data-href-zh="/zh/guides/" data-i18n="faq.linkGuides">全部集成指南与参考</a>
+          <a href="/zh/guides/generate-architecture-diagram-from-codebase/" data-href-en="/guides/generate-architecture-diagram-from-codebase/" data-href-zh="/zh/guides/generate-architecture-diagram-from-codebase/" data-i18n="faq.linkCodebase">源码生成架构图</a>
+          <a href="/zh/guides/codebase-onboarding-health-migration/" data-href-en="/guides/codebase-onboarding-health-migration/" data-href-zh="/zh/guides/codebase-onboarding-health-migration/" data-i18n="faq.linkOnboarding">接手仓库与热点平替</a>
+          <a href="/zh/compare/mermaid-structurizr-eraser/" data-href-en="/compare/mermaid-structurizr-eraser/" data-href-zh="/zh/compare/mermaid-structurizr-eraser/" data-i18n="faq.linkCompare">对比 Mermaid / Structurizr</a>
+          <a href="/zh/compare/plantuml-d2-icepanel/" data-href-en="/compare/plantuml-d2-icepanel/" data-href-zh="/zh/compare/plantuml-d2-icepanel/" data-i18n="faq.linkComparePlantuml">对比 PlantUML / D2 / IcePanel</a>
+          <a href="/zh/guides/claude-code-architecture-diagram/" data-href-en="/guides/claude-code-architecture-diagram/" data-href-zh="/zh/guides/claude-code-architecture-diagram/" data-i18n="faq.linkClaude">Claude Code 教程</a>
+          <a href="/zh/guides/cursor-codebase-visualization/" data-href-en="/guides/cursor-codebase-visualization/" data-href-zh="/zh/guides/cursor-codebase-visualization/" data-i18n="faq.linkCursor">Cursor 可视化教程</a>
+          <a href="/zh/guides/architecture-layers-reference/" data-href-en="/guides/architecture-layers-reference/" data-href-zh="/zh/guides/architecture-layers-reference/" data-i18n="faq.linkReference">L0–L9 与 CLI 参考</a>
+          <a href="/zh/changelog/" data-href-en="/changelog/" data-href-zh="/zh/changelog/" data-i18n="faq.linkChangelog">更新日志 v0.6.0</a>
         </nav>
       </div>
     </section>
@@ -1381,9 +1383,11 @@
       <div class="footer-links">
         <a href="/zh/guides/" data-href-en="/guides/" data-href-zh="/zh/guides/" data-i18n="footer.guides">指南与文档</a>
         <a href="/zh/compare/mermaid-structurizr-eraser/" data-href-en="/compare/mermaid-structurizr-eraser/" data-href-zh="/zh/compare/mermaid-structurizr-eraser/" data-i18n="footer.compare">工具对比</a>
+        <a href="/zh/changelog/" data-href-en="/changelog/" data-href-zh="/zh/changelog/" data-i18n="footer.changelog">更新日志</a>
         <a href="#faq" data-i18n="footer.faq">常见问题</a>
         <a href="#privacy" data-i18n="footer.privacy">隐私协议</a>
         <a href="/llms-zh.txt" data-href-en="/llms.txt" data-href-zh="/llms-zh.txt" data-i18n="footer.llms">llms-zh.txt</a>
+        <a href="/zh/feed.xml" data-href-en="/feed.xml" data-href-zh="/zh/feed.xml" data-i18n="footer.feed">Atom 订阅</a>
         <a href="/demo?locale=zh-CN" data-demo-link target="_blank" rel="noopener noreferrer" data-i18n="footer.demo">全屏沙盒</a>
         <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://davidyin.dev" target="_blank" rel="noopener noreferrer">davidyin.dev</a>
@@ -1445,6 +1449,6 @@
     </div>
   </dialog>
 
-  <script src="/app.js?v=064"></script>
+  <script src="/app.js?v=065" defer></script>
 </body>
 </html>

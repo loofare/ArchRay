@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>如何从真实仓库源码自动生成 3D/2D 架构图</title>
+  <meta name="description" content="手把手教你用 ArchRay 让 Claude Code、Cursor 或 Codex 通读真实代码库，产出带文件路径与行号证据的离线 3D 空间与 2D Bento 架构图。" />
+  <meta name="keywords" content="源码生成架构图, 代码库自动生成架构图, AI 生成架构图, 代码可视化工具" />
+  <meta name="author" content="David Yin" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+  <meta name="theme-color" content="#f9fafb" />
+  <meta property="og:title" content="如何从真实仓库源码自动生成 3D/2D 架构图" />
+  <meta property="og:description" content="手把手教你用 ArchRay 让 Claude Code、Cursor 或 Codex 通读真实代码库，产出带文件路径与行号证据的离线 3D 空间与 2D Bento 架构图。" />
+  <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2026-11-30" />
+  <meta property="article:modified_time" content="2026-11-30" />
+  <meta property="article:author" content="David Yin" />
+  <meta property="article:section" content="核心工作流" />
+  <meta property="og:url" content="https://archray.dev/zh/guides/generate-architecture-diagram-from-codebase/" />
+  <meta property="og:site_name" content="ArchRay" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:image" content="https://archray.dev/share.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="ArchRay 分享卡：给代码库拍张立体架构透视图" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="如何从真实仓库源码自动生成 3D/2D 架构图" />
+  <meta name="twitter:description" content="手把手教你用 ArchRay 让 Claude Code、Cursor 或 Codex 通读真实代码库，产出带文件路径与行号证据的离线 3D 空间与 2D Bento 架构图。" />
+  <meta name="twitter:image" content="https://archray.dev/share.png" />
+  <meta name="twitter:image:alt" content="ArchRay 分享卡：给代码库拍张立体架构透视图" />
+  <link rel="canonical" href="https://archray.dev/zh/guides/generate-architecture-diagram-from-codebase/" />
+  <link rel="alternate" hreflang="en" href="https://archray.dev/guides/generate-architecture-diagram-from-codebase/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/guides/generate-architecture-diagram-from-codebase/" />
+  <link rel="alternate" hreflang="x-default" href="https://archray.dev/guides/generate-architecture-diagram-from-codebase/" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" href="https://archray.dev/zh/feed.xml" title="ArchRay 中文指南与更新" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" title="ArchRay LLM Summary (EN)" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-full.txt" title="ArchRay Full LLM Context (EN)" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" title="ArchRay 中文 LLM 完整文档" />
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://archray.dev/#website",
+      "url": "https://archray.dev/",
+      "name": "ArchRay",
+      "description": "AI 优先的分层空间架构可视化工具：从真实仓库源码生成可分层、可交互、可离线分享的 3D/2D 单文件 HTML 架构图。",
+      "inLanguage": [
+        "zh-CN",
+        "en"
+      ],
+      "publisher": {
+        "@id": "https://archray.dev/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://archray.dev/#person",
+      "name": "David Yin",
+      "url": "https://davidyin.dev",
+      "email": "hello@archray.dev",
+      "sameAs": [
+        "https://github.com/loofare"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://archray.dev/#software",
+      "name": "ArchRay",
+      "description": "AI 优先的架构可视化工具，装入项目后在 Claude Code、Cursor、Antigravity、Pi 或 Codex 中读取真实源码并构建零依赖、离线单文件 3D/2D 架构图，每个模块与依赖均附带文件与行号证据。",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "软件架构可视化与代码库分析",
+      "operatingSystem": "macOS, Linux, Windows",
+      "softwareVersion": "0.6.0",
+      "softwareRequirements": "Node.js 20+",
+      "datePublished": "2026-11-17",
+      "dateModified": "2026-11-30",
+      "url": "https://archray.dev/",
+      "image": "https://archray.dev/share.png",
+      "screenshot": "https://archray.dev/share.png",
+      "downloadUrl": "https://github.com/loofare/ArchRay/releases/latest",
+      "releaseNotes": "https://github.com/loofare/ArchRay/releases/tag/v0.6.0",
+      "codeRepository": "https://github.com/loofare/ArchRay",
+      "license": "https://opensource.org/license/mit",
+      "sameAs": [
+        "https://github.com/loofare/ArchRay"
+      ],
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@id": "https://archray.dev/#person"
+      },
+      "featureList": [
+        "L0-L9 十层 3D 空间透视与 2D Bento 确定性架构图",
+        "零依赖、零源码上传的离线单文件 HTML 交付",
+        "源码路径、文件与行号证据链（区分实测与静态估算）",
+        "架构健康度热点诊断与可替代性迁移 Prompt",
+        "原生集成 Claude Code、Cursor、Antigravity、Pi 与 Codex",
+        "离线内嵌 167 枚矢量品牌徽标与 212 条技术识别提示",
+        "无裁切全景 PNG 与离线二维码海报导出",
+        "项目内自包含更新（SHA-256 校验）与干净卸载"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://archray.dev/zh/guides/generate-architecture-diagram-from-codebase/#webpage",
+      "url": "https://archray.dev/zh/guides/generate-architecture-diagram-from-codebase/",
+      "name": "如何从真实仓库源码自动生成 3D/2D 架构图",
+      "description": "手把手教你用 ArchRay 让 Claude Code、Cursor 或 Codex 通读真实代码库，产出带文件路径与行号证据的离线 3D 空间与 2D Bento 架构图。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-11-30",
+      "dateModified": "2026-11-30",
+      "isPartOf": {
+        "@id": "https://archray.dev/#website"
+      },
+      "about": {
+        "@id": "https://archray.dev/#software"
+      },
+      "breadcrumb": {
+        "@id": "https://archray.dev/zh/guides/generate-architecture-diagram-from-codebase/#breadcrumb"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://archray.dev/share.png",
+        "width": 1200,
+        "height": 630
+      },
+      "mainEntity": {
+        "@id": "https://archray.dev/zh/guides/generate-architecture-diagram-from-codebase/#article"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://archray.dev/zh/guides/generate-architecture-diagram-from-codebase/#article",
+      "url": "https://archray.dev/zh/guides/generate-architecture-diagram-from-codebase/",
+      "headline": "如何从真实仓库源码自动生成 3D/2D 架构图",
+      "name": "如何从真实仓库源码自动生成 3D/2D 架构图",
+      "description": "手把手教你用 ArchRay 让 Claude Code、Cursor 或 Codex 通读真实代码库，产出带文件路径与行号证据的离线 3D 空间与 2D Bento 架构图。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-11-30",
+      "dateModified": "2026-11-30",
+      "author": {
+        "@id": "https://archray.dev/#person"
+      },
+      "publisher": {
+        "@id": "https://archray.dev/#person"
+      },
+      "about": {
+        "@id": "https://archray.dev/#software"
+      },
+      "isPartOf": {
+        "@id": "https://archray.dev/#website"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://archray.dev/zh/guides/generate-architecture-diagram-from-codebase/#webpage"
+      },
+      "articleSection": "核心工作流",
+      "keywords": "源码生成架构图, 代码库自动生成架构图, AI 生成架构图, 代码可视化工具",
+      "wordCount": 931,
+      "proficiencyLevel": "Beginner to Intermediate",
+      "dependencies": "Node.js 20+",
+      "image": [
+        {
+          "@type": "ImageObject",
+          "url": "https://archray.dev/share.png",
+          "width": 1200,
+          "height": 630
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://archray.dev/images/pipeline-zh-light.svg",
+          "width": 1120,
+          "height": 242,
+          "caption": "ArchRay 四阶段架构：AI 负责真实源码取证并写入 .archray/graph.json，ELK 与查看器引擎离线计算确定性 3D/2D 视图。"
+        }
+      ],
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          ".answer-box p",
+          ".guide-faq summary",
+          ".guide-faq p"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://archray.dev/zh/guides/generate-architecture-diagram-from-codebase/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://archray.dev/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "指南",
+          "item": "https://archray.dev/zh/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "源码自动生成架构图",
+          "item": "https://archray.dev/zh/guides/generate-architecture-diagram-from-codebase/"
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://archray.dev/zh/guides/generate-architecture-diagram-from-codebase/#howto",
+      "name": "从真实仓库源码自动生成离线 3D 架构图",
+      "inLanguage": "zh-CN",
+      "totalTime": "PT3M",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "在仓库根目录安装 ArchRay",
+          "text": "运行 install.sh 并指定目标 AI 宿主（claude、cursor、antigravity、pi、codex 或 all）。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "在新会话中执行 /archray 源码取证",
+          "text": "让 AI 阅读入口文件、路由、ORM Schema、队列与三方调用，生成带 sourcePaths 证据的 .archray/graph.json。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "自动校验并构建单文件 HTML",
+          "text": "CLI 执行 TypeBox Schema 校验、UTF-8 编码检查与 ELK 确定性排版，输出 .archray/index.html。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "按层切片与团队交付",
+          "text": "通过 --layers、--style 切换视角，或导出无裁切全景 PNG 与离线二维码海报。"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://archray.dev/zh/guides/generate-architecture-diagram-from-codebase/#faq",
+      "inLanguage": "zh-CN",
+      "isPartOf": {
+        "@id": "https://archray.dev/zh/guides/generate-architecture-diagram-from-codebase/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "大型仓库会把几千个文件全画成小方块吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不会。ArchRay 指导 AI 按业务模块与子包层级建模，通过 parent 字段分组，并在模块数达到 18 个及以上且包含 3 个以上子模块时自动折叠为 +N 卡片，避免视觉过载。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "非 Web 项目的纯工具库或 CLI 工具也能用 ArchRay 吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "完全可以。如 sindresorhus/p-limit 实测所示，只需声明仓库实际存在的层级（如公开 API、队列状态、契约与测试工具链），无需硬凑十层。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "项目迭代后怎么保持架构图同步更新？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "建议把 .archray/graph.json 提交进 Git。大重构后在 AI 会话重跑 /archray 刷新模块与 sourcePaths，再用本地 CLI 重建单文件 HTML 即可。"
+          }
+        }
+      ]
+    }
+  ]
+}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Alumni+Sans:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Alumni+Sans:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="/styles/tokens.css?v=065" />
+  <link rel="stylesheet" href="/styles/site.css?v=065" />
+  <link rel="stylesheet" href="/styles/guides.css?v=065" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a class="brand-mark" href="/zh/" aria-label="ArchRay 首页">
+        <span class="brand-glyph" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
+            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7" />
+            <polyline points="3 7 12 12 21 7" />
+            <line x1="12" y1="12" x2="12" y2="22" />
+          </svg>
+        </span>
+        <span class="brand-name">ArchRay</span>
+      </a>
+
+      <nav class="nav-links" id="primaryNav" aria-label="主导航">
+        <a href="/zh/">首页</a>
+        <a href="/zh/guides/">指南合集</a>
+        <a href="/zh/compare/mermaid-structurizr-eraser/">工具对比</a>
+        <a href="/zh/changelog/">更新日志</a>
+        <a href="/demo?locale=zh-CN">实机沙盒</a>
+        <a href="/zh/#install">一键安装</a>
+      </nav>
+
+      <div class="nav-tools">
+        <div class="lang-switch" role="group" aria-label="语言切换">
+          <a href="/guides/generate-architecture-diagram-from-codebase/" class="lang-option" hreflang="en" lang="en">EN</a>
+          <a href="/zh/guides/generate-architecture-diagram-from-codebase/" class="lang-option is-active" aria-current="page" hreflang="zh-CN" lang="zh-CN">中文</a>
+        </div>
+        <button type="button" class="pill-ctl" id="themeToggle" aria-label="切换深浅主题">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+          <span class="hide-xs" data-theme-label>深色</span>
+        </button>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="打开导航" aria-expanded="false" aria-controls="primaryNav">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+        <a class="pill-ctl nav-github" href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer" aria-label="ArchRay GitHub repository">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-1.93c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+          </svg>
+          <span>GitHub</span>
+          <span class="star-glyph" aria-hidden="true">★</span>
+        </a>
+      </div>
+    </div>
+    <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+  </header>
+
+  <main class="wrap guide-main">
+    <nav class="guide-crumb" aria-label="面包屑导航"><a href="/zh/">首页</a><span class="guide-crumb-sep" aria-hidden="true">/</span><a href="/zh/guides/">指南</a><span class="guide-crumb-sep" aria-hidden="true">/</span><span aria-current="page">源码自动生成架构图</span></nav>
+    <div class="guide-shell">
+  <article class="guide-article">
+    <h1>如何从真实仓库源码自动生成 3D/2D 架构图</h1>
+    <p class="guide-lead">大多数画图工具要求你先用文字描述系统长什么样；ArchRay 则反过来——让 AI 编程助手先通读真实源码取证，再由离线确定性引擎算出清爽不乱线的三维与二维图谱。</p>
+    <div class="guide-meta">
+      <span>ArchRay v0.6.0</span>
+      <span><a href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">作者：David Yin</a></span>
+      <span><time datetime="2026-11-30">更新于 2026-11-30</time></span>
+      <span>MIT Open Source</span>
+    </div>
+    <section class="answer-box" aria-label="核心结论">
+      <div class="answer-box-label">核心结论 · 速览</div>
+      <p>在项目根目录运行一次安装脚本（<code>sh -s -- . all</code>），重开 AI 编程会话执行 <code>/archray</code>，助手会提取经源码核验的模块、连线与主链路到 <code>.archray/graph.json</code>，随后本地 CLI 通过 TypeBox 校验与 ELK 确定性布局生成可离线双击打开的 <code>.archray/index.html</code>。</p>
+    </section>
+    
+    <section id="pipeline">
+  <h2>1. 源码到图谱的四阶段解耦流程</h2>
+  <p>让大模型直接写 SVG 或 Mermaid 之所以容易失真，是因为把“语义理解”和“几何算坐标”耦合在了一起。ArchRay 把整条链路拆解为四个可审计阶段：</p>
+  <ul><li>第一阶段 · 真实源码通读：AI 助手在本地会话中核对包清单、路由入口、数据库 Schema 与异步消费者代码。</li><li>第二阶段 · 语义图谱落盘（<code>.archray/graph.json</code>）：每个节点必须归属规范层（<code>L0–L9</code>）、节点 <code>kind</code>、技术栈与真实 <code>sourcePaths</code>，未核实依赖隔离记录。</li><li>第三阶段 · 确定性校验与 ELK 排版：TypeBox 校验全局唯一 ID、双语完整性与 UTF-8 无乱码，ELK 自动完成多端口路由与高密子包 <code>+N</code> 折叠。</li><li>第四阶段 · 零网络离线单文件交付（<code>.archray/index.html</code>）：内嵌全部渲染器与品牌图标，支持 <code>file://</code> 直接打开并切换 3D 全景 / 等轴 / 2D Bento。</li></ul>
+  <figure class="guide-figure">
+  <img src="/images/pipeline-zh-light.svg" width="1120" height="242" loading="lazy" decoding="async" alt="ArchRay 四阶段工作流：真实仓库源码 -&gt; AI 编程助手 (/archray) -&gt; 确定性 ELK 布局 -&gt; 离线单文件 HTML" />
+  <figcaption>ArchRay 四阶段架构：AI 负责真实源码取证并写入 .archray/graph.json，ELK 与查看器引擎离线计算确定性 3D/2D 视图。</figcaption>
+</figure>
+  
+  
+</section>
+<section id="install-run">
+  <h2>2. 从零到第一张架构图的完整命令</h2>
+  <p>只需 Node.js 20+、<code>curl</code> 与 <code>tar</code>（Windows 请在 Git Bash 或 WSL 中运行），绝不改动业务 <code>src/</code> 或项目依赖配置：</p>
+  
+  
+  
+  <div class="code-block">
+  <div class="code-head"><span>安装、全库取证与零 Token 按层重渲染</span><button type="button" class="code-copy-btn" data-copy-code>复制</button></div>
+  <pre><code># 1. 在目标仓库根目录一键安装（可将 all 替换为 claude / cursor 等）：
+curl -fsSL https://github.com/loofare/ArchRay/releases/latest/download/install.sh | sh -s -- . all
+
+# 2. 开启新 AI 编程会话并输入：
+/archray
+
+# 3. 之后无需再扫描代码，本地秒级按层切片：
+./.archray/archray build .archray/graph.json --layers frontend,service,data --force</code></pre>
+</div>
+</section>
+<section id="verified-repos">
+  <h2>3. 五类真实开源仓库端到端实测</h2>
+  <p>我们在基础工具库、Next.js SaaS、Express+Prisma 后端以及超过七千文件的 Monorepo 上实测了完整流程：</p>
+  
+  
+  <div class="table-scroll">
+  <table class="spec-table">
+    <caption>ArchRay 在真实开源与示例仓库中的端到端建图与性能实测记录。</caption>
+    <thead><tr><th scope="col">实测仓库</th><th scope="col">仓库技术画像</th><th scope="col">生成图谱规模</th><th scope="col">实测性能与亮点</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">calcom/cal.com (ae027bb)</th><td>7,712 个跟踪文件（Next.js + tRPC + Prisma 大仓）</td><td>33 模块 · 75 边 · 7 层 · 3 链路</td><td class="is-strong">ELK 布局 196ms · 首屏 240ms · 60fps 流畅交互</td></tr>
+      <tr><th scope="row">FreshMart Commerce（官网沙盒）</th><td>模块化单体 + BullMQ + Python AI + PG/ES</td><td>16 模块 · 19 边 · 5 层 · 1 链路</td><td>定位 6,200 行订单同步锁与 Passport → Clerk 平替</td></tr>
+      <tr><th scope="row">nextjs/saas-starter (6e33e58)</th><td>43 个源文件（App Router + Drizzle + Stripe）</td><td>13 模块 · 20 边 · 6 层 · 3 链路</td><td>构建 0.03s · 图谱 22 KB · HTML 2.1 MB</td></tr>
+      <tr><th scope="row">RealWorld Express API (30b68e1)</th><td>49 个文件（Nx + Express + Prisma + Jest）</td><td>10 模块 · 18 边 · 4 层 · 3 链路</td><td>构建 0.03s · 自动捕获硬编码 JWT_SECRET 风险</td></tr>
+      <tr><th scope="row">sindresorhus/p-limit (a8a6fbe)</th><td>轻量异步并发控制基础库</td><td>10 模块 · 14 边 · 3 链路</td><td>校验 0.03s · 构建 0.04s · HTML 2.1 MB</td></tr>
+    </tbody>
+  </table>
+</div>
+  
+</section>
+    <section id="faq">
+  <h2>常见问题</h2>
+  <div class="guide-faq">
+    <details class="faq-item" open>
+  <summary>大型仓库会把几千个文件全画成小方块吗？</summary>
+  <p>不会。ArchRay 指导 AI 按业务模块与子包层级建模，通过 <code>parent</code> 字段分组，并在模块数达到 18 个及以上且包含 3 个以上子模块时自动折叠为 <code>+N</code> 卡片，避免视觉过载。</p>
+</details>
+<details class="faq-item">
+  <summary>非 Web 项目的纯工具库或 CLI 工具也能用 ArchRay 吗？</summary>
+  <p>完全可以。如 <code>sindresorhus/p-limit</code> 实测所示，只需声明仓库实际存在的层级（如公开 API、队列状态、契约与测试工具链），无需硬凑十层。</p>
+</details>
+<details class="faq-item">
+  <summary>项目迭代后怎么保持架构图同步更新？</summary>
+  <p>建议把 <code>.archray/graph.json</code> 提交进 Git。大重构后在 AI 会话重跑 <code>/archray</code> 刷新模块与 <code>sourcePaths</code>，再用本地 CLI 重建单文件 HTML 即可。</p>
+</details>
+  </div>
+</section>
+    <div class="guide-cta-band">
+  <div>
+    <h2>30 秒装入你的仓库实测</h2>
+    <p>纯本地运行、零源码上传，支持 Claude Code、Cursor、Antigravity、Pi 与 Codex。</p>
+  </div>
+  <div class="guide-cta-actions">
+    <a class="btn-ink" href="/zh/#install">获取安装命令 <span class="arrow-amber" aria-hidden="true">→</span></a>
+    <a class="btn-outline" href="/demo?locale=zh-CN">体验 3D 沙盒</a>
+  </div>
+</div>
+    <section style="margin-top: 44px;">
+  <h2>继续阅读相关指南</h2>
+  <div class="related-list"><a class="related-link" href="/zh/guides/codebase-onboarding-health-migration/">
+  <span>接手陌生代码库：健康度热点与平替规划指南</span>
+  <span>查看详情 →</span>
+</a>
+<a class="related-link" href="/zh/compare/mermaid-structurizr-eraser/">
+  <span>ArchRay 对比 Mermaid、Structurizr 与 Eraser</span>
+  <span>查看详情 →</span>
+</a>
+<a class="related-link" href="/zh/guides/offline-codebase-architecture-audit/">
+  <span>大型 Monorepo 离线架构审计与实测基准</span>
+  <span>查看详情 →</span>
+</a>
+<a class="related-link" href="/zh/guides/architecture-layers-reference/">
+  <span>L0–L9 十层架构、节点类型与 CLI 技术参考</span>
+  <span>查看详情 →</span>
+</a></div>
+</section>
+  </article>
+  <aside class="guide-toc" aria-label="本文目录">
+  <div class="guide-toc-title">本页目录</div>
+  <ul><li><a href="#pipeline">1. 源码到图谱的四阶段解耦流程</a></li><li><a href="#install-run">2. 从零到第一张架构图的完整命令</a></li><li><a href="#verified-repos">3. 五类真实开源仓库端到端实测</a></li><li><a href="#faq">常见问题</a></li></ul>
+</aside>
+</div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p style="font-size: 0.88rem;">
+        <strong style="color: var(--ink-strong);">ArchRay</strong> · MIT 开源项目 · AI 优先的空间架构可视化工具
+      </p>
+      <div class="footer-links">
+        <a href="/zh/">首页</a>
+        <a href="/zh/guides/">指南合集</a>
+        <a href="/zh/compare/mermaid-structurizr-eraser/">工具对比</a>
+        <a href="/zh/changelog/">更新日志</a>
+        <a href="/demo?locale=zh-CN">全屏沙盒</a>
+        <a href="/llms-zh.txt">llms-zh.txt</a>
+        <a href="/zh/feed.xml">Atom 订阅</a>
+        <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:hello@archray.dev">hello@archray.dev</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/guides.js?v=065" defer></script>
+</body>
+</html>

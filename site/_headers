@@ -24,6 +24,10 @@
 /icon-maskable-512.png
   Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
 
+# Editorial screenshots & architecture diagrams.
+/images/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
 # Published JSON Schema documents referenced by $id in schema/*.schema.json.
 /schema/*
   Content-Type: application/schema+json; charset=utf-8
@@ -38,6 +42,10 @@
   Link: <https://archray.dev/llms-zh.txt>; rel="alternate"; type="text/markdown"
   Cache-Control: public, max-age=0, must-revalidate
 
+/demo
+  Link: <https://archray.dev/llms.txt>; rel="alternate"; type="text/markdown"
+  Cache-Control: public, max-age=0, must-revalidate
+
 /guides/*
   Link: <https://archray.dev/llms.txt>; rel="alternate"; type="text/markdown"
   Cache-Control: public, max-age=0, must-revalidate
@@ -46,11 +54,19 @@
   Link: <https://archray.dev/llms.txt>; rel="alternate"; type="text/markdown"
   Cache-Control: public, max-age=0, must-revalidate
 
+/changelog/*
+  Link: <https://archray.dev/llms.txt>; rel="alternate"; type="text/markdown"
+  Cache-Control: public, max-age=0, must-revalidate
+
 /zh/guides/*
   Link: <https://archray.dev/llms-zh.txt>; rel="alternate"; type="text/markdown"
   Cache-Control: public, max-age=0, must-revalidate
 
 /zh/compare/*
+  Link: <https://archray.dev/llms-zh.txt>; rel="alternate"; type="text/markdown"
+  Cache-Control: public, max-age=0, must-revalidate
+
+/zh/changelog/*
   Link: <https://archray.dev/llms-zh.txt>; rel="alternate"; type="text/markdown"
   Cache-Control: public, max-age=0, must-revalidate
 
@@ -69,9 +85,20 @@
 /*.svg
   Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
 
+/*.webp
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
 /manifest.webmanifest
   Content-Type: application/manifest+json; charset=utf-8
   Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/feed.xml
+  Content-Type: application/atom+xml; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/zh/feed.xml
+  Content-Type: application/atom+xml; charset=utf-8
+  Cache-Control: public, max-age=3600
 
 /llms.txt
   Content-Type: text/markdown; charset=utf-8
@@ -86,7 +113,9 @@
   Cache-Control: public, max-age=3600
 
 /sitemap.xml
+  Content-Type: application/xml; charset=utf-8
   Cache-Control: public, max-age=3600
 
 /robots.txt
+  Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=3600

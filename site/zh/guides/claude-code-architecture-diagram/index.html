@@ -5,12 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Claude Code 生成 3D 架构图实战教程（/archray）</title>
   <meta name="description" content="在 Claude Code 中一键安装 ArchRay Skill 与斜杠命令，读取真实仓库源码并生成带文件行号证据、支持 L0–L9 分层切片的离线 3D 架构图。" />
+  <meta name="keywords" content="Claude Code 架构图, /archray, Claude Code Skill, 代码库可视化教程" />
   <meta name="author" content="David Yin" />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
   <meta name="theme-color" content="#f9fafb" />
   <meta property="og:title" content="Claude Code 生成 3D 架构图实战教程（/archray）" />
   <meta property="og:description" content="在 Claude Code 中一键安装 ArchRay Skill 与斜杠命令，读取真实仓库源码并生成带文件行号证据、支持 L0–L9 分层切片的离线 3D 架构图。" />
   <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2026-11-17" />
+  <meta property="article:modified_time" content="2026-11-30" />
+  <meta property="article:author" content="David Yin" />
+  <meta property="article:section" content="AI 宿主教程" />
   <meta property="og:url" content="https://archray.dev/zh/guides/claude-code-architecture-diagram/" />
   <meta property="og:site_name" content="ArchRay" />
   <meta property="og:locale" content="zh_CN" />
@@ -32,11 +37,107 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/manifest.webmanifest" />
-  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" hreflang="en" title="LLM summary" />
-  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" hreflang="zh-CN" title="ArchRay 中文 LLM 完整文档" />
+  <link rel="alternate" type="application/atom+xml" href="https://archray.dev/zh/feed.xml" title="ArchRay 中文指南与更新" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" title="ArchRay LLM Summary (EN)" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-full.txt" title="ArchRay Full LLM Context (EN)" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" title="ArchRay 中文 LLM 完整文档" />
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://archray.dev/#website",
+      "url": "https://archray.dev/",
+      "name": "ArchRay",
+      "description": "AI 优先的分层空间架构可视化工具：从真实仓库源码生成可分层、可交互、可离线分享的 3D/2D 单文件 HTML 架构图。",
+      "inLanguage": [
+        "zh-CN",
+        "en"
+      ],
+      "publisher": {
+        "@id": "https://archray.dev/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://archray.dev/#person",
+      "name": "David Yin",
+      "url": "https://davidyin.dev",
+      "email": "hello@archray.dev",
+      "sameAs": [
+        "https://github.com/loofare"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://archray.dev/#software",
+      "name": "ArchRay",
+      "description": "AI 优先的架构可视化工具，装入项目后在 Claude Code、Cursor、Antigravity、Pi 或 Codex 中读取真实源码并构建零依赖、离线单文件 3D/2D 架构图，每个模块与依赖均附带文件与行号证据。",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "软件架构可视化与代码库分析",
+      "operatingSystem": "macOS, Linux, Windows",
+      "softwareVersion": "0.6.0",
+      "softwareRequirements": "Node.js 20+",
+      "datePublished": "2026-11-17",
+      "dateModified": "2026-11-30",
+      "url": "https://archray.dev/",
+      "image": "https://archray.dev/share.png",
+      "screenshot": "https://archray.dev/share.png",
+      "downloadUrl": "https://github.com/loofare/ArchRay/releases/latest",
+      "releaseNotes": "https://github.com/loofare/ArchRay/releases/tag/v0.6.0",
+      "codeRepository": "https://github.com/loofare/ArchRay",
+      "license": "https://opensource.org/license/mit",
+      "sameAs": [
+        "https://github.com/loofare/ArchRay"
+      ],
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@id": "https://archray.dev/#person"
+      },
+      "featureList": [
+        "L0-L9 十层 3D 空间透视与 2D Bento 确定性架构图",
+        "零依赖、零源码上传的离线单文件 HTML 交付",
+        "源码路径、文件与行号证据链（区分实测与静态估算）",
+        "架构健康度热点诊断与可替代性迁移 Prompt",
+        "原生集成 Claude Code、Cursor、Antigravity、Pi 与 Codex",
+        "离线内嵌 167 枚矢量品牌徽标与 212 条技术识别提示",
+        "无裁切全景 PNG 与离线二维码海报导出",
+        "项目内自包含更新（SHA-256 校验）与干净卸载"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://archray.dev/zh/guides/claude-code-architecture-diagram/#webpage",
+      "url": "https://archray.dev/zh/guides/claude-code-architecture-diagram/",
+      "name": "Claude Code 生成 3D 架构图实战教程（/archray）",
+      "description": "在 Claude Code 中一键安装 ArchRay Skill 与斜杠命令，读取真实仓库源码并生成带文件行号证据、支持 L0–L9 分层切片的离线 3D 架构图。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-11-17",
+      "dateModified": "2026-11-30",
+      "isPartOf": {
+        "@id": "https://archray.dev/#website"
+      },
+      "about": {
+        "@id": "https://archray.dev/#software"
+      },
+      "breadcrumb": {
+        "@id": "https://archray.dev/zh/guides/claude-code-architecture-diagram/#breadcrumb"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://archray.dev/share.png",
+        "width": 1200,
+        "height": 630
+      },
+      "mainEntity": {
+        "@id": "https://archray.dev/zh/guides/claude-code-architecture-diagram/#article"
+      }
+    },
     {
       "@type": "TechArticle",
       "@id": "https://archray.dev/zh/guides/claude-code-architecture-diagram/#article",
@@ -45,25 +146,16 @@
       "name": "Claude Code 生成 3D 架构图实战教程（/archray）",
       "description": "在 Claude Code 中一键安装 ArchRay Skill 与斜杠命令，读取真实仓库源码并生成带文件行号证据、支持 L0–L9 分层切片的离线 3D 架构图。",
       "inLanguage": "zh-CN",
-      "datePublished": "2026-11-20",
-      "dateModified": "2026-11-20",
+      "datePublished": "2026-11-17",
+      "dateModified": "2026-11-30",
       "author": {
-        "@type": "Person",
-        "@id": "https://archray.dev/#person",
-        "name": "David Yin",
-        "url": "https://davidyin.dev"
+        "@id": "https://archray.dev/#person"
       },
       "publisher": {
-        "@type": "Person",
-        "@id": "https://archray.dev/#person",
-        "name": "David Yin",
-        "url": "https://davidyin.dev"
+        "@id": "https://archray.dev/#person"
       },
       "about": {
-        "@type": "SoftwareApplication",
-        "@id": "https://archray.dev/#software",
-        "name": "ArchRay",
-        "url": "https://archray.dev/"
+        "@id": "https://archray.dev/#software"
       },
       "isPartOf": {
         "@id": "https://archray.dev/#website"
@@ -71,12 +163,26 @@
       "mainEntityOfPage": {
         "@id": "https://archray.dev/zh/guides/claude-code-architecture-diagram/#webpage"
       },
-      "image": {
-        "@type": "ImageObject",
-        "url": "https://archray.dev/share.png",
-        "width": 1200,
-        "height": 630
-      },
+      "articleSection": "AI 宿主教程",
+      "keywords": "Claude Code 架构图, /archray, Claude Code Skill, 代码库可视化教程",
+      "wordCount": 925,
+      "proficiencyLevel": "Beginner to Intermediate",
+      "dependencies": "Node.js 20+",
+      "image": [
+        {
+          "@type": "ImageObject",
+          "url": "https://archray.dev/share.png",
+          "width": 1200,
+          "height": 630
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://archray.dev/images/pipeline-zh-light.svg",
+          "width": 1120,
+          "height": 242,
+          "caption": "ArchRay 四阶段架构：AI 负责真实源码取证并写入 .archray/graph.json，ELK 与查看器引擎离线计算确定性 3D/2D 视图。"
+        }
+      ],
       "speakable": {
         "@type": "SpeakableSpecification",
         "cssSelector": [
@@ -121,19 +227,19 @@
           "@type": "HowToStep",
           "position": 1,
           "name": "安装 claude 宿主集成",
-          "text": "在目标项目根目录执行 install.sh（参数为 `. claude`），自动部署 .claude/skills/archray/、.claude/commands/ 与 .archray/tool。"
+          "text": "在目标项目根目录执行 install.sh（参数为 . claude），自动部署 .claude/skills/archray/、.claude/commands/ 与 .archray/tool。"
         },
         {
           "@type": "HowToStep",
           "position": 2,
           "name": "重开 Claude Code 会话并执行 /archray",
-          "text": "开启全新终端会话使命令列表生效，输入 `/archray` 触发源码架构审查与构建。"
+          "text": "开启全新终端会话使命令列表生效，输入 /archray 触发源码架构审查与构建。"
         },
         {
           "@type": "HowToStep",
           "position": 3,
           "name": "离线打开并按层切片探索",
-          "text": "双击打开 `.archray/index.html`，或使用 `/archray:backend`、`/archray frontend,data` 组合聚焦关键链路。"
+          "text": "双击打开 .archray/index.html，或使用 /archray:backend、/archray frontend,data 组合聚焦关键链路。"
         }
       ]
     },
@@ -155,10 +261,10 @@
         },
         {
           "@type": "Question",
-          "name": "切换 `/archray:data` 或更换风格会重新消耗大模型读取全库吗？",
+          "name": "切换 /archray:data 或更换风格会重新消耗大模型读取全库吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "不会。语义事实一旦写入 `.archray/graph.json`，按层过滤和样式重构全部由本地 CLI 确定性引擎秒级重渲染完成。"
+            "text": "不会。语义事实一旦写入 .archray/graph.json，按层过滤和样式重构全部由本地 CLI 确定性引擎秒级重渲染完成。"
           }
         },
         {
@@ -166,7 +272,7 @@
           "name": "双语仓库的中英文切换只翻译层名不翻译模块怎么办？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "v0.6.0 Skill 已强化双语字段覆盖率检查；如发现缺漏，只需让 Claude 对照 `meta.locales` 补全 nodes/edges/flows 的双语对象并重新 `validate` + `build` 即可。"
+            "text": "v0.6.0 Skill 已强化双语字段覆盖率检查；如发现缺漏，只需让 Claude 对照 meta.locales 补全 nodes/edges/flows 的双语对象并重新 validate + build 即可。"
           }
         },
         {
@@ -174,7 +280,7 @@
           "name": "不再需要时如何彻底清除 ArchRay？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "先执行 `./.archray/archray uninstall --dry-run` 预览清理清单，确认后运行 `uninstall` 保留图谱产物，或加 `--purge` 连同 .archray 目录一并清除。"
+            "text": "先执行 ./.archray/archray uninstall --dry-run 预览清理清单，确认后运行 uninstall 保留图谱产物，或加 --purge 连同 .archray 目录一并清除。"
           }
         }
       ]
@@ -183,10 +289,11 @@
 }</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Alumni+Sans:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles/tokens.css?v=064" />
-  <link rel="stylesheet" href="/styles/site.css?v=064" />
-  <link rel="stylesheet" href="/styles/guides.css?v=064" />
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Alumni+Sans:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Alumni+Sans:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="/styles/tokens.css?v=065" />
+  <link rel="stylesheet" href="/styles/site.css?v=065" />
+  <link rel="stylesheet" href="/styles/guides.css?v=065" />
 </head>
 <body>
   <header class="site-header">
@@ -206,12 +313,13 @@
         <a href="/zh/">首页</a>
         <a href="/zh/guides/">指南合集</a>
         <a href="/zh/compare/mermaid-structurizr-eraser/">工具对比</a>
+        <a href="/zh/changelog/">更新日志</a>
         <a href="/demo?locale=zh-CN">实机沙盒</a>
         <a href="/zh/#install">一键安装</a>
       </nav>
 
       <div class="nav-tools">
-        <div class="lang-switch" role="group" aria-label="Language / 语言">
+        <div class="lang-switch" role="group" aria-label="语言切换">
           <a href="/guides/claude-code-architecture-diagram/" class="lang-option" hreflang="en" lang="en">EN</a>
           <a href="/zh/guides/claude-code-architecture-diagram/" class="lang-option is-active" aria-current="page" hreflang="zh-CN" lang="zh-CN">中文</a>
         </div>
@@ -249,18 +357,26 @@
     <p class="guide-lead">在仓库根目录安装一次 ArchRay，让 Claude Code 从纯文本问答升级为“先读真实源码证据、再生成可旋转立体架构图”的工程助手。</p>
     <div class="guide-meta">
       <span>ArchRay v0.6.0</span>
-      <span>作者：David Yin · 更新 2026-11-20</span>
+      <span><a href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">作者：David Yin</a></span>
+      <span><time datetime="2026-11-30">更新于 2026-11-30</time></span>
       <span>MIT Open Source</span>
     </div>
     <section class="answer-box" aria-label="核心结论">
-      <p>在项目根目录运行针对 claude 的 install.sh 安装脚本后，重开一次 Claude Code 会话输入 `/archray`，Claude 会核查仓库代码、写入带源码证据的 `.archray/graph.json`，再由确定性引擎构建零依赖的 `.archray/index.html` 单文件视图。后续可通过 `/archray:frontend` 或 `/archray frontend,data` 秒级按层切片。</p>
+      <div class="answer-box-label">核心结论 · 速览</div>
+      <p>在项目根目录运行针对 <code>claude</code> 的 <code>install.sh</code> 安装脚本后，重开一次 Claude Code 会话输入 <code>/archray</code>，Claude 会核查仓库代码、写入带源码证据的 <code>.archray/graph.json</code>，再由确定性引擎构建零依赖的 <code>.archray/index.html</code> 单文件视图。后续可通过 <code>/archray:frontend</code> 或 <code>/archray frontend,data</code> 秒级按层切片。</p>
     </section>
+    
     <section id="install">
   <h2>1. 一键安装到 Claude Code 仓库目录</h2>
-  <p>在目标仓库根目录执行下方命令（需 Node.js 20+、curl 与 tar；Windows 用户建议在 Git Bash 或 WSL 内执行）。整个过程完全隔离在 .archray/ 与 .claude/ 目录，不会修改一行应用业务源码。</p>
+  <p>在目标仓库根目录执行下方命令（需 Node.js 20+、<code>curl</code> 与 <code>tar</code>；Windows 用户建议在 Git Bash 或 WSL 内执行）。整个过程完全隔离在 <code>.archray/</code> 与 <code>.claude/</code> 目录，不会修改一行应用业务源码。</p>
   
+  <figure class="guide-figure">
+  <img src="/images/pipeline-zh-light.svg" width="1120" height="242" loading="lazy" decoding="async" alt="ArchRay 四阶段工作流：真实仓库源码 -&gt; AI 编程助手 (/archray) -&gt; 确定性 ELK 布局 -&gt; 离线单文件 HTML" />
+  <figcaption>ArchRay 四阶段架构：AI 负责真实源码取证并写入 .archray/graph.json，ELK 与查看器引擎离线计算确定性 3D/2D 视图。</figcaption>
+</figure>
   <div class="table-scroll">
   <table class="spec-table">
+    <caption>为 Claude Code 安装 ArchRay 时写入仓库的文件清单。</caption>
     <thead><tr><th scope="col">写入文件/目录</th><th scope="col">作用说明</th><th scope="col">修改业务源码？</th></tr></thead>
     <tbody>
       <tr><th scope="row">.claude/skills/archray/</th><td>Claude Code Skill 规范与 v2 Schema 约束</td><td>否</td></tr>
@@ -277,10 +393,12 @@
 </section>
 <section id="commands">
   <h2>2. 常用 Claude Code 斜杠命令速查</h2>
-  <p>安装完毕请重启或新开一个 Claude Code 会话以确保命令清单被加载。首次全库分析只需跑一次 `/archray`，后续切层无需浪费 Token 重新扫描整库。</p>
+  <p>安装完毕请重启或新开一个 Claude Code 会话以确保命令清单被加载。首次全库分析只需跑一次 <code>/archray</code>，后续切层无需浪费 Token 重新扫描整库。</p>
+  
   
   <div class="table-scroll">
   <table class="spec-table">
+    <caption>Claude Code 预置斜杠命令与对应的 L0–L9 架构层范围。</caption>
     <thead><tr><th scope="col">斜杠命令</th><th scope="col">高亮涵盖层</th><th scope="col">适用研发场景</th></tr></thead>
     <tbody>
       <tr><th scope="row">/archray 或 /archray:full</th><td>全部存在的层 (L0–L9)</td><td>新接手项目全景摸底、全栈架构评审</td></tr>
@@ -298,7 +416,8 @@
 <section id="best-practices">
   <h2>3. 工程最佳实践与无损升级</h2>
   <p>为了确保生成质量与团队协作效率，推荐搭配以下命令习惯：</p>
-  <ul><li>零 Token 切换视觉皮肤：已在本地生成 graph.json 后，可直接执行 `./.archray/archray build .archray/graph.json --style blueprint --lang zh-CN --force` 秒换蓝图、极光玻璃或纸质风格。</li><li>排查问号乱码问题（v0.6.0+）：Windows 用户已内置 UTF-8 无 BOM 强制校验与 GB18030/UTF-16 解码兜底，避免旧版 PowerShell 重定向导致的中文变成 ???。</li><li>保留成果安全升级：执行 `./.archray/archray update` 会通过 SHA-256 校验更新工具链，完整保留你原有的 graph.json、view.json 与导出页面。</li></ul>
+  <ul><li>零 Token 切换视觉皮肤：已在本地生成 <code>graph.json</code> 后，可直接执行 <code>./.archray/archray build .archray/graph.json --style blueprint --lang zh-CN --force</code> 秒换蓝图、极光玻璃或纸质风格。</li><li>排查问号乱码问题（v0.6.0+）：Windows 用户已内置 UTF-8 无 BOM 强制校验与 GB18030/UTF-16 解码兜底，避免旧版 PowerShell 重定向导致的中文变成 <code>???</code>。</li><li>保留成果安全升级：执行 <code>./.archray/archray update</code> 会通过 SHA-256 校验更新工具链，完整保留你原有的 <code>graph.json</code>、<code>view.json</code> 与导出页面。</li></ul>
+  
   
   
 </section>
@@ -307,19 +426,19 @@
   <div class="guide-faq">
     <details class="faq-item" open>
   <summary>为什么刚跑完 install.sh，在原有 Claude 会话里输入 /archray 没提示？</summary>
-  <p>Claude Code 会在会话启动时索引 .claude/commands/ 与 skills。重开一次 Claude Code 会话即可在斜杠菜单看到 /archray 及所有分层预设命令。</p>
+  <p>Claude Code 会在会话启动时索引 <code>.claude/commands/</code> 与 skills。重开一次 Claude Code 会话即可在斜杠菜单看到 <code>/archray</code> 及所有分层预设命令。</p>
 </details>
 <details class="faq-item">
-  <summary>切换 `/archray:data` 或更换风格会重新消耗大模型读取全库吗？</summary>
-  <p>不会。语义事实一旦写入 `.archray/graph.json`，按层过滤和样式重构全部由本地 CLI 确定性引擎秒级重渲染完成。</p>
+  <summary>切换 <code>/archray:data</code> 或更换风格会重新消耗大模型读取全库吗？</summary>
+  <p>不会。语义事实一旦写入 <code>.archray/graph.json</code>，按层过滤和样式重构全部由本地 CLI 确定性引擎秒级重渲染完成。</p>
 </details>
 <details class="faq-item">
   <summary>双语仓库的中英文切换只翻译层名不翻译模块怎么办？</summary>
-  <p>v0.6.0 Skill 已强化双语字段覆盖率检查；如发现缺漏，只需让 Claude 对照 `meta.locales` 补全 nodes/edges/flows 的双语对象并重新 `validate` + `build` 即可。</p>
+  <p>v0.6.0 Skill 已强化双语字段覆盖率检查；如发现缺漏，只需让 Claude 对照 <code>meta.locales</code> 补全 nodes/edges/flows 的双语对象并重新 <code>validate</code> + <code>build</code> 即可。</p>
 </details>
 <details class="faq-item">
   <summary>不再需要时如何彻底清除 ArchRay？</summary>
-  <p>先执行 `./.archray/archray uninstall --dry-run` 预览清理清单，确认后运行 `uninstall` 保留图谱产物，或加 `--purge` 连同 .archray 目录一并清除。</p>
+  <p>先执行 <code>./.archray/archray uninstall --dry-run</code> 预览清理清单，确认后运行 <code>uninstall</code> 保留图谱产物，或加 <code>--purge</code> 连同 <code>.archray</code> 目录一并清除。</p>
 </details>
   </div>
 </section>
@@ -335,7 +454,11 @@
 </div>
     <section style="margin-top: 44px;">
   <h2>继续阅读相关指南</h2>
-  <div class="related-list"><a class="related-link" href="/zh/compare/mermaid-structurizr-eraser/">
+  <div class="related-list"><a class="related-link" href="/zh/guides/generate-architecture-diagram-from-codebase/">
+  <span>如何从真实仓库源码自动生成 3D/2D 架构图</span>
+  <span>查看详情 →</span>
+</a>
+<a class="related-link" href="/zh/compare/mermaid-structurizr-eraser/">
   <span>ArchRay 对比 Mermaid、Structurizr 与 Eraser</span>
   <span>查看详情 →</span>
 </a>
@@ -345,10 +468,6 @@
 </a>
 <a class="related-link" href="/zh/guides/offline-codebase-architecture-audit/">
   <span>大型 Monorepo 离线架构审计与实测基准</span>
-  <span>查看详情 →</span>
-</a>
-<a class="related-link" href="/zh/guides/architecture-layers-reference/">
-  <span>L0–L9 十层架构、节点类型与 CLI 技术参考</span>
   <span>查看详情 →</span>
 </a></div>
 </section>
@@ -369,14 +488,16 @@
         <a href="/zh/">首页</a>
         <a href="/zh/guides/">指南合集</a>
         <a href="/zh/compare/mermaid-structurizr-eraser/">工具对比</a>
+        <a href="/zh/changelog/">更新日志</a>
         <a href="/demo?locale=zh-CN">全屏沙盒</a>
         <a href="/llms-zh.txt">llms-zh.txt</a>
+        <a href="/zh/feed.xml">Atom 订阅</a>
         <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:hello@archray.dev">hello@archray.dev</a>
       </div>
     </div>
   </footer>
 
-  <script src="/guides.js?v=064"></script>
+  <script src="/guides.js?v=065" defer></script>
 </body>
 </html>

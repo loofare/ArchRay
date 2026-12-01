@@ -5,12 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Offline Codebase Architecture Audit &amp; Benchmarks</title>
   <meta name="description" content="How ArchRay maps 7,712-file monorepos (cal.com in 196ms) fully offline with zero source upload, measured vs estimate labels, and Windows UTF-8 safety." />
+  <meta name="keywords" content="offline architecture diagram, monorepo visualization benchmark, cal.com architecture, zero upload codebase audit, Windows UTF-8 BOM" />
   <meta name="author" content="David Yin" />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
   <meta name="theme-color" content="#f9fafb" />
   <meta property="og:title" content="Offline Codebase Architecture Audit &amp; Benchmarks" />
   <meta property="og:description" content="How ArchRay maps 7,712-file monorepos (cal.com in 196ms) fully offline with zero source upload, measured vs estimate labels, and Windows UTF-8 safety." />
   <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2026-11-17" />
+  <meta property="article:modified_time" content="2026-11-30" />
+  <meta property="article:author" content="David Yin" />
+  <meta property="article:section" content="Engineering &amp; Privacy" />
   <meta property="og:url" content="https://archray.dev/guides/offline-codebase-architecture-audit/" />
   <meta property="og:site_name" content="ArchRay" />
   <meta property="og:locale" content="en_US" />
@@ -32,11 +37,107 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/manifest.webmanifest" />
-  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" hreflang="en" title="LLM summary" />
-  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" hreflang="zh-CN" title="ArchRay 中文 LLM 完整文档" />
+  <link rel="alternate" type="application/atom+xml" href="https://archray.dev/feed.xml" title="ArchRay Guides & Releases" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" title="ArchRay LLM Summary (EN)" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-full.txt" title="ArchRay Full LLM Context (EN)" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" title="ArchRay Full LLM Context (ZH)" />
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://archray.dev/#website",
+      "url": "https://archray.dev/",
+      "name": "ArchRay",
+      "description": "AI-first layered architecture visualiser that turns real repository source into offline 3D/2D single-file HTML maps with file-and-line evidence.",
+      "inLanguage": [
+        "en",
+        "zh-CN"
+      ],
+      "publisher": {
+        "@id": "https://archray.dev/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://archray.dev/#person",
+      "name": "David Yin",
+      "url": "https://davidyin.dev",
+      "email": "hello@archray.dev",
+      "sameAs": [
+        "https://github.com/loofare"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://archray.dev/#software",
+      "name": "ArchRay",
+      "description": "AI-first codebase architecture visualiser for Claude Code, Cursor, Antigravity, Pi, and Codex that builds offline single-file 3D/2D HTML architecture maps grounded in verified source paths.",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "Architecture visualization and codebase mapping",
+      "operatingSystem": "macOS, Linux, Windows",
+      "softwareVersion": "0.6.0",
+      "softwareRequirements": "Node.js 20+",
+      "datePublished": "2026-11-17",
+      "dateModified": "2026-11-30",
+      "url": "https://archray.dev/",
+      "image": "https://archray.dev/share-en.png",
+      "screenshot": "https://archray.dev/share-en.png",
+      "downloadUrl": "https://github.com/loofare/ArchRay/releases/latest",
+      "releaseNotes": "https://github.com/loofare/ArchRay/releases/tag/v0.6.0",
+      "codeRepository": "https://github.com/loofare/ArchRay",
+      "license": "https://opensource.org/license/mit",
+      "sameAs": [
+        "https://github.com/loofare/ArchRay"
+      ],
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@id": "https://archray.dev/#person"
+      },
+      "featureList": [
+        "L0-L9 layered 3D Spatial Atrium and 2D Bento architecture maps via deterministic ELK layout",
+        "Zero-upload offline single-file HTML (.archray/index.html)",
+        "Verified source paths and file:line evidence separating measured vs static estimates",
+        "Architecture health hotspots and replaceability migration prompts",
+        "Native integration for Claude Code, Cursor, Antigravity, Pi, and Codex",
+        "Offline embedded 167 vector brand logos and 212 tech classification hints",
+        "Unclipped full-bounds PNG export and offline QR share posters",
+        "Self-contained in-project SHA-256 update and clean uninstall"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://archray.dev/guides/offline-codebase-architecture-audit/#webpage",
+      "url": "https://archray.dev/guides/offline-codebase-architecture-audit/",
+      "name": "Offline Codebase Architecture Audit & Benchmarks",
+      "description": "How ArchRay maps 7,712-file monorepos (cal.com in 196ms) fully offline with zero source upload, measured vs estimate labels, and Windows UTF-8 safety.",
+      "inLanguage": "en",
+      "datePublished": "2026-11-17",
+      "dateModified": "2026-11-30",
+      "isPartOf": {
+        "@id": "https://archray.dev/#website"
+      },
+      "about": {
+        "@id": "https://archray.dev/#software"
+      },
+      "breadcrumb": {
+        "@id": "https://archray.dev/guides/offline-codebase-architecture-audit/#breadcrumb"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://archray.dev/share-en.png",
+        "width": 1200,
+        "height": 630
+      },
+      "mainEntity": {
+        "@id": "https://archray.dev/guides/offline-codebase-architecture-audit/#article"
+      }
+    },
     {
       "@type": "TechArticle",
       "@id": "https://archray.dev/guides/offline-codebase-architecture-audit/#article",
@@ -45,25 +146,16 @@
       "name": "Offline Codebase Architecture Audit & Benchmarks",
       "description": "How ArchRay maps 7,712-file monorepos (cal.com in 196ms) fully offline with zero source upload, measured vs estimate labels, and Windows UTF-8 safety.",
       "inLanguage": "en",
-      "datePublished": "2026-11-20",
-      "dateModified": "2026-11-20",
+      "datePublished": "2026-11-17",
+      "dateModified": "2026-11-30",
       "author": {
-        "@type": "Person",
-        "@id": "https://archray.dev/#person",
-        "name": "David Yin",
-        "url": "https://davidyin.dev"
+        "@id": "https://archray.dev/#person"
       },
       "publisher": {
-        "@type": "Person",
-        "@id": "https://archray.dev/#person",
-        "name": "David Yin",
-        "url": "https://davidyin.dev"
+        "@id": "https://archray.dev/#person"
       },
       "about": {
-        "@type": "SoftwareApplication",
-        "@id": "https://archray.dev/#software",
-        "name": "ArchRay",
-        "url": "https://archray.dev/"
+        "@id": "https://archray.dev/#software"
       },
       "isPartOf": {
         "@id": "https://archray.dev/#website"
@@ -71,12 +163,26 @@
       "mainEntityOfPage": {
         "@id": "https://archray.dev/guides/offline-codebase-architecture-audit/#webpage"
       },
-      "image": {
-        "@type": "ImageObject",
-        "url": "https://archray.dev/share-en.png",
-        "width": 1200,
-        "height": 630
-      },
+      "articleSection": "Engineering & Privacy",
+      "keywords": "offline architecture diagram, monorepo visualization benchmark, cal.com architecture, zero upload codebase audit, Windows UTF-8 BOM",
+      "wordCount": 571,
+      "proficiencyLevel": "Beginner to Intermediate",
+      "dependencies": "Node.js 20+",
+      "image": [
+        {
+          "@type": "ImageObject",
+          "url": "https://archray.dev/share-en.png",
+          "width": 1200,
+          "height": 630
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://archray.dev/images/demo-health-en.webp",
+          "width": 1400,
+          "height": 840,
+          "caption": "Health Hotspots lens: surfaces the 6,200 LOC order.service.ts bottleneck with explicit measured vs ≈ estimated labels."
+        }
+      ],
       "speakable": {
         "@type": "SpeakableSpecification",
         "cssSelector": [
@@ -139,12 +245,12 @@
           "name": "How does unclipped PNG export avoid chopping off wide layers?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Instead of screenshotting only the current browser viewport, ArchRay re-projects the full 3D or 2D world-space bounding envelope of every node and layer plate cleanly into a high-resolution offscreen canvas."
+            "text": "Instead of screenshotting only the current browser viewport, ArchRay re-projects the full 3D or 2D world-space bounding envelope (getBBox()) cleanly into an offscreen canvas at up to 2x resolution (9000px cap)."
           }
         },
         {
           "@type": "Question",
-          "name": "What does `validate` check beyond JSON syntax?",
+          "name": "What does validate check beyond JSON syntax?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "TypeBox schema validation verifies globally unique node IDs, resolvable edge source/target endpoints, flow steps, bilingual locale coverage when multiple locales are declared, and UTF-8 encoding integrity (catching ??? corruption)."
@@ -156,10 +262,11 @@
 }</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Alumni+Sans:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles/tokens.css?v=064" />
-  <link rel="stylesheet" href="/styles/site.css?v=064" />
-  <link rel="stylesheet" href="/styles/guides.css?v=064" />
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Alumni+Sans:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Alumni+Sans:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="/styles/tokens.css?v=065" />
+  <link rel="stylesheet" href="/styles/site.css?v=065" />
+  <link rel="stylesheet" href="/styles/guides.css?v=065" />
 </head>
 <body>
   <header class="site-header">
@@ -179,12 +286,13 @@
         <a href="/">Home</a>
         <a href="/guides/">Guides</a>
         <a href="/compare/mermaid-structurizr-eraser/">Compare</a>
+        <a href="/changelog/">Changelog</a>
         <a href="/demo">Live Demo</a>
         <a href="/#install">Install</a>
       </nav>
 
       <div class="nav-tools">
-        <div class="lang-switch" role="group" aria-label="Language / 语言">
+        <div class="lang-switch" role="group" aria-label="Language">
           <a href="/guides/offline-codebase-architecture-audit/" class="lang-option is-active" aria-current="page" hreflang="en" lang="en">EN</a>
           <a href="/zh/guides/offline-codebase-architecture-audit/" class="lang-option" hreflang="zh-CN" lang="zh-CN">中文</a>
         </div>
@@ -222,23 +330,32 @@
     <p class="guide-lead">Inspecting enterprise repositories requires two non-negotiable guarantees: private source never touches external diagram servers, and large monorepos do not collapse into unreadable spiderwebs.</p>
     <div class="guide-meta">
       <span>ArchRay v0.6.0</span>
-      <span>By David Yin · Updated 2026-11-20</span>
+      <span><a href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">By David Yin</a></span>
+      <span><time datetime="2026-11-30">Updated 2026-11-30</time></span>
       <span>MIT Open Source</span>
     </div>
     <section class="answer-box" aria-label="Direct answer">
-      <p>ArchRay runs layout and single-file HTML compilation 100% locally inside `.archray/tool` with zero telemetry and zero code upload. On the real `calcom/cal.com` monorepo (7,712 tracked files), ArchRay distilled 33 architectural modules and 75 edges across 7 layers in a 196ms ELK layout, separating measured facts from ≈ estimates and enforcing UTF-8 without BOM.</p>
+      <div class="answer-box-label">Direct Answer · Key Takeaway</div>
+      <p>ArchRay runs layout and single-file HTML compilation 100% locally inside <code>.archray/tool</code> with zero telemetry and zero code upload. On the real <code>calcom/cal.com</code> monorepo (7,712 tracked files), ArchRay distilled 33 architectural modules and 75 edges across 7 layers in a 196ms ELK layout, separating <code>measured</code> facts from <code>≈</code> estimates and enforcing UTF-8 without BOM.</p>
     </section>
+    
     <section id="benchmarks">
   <h2>1. Measured Real-Repository Benchmarks</h2>
-  <p>Every benchmark below was tested against real repository code rather than synthetic toy stubs. Dense clusters auto-collapse with +N badges at overview zoom and expand on demand:</p>
+  <p>Every benchmark below was tested against real repository code rather than synthetic toy stubs. Dense clusters auto-collapse with <code>+N</code> badges at overview zoom and expand on demand:</p>
   
+  <figure class="guide-figure">
+  <img src="/images/demo-health-en.webp" width="1400" height="840" loading="lazy" decoding="async" alt="ArchRay Health Hotspots lens highlighting the 6,200 LOC order.service.ts critical hotspot and measured vs estimate provenance" />
+  <figcaption>Health Hotspots lens: surfaces the 6,200 LOC order.service.ts bottleneck with explicit measured vs ≈ estimated labels.</figcaption>
+</figure>
   <div class="table-scroll">
   <table class="spec-table">
+    <caption>Real repository scale, ELK layout speed, and verified architectural findings.</caption>
     <thead><tr><th scope="col">Repository Tested</th><th scope="col">Scale &amp; Modules</th><th scope="col">Layout &amp; Build Performance</th><th scope="col">Verified Findings Highlight</th></tr></thead>
     <tbody>
-      <tr><th scope="row">calcom/cal.com (commit ae027bb)</th><td>7,712 tracked files → 33 modules · 75 edges · 7 layers</td><td class="is-strong">196ms Node ELK computeLayout · 60fps orbit</td><td>Dense subpackages collapsed cleanly (+N) with zero label overlap</td></tr>
+      <tr><th scope="row">calcom/cal.com (commit ae027bb)</th><td>7,712 tracked files → 33 modules · 75 edges · 7 layers</td><td class="is-strong">196ms Node ELK computeLayout · 240ms scene · 60fps orbit</td><td>Dense subpackages collapsed cleanly (+N) with ~17.1 MB JS heap</td></tr>
       <tr><th scope="row">FreshMart Commerce (Live Sandbox)</th><td>16 modules · 19 edges · 5 layers · 1 Checkout flow</td><td>Instant local single-file HTML</td><td>Identifies 6.2k LOC order lock hotspot &amp; Passport → Clerk migration scenario</td></tr>
-      <tr><th scope="row">SaaS Starter &amp; RealWorld</th><td>43–49 source files</td><td>0.03s CLI build</td><td>Maps App Router, Prisma &amp; Stripe flows; flags JWT_SECRET fallback risk</td></tr>
+      <tr><th scope="row">nextjs/saas-starter &amp; RealWorld</th><td>43–49 source files</td><td>0.03s CLI build · 2.1 MB HTML</td><td>Maps App Router, Prisma &amp; Stripe flows; flags JWT_SECRET fallback risk</td></tr>
+      <tr><th scope="row">sindresorhus/p-limit (a8a6fbe)</th><td>10 modules · 14 edges · 3 flows</td><td>0.03s validate · 0.04s build</td><td>Confirms ArchRay works cleanly on focused libraries without web layers</td></tr>
     </tbody>
   </table>
 </div>
@@ -247,21 +364,23 @@
 <section id="security">
   <h2>2. Zero-Upload Privacy Boundary</h2>
   <p>Traditional SaaS diagram tools upload repository metadata or prompt payloads to hosted web renderers before returning SVG screenshots. ArchRay keeps the entire rendering pipeline offline:</p>
-  <ul><li>Zero telemetry &amp; zero SaaS backend: archray.dev hosts only static marketing pages, documentation, and the FreshMart sandbox.</li><li>Your AI coding session only reads files you authorize under your existing model provider policy.</li><li>`.archray/index.html` embeds React, the 3D spatial &amp; 2D Bento renderers, 167 vector tech logos, and the QR poster generator in one portable file that works over `file://` in air-gapped environments.</li><li>Only explicit `./.archray/archray update` queries GitHub Releases read-only to check `latest.json` and verify SHA-256.</li></ul>
+  <ul><li>Zero telemetry &amp; zero SaaS backend: archray.dev hosts only static marketing pages, documentation, schemas, and the FreshMart sandbox.</li><li>Your AI coding session only reads files you authorize under your existing model provider policy.</li><li><code>.archray/index.html</code> embeds React, the 3D spatial &amp; 2D Bento renderers, 167 vector tech logos, and the QR poster generator in one portable file that works over <code>file://</code> in air-gapped environments.</li><li>Only explicit <code>./.archray/archray update</code> queries GitHub Releases read-only to check <code>latest.json</code> and verify SHA-256 (rejecting HTTPS-to-HTTP downgrade redirects).</li></ul>
+  
   
   
 </section>
 <section id="provenance">
   <h2>3. Measured Facts vs ≈ Static Estimates &amp; UTF-8 Safety</h2>
-  <p>ArchRay forbids presenting guessed LLM numbers as live production telemetry. Schema fields explicitly annotate each metric’s `origin` (`measured` vs `estimated`, rendered with an `≈` indicator in the UI).</p>
-<p>Starting in v0.6.0, ArchRay also hardens cross-platform CJK reliability: CLI validation detects `?` placeholder or `U+FFFD` replacement character corruption, supports decoding GB18030 and UTF-16 inputs cleanly, and requires UTF-8 without BOM output when coding agents write `.archray/graph.json` on Windows.</p>
+  <p>ArchRay forbids presenting guessed LLM numbers as live production telemetry. Schema fields explicitly annotate each metric’s <code>origin</code> (<code>measured</code> vs <code>estimated</code>, rendered with an <code>≈</code> indicator in the UI).</p>
+<p>Starting in v0.6.0, ArchRay also hardens cross-platform CJK reliability: CLI validation detects <code>?</code> placeholder or <code>U+FFFD</code> replacement character corruption, supports decoding GB18030 and UTF-16 inputs cleanly, and requires UTF-8 without BOM output when coding agents write <code>.archray/graph.json</code> on Windows.</p>
+  
   
   
   <div class="code-block">
   <div class="code-head"><span>Audit &amp; export commands after AI graph generation</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div>
   <pre><code>./.archray/archray validate .archray/graph.json
 ./.archray/archray build .archray/graph.json --force --no-open
-# Open .archray/index.html -&gt; Export unclipped full-bounds PNG or offline QR poster</code></pre>
+# Open .archray/index.html -&gt; Export unclipped full-bounds PNG (2x, 9000px cap) or offline QR poster</code></pre>
 </div>
 </section>
     <section id="faq">
@@ -273,15 +392,15 @@
 </details>
 <details class="faq-item">
   <summary>Why does the Health Overview panel distinguish measured vs ≈ metrics?</summary>
-  <p>Exact values counted directly from files (like module file count or measured LOC) show verbatim; inferred or sampled complexity/risk heuristics display an ≈ prefix and provenance note so engineers know what to verify.</p>
+  <p>Exact values counted directly from files (like module file count or measured LOC) show verbatim; inferred or sampled complexity/risk heuristics display an <code>≈</code> prefix and provenance note so engineers know what to verify.</p>
 </details>
 <details class="faq-item">
   <summary>How does unclipped PNG export avoid chopping off wide layers?</summary>
-  <p>Instead of screenshotting only the current browser viewport, ArchRay re-projects the full 3D or 2D world-space bounding envelope of every node and layer plate cleanly into a high-resolution offscreen canvas.</p>
+  <p>Instead of screenshotting only the current browser viewport, ArchRay re-projects the full 3D or 2D world-space bounding envelope (<code>getBBox()</code>) cleanly into an offscreen canvas at up to 2x resolution (9000px cap).</p>
 </details>
 <details class="faq-item">
-  <summary>What does `validate` check beyond JSON syntax?</summary>
-  <p>TypeBox schema validation verifies globally unique node IDs, resolvable edge source/target endpoints, flow steps, bilingual locale coverage when multiple locales are declared, and UTF-8 encoding integrity (catching ??? corruption).</p>
+  <summary>What does <code>validate</code> check beyond JSON syntax?</summary>
+  <p>TypeBox schema validation verifies globally unique node IDs, resolvable edge source/target endpoints, flow steps, bilingual locale coverage when multiple locales are declared, and UTF-8 encoding integrity (catching <code>???</code> corruption).</p>
 </details>
   </div>
 </section>
@@ -297,20 +416,20 @@
 </div>
     <section style="margin-top: 44px;">
   <h2>Related Guides & Reference</h2>
-  <div class="related-list"><a class="related-link" href="/compare/mermaid-structurizr-eraser/">
-  <span>ArchRay vs Mermaid, Structurizr &amp; Eraser</span>
+  <div class="related-list"><a class="related-link" href="/guides/codebase-onboarding-health-migration/">
+  <span>Codebase Onboarding, Health Hotspots &amp; Migration Planning</span>
   <span>Read guide →</span>
 </a>
-<a class="related-link" href="/guides/claude-code-architecture-diagram/">
-  <span>Claude Code Architecture Diagram Guide</span>
+<a class="related-link" href="/guides/generate-architecture-diagram-from-codebase/">
+  <span>Generate an Architecture Diagram From a Codebase</span>
+  <span>Read guide →</span>
+</a>
+<a class="related-link" href="/compare/mermaid-structurizr-eraser/">
+  <span>ArchRay vs Mermaid, Structurizr &amp; Eraser</span>
   <span>Read guide →</span>
 </a>
 <a class="related-link" href="/guides/architecture-layers-reference/">
   <span>L0–L9 Layers, Node Kinds &amp; Graph v2 Reference</span>
-  <span>Read guide →</span>
-</a>
-<a class="related-link" href="/guides/cursor-codebase-visualization/">
-  <span>Cursor Codebase Visualization Guide</span>
   <span>Read guide →</span>
 </a></div>
 </section>
@@ -331,14 +450,16 @@
         <a href="/">Home</a>
         <a href="/guides/">Guides</a>
         <a href="/compare/mermaid-structurizr-eraser/">Compare</a>
+        <a href="/changelog/">Changelog</a>
         <a href="/demo">Live Demo</a>
         <a href="/llms.txt">llms.txt</a>
+        <a href="/feed.xml">Feed</a>
         <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:hello@archray.dev">hello@archray.dev</a>
       </div>
     </div>
   </footer>
 
-  <script src="/guides.js?v=064"></script>
+  <script src="/guides.js?v=065" defer></script>
 </body>
 </html>

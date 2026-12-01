@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>接手陌生代码库：三透镜透视、健康度热点与平替规划</title>
+  <meta name="description" content="如何利用 ArchRay 的拓扑、健康度热点与可替代性三大透镜快速摸底陌生或遗留代码库，区分实测与静态估算并安全规划组件迁移。" />
+  <meta name="keywords" content="接手老代码库, 代码健康度热点, 架构重构评估, 技术债可视化, 可替代性平替" />
+  <meta name="author" content="David Yin" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+  <meta name="theme-color" content="#f9fafb" />
+  <meta property="og:title" content="接手陌生代码库：三透镜透视、健康度热点与平替规划" />
+  <meta property="og:description" content="如何利用 ArchRay 的拓扑、健康度热点与可替代性三大透镜快速摸底陌生或遗留代码库，区分实测与静态估算并安全规划组件迁移。" />
+  <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2026-11-30" />
+  <meta property="article:modified_time" content="2026-11-30" />
+  <meta property="article:author" content="David Yin" />
+  <meta property="article:section" content="核心工作流" />
+  <meta property="og:url" content="https://archray.dev/zh/guides/codebase-onboarding-health-migration/" />
+  <meta property="og:site_name" content="ArchRay" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:image" content="https://archray.dev/share.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="ArchRay 分享卡：给代码库拍张立体架构透视图" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="接手陌生代码库：三透镜透视、健康度热点与平替规划" />
+  <meta name="twitter:description" content="如何利用 ArchRay 的拓扑、健康度热点与可替代性三大透镜快速摸底陌生或遗留代码库，区分实测与静态估算并安全规划组件迁移。" />
+  <meta name="twitter:image" content="https://archray.dev/share.png" />
+  <meta name="twitter:image:alt" content="ArchRay 分享卡：给代码库拍张立体架构透视图" />
+  <link rel="canonical" href="https://archray.dev/zh/guides/codebase-onboarding-health-migration/" />
+  <link rel="alternate" hreflang="en" href="https://archray.dev/guides/codebase-onboarding-health-migration/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/guides/codebase-onboarding-health-migration/" />
+  <link rel="alternate" hreflang="x-default" href="https://archray.dev/guides/codebase-onboarding-health-migration/" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" href="https://archray.dev/zh/feed.xml" title="ArchRay 中文指南与更新" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" title="ArchRay LLM Summary (EN)" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-full.txt" title="ArchRay Full LLM Context (EN)" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" title="ArchRay 中文 LLM 完整文档" />
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://archray.dev/#website",
+      "url": "https://archray.dev/",
+      "name": "ArchRay",
+      "description": "AI 优先的分层空间架构可视化工具：从真实仓库源码生成可分层、可交互、可离线分享的 3D/2D 单文件 HTML 架构图。",
+      "inLanguage": [
+        "zh-CN",
+        "en"
+      ],
+      "publisher": {
+        "@id": "https://archray.dev/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://archray.dev/#person",
+      "name": "David Yin",
+      "url": "https://davidyin.dev",
+      "email": "hello@archray.dev",
+      "sameAs": [
+        "https://github.com/loofare"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://archray.dev/#software",
+      "name": "ArchRay",
+      "description": "AI 优先的架构可视化工具，装入项目后在 Claude Code、Cursor、Antigravity、Pi 或 Codex 中读取真实源码并构建零依赖、离线单文件 3D/2D 架构图，每个模块与依赖均附带文件与行号证据。",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "软件架构可视化与代码库分析",
+      "operatingSystem": "macOS, Linux, Windows",
+      "softwareVersion": "0.6.0",
+      "softwareRequirements": "Node.js 20+",
+      "datePublished": "2026-11-17",
+      "dateModified": "2026-11-30",
+      "url": "https://archray.dev/",
+      "image": "https://archray.dev/share.png",
+      "screenshot": "https://archray.dev/share.png",
+      "downloadUrl": "https://github.com/loofare/ArchRay/releases/latest",
+      "releaseNotes": "https://github.com/loofare/ArchRay/releases/tag/v0.6.0",
+      "codeRepository": "https://github.com/loofare/ArchRay",
+      "license": "https://opensource.org/license/mit",
+      "sameAs": [
+        "https://github.com/loofare/ArchRay"
+      ],
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@id": "https://archray.dev/#person"
+      },
+      "featureList": [
+        "L0-L9 十层 3D 空间透视与 2D Bento 确定性架构图",
+        "零依赖、零源码上传的离线单文件 HTML 交付",
+        "源码路径、文件与行号证据链（区分实测与静态估算）",
+        "架构健康度热点诊断与可替代性迁移 Prompt",
+        "原生集成 Claude Code、Cursor、Antigravity、Pi 与 Codex",
+        "离线内嵌 167 枚矢量品牌徽标与 212 条技术识别提示",
+        "无裁切全景 PNG 与离线二维码海报导出",
+        "项目内自包含更新（SHA-256 校验）与干净卸载"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://archray.dev/zh/guides/codebase-onboarding-health-migration/#webpage",
+      "url": "https://archray.dev/zh/guides/codebase-onboarding-health-migration/",
+      "name": "接手陌生代码库：三透镜透视、健康度热点与平替规划",
+      "description": "如何利用 ArchRay 的拓扑、健康度热点与可替代性三大透镜快速摸底陌生或遗留代码库，区分实测与静态估算并安全规划组件迁移。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-11-30",
+      "dateModified": "2026-11-30",
+      "isPartOf": {
+        "@id": "https://archray.dev/#website"
+      },
+      "about": {
+        "@id": "https://archray.dev/#software"
+      },
+      "breadcrumb": {
+        "@id": "https://archray.dev/zh/guides/codebase-onboarding-health-migration/#breadcrumb"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://archray.dev/share.png",
+        "width": 1200,
+        "height": 630
+      },
+      "mainEntity": {
+        "@id": "https://archray.dev/zh/guides/codebase-onboarding-health-migration/#article"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://archray.dev/zh/guides/codebase-onboarding-health-migration/#article",
+      "url": "https://archray.dev/zh/guides/codebase-onboarding-health-migration/",
+      "headline": "接手陌生代码库：健康度热点与平替规划指南",
+      "name": "接手陌生代码库：三透镜透视、健康度热点与平替规划",
+      "description": "如何利用 ArchRay 的拓扑、健康度热点与可替代性三大透镜快速摸底陌生或遗留代码库，区分实测与静态估算并安全规划组件迁移。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-11-30",
+      "dateModified": "2026-11-30",
+      "author": {
+        "@id": "https://archray.dev/#person"
+      },
+      "publisher": {
+        "@id": "https://archray.dev/#person"
+      },
+      "about": {
+        "@id": "https://archray.dev/#software"
+      },
+      "isPartOf": {
+        "@id": "https://archray.dev/#website"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://archray.dev/zh/guides/codebase-onboarding-health-migration/#webpage"
+      },
+      "articleSection": "核心工作流",
+      "keywords": "接手老代码库, 代码健康度热点, 架构重构评估, 技术债可视化, 可替代性平替",
+      "wordCount": 932,
+      "proficiencyLevel": "Beginner to Intermediate",
+      "dependencies": "Node.js 20+",
+      "image": [
+        {
+          "@type": "ImageObject",
+          "url": "https://archray.dev/share.png",
+          "width": 1200,
+          "height": 630
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://archray.dev/images/demo-health-zh.webp",
+          "width": 1400,
+          "height": 840,
+          "caption": "健康度热点视图：可拖拽总览面板直达 6,200 行 order.service.ts 严重热点，并清晰区隔实测与 ≈ 静态估算值。"
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://archray.dev/images/demo-replace-zh.webp",
+          "width": 1400,
+          "height": 840,
+          "caption": "可替代性评估视图：对比 Passport → Clerk 与 Keycloak 的工作量及风险，并支持一键复制 AI 迁移 Prompt。"
+        }
+      ],
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          ".answer-box p",
+          ".guide-faq summary",
+          ".guide-faq p"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://archray.dev/zh/guides/codebase-onboarding-health-migration/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://archray.dev/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "指南",
+          "item": "https://archray.dev/zh/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "接手仓库与热点平替",
+          "item": "https://archray.dev/zh/guides/codebase-onboarding-health-migration/"
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://archray.dev/zh/guides/codebase-onboarding-health-migration/#howto",
+      "name": "使用 ArchRay 三重透镜快速审查陌生代码库",
+      "inLanguage": "zh-CN",
+      "totalTime": "PT4M",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "用拓扑视角摸清分层与主链路",
+          "text": "先在 3D 空间全景厘清客户端、核心服务、异步/AI 侧翼、外部 SaaS 与存储底座，再按步骤高亮关键业务 Flow。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "切到健康度透镜定位风险热点",
+          "text": "查看总览评分与热点榜单，核对哪些指标属于源码实测（measured）、哪些属于静态估算（≈）。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "在可替代性透镜评估迁移成本",
+          "text": "点击高可替代模块（如自研鉴权或缓存），预览替换目标差异并复制迁移提示词交回 AI 执行重构。"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://archray.dev/zh/guides/codebase-onboarding-health-migration/#faq",
+      "inLanguage": "zh-CN",
+      "isPartOf": {
+        "@id": "https://archray.dev/zh/guides/codebase-onboarding-health-migration/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "为什么健康度总览旁边会出现 ≈ 符号？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ArchRay 严格把代码统计出的真实数值（origin: \"measured\"，如文件数、代码行数）与静态推导的复杂度/健康评分（origin: \"estimated\"，带 ≈ 前缀）分开标注，避免把静态评估误当成线上 APM 监控。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "点击“预览目标”对比 Clerk 或 Keycloak 会修改我的本地文件吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "完全不会。方案预览只在浏览器内存中对图谱副本执行安全 Patch 演算；确认方案可行后，再由你主动复制迁移 Prompt 发给 AI 编程助手修改代码。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "调好的视角、缩放与隐藏层怎么发给新同事交接？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可在顶部工具栏导出 view.json（保存相机坐标、旋转角度、透镜与层筛选状态），或直接导出无裁切全画幅 PNG 与离线二维码海报。"
+          }
+        }
+      ]
+    }
+  ]
+}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Alumni+Sans:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Alumni+Sans:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="/styles/tokens.css?v=065" />
+  <link rel="stylesheet" href="/styles/site.css?v=065" />
+  <link rel="stylesheet" href="/styles/guides.css?v=065" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a class="brand-mark" href="/zh/" aria-label="ArchRay 首页">
+        <span class="brand-glyph" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
+            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7" />
+            <polyline points="3 7 12 12 21 7" />
+            <line x1="12" y1="12" x2="12" y2="22" />
+          </svg>
+        </span>
+        <span class="brand-name">ArchRay</span>
+      </a>
+
+      <nav class="nav-links" id="primaryNav" aria-label="主导航">
+        <a href="/zh/">首页</a>
+        <a href="/zh/guides/">指南合集</a>
+        <a href="/zh/compare/mermaid-structurizr-eraser/">工具对比</a>
+        <a href="/zh/changelog/">更新日志</a>
+        <a href="/demo?locale=zh-CN">实机沙盒</a>
+        <a href="/zh/#install">一键安装</a>
+      </nav>
+
+      <div class="nav-tools">
+        <div class="lang-switch" role="group" aria-label="语言切换">
+          <a href="/guides/codebase-onboarding-health-migration/" class="lang-option" hreflang="en" lang="en">EN</a>
+          <a href="/zh/guides/codebase-onboarding-health-migration/" class="lang-option is-active" aria-current="page" hreflang="zh-CN" lang="zh-CN">中文</a>
+        </div>
+        <button type="button" class="pill-ctl" id="themeToggle" aria-label="切换深浅主题">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+          <span class="hide-xs" data-theme-label>深色</span>
+        </button>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="打开导航" aria-expanded="false" aria-controls="primaryNav">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+        <a class="pill-ctl nav-github" href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer" aria-label="ArchRay GitHub repository">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-1.93c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+          </svg>
+          <span>GitHub</span>
+          <span class="star-glyph" aria-hidden="true">★</span>
+        </a>
+      </div>
+    </div>
+    <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+  </header>
+
+  <main class="wrap guide-main">
+    <nav class="guide-crumb" aria-label="面包屑导航"><a href="/zh/">首页</a><span class="guide-crumb-sep" aria-hidden="true">/</span><a href="/zh/guides/">指南</a><span class="guide-crumb-sep" aria-hidden="true">/</span><span aria-current="page">接手仓库与热点平替</span></nav>
+    <div class="guide-shell">
+  <article class="guide-article">
+    <h1>接手陌生代码库：健康度热点与平替规划指南</h1>
+    <p class="guide-lead">接手老项目最怕“只见框线不见病灶”。ArchRay 在同一份经过源码验证的图谱上叠加拓扑、健康度热点与可替代性三重视角，让交接摸底、重构排期与组件平替有据可依。</p>
+    <div class="guide-meta">
+      <span>ArchRay v0.6.0</span>
+      <span><a href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">作者：David Yin</a></span>
+      <span><time datetime="2026-11-30">更新于 2026-11-30</time></span>
+      <span>MIT Open Source</span>
+    </div>
+    <section class="answer-box" aria-label="核心结论">
+      <div class="answer-box-label">核心结论 · 速览</div>
+      <p>ArchRay 基于同一份 <code>.archray/graph.json</code> 提供三种分析透镜：**拓扑视角**（L0–L9 分层与核心链路 Flow）、**健康度视角**（可拖拽总览面板，严格区分实测值与 <code>≈</code> 估算值）以及**可替代性视角**（工作量/风险评估、拓扑 diff 预览与一键复制 AI 迁移 Prompt）。</p>
+    </section>
+    
+    <section id="three-lenses">
+  <h2>1. 一份图谱数据，三种深度审查透镜</h2>
+  <p>面对几万行陌生代码，研发通常要连续回答三个问题：“请求怎么流转？”、“哪里最脆弱耦合最重？”、“哪些三方或老组件值得平替？”。ArchRay 将三类答案统一收敛到一个文件内：</p>
+  
+  <figure class="guide-figure">
+  <img src="/images/demo-health-zh.webp" width="1400" height="840" loading="lazy" decoding="async" alt="ArchRay 健康度热点透镜：高亮 order.service.ts 6,200 行严重热点并区分实测与静态估算值" />
+  <figcaption>健康度热点视图：可拖拽总览面板直达 6,200 行 order.service.ts 严重热点，并清晰区隔实测与 ≈ 静态估算值。</figcaption>
+</figure>
+  <div class="table-scroll">
+  <table class="spec-table">
+    <caption>ArchRay 三大核心分析透镜的观察重点与数据诚实边界。</caption>
+    <thead><tr><th scope="col">分析透镜</th><th scope="col">核心呈现内容</th><th scope="col">证据与诚实口径</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">拓扑视角 (Topology)</th><td>L0–L9 十层空间分区、<code>+N</code> 子模块折叠、分步业务 Flow 高亮</td><td>节点强制关联 <code>sourcePaths</code>，未证实关系隔离在未知项清单</td></tr>
+      <tr><th scope="row">健康度热点 (Health)</th><td>可拖拽健康度总览卡片、按层健康分布、严重/警告热点清单</td><td class="is-strong">严格区隔 <code>measured</code>（源码实测）与 <code>estimated</code>（UI 标注 <code>≈</code>）</td></tr>
+      <tr><th scope="row">可替代性 (Replaceability)</th><td>高/中/低可替代评级、耦合点说明、开源平替/托管方案与拓扑 Diff</td><td>仅在内存克隆视图中预览替换差异，绝不直接改动业务源码</td></tr>
+    </tbody>
+  </table>
+</div>
+  
+</section>
+<section id="real-findings">
+  <h2>2. 真实样本中被揪出的热点与安全隐患</h2>
+  <p>正因为 AI 读的是具体实现文件而非 README 简介，健康度透镜能直观暴露藏在代码深处的结构隐患：</p>
+  <ul><li>FreshMart <code>order.service.ts</code>（<code>6,200</code> 行，实测 <code>measured</code>）：被标为严重热点——订单服务在同步链路内直接耦合库存锁与支付扣款，极易成为吞吐瓶颈。</li><li>FreshMart 推荐引擎与 Elasticsearch：分别因“每次请求实时算向量无缓存”及“3 节点集群利用率不足 15%”被标为 <code>warn</code> 警告。</li><li>RealWorld Express API（<code>30b68e1</code>）实测：在审查 <code>Auth &amp; JWT</code> 源码时直接捕获“环境变量 <code>JWT_SECRET</code> 缺失时回退到硬编码字面量 <code>superSecret</code>”的严重风险。</li></ul>
+  
+  
+  
+</section>
+<section id="replaceability-migration">
+  <h2>3. 预览平替方案并导出团队交接产物</h2>
+  <p>在可替代性视角下，标注了 <code>alternatives</code> 的节点支持一键对比自托管开源方案（如 Redis → Valkey / Dragonfly、Passport → Keycloak）与托管 SaaS（如 Passport → Clerk），确认上下游影响后再复制迁移 Prompt：</p>
+  
+  <figure class="guide-figure">
+  <img src="/images/demo-replace-zh.webp" width="1400" height="840" loading="lazy" decoding="async" alt="ArchRay 可替代性平替透镜：预览 Passport 迁移至 Clerk 的拓扑差异与 AI 迁移提示词" />
+  <figcaption>可替代性评估视图：对比 Passport → Clerk 与 Keycloak 的工作量及风险，并支持一键复制 AI 迁移 Prompt。</figcaption>
+</figure>
+  
+  <div class="code-block">
+  <div class="code-head"><span>直达健康度 / 可替代性视图链接与本地按层切片命令</span><button type="button" class="code-copy-btn" data-copy-code>复制</button></div>
+  <pre><code># 通过 URL 参数直达沙盒指定透镜（支持中英文）：
+https://archray.dev/demo?locale=zh-CN&amp;projection=3d&amp;lens=health
+https://archray.dev/demo?locale=zh-CN&amp;projection=3d&amp;lens=replaceability
+
+# 本地仅保留服务与数据层并切换蓝图主题：
+./.archray/archray build .archray/graph.json --layers service,data --style blueprint --force</code></pre>
+</div>
+</section>
+    <section id="faq">
+  <h2>常见问题</h2>
+  <div class="guide-faq">
+    <details class="faq-item" open>
+  <summary>为什么健康度总览旁边会出现 ≈ 符号？</summary>
+  <p>ArchRay 严格把代码统计出的真实数值（<code>origin: &quot;measured&quot;</code>，如文件数、代码行数）与静态推导的复杂度/健康评分（<code>origin: &quot;estimated&quot;</code>，带 <code>≈</code> 前缀）分开标注，避免把静态评估误当成线上 APM 监控。</p>
+</details>
+<details class="faq-item">
+  <summary>点击“预览目标”对比 Clerk 或 Keycloak 会修改我的本地文件吗？</summary>
+  <p>完全不会。方案预览只在浏览器内存中对图谱副本执行安全 Patch 演算；确认方案可行后，再由你主动复制迁移 Prompt 发给 AI 编程助手修改代码。</p>
+</details>
+<details class="faq-item">
+  <summary>调好的视角、缩放与隐藏层怎么发给新同事交接？</summary>
+  <p>可在顶部工具栏导出 <code>view.json</code>（保存相机坐标、旋转角度、透镜与层筛选状态），或直接导出无裁切全画幅 PNG 与离线二维码海报。</p>
+</details>
+  </div>
+</section>
+    <div class="guide-cta-band">
+  <div>
+    <h2>30 秒装入你的仓库实测</h2>
+    <p>纯本地运行、零源码上传，支持 Claude Code、Cursor、Antigravity、Pi 与 Codex。</p>
+  </div>
+  <div class="guide-cta-actions">
+    <a class="btn-ink" href="/zh/#install">获取安装命令 <span class="arrow-amber" aria-hidden="true">→</span></a>
+    <a class="btn-outline" href="/demo?locale=zh-CN">体验 3D 沙盒</a>
+  </div>
+</div>
+    <section style="margin-top: 44px;">
+  <h2>继续阅读相关指南</h2>
+  <div class="related-list"><a class="related-link" href="/zh/guides/generate-architecture-diagram-from-codebase/">
+  <span>如何从真实仓库源码自动生成 3D/2D 架构图</span>
+  <span>查看详情 →</span>
+</a>
+<a class="related-link" href="/zh/guides/offline-codebase-architecture-audit/">
+  <span>大型 Monorepo 离线架构审计与实测基准</span>
+  <span>查看详情 →</span>
+</a>
+<a class="related-link" href="/zh/compare/mermaid-structurizr-eraser/">
+  <span>ArchRay 对比 Mermaid、Structurizr 与 Eraser</span>
+  <span>查看详情 →</span>
+</a>
+<a class="related-link" href="/zh/guides/architecture-layers-reference/">
+  <span>L0–L9 十层架构、节点类型与 CLI 技术参考</span>
+  <span>查看详情 →</span>
+</a></div>
+</section>
+  </article>
+  <aside class="guide-toc" aria-label="本文目录">
+  <div class="guide-toc-title">本页目录</div>
+  <ul><li><a href="#three-lenses">1. 一份图谱数据，三种深度审查透镜</a></li><li><a href="#real-findings">2. 真实样本中被揪出的热点与安全隐患</a></li><li><a href="#replaceability-migration">3. 预览平替方案并导出团队交接产物</a></li><li><a href="#faq">常见问题</a></li></ul>
+</aside>
+</div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p style="font-size: 0.88rem;">
+        <strong style="color: var(--ink-strong);">ArchRay</strong> · MIT 开源项目 · AI 优先的空间架构可视化工具
+      </p>
+      <div class="footer-links">
+        <a href="/zh/">首页</a>
+        <a href="/zh/guides/">指南合集</a>
+        <a href="/zh/compare/mermaid-structurizr-eraser/">工具对比</a>
+        <a href="/zh/changelog/">更新日志</a>
+        <a href="/demo?locale=zh-CN">全屏沙盒</a>
+        <a href="/llms-zh.txt">llms-zh.txt</a>
+        <a href="/zh/feed.xml">Atom 订阅</a>
+        <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:hello@archray.dev">hello@archray.dev</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/guides.js?v=065" defer></script>
+</body>
+</html>

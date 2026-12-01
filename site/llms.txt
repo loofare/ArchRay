@@ -8,15 +8,25 @@
 - [Homepage (简体中文)](https://archray.dev/zh/): 中文主站，包含交互沙盒、命令生成器、真实大仓基准与安装入口。
 - [Live 3D Sandbox (FreshMart Commerce)](https://archray.dev/demo): Interactive FreshMart single-file demo (5 layers, 16 modules, 19 edges, Checkout flow, Passport -> Clerk replaceability scenario).
 
-## Guides & Comparisons
+## Guides, Comparisons & Releases
 
-- [Guides Hub (EN)](https://archray.dev/guides/) | [指南合集 (ZH)](https://archray.dev/zh/guides/)
-- [ArchRay vs Mermaid, Structurizr & Eraser (EN)](https://archray.dev/compare/mermaid-structurizr-eraser/) | [工具对比 (ZH)](https://archray.dev/zh/compare/mermaid-structurizr-eraser/)
-- [Claude Code Architecture Diagram Guide (EN)](https://archray.dev/guides/claude-code-architecture-diagram/) | [Claude Code 教程 (ZH)](https://archray.dev/zh/guides/claude-code-architecture-diagram/)
-- [Cursor Codebase Visualization Guide (EN)](https://archray.dev/guides/cursor-codebase-visualization/) | [Cursor 教程 (ZH)](https://archray.dev/zh/guides/cursor-codebase-visualization/)
-- [Codex, Pi & Antigravity Integration (EN)](https://archray.dev/guides/codex-pi-antigravity/) | [多宿主教程 (ZH)](https://archray.dev/zh/guides/codex-pi-antigravity/)
-- [Offline Codebase Audit & Benchmarks (EN)](https://archray.dev/guides/offline-codebase-architecture-audit/) | [离线审计与基准 (ZH)](https://archray.dev/zh/guides/offline-codebase-architecture-audit/)
-- [Canonical L0-L9 Layers, Node Kinds & CLI Reference (EN)](https://archray.dev/guides/architecture-layers-reference/) | [十层与 CLI 参考 (ZH)](https://archray.dev/zh/guides/architecture-layers-reference/)
+- [ArchRay Guides & Technical Reference (EN)](https://archray.dev/guides/) | [ArchRay 中文指南与技术参考 (ZH)](https://archray.dev/zh/guides/)
+- [ArchRay vs Mermaid, Structurizr & Eraser (EN)](https://archray.dev/compare/mermaid-structurizr-eraser/) | [ArchRay 对比 Mermaid、Structurizr 与 Eraser (ZH)](https://archray.dev/zh/compare/mermaid-structurizr-eraser/)
+- [ArchRay vs PlantUML, D2 & IcePanel (EN)](https://archray.dev/compare/plantuml-d2-icepanel/) | [ArchRay 对比 PlantUML、D2 与 IcePanel (ZH)](https://archray.dev/zh/compare/plantuml-d2-icepanel/)
+- [Generate an Architecture Diagram From a Codebase (EN)](https://archray.dev/guides/generate-architecture-diagram-from-codebase/) | [如何从真实仓库源码自动生成 3D/2D 架构图 (ZH)](https://archray.dev/zh/guides/generate-architecture-diagram-from-codebase/)
+- [Codebase Onboarding, Health Hotspots & Migration Planning (EN)](https://archray.dev/guides/codebase-onboarding-health-migration/) | [接手陌生代码库：健康度热点与平替规划指南 (ZH)](https://archray.dev/zh/guides/codebase-onboarding-health-migration/)
+- [Claude Code Architecture Diagram Guide (EN)](https://archray.dev/guides/claude-code-architecture-diagram/) | [Claude Code 生成 3D 架构图实战教程 (ZH)](https://archray.dev/zh/guides/claude-code-architecture-diagram/)
+- [Cursor Codebase Visualization Guide (EN)](https://archray.dev/guides/cursor-codebase-visualization/) | [Cursor 代码库空间可视化指南 (ZH)](https://archray.dev/zh/guides/cursor-codebase-visualization/)
+- [Codex, Pi & Antigravity Integration Guide (EN)](https://archray.dev/guides/codex-pi-antigravity/) | [Codex、Pi 与 Antigravity 集成指南 (ZH)](https://archray.dev/zh/guides/codex-pi-antigravity/)
+- [Offline Codebase Architecture Audit & Real Benchmarks (EN)](https://archray.dev/guides/offline-codebase-architecture-audit/) | [大型 Monorepo 离线架构审计与实测基准 (ZH)](https://archray.dev/zh/guides/offline-codebase-architecture-audit/)
+- [L0–L9 Layers, Node Kinds & Graph v2 Reference (EN)](https://archray.dev/guides/architecture-layers-reference/) | [L0–L9 十层架构、节点类型与 CLI 技术参考 (ZH)](https://archray.dev/zh/guides/architecture-layers-reference/)
+- [ArchRay Changelog (v0.6.0) & Compatibility (EN)](https://archray.dev/changelog/) | [ArchRay 更新日志（v0.6.0）与宿主兼容性 (ZH)](https://archray.dev/zh/changelog/)
+
+## Machine-Readable Schemas & Feeds
+
+- [Graph v2 JSON Schema](https://archray.dev/schema/v2/graph.json)
+- [View v1 JSON Schema](https://archray.dev/schema/v2/view.json)
+- [English Atom Feed](https://archray.dev/feed.xml) | [中文 Atom 订阅](https://archray.dev/zh/feed.xml)
 
 ## Key Facts (v0.6.0)
 

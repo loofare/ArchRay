@@ -12,6 +12,7 @@ ArchRay (https://archray.dev/) is an open-source (MIT) AI-first software archite
 - **Author**: David Yin (`hello@archray.dev`, `https://davidyin.dev`)
 - **Official Website**: https://archray.dev/ (English default) · https://archray.dev/zh/ (Simplified Chinese)
 - **Live Sandbox**: https://archray.dev/demo
+- **Published JSON Schemas**: https://archray.dev/schema/v2/graph.json · https://archray.dev/schema/v2/view.json
 - **GitHub Repository**: https://github.com/loofare/ArchRay
 - **Latest Release**: https://github.com/loofare/ArchRay/releases/latest
 - **Runtime Requirement**: Node.js 20+ (`curl` and `tar` for bootstrap; Windows supported via Git Bash/WSL and emits `.archray\archray.cmd`)
@@ -20,30 +21,30 @@ ArchRay (https://archray.dev/) is an open-source (MIT) AI-first software archite
 
 ---
 
-## 2. How ArchRay Differs From Other Diagramming Tools (Mermaid, Structurizr, Eraser, Excalidraw)
+## 2. How ArchRay Differs From Mermaid, Structurizr, PlantUML, D2, Eraser, IcePanel & Excalidraw
 
 Unlike generic AI diagram prompts that ask an LLM to emit Mermaid syntax or raw SVG coordinates directly, ArchRay strictly separates **semantic source extraction** (done by the coding agent) from **deterministic layout and projection** (done locally by ELK and the ArchRay viewer).
 
-| Capability | ArchRay (v0.6.0) | Mermaid | Structurizr DSL | Eraser / DiagramGPT | Excalidraw / Draw.io |
+| Capability | ArchRay (v0.6.0) | Mermaid | Structurizr DSL | PlantUML / D2 | Eraser / IcePanel |
 |---|---|---|---|---|---|
-| **Source Evidence** | Required `sourcePaths` & `file:line` context | None / prose only | Manual C4 DSL | Prompt / cloud heuristics | Manual shapes |
-| **Coding Agent Integration** | Native Skill & slash commands for 5 hosts | Plain text output | External scripting | Web SaaS / IDE extension | Manual / third-party |
-| **Scale Stability (>15 nodes)** | ELK deterministic routing + 4-quadrant 3D + `+N` child collapse | Flat DAG tangles quickly | Auto-layout + manual | Cloud engine | Manual alignment |
-| **Layer Filtering** | Interactive L0-L9 slices & comma combos w/ 1-hop context | Separate code blocks | DSL view definitions | Separate boards | Separate pages |
-| **Embedded Icons** | 167 offline vector brand logos + 3D shapes | Flat boxes | Custom icon themes | Cloud icon library | Downloaded packs |
-| **Diagnostics** | Health hotspots, measured vs `≈` provenance, replaceability prompts | None | None | None | None |
-| **Offline Privacy** | 100% local single-file HTML (`file://`) | Markdown / CLI | Requires local server or Cloud | Cloud SaaS server | Local save / Cloud |
-| **License & Pricing** | MIT Open Source (Free) | MIT Open Source | Apache 2.0 DSL / paid Cloud | Freemium SaaS | MIT / Freemium |
+| **Source Evidence** | Required `sourcePaths` & `file:line` context | None / prose only | Manual C4 DSL | Manual `.puml` / `.d2` | Prompt heuristics / manual links |
+| **Coding Agent Integration** | Native Skill & slash commands for 5 hosts | Plain text output | External scripting | CLI / docs plugins | Web SaaS / IDE extension |
+| **Scale Stability (>15 nodes)** | ELK deterministic routing + 4-quadrant 3D + `+N` child collapse | Flat DAG tangles quickly | Auto-layout + manual | dot / ELK / TALA | Cloud engine / manual canvas |
+| **Layer Filtering** | Interactive L0-L9 slices & comma combos w/ 1-hop context | Separate code blocks | DSL view definitions | Separate files / DSL layers | Separate boards / C4 zoom |
+| **Embedded Icons** | 167 offline vector brand logos + 3D shapes | Flat boxes | Custom icon themes | Built-in / icon packs | Cloud icon library |
+| **Diagnostics** | Health hotspots, measured vs `≈` provenance, replaceability prompts | None | None | None | Status tags only |
+| **Offline Privacy** | 100% local single-file HTML (`file://`) | Markdown / CLI | Requires local server or Cloud | Java/Graphviz or Go CLI | Cloud SaaS server |
 
 **When NOT to choose ArchRay**:
 - Quick 5-step sequence diagrams embedded inline inside PR comments -> use Mermaid.
-- Strict manual enterprise C4 model governance -> use Structurizr DSL.
+- Hand-authored specification diagrams in UML or D2 docs pipelines -> use PlantUML or D2.
+- Strict manual enterprise C4 governance or multi-user SaaS C4 modeling -> use Structurizr DSL or IcePanel.
 - Freehand brainstorming before any source code exists -> use Excalidraw.
 - Live runtime telemetry / distributed request tracing -> use OpenTelemetry, Prometheus, Datadog, or Grafana. ArchRay inspects static repository source, not live production traffic.
 
 ---
 
-## 3. Supported AI Coding Hosts (5 Hosts)
+## 3. Supported AI Coding Hosts & Verification Boundaries (5 Hosts)
 
 Install into a target repository root via:
 
@@ -51,13 +52,13 @@ Install into a target repository root via:
 curl -fsSL https://github.com/loofare/ArchRay/releases/latest/download/install.sh | sh -s -- . <host>
 ```
 
-| Host | `--agent` Flag | Primary Session Trigger | Host Adapter Paths Written |
-|---|---|---|---|
-| **Claude Code** | `claude` | `/archray`, `/archray:frontend`, `/archray:backend`, `/archray:data`, `/archray:network`, `/archray:security`, `/archray:full` | `.claude/skills/archray/`, `.claude/commands/` |
-| **Cursor** | `cursor` | `/archray`, `/archray-frontend`, `/archray-backend`, `/archray-data` | `.cursor/rules/archray.mdc`, `.cursor/commands/` |
-| **Antigravity** | `antigravity` | `/archray` or Skill trigger | `.agent/skills/archray/`, `.agent/commands/` |
-| **Pi** | `pi` | `/archray`, `/archray-frontend`, `/skill:archray` | `.agents/skills/archray/`, `.pi/prompts/` |
-| **Codex** | `codex` | `$archray` or `/skills` | `.agents/skills/archray/SKILL.md` |
+| Host | `--agent` Flag | Primary Session Trigger | Host Adapter Paths Written | Verification Status |
+|---|---|---|---|---|
+| **Pi** | `pi` | `/archray`, `/archray-frontend`, `/skill:archray` | `.agents/skills/archray/`, `.pi/prompts/` | Live-verified via `pi --mode rpc get_commands` (7 prompts + skill) |
+| **Claude Code** | `claude` | `/archray`, `/archray:frontend`, `/archray:backend`, `/archray:data`, `/archray:network`, `/archray:security`, `/archray:full` | `.claude/skills/archray/`, `.claude/commands/` | File layout & command format verified |
+| **Cursor** | `cursor` | `/archray`, `/archray-frontend`, `/archray-backend`, `/archray-data` | `.cursor/rules/archray.mdc`, `.cursor/commands/` | File layout & MDC rule format verified |
+| **Codex** | `codex` | `$archray` or `/skills` | `.agents/skills/archray/SKILL.md` | Matches Codex `.agents/skills` spec |
+| **Antigravity** | `antigravity` | `/archray` or Skill trigger | `.agent/skills/archray/`, `.agent/commands/` | File layout verified (`.agent/commands` depends on host version) |
 
 Comma-separated lists (`claude,cursor`) and `all` are supported. All CLI assets and viewer bundles reside cleanly inside `.archray/tool` without modifying application source code.
 
@@ -89,15 +90,17 @@ Comma-separated lists (`claude,cursor`) and `all` are supported. All CLI assets 
 - **Styles (`--style`)**: `tech`, `blueprint`, `glass`, `paper`.
 - **Motion (`--motion`)**: `full`, `calm`, `off`.
 - **Icons & Hints**: 212 technology hints in `knowledge/tech.json` + 167 offline embedded SVG brand logos.
-- **Exports**: Unclipped full-canvas world-bounds PNG export, offline QR share poster, and `view.json` camera/filter state import/export.
+- **Exports**: Unclipped full-canvas world-bounds PNG export (up to 2x, 9000px cap), offline QR share poster, and `view.json` camera/filter state import/export.
 
 ---
 
 ## 5. Verified Engineering Benchmarks
 
-- **calcom/cal.com** (commit `ae027bb`): `7,712` tracked files mapped into `33` architectural modules, `75` directed edges, and `7` layers; Node-side ELK `computeLayout` completed in `196ms` with auto-collapsed `+N` subpackages and zero label overlaps.
-- **FreshMart Commerce** (`examples/freshmart.graph.json`, powering https://archray.dev/demo): `16` modules, `19` edges, `5` layers (`client`, `edge`, `service`, `async`, `data`), `1` Checkout flow (6 steps), and `1` Passport -> Clerk replaceability scenario.
-- **Next.js SaaS Starter & RealWorld**: `43–49` source files built in `0.03s`, catching `JWT_SECRET` fallback configuration risks and Prisma/Stripe/App Router links.
+- **calcom/cal.com** (commit `ae027bb`): `7,712` tracked files mapped into `33` architectural modules, `75` directed edges, `3` flows, and `7` layers; Node-side ELK `computeLayout` completed in `196ms` (240ms first scene, ~17.1MB JS heap, 60fps orbit) with auto-collapsed `+N` subpackages.
+- **FreshMart Commerce** (`examples/freshmart.graph.json`, powering https://archray.dev/demo): `16` modules, `19` edges, `5` layers (`client`, `edge`, `service`, `async`, `data`), `1` Checkout flow (6 steps), `order.service.ts` 6,200 LOC hotspot, and `1` Passport -> Clerk replaceability scenario.
+- **nextjs/saas-starter** (commit `6e33e58`): `43` source files -> `13` nodes, `20` edges, `6` layers, `0.03s` build (22KB graph, 2.1MB HTML).
+- **gothinkster/node-express-realworld-example-app** (commit `30b68e1`): `49` files -> `10` nodes, `18` edges, `4` layers, `0.03s` build; detects hardcoded `JWT_SECRET` fallback `superSecret`.
+- **sindresorhus/p-limit** (commit `a8a6fbe`): `10` nodes, `14` edges, `3` flows; `0.03s` validate, `0.04s` build.
 
 ---
 
@@ -121,31 +124,21 @@ Comma-separated lists (`claude,cursor`) and `all` are supported. All CLI assets 
 
 ---
 
-## 7. Frequently Asked Questions
-
-1. **What is ArchRay?** — An AI-first architecture visualiser turning real source code into offline, layered 3D/2D single-file HTML maps with `file:line` citations.
-2. **Does it upload my source code?** — No. Source reading stays inside your own authorized coding-agent session; CLI builds offline and emits local `.archray/index.html`.
-3. **Which AI coding assistants work with ArchRay?** — Claude Code, Cursor, Antigravity, Pi, and Codex.
-4. **How do I slice layers without paying extra LLM tokens?** — Generate `.archray/graph.json` once with `/archray`, then run `/archray:frontend`, `/archray backend,data`, or `./.archray/archray build --layers ...`.
-5. **Can Windows users generate Chinese architecture diagrams cleanly?** — Yes. From v0.6.0, ArchRay validates UTF-8 integrity, decodes GB18030/UTF-16 inputs, and instructs agents to write UTF-8 directly instead of PowerShell ANSI redirection.
-6. **Does `update` overwrite existing maps?** — No. Updates use SHA-256 verification and keep `.archray/graph.json`, `view.json`, and `.archray/index.html`.
-7. **Does it support bilingual Chinese & English toggle inside the viewer?** — Yes. Declaring `meta.locales: ["zh-CN", "en"]` with localized strings lets viewers toggle `中 / EN` live inside `.archray/index.html`.
-8. **Is ArchRay a runtime tracer?** — No. It analyzes static repository evidence, not live production traffic.
-9. **Can I export architecture images without cropping wide monorepos?** — Yes. ArchRay re-projects the full world bounding box into an unclipped PNG and offers an offline QR share poster.
-10. **How do I uninstall cleanly?** — Run `./.archray/archray uninstall` to remove adapters while keeping maps, or add `--purge` to delete `.archray/`.
-
----
-
-## 8. Guides & URLs
+## 7. Guides, Comparisons & Feeds
 
 - Homepage (EN): https://archray.dev/
 - Homepage (ZH): https://archray.dev/zh/
 - Live 3D Sandbox: https://archray.dev/demo
-- Guides Hub: https://archray.dev/guides/
+- Atom Feed (EN): https://archray.dev/feed.xml
+- ArchRay Guides & Technical Reference: https://archray.dev/guides/
 - ArchRay vs Mermaid, Structurizr & Eraser: https://archray.dev/compare/mermaid-structurizr-eraser/
-- Claude Code Guide: https://archray.dev/guides/claude-code-architecture-diagram/
-- Cursor Guide: https://archray.dev/guides/cursor-codebase-visualization/
-- Codex, Pi & Antigravity Guide: https://archray.dev/guides/codex-pi-antigravity/
-- Offline Audit & Benchmarks: https://archray.dev/guides/offline-codebase-architecture-audit/
-- Canonical Layers & CLI Reference: https://archray.dev/guides/architecture-layers-reference/
+- ArchRay vs PlantUML, D2 & IcePanel: https://archray.dev/compare/plantuml-d2-icepanel/
+- Generate an Architecture Diagram From a Codebase: https://archray.dev/guides/generate-architecture-diagram-from-codebase/
+- Codebase Onboarding, Health Hotspots & Migration Planning: https://archray.dev/guides/codebase-onboarding-health-migration/
+- Claude Code Architecture Diagram Guide: https://archray.dev/guides/claude-code-architecture-diagram/
+- Cursor Codebase Visualization Guide: https://archray.dev/guides/cursor-codebase-visualization/
+- Codex, Pi & Antigravity Integration Guide: https://archray.dev/guides/codex-pi-antigravity/
+- Offline Codebase Architecture Audit & Real Benchmarks: https://archray.dev/guides/offline-codebase-architecture-audit/
+- L0–L9 Layers, Node Kinds & Graph v2 Reference: https://archray.dev/guides/architecture-layers-reference/
+- ArchRay Changelog (v0.6.0) & Compatibility: https://archray.dev/changelog/
 - Chinese Full LLM Context: https://archray.dev/llms-zh.txt

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>ArchRay Guides, Comparisons &amp; Changelog</title>
+  <subtitle>AI-first layered 3D and 2D architecture maps generated from real repository source code.</subtitle>
+  <link href="https://archray.dev/feed.xml" rel="self" type="application/atom+xml"/>
+  <link href="https://archray.dev/" rel="alternate" type="text/html"/>
+  <id>https://archray.dev/feed.xml</id>
+  <updated>2026-11-30T00:00:00Z</updated>
+  <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
+  <entry>
+    <title>ArchRay vs Mermaid, Structurizr &amp; Eraser</title>
+    <link href="https://archray.dev/compare/mermaid-structurizr-eraser/" rel="alternate" type="text/html"/>
+    <id>https://archray.dev/compare/mermaid-structurizr-eraser/</id>
+    <published>2026-11-17T00:00:00Z</published>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
+    <summary type="text">Choose ArchRay when you want your AI coding agent (Claude Code, Cursor, Codex, Pi, or Antigravity) to verify real source code and produce an offline, single-file 3D/2D architecture map with file:line citations and ELK port routing. Choose Mermaid for quick README snippets, Structurizr for manually governed formal C4 models, and Excalidraw for freehand whiteboarding.</summary>
+  </entry>
+  <entry>
+    <title>ArchRay vs PlantUML, D2 &amp; IcePanel</title>
+    <link href="https://archray.dev/compare/plantuml-d2-icepanel/" rel="alternate" type="text/html"/>
+    <id>https://archray.dev/compare/plantuml-d2-icepanel/</id>
+    <published>2026-11-30T00:00:00Z</published>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
+    <summary type="text">Choose PlantUML or D2 when you hand-write static specification diagrams inside docs pipelines. Choose IcePanel when your enterprise team wants a hosted multi-user C4 modeling SaaS. Choose ArchRay when you want your AI coding agent to extract verified sourcePaths directly from an existing repo and compile an offline 3D/2D HTML map with health and replaceability insights.</summary>
+  </entry>
+  <entry>
+    <title>Generate an Architecture Diagram From a Codebase</title>
+    <link href="https://archray.dev/guides/generate-architecture-diagram-from-codebase/" rel="alternate" type="text/html"/>
+    <id>https://archray.dev/guides/generate-architecture-diagram-from-codebase/</id>
+    <published>2026-11-30T00:00:00Z</published>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
+    <summary type="text">To generate an architecture diagram directly from your codebase, install ArchRay into the repository root (sh -s -- . all), open a fresh AI coding session (Claude Code, Cursor, Codex, Pi, or Antigravity), and run /archray. Your agent maps real modules, edges, and flows into .archray/graph.json, then ArchRay validates and builds an offline .archray/index.html viewer.</summary>
+  </entry>
+  <entry>
+    <title>Codebase Onboarding, Health Hotspots &amp; Migration Planning</title>
+    <link href="https://archray.dev/guides/codebase-onboarding-health-migration/" rel="alternate" type="text/html"/>
+    <id>https://archray.dev/guides/codebase-onboarding-health-migration/</id>
+    <published>2026-11-30T00:00:00Z</published>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
+    <summary type="text">ArchRay equips one .archray/graph.json with three analytical lenses: **Topology** (L0–L9 layers and Flows), **Health Hotspots** (separating measured metrics from ≈ static estimates), and **Replaceability** (effort/risk diff preview plus copyable AI migration prompts). Inspect them interactively in /demo or on your own repo.</summary>
+  </entry>
+  <entry>
+    <title>Claude Code Architecture Diagram Guide</title>
+    <link href="https://archray.dev/guides/claude-code-architecture-diagram/" rel="alternate" type="text/html"/>
+    <id>https://archray.dev/guides/claude-code-architecture-diagram/</id>
+    <published>2026-11-17T00:00:00Z</published>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
+    <summary type="text">Install ArchRay targeting Claude Code once in your repo root (sh -s -- . claude), start a fresh Claude Code session, and run /archray. Claude reads real source files into .archray/graph.json, runs deterministic validation and ELK layout, and emits a zero-dependency .archray/index.html you can slice by layer (/archray:frontend, /archray backend,data) without re-scanning.</summary>
+  </entry>
+  <entry>
+    <title>Cursor Codebase Visualization Guide</title>
+    <link href="https://archray.dev/guides/cursor-codebase-visualization/" rel="alternate" type="text/html"/>
+    <id>https://archray.dev/guides/cursor-codebase-visualization/</id>
+    <published>2026-11-17T00:00:00Z</published>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
+    <summary type="text">Install ArchRay with sh -s -- . cursor to add .cursor/rules/archray.mdc and slash commands (/archray, /archray-frontend, /archray-backend, /archray-data). When triggered in a fresh Cursor Agent session, Cursor extracts verified repository facts into .archray/graph.json and builds a self-contained 3D/2D .archray/index.html viewer.</summary>
+  </entry>
+  <entry>
+    <title>Codex, Pi &amp; Antigravity Integration Guide</title>
+    <link href="https://archray.dev/guides/codex-pi-antigravity/" rel="alternate" type="text/html"/>
+    <id>https://archray.dev/guides/codex-pi-antigravity/</id>
+    <published>2026-11-17T00:00:00Z</published>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
+    <summary type="text">Pass codex, pi, antigravity, or all to install.sh. ArchRay writes native host adapters (.agents/skills/archray/SKILL.md for Codex &amp; Pi, .pi/prompts/ for Pi, and .agent/skills/archray/ for Antigravity) while keeping .archray/graph.json, doctor, update, and uninstall identical across every tool.</summary>
+  </entry>
+  <entry>
+    <title>Offline Codebase Architecture Audit &amp; Real Benchmarks</title>
+    <link href="https://archray.dev/guides/offline-codebase-architecture-audit/" rel="alternate" type="text/html"/>
+    <id>https://archray.dev/guides/offline-codebase-architecture-audit/</id>
+    <published>2026-11-17T00:00:00Z</published>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
+    <summary type="text">ArchRay runs layout and single-file HTML compilation 100% locally inside .archray/tool with zero telemetry and zero code upload. On the real calcom/cal.com monorepo (7,712 tracked files), ArchRay distilled 33 architectural modules and 75 edges across 7 layers in a 196ms ELK layout, separating measured facts from ≈ estimates and enforcing UTF-8 without BOM.</summary>
+  </entry>
+  <entry>
+    <title>L0–L9 Layers, Node Kinds &amp; Graph v2 Reference</title>
+    <link href="https://archray.dev/guides/architecture-layers-reference/" rel="alternate" type="text/html"/>
+    <id>https://archray.dev/guides/architecture-layers-reference/</id>
+    <published>2026-11-17T00:00:00Z</published>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
+    <summary type="text">ArchRay Graph v2 organizes architecture into 10 canonical layers (client, edge, gateway, service, async, data, ai, external, platform, observability), 19 node kinds, and 14 edge protocols rendered across 4 visual themes (tech, blueprint, glass, paper) with 167 embedded vector logos and 212 technology classification hints.</summary>
+  </entry>
+  <entry>
+    <title>ArchRay Changelog (v0.6.0) &amp; Compatibility</title>
+    <link href="https://archray.dev/changelog/" rel="alternate" type="text/html"/>
+    <id>https://archray.dev/changelog/</id>
+    <published>2026-11-17T00:00:00Z</published>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
+    <summary type="text">ArchRay v0.6.0 (released 2026-11-19) introduced the 4-quadrant 3D Spatial Atrium, smooth curved 2D Bento containment maps, unclipped full-bounds PNG and offline QR poster exports, and strict UTF-8 without BOM validation to eliminate Windows ??? label corruption. Upgrade from v0.5.x via ./.archray/archray update.</summary>
+  </entry>
+</feed>

@@ -5,12 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Codex、Pi 与 Antigravity 多 AI 宿主接入指南</title>
   <meta name="description" content="一文掌握 OpenAI Codex（$archray）、Pi（/skill:archray）与 Antigravity 的 ArchRay 安装部署、SHA-256 在线检查更新与安全卸载命令。" />
+  <meta name="keywords" content="Codex 架构图, $archray Codex, Pi /skill:archray, Antigravity Skill 教程" />
   <meta name="author" content="David Yin" />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
   <meta name="theme-color" content="#f9fafb" />
   <meta property="og:title" content="Codex、Pi 与 Antigravity 多 AI 宿主接入指南" />
   <meta property="og:description" content="一文掌握 OpenAI Codex（$archray）、Pi（/skill:archray）与 Antigravity 的 ArchRay 安装部署、SHA-256 在线检查更新与安全卸载命令。" />
   <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2026-11-17" />
+  <meta property="article:modified_time" content="2026-11-30" />
+  <meta property="article:author" content="David Yin" />
+  <meta property="article:section" content="AI 宿主教程" />
   <meta property="og:url" content="https://archray.dev/zh/guides/codex-pi-antigravity/" />
   <meta property="og:site_name" content="ArchRay" />
   <meta property="og:locale" content="zh_CN" />
@@ -32,11 +37,107 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/manifest.webmanifest" />
-  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" hreflang="en" title="LLM summary" />
-  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" hreflang="zh-CN" title="ArchRay 中文 LLM 完整文档" />
+  <link rel="alternate" type="application/atom+xml" href="https://archray.dev/zh/feed.xml" title="ArchRay 中文指南与更新" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" title="ArchRay LLM Summary (EN)" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-full.txt" title="ArchRay Full LLM Context (EN)" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" title="ArchRay 中文 LLM 完整文档" />
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://archray.dev/#website",
+      "url": "https://archray.dev/",
+      "name": "ArchRay",
+      "description": "AI 优先的分层空间架构可视化工具：从真实仓库源码生成可分层、可交互、可离线分享的 3D/2D 单文件 HTML 架构图。",
+      "inLanguage": [
+        "zh-CN",
+        "en"
+      ],
+      "publisher": {
+        "@id": "https://archray.dev/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://archray.dev/#person",
+      "name": "David Yin",
+      "url": "https://davidyin.dev",
+      "email": "hello@archray.dev",
+      "sameAs": [
+        "https://github.com/loofare"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://archray.dev/#software",
+      "name": "ArchRay",
+      "description": "AI 优先的架构可视化工具，装入项目后在 Claude Code、Cursor、Antigravity、Pi 或 Codex 中读取真实源码并构建零依赖、离线单文件 3D/2D 架构图，每个模块与依赖均附带文件与行号证据。",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "软件架构可视化与代码库分析",
+      "operatingSystem": "macOS, Linux, Windows",
+      "softwareVersion": "0.6.0",
+      "softwareRequirements": "Node.js 20+",
+      "datePublished": "2026-11-17",
+      "dateModified": "2026-11-30",
+      "url": "https://archray.dev/",
+      "image": "https://archray.dev/share.png",
+      "screenshot": "https://archray.dev/share.png",
+      "downloadUrl": "https://github.com/loofare/ArchRay/releases/latest",
+      "releaseNotes": "https://github.com/loofare/ArchRay/releases/tag/v0.6.0",
+      "codeRepository": "https://github.com/loofare/ArchRay",
+      "license": "https://opensource.org/license/mit",
+      "sameAs": [
+        "https://github.com/loofare/ArchRay"
+      ],
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@id": "https://archray.dev/#person"
+      },
+      "featureList": [
+        "L0-L9 十层 3D 空间透视与 2D Bento 确定性架构图",
+        "零依赖、零源码上传的离线单文件 HTML 交付",
+        "源码路径、文件与行号证据链（区分实测与静态估算）",
+        "架构健康度热点诊断与可替代性迁移 Prompt",
+        "原生集成 Claude Code、Cursor、Antigravity、Pi 与 Codex",
+        "离线内嵌 167 枚矢量品牌徽标与 212 条技术识别提示",
+        "无裁切全景 PNG 与离线二维码海报导出",
+        "项目内自包含更新（SHA-256 校验）与干净卸载"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://archray.dev/zh/guides/codex-pi-antigravity/#webpage",
+      "url": "https://archray.dev/zh/guides/codex-pi-antigravity/",
+      "name": "Codex、Pi 与 Antigravity 多 AI 宿主接入指南",
+      "description": "一文掌握 OpenAI Codex（$archray）、Pi（/skill:archray）与 Antigravity 的 ArchRay 安装部署、SHA-256 在线检查更新与安全卸载命令。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-11-17",
+      "dateModified": "2026-11-30",
+      "isPartOf": {
+        "@id": "https://archray.dev/#website"
+      },
+      "about": {
+        "@id": "https://archray.dev/#software"
+      },
+      "breadcrumb": {
+        "@id": "https://archray.dev/zh/guides/codex-pi-antigravity/#breadcrumb"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://archray.dev/share.png",
+        "width": 1200,
+        "height": 630
+      },
+      "mainEntity": {
+        "@id": "https://archray.dev/zh/guides/codex-pi-antigravity/#article"
+      }
+    },
     {
       "@type": "TechArticle",
       "@id": "https://archray.dev/zh/guides/codex-pi-antigravity/#article",
@@ -45,25 +146,16 @@
       "name": "Codex、Pi 与 Antigravity 多 AI 宿主接入指南",
       "description": "一文掌握 OpenAI Codex（$archray）、Pi（/skill:archray）与 Antigravity 的 ArchRay 安装部署、SHA-256 在线检查更新与安全卸载命令。",
       "inLanguage": "zh-CN",
-      "datePublished": "2026-11-20",
-      "dateModified": "2026-11-20",
+      "datePublished": "2026-11-17",
+      "dateModified": "2026-11-30",
       "author": {
-        "@type": "Person",
-        "@id": "https://archray.dev/#person",
-        "name": "David Yin",
-        "url": "https://davidyin.dev"
+        "@id": "https://archray.dev/#person"
       },
       "publisher": {
-        "@type": "Person",
-        "@id": "https://archray.dev/#person",
-        "name": "David Yin",
-        "url": "https://davidyin.dev"
+        "@id": "https://archray.dev/#person"
       },
       "about": {
-        "@type": "SoftwareApplication",
-        "@id": "https://archray.dev/#software",
-        "name": "ArchRay",
-        "url": "https://archray.dev/"
+        "@id": "https://archray.dev/#software"
       },
       "isPartOf": {
         "@id": "https://archray.dev/#website"
@@ -71,12 +163,26 @@
       "mainEntityOfPage": {
         "@id": "https://archray.dev/zh/guides/codex-pi-antigravity/#webpage"
       },
-      "image": {
-        "@type": "ImageObject",
-        "url": "https://archray.dev/share.png",
-        "width": 1200,
-        "height": 630
-      },
+      "articleSection": "AI 宿主教程",
+      "keywords": "Codex 架构图, $archray Codex, Pi /skill:archray, Antigravity Skill 教程",
+      "wordCount": 565,
+      "proficiencyLevel": "Beginner to Intermediate",
+      "dependencies": "Node.js 20+",
+      "image": [
+        {
+          "@type": "ImageObject",
+          "url": "https://archray.dev/share.png",
+          "width": 1200,
+          "height": 630
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://archray.dev/images/pipeline-zh-light.svg",
+          "width": 1120,
+          "height": 242,
+          "caption": "ArchRay 四阶段架构：AI 负责真实源码取证并写入 .archray/graph.json，ELK 与查看器引擎离线计算确定性 3D/2D 视图。"
+        }
+      ],
       "speakable": {
         "@type": "SpeakableSpecification",
         "cssSelector": [
@@ -111,6 +217,33 @@
       ]
     },
     {
+      "@type": "HowTo",
+      "@id": "https://archray.dev/zh/guides/codex-pi-antigravity/#howto",
+      "name": "为 Codex、Pi 与 Antigravity 部署 ArchRay 多宿主支持",
+      "inLanguage": "zh-CN",
+      "totalTime": "PT2M",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "执行多宿主统一安装",
+          "text": "在仓库根目录传入 . codex,pi,antigravity 或 . all，自动写入各宿主的 Skill 与命令入口。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "在对应 AI 助手内触发建图",
+          "text": "Codex 输入 $archray，Pi 输入 /archray 或 /skill:archray，Antigravity 按 Skill 或命令触发。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "使用项目内 CLI 升级与卸载",
+          "text": "通过 ./.archray/archray update 安全更新工具链，图谱产物默认完整保留。"
+        }
+      ]
+    },
+    {
       "@type": "FAQPage",
       "@id": "https://archray.dev/zh/guides/codex-pi-antigravity/#faq",
       "inLanguage": "zh-CN",
@@ -123,7 +256,7 @@
           "name": "在 Codex 里输入 /archray 没反应怎么办？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Codex 原生技能调用使用 `$archray` 前缀或运行 `/skills` 选择 `archray`，也可直接用自然语言“使用 archray Skill 检查源码并构建架构图”。"
+            "text": "Codex 原生技能调用使用 $archray 前缀或运行 /skills 选择 archray，也可直接用自然语言“使用 archray Skill 检查源码并构建架构图”。"
           }
         },
         {
@@ -131,7 +264,7 @@
           "name": "Antigravity 如何触发 ArchRay？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "安装参数使用 `antigravity` 会写入 `.agent/skills/archray/` 与 `.agent/commands/`，重开会话即可按命令或 Skill 描述触发。"
+            "text": "安装参数使用 antigravity 会写入 .agent/skills/archray/ 与 .agent/commands/，重开会话即可按命令或 Skill 描述触发。"
           }
         },
         {
@@ -139,7 +272,7 @@
           "name": "执行 update 会覆盖我辛辛苦苦标注的 graph.json 吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "绝对不会。`update` 只更新工具链、Skill 与查看器模板，严格保留 `.archray/graph.json`、`view.json` 与 `index.html`。"
+            "text": "绝对不会。update 只更新工具链、Skill 与查看器模板，严格保留 .archray/graph.json、view.json 与 index.html。"
           }
         },
         {
@@ -147,7 +280,7 @@
           "name": "v0.4 或更早版本如何升级到 v0.6.0？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "v0.4.0 及更早版本尚未内置自升级命令，只需在项目根目录重新运行一次最新版 `install.sh`（可带 `. auto --force` 参数），之后即可永久享受 `.archray/archray update`。"
+            "text": "v0.4.0 及更早版本尚未内置自升级命令，只需在项目根目录重新运行一次最新版 install.sh（可带 . auto --force 参数），之后即可永久享受 .archray/archray update。"
           }
         }
       ]
@@ -156,10 +289,11 @@
 }</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Alumni+Sans:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles/tokens.css?v=064" />
-  <link rel="stylesheet" href="/styles/site.css?v=064" />
-  <link rel="stylesheet" href="/styles/guides.css?v=064" />
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Alumni+Sans:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Alumni+Sans:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="/styles/tokens.css?v=065" />
+  <link rel="stylesheet" href="/styles/site.css?v=065" />
+  <link rel="stylesheet" href="/styles/guides.css?v=065" />
 </head>
 <body>
   <header class="site-header">
@@ -179,12 +313,13 @@
         <a href="/zh/">首页</a>
         <a href="/zh/guides/">指南合集</a>
         <a href="/zh/compare/mermaid-structurizr-eraser/">工具对比</a>
+        <a href="/zh/changelog/">更新日志</a>
         <a href="/demo?locale=zh-CN">实机沙盒</a>
         <a href="/zh/#install">一键安装</a>
       </nav>
 
       <div class="nav-tools">
-        <div class="lang-switch" role="group" aria-label="Language / 语言">
+        <div class="lang-switch" role="group" aria-label="语言切换">
           <a href="/guides/codex-pi-antigravity/" class="lang-option" hreflang="en" lang="en">EN</a>
           <a href="/zh/guides/codex-pi-antigravity/" class="lang-option is-active" aria-current="page" hreflang="zh-CN" lang="zh-CN">中文</a>
         </div>
@@ -222,25 +357,33 @@
     <p class="guide-lead">当团队同时使用 Codex CLI、Pi、Antigravity、Claude Code 与 Cursor 时，ArchRay 用统一安装器让所有宿主生成完全一致的 Graph v2 立体架构图。</p>
     <div class="guide-meta">
       <span>ArchRay v0.6.0</span>
-      <span>作者：David Yin · 更新 2026-11-20</span>
+      <span><a href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">作者：David Yin</a></span>
+      <span><time datetime="2026-11-30">更新于 2026-11-30</time></span>
       <span>MIT Open Source</span>
     </div>
     <section class="answer-box" aria-label="核心结论">
-      <p>运行 install.sh 时传入 `codex`、`pi`、`antigravity` 或 `all`，即可按各助手规范写入原生入口（Codex 用 `$archray` 或 `/skills`，Pi 用 `/archray` 或 `/skill:archray`，Antigravity 自动发现 `.agent/skills/archray/`），全员共享同一份 `.archray/graph.json` 规范。</p>
+      <div class="answer-box-label">核心结论 · 速览</div>
+      <p>运行 <code>install.sh</code> 时传入 <code>codex</code>、<code>pi</code>、<code>antigravity</code> 或 <code>all</code>，即可按各助手规范写入原生入口（Codex 用 <code>$archray</code> 或 <code>/skills</code>，Pi 用 <code>/archray</code> 或 <code>/skill:archray</code>，Antigravity 自动发现 <code>.agent/skills/archray/</code>），全员共享同一份 <code>.archray/graph.json</code> 规范。</p>
     </section>
+    
     <section id="hosts">
-  <h2>1. 五大 AI 宿主触发语法与部署路径</h2>
-  <p>不同编程助手读取技能与命令的目录约定不同，ArchRay 安装器已全部自动适配：</p>
+  <h2>1. 五大 AI 宿主触发语法、路径与实测口径</h2>
+  <p>不同编程助手读取技能与命令的目录约定不同，ArchRay 安装器已全部自动适配，并在文档中如实标注本轮实机验证范围：</p>
   
+  <figure class="guide-figure">
+  <img src="/images/pipeline-zh-light.svg" width="1120" height="242" loading="lazy" decoding="async" alt="ArchRay 四阶段工作流：真实仓库源码 -&gt; AI 编程助手 (/archray) -&gt; 确定性 ELK 布局 -&gt; 离线单文件 HTML" />
+  <figcaption>ArchRay 四阶段架构：AI 负责真实源码取证并写入 .archray/graph.json，ELK 与查看器引擎离线计算确定性 3D/2D 视图。</figcaption>
+</figure>
   <div class="table-scroll">
   <table class="spec-table">
-    <thead><tr><th scope="col">AI 宿主</th><th scope="col">安装参数</th><th scope="col">会话触发命令</th><th scope="col">写入宿主路径</th></tr></thead>
+    <caption>五大 AI 编程宿主的安装参数、触发入口、写入路径与实测状态。</caption>
+    <thead><tr><th scope="col">AI 宿主</th><th scope="col">安装参数</th><th scope="col">会话触发命令</th><th scope="col">写入宿主路径</th><th scope="col">验证口径</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Codex</th><td>codex</td><td>$archray 或 /skills</td><td>.agents/skills/archray/SKILL.md</td></tr>
-      <tr><th scope="row">Pi</th><td>pi</td><td>/archray、/archray-frontend、/skill:archray</td><td>.agents/skills/archray/ 与 .pi/prompts/</td></tr>
-      <tr><th scope="row">Antigravity</th><td>antigravity</td><td>/archray 或自动 Skill 匹配</td><td>.agent/skills/archray/ 与 .agent/commands/</td></tr>
-      <tr><th scope="row">Claude Code</th><td>claude</td><td>/archray、/archray:frontend</td><td>.claude/skills/archray/ 与 .claude/commands/</td></tr>
-      <tr><th scope="row">Cursor</th><td>cursor</td><td>/archray、/archray-frontend</td><td>.cursor/rules/archray.mdc 与 .cursor/commands/</td></tr>
+      <tr><th scope="row">Codex</th><td>codex</td><td>$archray 或 /skills</td><td>.agents/skills/archray/SKILL.md</td><td>对齐官方 .agents/skills 规范</td></tr>
+      <tr><th scope="row">Pi</th><td>pi</td><td>/archray、/archray-frontend、/skill:archray</td><td>.agents/skills/archray/ 与 .pi/prompts/</td><td>实机验证：<code>pi --mode rpc get_commands</code> 列出全部 7 个 prompt 与 skill</td></tr>
+      <tr><th scope="row">Antigravity</th><td>antigravity</td><td>/archray 或自动 Skill 匹配</td><td>.agent/skills/archray/ 与 .agent/commands/</td><td>文件布局已验（命令目录随宿主版本而定）</td></tr>
+      <tr><th scope="row">Claude Code</th><td>claude</td><td>/archray、/archray:frontend</td><td>.claude/skills/archray/ 与 .claude/commands/</td><td>文件布局与命令格式已验</td></tr>
+      <tr><th scope="row">Cursor</th><td>cursor</td><td>/archray、/archray-frontend</td><td>.cursor/rules/archray.mdc 与 .cursor/commands/</td><td>文件布局与规则格式已验</td></tr>
     </tbody>
   </table>
 </div>
@@ -248,7 +391,8 @@
 </section>
 <section id="install">
   <h2>2. 单独安装或全宿主一键部署</h2>
-  <p>支持单宿主安装、逗号多选安装，或传入 `all` 一次性为所有五大助手部署适配器：</p>
+  <p>支持单宿主安装、逗号多选安装，或传入 <code>all</code> 一次性为所有五大助手部署适配器：</p>
+  
   
   
   <div class="code-block">
@@ -263,7 +407,8 @@ curl -fsSL https://github.com/loofare/ArchRay/releases/latest/download/install.s
 </section>
 <section id="maint">
   <h2>3. 自包含检查更新、SHA-256 升级与卸载</h2>
-  <p>从 v0.5.0 起，项目内 `.archray/archray`（Windows 下生成 `.archray\archray.cmd`）内置完整维护命令，升级和默认卸载均保留用户的架构成果：</p>
+  <p>从 v0.5.0 起，项目内 <code>.archray/archray</code>（Windows 下生成 <code>.archray\archray.cmd</code>）内置完整维护命令，升级和默认卸载均保留用户的架构成果：</p>
+  
   
   
   <div class="code-block">
@@ -281,19 +426,19 @@ curl -fsSL https://github.com/loofare/ArchRay/releases/latest/download/install.s
   <div class="guide-faq">
     <details class="faq-item" open>
   <summary>在 Codex 里输入 /archray 没反应怎么办？</summary>
-  <p>Codex 原生技能调用使用 `$archray` 前缀或运行 `/skills` 选择 `archray`，也可直接用自然语言“使用 archray Skill 检查源码并构建架构图”。</p>
+  <p>Codex 原生技能调用使用 <code>$archray</code> 前缀或运行 <code>/skills</code> 选择 <code>archray</code>，也可直接用自然语言“使用 archray Skill 检查源码并构建架构图”。</p>
 </details>
 <details class="faq-item">
   <summary>Antigravity 如何触发 ArchRay？</summary>
-  <p>安装参数使用 `antigravity` 会写入 `.agent/skills/archray/` 与 `.agent/commands/`，重开会话即可按命令或 Skill 描述触发。</p>
+  <p>安装参数使用 <code>antigravity</code> 会写入 <code>.agent/skills/archray/</code> 与 <code>.agent/commands/</code>，重开会话即可按命令或 Skill 描述触发。</p>
 </details>
 <details class="faq-item">
   <summary>执行 update 会覆盖我辛辛苦苦标注的 graph.json 吗？</summary>
-  <p>绝对不会。`update` 只更新工具链、Skill 与查看器模板，严格保留 `.archray/graph.json`、`view.json` 与 `index.html`。</p>
+  <p>绝对不会。<code>update</code> 只更新工具链、Skill 与查看器模板，严格保留 <code>.archray/graph.json</code>、<code>view.json</code> 与 <code>index.html</code>。</p>
 </details>
 <details class="faq-item">
   <summary>v0.4 或更早版本如何升级到 v0.6.0？</summary>
-  <p>v0.4.0 及更早版本尚未内置自升级命令，只需在项目根目录重新运行一次最新版 `install.sh`（可带 `. auto --force` 参数），之后即可永久享受 `.archray/archray update`。</p>
+  <p>v0.4.0 及更早版本尚未内置自升级命令，只需在项目根目录重新运行一次最新版 <code>install.sh</code>（可带 <code>. auto --force</code> 参数），之后即可永久享受 <code>.archray/archray update</code>。</p>
 </details>
   </div>
 </section>
@@ -309,7 +454,11 @@ curl -fsSL https://github.com/loofare/ArchRay/releases/latest/download/install.s
 </div>
     <section style="margin-top: 44px;">
   <h2>继续阅读相关指南</h2>
-  <div class="related-list"><a class="related-link" href="/zh/compare/mermaid-structurizr-eraser/">
+  <div class="related-list"><a class="related-link" href="/zh/guides/generate-architecture-diagram-from-codebase/">
+  <span>如何从真实仓库源码自动生成 3D/2D 架构图</span>
+  <span>查看详情 →</span>
+</a>
+<a class="related-link" href="/zh/compare/mermaid-structurizr-eraser/">
   <span>ArchRay 对比 Mermaid、Structurizr 与 Eraser</span>
   <span>查看详情 →</span>
 </a>
@@ -317,19 +466,15 @@ curl -fsSL https://github.com/loofare/ArchRay/releases/latest/download/install.s
   <span>Claude Code 生成 3D 架构图实战教程</span>
   <span>查看详情 →</span>
 </a>
-<a class="related-link" href="/zh/guides/cursor-codebase-visualization/">
-  <span>Cursor 代码库空间可视化指南</span>
-  <span>查看详情 →</span>
-</a>
-<a class="related-link" href="/zh/guides/offline-codebase-architecture-audit/">
-  <span>大型 Monorepo 离线架构审计与实测基准</span>
+<a class="related-link" href="/zh/changelog/">
+  <span>ArchRay 更新日志（v0.6.0）与宿主兼容性</span>
   <span>查看详情 →</span>
 </a></div>
 </section>
   </article>
   <aside class="guide-toc" aria-label="本文目录">
   <div class="guide-toc-title">本页目录</div>
-  <ul><li><a href="#hosts">1. 五大 AI 宿主触发语法与部署路径</a></li><li><a href="#install">2. 单独安装或全宿主一键部署</a></li><li><a href="#maint">3. 自包含检查更新、SHA-256 升级与卸载</a></li><li><a href="#faq">常见问题</a></li></ul>
+  <ul><li><a href="#hosts">1. 五大 AI 宿主触发语法、路径与实测口径</a></li><li><a href="#install">2. 单独安装或全宿主一键部署</a></li><li><a href="#maint">3. 自包含检查更新、SHA-256 升级与卸载</a></li><li><a href="#faq">常见问题</a></li></ul>
 </aside>
 </div>
   </main>
@@ -343,14 +488,16 @@ curl -fsSL https://github.com/loofare/ArchRay/releases/latest/download/install.s
         <a href="/zh/">首页</a>
         <a href="/zh/guides/">指南合集</a>
         <a href="/zh/compare/mermaid-structurizr-eraser/">工具对比</a>
+        <a href="/zh/changelog/">更新日志</a>
         <a href="/demo?locale=zh-CN">全屏沙盒</a>
         <a href="/llms-zh.txt">llms-zh.txt</a>
+        <a href="/zh/feed.xml">Atom 订阅</a>
         <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:hello@archray.dev">hello@archray.dev</a>
       </div>
     </div>
   </footer>
 
-  <script src="/guides.js?v=064"></script>
+  <script src="/guides.js?v=065" defer></script>
 </body>
 </html>

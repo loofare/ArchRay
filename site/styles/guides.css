@@ -168,11 +168,46 @@ html[lang="zh-CN"] .guide-main h2 {
   box-shadow: 0 2px 10px oklch(0% 0 0 / 0.03);
 }
 
+.answer-box-label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--emerald-text);
+  margin-bottom: 8px;
+}
+
 .answer-box p {
   margin: 0;
   max-width: 68ch;
   color: var(--ink-strong);
   line-height: 1.68;
+}
+
+/* Editorial Figures (WebP Screenshots & Architectural SVGs) */
+.guide-figure {
+  margin: 22px 0 26px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.guide-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--bg-subtle);
+}
+
+.guide-figure figcaption {
+  padding: 11px 16px;
+  border-top: 1px solid var(--line);
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
 }
 
 /* Copyable Terminal Code Blocks */
@@ -252,6 +287,15 @@ html[lang="zh-CN"] .guide-main h2 {
   font-size: 0.9rem;
   line-height: 1.5;
   font-variant-numeric: tabular-nums;
+}
+
+.spec-table caption {
+  caption-side: top;
+  text-align: left;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  padding: 0 2px 10px;
 }
 
 .spec-table th,

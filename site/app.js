@@ -23,6 +23,7 @@
       'nav.guides': '指南',
       'nav.themeToDark': '深色',
       'nav.themeToLight': '浅色',
+      'nav.themeAria': '切换深浅主题',
       'nav.menu': '打开导航',
       'share.label': '分享',
       'share.title': '接手新仓库？\n先拍张立体架构图',
@@ -50,6 +51,16 @@
       'common.copied': '已复制 ✓',
 
       'hero.parityBadge': '基于真实产物的空间渲染',
+      'hero.compareAria': '拖动对比传统 AI 乱线图与 ArchRay 空间架构',
+      'hero.lensGroupAria': '预览 ArchRay 视图透镜',
+      'proof.aria': 'ArchRay 核心证据',
+      'live.presetsAria': '沙盒视角预设',
+      'console.presetsAria': '预设分层组合',
+      'console.svgAria': '交互式 3D 架构分层栈',
+      'console.deckAria': '10 个规范架构层',
+      'detector.switchAria': '切换 ArchRay 解法对比',
+      'install.hostsAria': '选择 AI 编程宿主',
+      'faq.moreAria': '深度指南与工具对比',
       'hero.pin1': '跨层乱线',
       'hero.pin2': '臆造黑盒',
       'hero.pin3': '僵硬白框',
@@ -227,10 +238,15 @@
       'faq.q10': '生成的架构图如何离线分享给团队或放进设计文档？',
       'faq.a10': '产物 .archray/index.html 内嵌全部渲染器、字体回退与 167 枚技术栈矢量徽标，直接发给同事双击即可打开。视图顶栏还内置“导出高清整图 PNG（不裁切画布外沿）”、“离线二维码海报”以及 view.json 视角导入导出。',
       'faq.moreLabel': '深入了解：',
-      'faq.linkGuides': '全部集成指南与技术参考',
-      'faq.linkCompare': 'ArchRay vs Mermaid / Structurizr / Eraser',
-      'faq.linkClaude': 'Claude Code 生成架构图',
-      'faq.linkCursor': 'Cursor 代码库可视化',
+      'faq.linkGuides': '全部集成指南与参考',
+      'faq.linkCodebase': '源码生成架构图',
+      'faq.linkOnboarding': '接手仓库与热点平替',
+      'faq.linkCompare': '对比 Mermaid / Structurizr',
+      'faq.linkComparePlantuml': '对比 PlantUML / D2 / IcePanel',
+      'faq.linkClaude': 'Claude Code 教程',
+      'faq.linkCursor': 'Cursor 可视化教程',
+      'faq.linkReference': 'L0–L9 与 CLI 参考',
+      'faq.linkChangelog': '更新日志 v0.6.0',
       'contact.role': 'ArchRay 作者 · 独立开发者与架构设计',
       'contact.badge': '欢迎交流合作',
       'contact.cardDesc': '欢迎架构可视化共创、研发效能工具合作、私有化规范定制或问题反馈，以下企业邮箱与个人邮箱均可直接联系。',
@@ -244,9 +260,11 @@
       'footer.note': 'MIT 开源项目 · AI 优先的空间架构可视化工具',
       'footer.guides': '指南与文档',
       'footer.compare': '工具对比',
+      'footer.changelog': '更新日志',
       'footer.faq': '常见问题',
       'footer.privacy': '隐私协议',
       'footer.llms': 'llms-zh.txt',
+      'footer.feed': 'Atom 订阅',
       'footer.demo': '全屏沙盒'
     },
     en: {
@@ -265,6 +283,7 @@
       'nav.guides': 'Guides',
       'nav.themeToDark': 'Dark',
       'nav.themeToLight': 'Light',
+      'nav.themeAria': 'Switch color theme',
       'nav.menu': 'Open navigation',
       'share.label': 'Share',
       'share.title': 'Taking Over a Codebase?\nX-Ray It in 3D',
@@ -292,6 +311,16 @@
       'common.copied': 'Copied ✓',
 
       'hero.parityBadge': 'Rendered from real output',
+      'hero.compareAria': 'Drag to compare AI spaghetti diagram with ArchRay spatial architecture',
+      'hero.lensGroupAria': 'Preview ArchRay viewer lenses',
+      'proof.aria': 'ArchRay proof points',
+      'live.presetsAria': 'Sandbox view presets',
+      'console.presetsAria': 'Preset layer combinations',
+      'console.svgAria': 'Interactive 3D architectural layer stack',
+      'console.deckAria': '10 canonical architecture layers',
+      'detector.switchAria': 'Toggle ArchRay resolved view',
+      'install.hostsAria': 'Select AI coding host',
+      'faq.moreAria': 'Architecture guides and tool comparisons',
       'hero.pin1': 'Spaghetti lines',
       'hero.pin2': 'Hallucinated box',
       'hero.pin3': 'Lifeless flat rect',
@@ -470,9 +499,14 @@
       'faq.a10': 'The output .archray/index.html bundles the entire viewer, typography fallbacks, and 167 vector brand icons—anyone can double-click it locally over file://. From the toolbar, you can also export an unclipped full-bounds PNG, generate an offline QR share poster, or export/import view.json camera states.',
       'faq.moreLabel': 'Go deeper:',
       'faq.linkGuides': 'All Guides & Reference',
+      'faq.linkCodebase': 'Codebase to Architecture Diagram',
+      'faq.linkOnboarding': 'Onboarding, Health & Migration',
       'faq.linkCompare': 'ArchRay vs Mermaid / Structurizr / Eraser',
+      'faq.linkComparePlantuml': 'ArchRay vs PlantUML / D2 / IcePanel',
       'faq.linkClaude': 'Claude Code Architecture Map',
       'faq.linkCursor': 'Cursor Codebase Visualization',
+      'faq.linkReference': 'L0–L9 & CLI Reference',
+      'faq.linkChangelog': 'Changelog v0.6.0',
       'contact.role': 'Creator of ArchRay · Builder & Architect',
       'contact.badge': 'Open to Inquiries',
       'contact.cardDesc': 'Open to developer-tool collaborations, enterprise architecture workflows, and feedback via either domain or personal email.',
@@ -486,9 +520,11 @@
       'footer.note': 'MIT Open-Source Project · AI-First Spatial Architecture Visualizer',
       'footer.guides': 'Guides',
       'footer.compare': 'Compare Tools',
+      'footer.changelog': 'Changelog',
       'footer.faq': 'FAQ',
       'footer.privacy': 'Privacy',
       'footer.llms': 'llms.txt',
+      'footer.feed': 'Feed',
       'footer.demo': 'Fullscreen Demo'
     }
   };
@@ -1220,16 +1256,16 @@
     params.set('locale', lang === 'en' ? 'en' : 'zh-CN');
     if (activeDemoPreset === '2d') {
       params.set('projection', '2d');
-      params.set('mode', 'topology');
+      params.set('lens', 'topology');
     } else if (activeDemoPreset === 'health') {
-      params.set('proj', '3d');
-      params.set('mode', 'health');
+      params.set('projection', '3d');
+      params.set('lens', 'health');
     } else if (activeDemoPreset === 'replace') {
-      params.set('proj', '3d');
-      params.set('mode', 'replace');
+      params.set('projection', '3d');
+      params.set('lens', 'replaceability');
     } else {
-      params.set('proj', '3d');
-      params.set('mode', 'topology');
+      params.set('projection', '3d');
+      params.set('lens', 'topology');
     }
     frame.src = '/demo?' + params.toString();
   }
@@ -1308,6 +1344,11 @@
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const k = el.getAttribute('data-i18n');
       if (k) el.textContent = t(k);
+    });
+
+    document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+      const k = el.getAttribute('data-i18n-aria');
+      if (k) el.setAttribute('aria-label', t(k));
     });
 
     document.querySelectorAll('[data-href-en][data-href-zh]').forEach((el) => {
@@ -1389,7 +1430,7 @@
       image.alt = t('share.previewAlt');
     }
     const demoLink = document.getElementById('shareDemoLink');
-    if (demoLink) demoLink.href = '/demo?locale=' + (lang === 'en' ? 'en' : 'zh-CN');
+    if (demoLink) demoLink.href = lang === 'en' ? '/demo' : '/demo?locale=zh-CN';
     const link = document.getElementById('shareLink');
     if (link) {
       link.href = sharePageUrl();

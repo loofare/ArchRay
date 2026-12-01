@@ -4,13 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ArchRay 指南与对比 — 源码架构图、AI 宿主教程与参考</title>
-  <meta name="description" content="ArchRay v0.6.0 完整中文教程：Claude Code、Cursor、Codex、Pi 与 Antigravity 接入指南，Mermaid/Structurizr 深度对比，十层架构与 CLI 参考。" />
+  <meta name="description" content="ArchRay v0.6.0 完整中文教程：源码自动生成架构图、老仓库接手与热点排查、五大 AI 宿主接入、Mermaid/PlantUML/D2 对比与十层架构参考。" />
+  <meta name="keywords" content="ArchRay 指南, 源码生成架构图, 代码库可视化, Claude Code, Cursor, Codex, Mermaid 对比" />
   <meta name="author" content="David Yin" />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
   <meta name="theme-color" content="#f9fafb" />
   <meta property="og:title" content="ArchRay 指南与对比 — 源码架构图、AI 宿主教程与参考" />
-  <meta property="og:description" content="ArchRay v0.6.0 完整中文教程：Claude Code、Cursor、Codex、Pi 与 Antigravity 接入指南，Mermaid/Structurizr 深度对比，十层架构与 CLI 参考。" />
-  <meta property="og:type" content="article" />
+  <meta property="og:description" content="ArchRay v0.6.0 完整中文教程：源码自动生成架构图、老仓库接手与热点排查、五大 AI 宿主接入、Mermaid/PlantUML/D2 对比与十层架构参考。" />
+  <meta property="og:type" content="website" />
   <meta property="og:url" content="https://archray.dev/zh/guides/" />
   <meta property="og:site_name" content="ArchRay" />
   <meta property="og:locale" content="zh_CN" />
@@ -21,7 +22,7 @@
   <meta property="og:image:alt" content="ArchRay 分享卡：给代码库拍张立体架构透视图" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="ArchRay 指南与对比 — 源码架构图、AI 宿主教程与参考" />
-  <meta name="twitter:description" content="ArchRay v0.6.0 完整中文教程：Claude Code、Cursor、Codex、Pi 与 Antigravity 接入指南，Mermaid/Structurizr 深度对比，十层架构与 CLI 参考。" />
+  <meta name="twitter:description" content="ArchRay v0.6.0 完整中文教程：源码自动生成架构图、老仓库接手与热点排查、五大 AI 宿主接入、Mermaid/PlantUML/D2 对比与十层架构参考。" />
   <meta name="twitter:image" content="https://archray.dev/share.png" />
   <meta name="twitter:image:alt" content="ArchRay 分享卡：给代码库拍张立体架构透视图" />
   <link rel="canonical" href="https://archray.dev/zh/guides/" />
@@ -32,59 +33,191 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/manifest.webmanifest" />
-  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" hreflang="en" title="LLM summary" />
-  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" hreflang="zh-CN" title="ArchRay 中文 LLM 完整文档" />
+  <link rel="alternate" type="application/atom+xml" href="https://archray.dev/zh/feed.xml" title="ArchRay 中文指南与更新" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" title="ArchRay LLM Summary (EN)" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-full.txt" title="ArchRay Full LLM Context (EN)" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" title="ArchRay 中文 LLM 完整文档" />
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "CollectionPage",
-      "@id": "https://archray.dev/zh/guides/#article",
-      "url": "https://archray.dev/zh/guides/",
-      "headline": "ArchRay 中文指南与技术参考",
-      "name": "ArchRay 指南与对比 — 源码架构图、AI 宿主教程与参考",
-      "description": "ArchRay v0.6.0 完整中文教程：Claude Code、Cursor、Codex、Pi 与 Antigravity 接入指南，Mermaid/Structurizr 深度对比，十层架构与 CLI 参考。",
-      "inLanguage": "zh-CN",
-      "datePublished": "2026-11-20",
-      "dateModified": "2026-11-20",
-      "author": {
-        "@type": "Person",
-        "@id": "https://archray.dev/#person",
-        "name": "David Yin",
-        "url": "https://davidyin.dev"
-      },
+      "@type": "WebSite",
+      "@id": "https://archray.dev/#website",
+      "url": "https://archray.dev/",
+      "name": "ArchRay",
+      "description": "AI 优先的分层空间架构可视化工具：从真实仓库源码生成可分层、可交互、可离线分享的 3D/2D 单文件 HTML 架构图。",
+      "inLanguage": [
+        "zh-CN",
+        "en"
+      ],
       "publisher": {
-        "@type": "Person",
-        "@id": "https://archray.dev/#person",
-        "name": "David Yin",
-        "url": "https://davidyin.dev"
+        "@id": "https://archray.dev/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://archray.dev/#person",
+      "name": "David Yin",
+      "url": "https://davidyin.dev",
+      "email": "hello@archray.dev",
+      "sameAs": [
+        "https://github.com/loofare"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://archray.dev/#software",
+      "name": "ArchRay",
+      "description": "AI 优先的架构可视化工具，装入项目后在 Claude Code、Cursor、Antigravity、Pi 或 Codex 中读取真实源码并构建零依赖、离线单文件 3D/2D 架构图，每个模块与依赖均附带文件与行号证据。",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "软件架构可视化与代码库分析",
+      "operatingSystem": "macOS, Linux, Windows",
+      "softwareVersion": "0.6.0",
+      "softwareRequirements": "Node.js 20+",
+      "datePublished": "2026-11-17",
+      "dateModified": "2026-11-30",
+      "url": "https://archray.dev/",
+      "image": "https://archray.dev/share.png",
+      "screenshot": "https://archray.dev/share.png",
+      "downloadUrl": "https://github.com/loofare/ArchRay/releases/latest",
+      "releaseNotes": "https://github.com/loofare/ArchRay/releases/tag/v0.6.0",
+      "codeRepository": "https://github.com/loofare/ArchRay",
+      "license": "https://opensource.org/license/mit",
+      "sameAs": [
+        "https://github.com/loofare/ArchRay"
+      ],
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
       },
-      "about": {
-        "@type": "SoftwareApplication",
-        "@id": "https://archray.dev/#software",
-        "name": "ArchRay",
-        "url": "https://archray.dev/"
+      "author": {
+        "@id": "https://archray.dev/#person"
       },
+      "featureList": [
+        "L0-L9 十层 3D 空间透视与 2D Bento 确定性架构图",
+        "零依赖、零源码上传的离线单文件 HTML 交付",
+        "源码路径、文件与行号证据链（区分实测与静态估算）",
+        "架构健康度热点诊断与可替代性迁移 Prompt",
+        "原生集成 Claude Code、Cursor、Antigravity、Pi 与 Codex",
+        "离线内嵌 167 枚矢量品牌徽标与 212 条技术识别提示",
+        "无裁切全景 PNG 与离线二维码海报导出",
+        "项目内自包含更新（SHA-256 校验）与干净卸载"
+      ]
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://archray.dev/zh/guides/#webpage",
+      "url": "https://archray.dev/zh/guides/",
+      "name": "ArchRay 指南与对比 — 源码架构图、AI 宿主教程与参考",
+      "headline": "ArchRay 中文指南与技术参考",
+      "description": "ArchRay v0.6.0 完整中文教程：源码自动生成架构图、老仓库接手与热点排查、五大 AI 宿主接入、Mermaid/PlantUML/D2 对比与十层架构参考。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-11-17",
+      "dateModified": "2026-11-30",
       "isPartOf": {
         "@id": "https://archray.dev/#website"
       },
-      "mainEntityOfPage": {
-        "@id": "https://archray.dev/zh/guides/#webpage"
+      "about": {
+        "@id": "https://archray.dev/#software"
       },
-      "image": {
+      "breadcrumb": {
+        "@id": "https://archray.dev/zh/guides/#breadcrumb"
+      },
+      "primaryImageOfPage": {
         "@type": "ImageObject",
         "url": "https://archray.dev/share.png",
         "width": 1200,
         "height": 630
       },
+      "mainEntity": {
+        "@id": "https://archray.dev/zh/guides/#itemlist"
+      },
       "speakable": {
         "@type": "SpeakableSpecification",
         "cssSelector": [
-          ".answer-box p",
-          ".guide-faq summary",
-          ".guide-faq p"
+          ".answer-box p"
         ]
       }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://archray.dev/zh/guides/#itemlist",
+      "name": "ArchRay 中文指南与技术参考",
+      "numberOfItems": 10,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "如何从真实仓库源码自动生成 3D/2D 架构图",
+          "description": "完整演示从代码库扫描、file:line 证据绑定、C4 分层聚合到离线单文件 HTML 构建的端到端流程。",
+          "url": "https://archray.dev/zh/guides/generate-architecture-diagram-from-codebase/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "接手陌生/遗留代码库：三透镜透视、健康度热点与平替规划",
+          "description": "结合 FreshMart 6,200 行订单锁热点与 Passport → Clerk 迁移示例，讲解如何快速摸底遗留系统。",
+          "url": "https://archray.dev/zh/guides/codebase-onboarding-health-migration/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "大型 Monorepo 离线架构审计与编码安全实践",
+          "description": "实测 calcom/cal.com（7,712 文件 / 196ms ELK 布局）、实测值与 ≈ 估算边界，以及 v0.6.0 Windows 中文无乱码保障。",
+          "url": "https://archray.dev/zh/guides/offline-codebase-architecture-audit/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "ArchRay 对比 Mermaid、Structurizr、Eraser 与 Excalidraw",
+          "description": "从源码真实性、确定性排版、3D/2D 视图、文件行号证据到零上传离线交付的 8 项全维度对比矩阵。",
+          "url": "https://archray.dev/zh/compare/mermaid-structurizr-eraser/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "ArchRay 对比 PlantUML、D2 与 IcePanel",
+          "description": "深入对比文本 DSL 绘图工具（PlantUML / C4-PlantUML、D2）与云端 C4 平台（IcePanel）的定位差异与选型建议。",
+          "url": "https://archray.dev/zh/compare/plantuml-d2-icepanel/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Claude Code 生成 3D 架构图实战（/archray）",
+          "description": "一键安装到 .claude/skills 与 .claude/commands，使用分层切片与跨端组合深入理解陌生仓库。",
+          "url": "https://archray.dev/zh/guides/claude-code-architecture-diagram/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "Cursor 代码库空间可视化指南",
+          "description": "配置 .cursor/rules/archray.mdc 与快捷指令，在本地秒级生成可旋转、可排查热点的交互式架构图。",
+          "url": "https://archray.dev/zh/guides/cursor-codebase-visualization/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "Codex、Pi 与 Antigravity 多宿主协同指南",
+          "description": "适配 Codex 的 $archray 技能触发、Pi 提示模板及多助手 --agent all 团队统一部署方案。",
+          "url": "https://archray.dev/zh/guides/codex-pi-antigravity/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "L0–L9 十层架构、19 种节点类型与 Graph v2 参考",
+          "description": "完整查阅 10 个规范架构层、中英文斜杠别名、14 种协议、167 枚徽标、212 条技术提示与全部 CLI 参数。",
+          "url": "https://archray.dev/zh/guides/architecture-layers-reference/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "ArchRay 更新日志（v0.6.0）与宿主兼容性矩阵",
+          "description": "汇总 v0.4.0 至 v0.6.0 版本演进、Windows 中文乱码修复详情，以及 5 大 AI 宿主的真实验证状态。",
+          "url": "https://archray.dev/zh/changelog/"
+        }
+      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -108,10 +241,11 @@
 }</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Alumni+Sans:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles/tokens.css?v=064" />
-  <link rel="stylesheet" href="/styles/site.css?v=064" />
-  <link rel="stylesheet" href="/styles/guides.css?v=064" />
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Alumni+Sans:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Alumni+Sans:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="/styles/tokens.css?v=065" />
+  <link rel="stylesheet" href="/styles/site.css?v=065" />
+  <link rel="stylesheet" href="/styles/guides.css?v=065" />
 </head>
 <body>
   <header class="site-header">
@@ -131,12 +265,13 @@
         <a href="/zh/">首页</a>
         <a href="/zh/guides/" class="is-active">指南合集</a>
         <a href="/zh/compare/mermaid-structurizr-eraser/">工具对比</a>
+        <a href="/zh/changelog/">更新日志</a>
         <a href="/demo?locale=zh-CN">实机沙盒</a>
         <a href="/zh/#install">一键安装</a>
       </nav>
 
       <div class="nav-tools">
-        <div class="lang-switch" role="group" aria-label="Language / 语言">
+        <div class="lang-switch" role="group" aria-label="语言切换">
           <a href="/guides/" class="lang-option" hreflang="en" lang="en">EN</a>
           <a href="/zh/guides/" class="lang-option is-active" aria-current="page" hreflang="zh-CN" lang="zh-CN">中文</a>
         </div>
@@ -171,23 +306,35 @@
     <div class="guide-shell is-hub">
   <article class="guide-article">
     <h1>ArchRay 中文指南与技术参考</h1>
-    <p class="guide-lead">将真实仓库源码转化为可分层、可交互、100% 离线分享的 3D 与 2D 空间架构图——涵盖五大 AI 编程助手集成、选型对比与基准实测。</p>
+    <p class="guide-lead">将真实仓库源码转化为可分层、可交互、100% 离线分享的 3D 与 2D 空间架构图——涵盖核心工作流、五大 AI 编程助手集成、工具对比与版本规范。</p>
     <div class="guide-meta">
       <span>ArchRay v0.6.0</span>
-      <span>更新于 2026-11-20</span>
+      <span><a href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">作者：David Yin</a></span>
+      <span><time datetime="2026-11-30">更新于 2026-11-30</time></span>
       <span><a href="/demo?locale=zh-CN">打开 3D 沙盒 ↗</a></span>
     </div>
     <section class="answer-box" aria-label="核心概要">
-      <p>本专栏汇总 ArchRay v0.6.0 已验证的真实安装命令、宿主配置文件路径、L0–L9 分层规范与大型 Monorepo 实测数据。你可以按需查阅 Claude Code / Cursor / Codex 接入教程，或查看 ArchRay 与 Mermaid、Structurizr、Eraser 的客观选型对比。</p>
+      <div class="answer-box-label">核心概要 · 速览</div>
+      <p>本专栏汇总 ArchRay v0.6.0 已验证的真实安装命令、宿主配置文件路径、L0–L9 分层规范与大型 Monorepo 实测数据。你可以按需查阅源码出图指南、老项目接手与平替评估、Mermaid / Structurizr / PlantUML / D2 选型对比或完整更新日志。</p>
     </section>
+    <p style="margin-top: 16px; font-size: 0.9rem; color: var(--ink-muted);">直达资源：<a href="/schema/v2/graph.json">Graph v2 JSON Schema</a> · <a href="/schema/v2/view.json">View v1 JSON Schema</a> · <a href="/demo?locale=zh-CN">在线 3D 沙盒（FreshMart）</a></p>
     <section class="hub-section">
-  <h2>选型对比与离线架构审计</h2>
+  <h2>核心工作流与工程实践</h2>
   <ul class="hub-list" style="list-style:none;margin:0;padding:0;">
     <li class="hub-row">
-  <a class="hub-row-link" href="/zh/compare/mermaid-structurizr-eraser/">
+  <a class="hub-row-link" href="/zh/guides/generate-architecture-diagram-from-codebase/">
     <div>
-      <span class="hub-row-title">ArchRay 对比 Mermaid、Structurizr、Eraser 与 Excalidraw</span>
-      <span class="hub-row-desc">从源码真实性、确定性排版、3D/2D 视图、文件行号证据到零上传离线交付的 10 项全维度对比矩阵。</span>
+      <span class="hub-row-title">如何从真实仓库源码自动生成 3D/2D 架构图</span>
+      <span class="hub-row-desc">完整演示从代码库扫描、file:line 证据绑定、C4 分层聚合到离线单文件 HTML 构建的端到端流程。</span>
+    </div>
+    <span class="hub-row-arrow" aria-hidden="true">阅读 →</span>
+  </a>
+</li>
+<li class="hub-row">
+  <a class="hub-row-link" href="/zh/guides/codebase-onboarding-health-migration/">
+    <div>
+      <span class="hub-row-title">接手陌生/遗留代码库：三透镜透视、健康度热点与平替规划</span>
+      <span class="hub-row-desc">结合 FreshMart 6,200 行订单锁热点与 Passport → Clerk 迁移示例，讲解如何快速摸底遗留系统。</span>
     </div>
     <span class="hub-row-arrow" aria-hidden="true">阅读 →</span>
   </a>
@@ -197,6 +344,29 @@
     <div>
       <span class="hub-row-title">大型 Monorepo 离线架构审计与编码安全实践</span>
       <span class="hub-row-desc">实测 calcom/cal.com（7,712 文件 / 196ms ELK 布局）、实测值与 ≈ 估算边界，以及 v0.6.0 Windows 中文无乱码保障。</span>
+    </div>
+    <span class="hub-row-arrow" aria-hidden="true">阅读 →</span>
+  </a>
+</li>
+  </ul>
+</section>
+<section class="hub-section">
+  <h2>架构图工具横向对比</h2>
+  <ul class="hub-list" style="list-style:none;margin:0;padding:0;">
+    <li class="hub-row">
+  <a class="hub-row-link" href="/zh/compare/mermaid-structurizr-eraser/">
+    <div>
+      <span class="hub-row-title">ArchRay 对比 Mermaid、Structurizr、Eraser 与 Excalidraw</span>
+      <span class="hub-row-desc">从源码真实性、确定性排版、3D/2D 视图、文件行号证据到零上传离线交付的 8 项全维度对比矩阵。</span>
+    </div>
+    <span class="hub-row-arrow" aria-hidden="true">阅读 →</span>
+  </a>
+</li>
+<li class="hub-row">
+  <a class="hub-row-link" href="/zh/compare/plantuml-d2-icepanel/">
+    <div>
+      <span class="hub-row-title">ArchRay 对比 PlantUML、D2 与 IcePanel</span>
+      <span class="hub-row-desc">深入对比文本 DSL 绘图工具（PlantUML / C4-PlantUML、D2）与云端 C4 平台（IcePanel）的定位差异与选型建议。</span>
     </div>
     <span class="hub-row-arrow" aria-hidden="true">阅读 →</span>
   </a>
@@ -236,13 +406,22 @@
   </ul>
 </section>
 <section class="hub-section">
-  <h2>规范与参考手册</h2>
+  <h2>规范、Schema 与更新日志</h2>
   <ul class="hub-list" style="list-style:none;margin:0;padding:0;">
     <li class="hub-row">
   <a class="hub-row-link" href="/zh/guides/architecture-layers-reference/">
     <div>
       <span class="hub-row-title">L0–L9 十层架构、19 种节点类型与 Graph v2 参考</span>
-      <span class="hub-row-desc">完整查阅 10 个规范架构层、中英文斜杠别名、14 种协议、4 套视觉主题与全部 CLI 参数。</span>
+      <span class="hub-row-desc">完整查阅 10 个规范架构层、中英文斜杠别名、14 种协议、167 枚徽标、212 条技术提示与全部 CLI 参数。</span>
+    </div>
+    <span class="hub-row-arrow" aria-hidden="true">阅读 →</span>
+  </a>
+</li>
+<li class="hub-row">
+  <a class="hub-row-link" href="/zh/changelog/">
+    <div>
+      <span class="hub-row-title">ArchRay 更新日志（v0.6.0）与宿主兼容性矩阵</span>
+      <span class="hub-row-desc">汇总 v0.4.0 至 v0.6.0 版本演进、Windows 中文乱码修复详情，以及 5 大 AI 宿主的真实验证状态。</span>
     </div>
     <span class="hub-row-arrow" aria-hidden="true">阅读 →</span>
   </a>
@@ -262,14 +441,16 @@
         <a href="/zh/">首页</a>
         <a href="/zh/guides/">指南合集</a>
         <a href="/zh/compare/mermaid-structurizr-eraser/">工具对比</a>
+        <a href="/zh/changelog/">更新日志</a>
         <a href="/demo?locale=zh-CN">全屏沙盒</a>
         <a href="/llms-zh.txt">llms-zh.txt</a>
+        <a href="/zh/feed.xml">Atom 订阅</a>
         <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:hello@archray.dev">hello@archray.dev</a>
       </div>
     </div>
   </footer>
 
-  <script src="/guides.js?v=064"></script>
+  <script src="/guides.js?v=065" defer></script>
 </body>
 </html>
