@@ -1,0 +1,55 @@
+name: ArchRay SBOM sync
+description: Sync a sanitized SBOM to ArchRay Guard for continuous upgrade advisories.
+author: David Yin
+branding:
+  icon: shield
+  color: blue
+inputs:
+  hub-url:
+    description: ArchRay hub origin
+    required: false
+    default: https://mcp.archray.dev
+  api-key:
+    description: ArchRay API key (store it in GitHub Secrets)
+    required: true
+  project-path:
+    description: Repository path to scan
+    required: false
+    default: .
+  project-name:
+    description: Project name shown in guard emails
+    required: false
+    default: ${{ github.repository }}
+  privacy-mode:
+    description: standard or strict
+    required: false
+    default: standard
+  emails:
+    description: Comma-separated notification recipients
+    required: false
+    default: ''
+  dry-run:
+    description: Print the sanitized payload without sending it
+    required: false
+    default: 'false'
+outputs:
+  components-synced:
+    description: Number of sanitized components sent
+    value: ${{ steps.sync.outputs.components-synced }}
+  project-id:
+    description: Hub project id
+    value: ${{ steps.sync.outputs.project-id }}
+runs:
+  using: composite
+  steps:
+    - id: sync
+      shell: bash
+      env:
+        ARCHRAY_ACTION_HUB_URL: ${{ inputs.hub-url }}
+        ARCHRAY_ACTION_API_KEY: ${{ inputs.api-key }}
+        ARCHRAY_ACTION_PROJECT_PATH: ${{ inputs.project-path }}
+        ARCHRAY_ACTION_PROJECT_NAME: ${{ inputs.project-name }}
+        ARCHRAY_ACTION_PRIVACY_MODE: ${{ inputs.privacy-mode }}
+        ARCHRAY_ACTION_EMAILS: ${{ inputs.emails }}
+        ARCHRAY_ACTION_DRY_RUN: ${{ inputs.dry-run }}
+      run: node "${{ github.action_path }}/actions/sbom-sync/sync.mjs"

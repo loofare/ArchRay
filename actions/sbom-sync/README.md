@@ -3,12 +3,14 @@
 Five lines of workflow config keep a repository's sanitized SBOM fresh in ArchRay Guard. No source code, local paths, `.env` files or private package names are uploaded.
 
 ```yaml
-- uses: loofare/ArchRay/actions/sbom-sync@main
+- uses: loofare/ArchRay@v0.7.1
   with:
     hub-url: https://mcp.archray.dev
     api-key: ${{ secrets.ARCHRAY_API_KEY }}
     project-name: ${{ github.repository }}
 ```
+
+The subpath form `loofare/ArchRay/actions/sbom-sync@v0.7.1` remains supported for backwards compatibility.
 
 ## Privacy modes
 

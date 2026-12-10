@@ -11,7 +11,7 @@
 <p><strong>让 AI 编程助手通读仓库真实源码，画出可分层、可交互、100% 离线分享的 3D/2D 空间架构图，并提供零源码上传的架构感知安全升级体检与本地 MCP 底座。</strong></p>
 
 <p>
-  <a href="https://github.com/loofare/ArchRay/releases/latest"><img src="https://img.shields.io/badge/version-v0.7.0-E8BA55?style=flat-square&labelColor=12110E" alt="Version v0.7.0" /></a>
+  <a href="https://github.com/loofare/ArchRay/releases/latest"><img src="https://img.shields.io/badge/version-v0.7.1-E8BA55?style=flat-square&labelColor=12110E" alt="Version v0.7.1" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-10B981?style=flat-square&labelColor=12110E" alt="License MIT" /></a>
   <img src="https://img.shields.io/badge/node-20%2B-38BDF8?style=flat-square&labelColor=12110E" alt="Node.js 20+" />
   <img src="https://img.shields.io/badge/MCP-stdio%20%2B%20remote-2563EB?style=flat-square&labelColor=12110E" alt="MCP Stdio & Remote" />
@@ -206,9 +206,9 @@ curl -fsSL https://github.com/loofare/ArchRay/releases/latest/download/install.s
 
 ---
 
-## 4. 本地 MCP Server 与架构感知安全升级体检（v0.7.0 新增）
+## 4. 本地 MCP Server 与架构感知安全升级体检（v0.7.1 新增）
 
-ArchRay v0.7.0 内置零依赖 **Local Stdio MCP Server**（`@archray/mcp` / `archray mcp`）与确定性依赖/中间件扫描引擎，不上传一行源码即可让 AI 编程助手获得真实的爆炸半径（`impactOf`）与按架构暴露面降噪后的安全升级决策：
+ArchRay v0.7.1 内置零依赖 **Local Stdio MCP Server**（`@archray/mcp` / `archray mcp`）与确定性依赖/中间件扫描引擎，不上传一行源码即可让 AI 编程助手获得真实的爆炸半径（`impactOf`）与按架构暴露面降噪后的安全升级决策：
 
 ```json
 {
@@ -229,6 +229,12 @@ ArchRay v0.7.0 内置零依赖 **Local Stdio MCP Server**（`@archray/mcp` / `ar
 | `audit_dependencies` | 扫描 npm / pnpm / yarn、PyPI 与 Docker 中间件镜像，按架构层暴露面分级 P0 / P1 / P2 |
 | `render_diagram` | 按需构建离线 `.archray/index.html` 并支持 `?select=<module_id>` 打开即定位问题模块 |
 
+**MCP 目录与注册表：**
+
+[![ArchRay MCP server](https://glama.ai/mcp/servers/loofare/ArchRay/badges/score.svg)](https://glama.ai/mcp/servers/loofare/ArchRay)
+
+可在 [Glama](https://glama.ai/mcp/servers/loofare/ArchRay) 浏览工具清单与质量评分，或通过 [Glama MCP Inspector](https://glama.ai/mcp/inspector) 在线测试。包已发布至 Official MCP Registry（`io.github.loofare/archray`）；托管 Remote HTTP MCP 端点为 `https://mcp.archray.dev/mcp`，也可通过 [Glama Connector](https://glama.ai/mcp/connectors/io.github.loofare/archray) 接入。
+
 **安全体检与持续守护命令：**
 
 ```sh
@@ -238,7 +244,14 @@ ArchRay v0.7.0 内置零依赖 **Local Stdio MCP Server**（`@archray/mcp` / `ar
 ./.archray/archray mcp                                         # 启动本地 Stdio MCP 服务
 ```
 
-团队仓库可直接接入 5 行零依赖 GitHub Action（[`actions/sbom-sync/`](actions/sbom-sync/action.yml)，模板见 [`docs/ci/`](docs/ci/github-action-example.yml)），支持 `standard` / `strict` 两档字段白名单脱敏，严禁上传源码、本地路径、`.env`、密钥或私有作用域包名。
+团队仓库可直接接入 5 行零依赖 GitHub Action（根目录 [`action.yml`](action.yml)；子路径 [`actions/sbom-sync/`](actions/sbom-sync/action.yml) 继续兼容，模板见 [`docs/ci/`](docs/ci/github-action-example.yml)），支持 `standard` / `strict` 两档字段白名单脱敏，严禁上传源码、本地路径、`.env`、密钥或私有作用域包名。
+
+```yaml
+- uses: loofare/ArchRay@v0.7.1
+  with:
+    api-key: ${{ secrets.ARCHRAY_API_KEY }}
+    project-name: ${{ github.repository }}
+```
 
 ---
 

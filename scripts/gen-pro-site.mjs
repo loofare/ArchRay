@@ -88,13 +88,15 @@ function body(isZh) {
       <h3>${L('Local Stdio MCP', '本地 Stdio MCP')}</h3>
       ${codeBlock('npx', 'npx -y @archray/mcp', isZh)}
       <h3>${L('Remote HTTP MCP', 'Remote HTTP MCP')}</h3>
-      ${codeBlock('endpoint', 'https://mcp.archray.dev', isZh)}
+      ${codeBlock('endpoint', 'https://mcp.archray.dev/mcp', isZh)}
+      <p class="note">${L('Also available through the <a href="https://glama.ai/mcp/connectors/io.github.loofare/archray">Glama Connector</a>; registered in the Official MCP Registry as <code>io.github.loofare/archray</code>.', '也可通过 <a href="https://glama.ai/mcp/connectors/io.github.loofare/archray">Glama Connector</a> 接入；已登记至 Official MCP Registry（<code>io.github.loofare/archray</code>）。')}</p>
       <h3>${L('5-line GitHub Action SBOM sync', '5 行 GitHub Action SBOM 同步')}</h3>
-      ${codeBlock('github-actions', `- uses: loofare/archray/actions/sbom-sync@main
+      ${codeBlock('github-actions', `- uses: loofare/ArchRay@v0.7.1
   with:
     hub-url: https://mcp.archray.dev
     api-key: \${{ secrets.ARCHRAY_API_KEY }}
     project-name: \${{ github.repository }}`, isZh)}
+      <p class="note">${L('The legacy subpath <code>loofare/ArchRay/actions/sbom-sync@v0.7.1</code> remains supported.', '旧的子路径 <code>loofare/ArchRay/actions/sbom-sync@v0.7.1</code> 继续兼容。')}</p>
     </section>
 
     <section id="privacy">

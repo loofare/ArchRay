@@ -11,7 +11,7 @@
 <p><strong>Equip your AI coding agent to map real repository architecture in 3D/2D and run architecture-aware security upgrade audits—100% locally with zero source upload.</strong></p>
 
 <p>
-  <a href="https://github.com/loofare/ArchRay/releases/latest"><img src="https://img.shields.io/badge/version-v0.7.0-E8BA55?style=flat-square&labelColor=12110E" alt="Version v0.7.0" /></a>
+  <a href="https://github.com/loofare/ArchRay/releases/latest"><img src="https://img.shields.io/badge/version-v0.7.1-E8BA55?style=flat-square&labelColor=12110E" alt="Version v0.7.1" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-10B981?style=flat-square&labelColor=12110E" alt="License MIT" /></a>
   <img src="https://img.shields.io/badge/node-20%2B-38BDF8?style=flat-square&labelColor=12110E" alt="Node.js 20+" />
   <img src="https://img.shields.io/badge/MCP-stdio%20%2B%20remote-2563EB?style=flat-square&labelColor=12110E" alt="MCP Stdio & Remote" />
@@ -206,9 +206,9 @@ Tested on real engineering repositories—confirming non-overlapping ELK layouts
 
 ---
 
-## 4. Local MCP Server & Architecture-Aware Security Audit (New in v0.7.0)
+## 4. Local MCP Server & Architecture-Aware Security Audit (New in v0.7.1)
 
-ArchRay v0.7.0 ships a zero-dependency **Local Stdio MCP Server** (`@archray/mcp` / `archray mcp`) and deterministic dependency/middleware scanner—giving coding agents real blast radius (`impactOf`) and exposure-aware security triage without uploading source code:
+ArchRay v0.7.1 ships a zero-dependency **Local Stdio MCP Server** (`@archray/mcp` / `archray mcp`) and deterministic dependency/middleware scanner—giving coding agents real blast radius (`impactOf`) and exposure-aware security triage without uploading source code:
 
 ```json
 {
@@ -229,6 +229,12 @@ ArchRay v0.7.0 ships a zero-dependency **Local Stdio MCP Server** (`@archray/mcp
 | `audit_dependencies` | Scan npm / pnpm / yarn, PyPI, and Docker middleware; triage P0 / P1 / P2 by layer exposure |
 | `render_diagram` | Build an offline `.archray/index.html` and focus a module via `?select=<module_id>` |
 
+**MCP directory & registry:**
+
+[![ArchRay MCP server](https://glama.ai/mcp/servers/loofare/ArchRay/badges/score.svg)](https://glama.ai/mcp/servers/loofare/ArchRay)
+
+Browse the tool surface and quality score on [Glama](https://glama.ai/mcp/servers/loofare/ArchRay), or test the server online with [Glama MCP Inspector](https://glama.ai/mcp/inspector). The package is published to the Official MCP Registry as `io.github.loofare/archray`; the hosted Remote HTTP MCP endpoint is `https://mcp.archray.dev/mcp` (also available through the [Glama Connector](https://glama.ai/mcp/connectors/io.github.loofare/archray)).
+
 **Security & CI CLI Commands:**
 
 ```sh
@@ -238,7 +244,14 @@ ArchRay v0.7.0 ships a zero-dependency **Local Stdio MCP Server** (`@archray/mcp
 ./.archray/archray mcp                                         # Start Local Stdio MCP server
 ```
 
-For automated repositories, add the zero-dependency 5-line GitHub Action in [`actions/sbom-sync/`](actions/sbom-sync/action.yml) (or see [`docs/ci/`](docs/ci/github-action-example.yml)) to sync sanitized public package versions with strict `standard` / `strict` privacy allowlists—zero source code, file paths, `.env`, or private scoped package names ever leave your runner.
+For automated repositories, add the zero-dependency 5-line GitHub Action from the root [`action.yml`](action.yml) (the subpath [`actions/sbom-sync/`](actions/sbom-sync/action.yml) stays supported; see also [`docs/ci/`](docs/ci/github-action-example.yml)) to sync sanitized public package versions with strict `standard` / `strict` privacy allowlists—zero source code, file paths, `.env`, or private scoped package names ever leave your runner.
+
+```yaml
+- uses: loofare/ArchRay@v0.7.1
+  with:
+    api-key: ${{ secrets.ARCHRAY_API_KEY }}
+    project-name: ${{ github.repository }}
+```
 
 ---
 

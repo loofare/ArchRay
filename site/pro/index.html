@@ -218,17 +218,19 @@
       <h3>Remote HTTP MCP</h3>
       <div class="code-block">
   <div class="code-head"><span>endpoint</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div>
-  <pre><code>https://mcp.archray.dev</code></pre>
+  <pre><code>https://mcp.archray.dev/mcp</code></pre>
 </div>
+      <p class="note">Also available through the <a href="https://glama.ai/mcp/connectors/io.github.loofare/archray">Glama Connector</a>; registered in the Official MCP Registry as <code>io.github.loofare/archray</code>.</p>
       <h3>5-line GitHub Action SBOM sync</h3>
       <div class="code-block">
   <div class="code-head"><span>github-actions</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div>
-  <pre><code>- uses: loofare/archray/actions/sbom-sync@main
+  <pre><code>- uses: loofare/ArchRay@v0.7.1
   with:
     hub-url: https://mcp.archray.dev
     api-key: ${{ secrets.ARCHRAY_API_KEY }}
     project-name: ${{ github.repository }}</code></pre>
 </div>
+      <p class="note">The legacy subpath <code>loofare/ArchRay/actions/sbom-sync@v0.7.1</code> remains supported.</p>
     </section>
 
     <section id="privacy">
