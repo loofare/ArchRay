@@ -17,7 +17,8 @@ const run = (args, { ok = true, env } = {}) => {
   assert.equal(result.status, ok ? 0 : 1, `${label}\n${result.stderr}`);
   return result;
 };
-const read = (path) => readFileSync(join(workdir, path), 'utf8');
+const readText = (path) => readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
+const read = (path) => readText(join(workdir, path));
 const json = (path) => JSON.parse(read(path));
 
 /* ---------------------------------------------------------------- init */
@@ -36,7 +37,7 @@ run(['init', '--target', piDir, '--agent', 'pi']);
 assert.ok(existsSync(join(piDir, '.agents/skills/archray/SKILL.md')), 'pi init writes the Agent Skill');
 assert.ok(existsSync(join(piDir, '.pi/prompts/archray.md')), 'pi init writes /archray');
 assert.ok(existsSync(join(piDir, '.pi/prompts/archray-frontend.md')), 'pi init writes /archray-frontend');
-assert.match(readFileSync(join(piDir, '.pi/prompts/archray.md'), 'utf8'), /\$ARGUMENTS/, 'pi prompt keeps argument substitution');
+assert.match(readText(join(piDir, '.pi/prompts/archray.md')), /\$ARGUMENTS/, 'pi prompt keeps argument substitution');
 
 const allDir = join(workdir, 'all-agents');
 mkdirSync(allDir);
@@ -52,27 +53,27 @@ mkdirSync(agentDir);
 run(['init', '--target', agentDir, '--agent', 'claude']);
 assert.ok(existsSync(join(agentDir, '.claude/commands/archray.md')), 'agent init installs /archray');
 assert.ok(existsSync(join(agentDir, '.claude/commands/archray/frontend.md')), 'agent init installs /archray:frontend');
-const command = readFileSync(join(agentDir, '.claude/commands/archray.md'), 'utf8');
+const command = readText(join(agentDir, '.claude/commands/archray.md'));
 assert.ok(!command.includes('__ARCHRAY_CLI__'), 'command templates resolve the CLI path');
 assert.ok(command.includes(cli.replaceAll('\\', '/')) || command.includes(cli), 'commands call this checkout');
-assert.match(readFileSync(join(agentDir, '.claude/commands/archray/frontend.md'), 'utf8'), /remove the missing layer/, 'preset explains partial layer fallback');
+assert.match(readText(join(agentDir, '.claude/commands/archray/frontend.md')), /remove the missing layer/, 'preset explains partial layer fallback');
 assert.match(command, /update --check/, 'main command routes the update argument before layers');
 assert.match(command, /build \.archray\/graph\.json[\s\S]*--force/, 'main command rebuilds the derived HTML with force');
 for (const preset of ['frontend', 'backend', 'data', 'network', 'security', 'full']) {
   assert.match(
-    readFileSync(join(agentDir, `.claude/commands/archray/${preset}.md`), 'utf8'),
+    readText(join(agentDir, `.claude/commands/archray/${preset}.md`)),
     /build \.archray\/graph\.json[\s\S]*--force/,
     `preset ${preset} rebuilds the derived HTML with force`,
   );
 }
-assert.match(readFileSync(join(agentDir, '.claude/skills/archray/SKILL.md'), 'utf8'), /Updating and uninstalling/, 'skill explains update and uninstall');
+assert.match(readText(join(agentDir, '.claude/skills/archray/SKILL.md')), /Updating and uninstalling/, 'skill explains update and uninstall');
 
 const duplicate = run(['init'], { ok: false });
 assert.match(duplicate.stderr, /already exists[\s\S]*--force/, 'repeat init explains how to overwrite');
 assert.equal(read('.archray/SKILL.md'), skill, 'a refused init leaves existing templates untouched');
 
 /* --------------------------------------------------- build and escaping */
-const graph = JSON.parse(readFileSync('examples/freshmart.graph.json', 'utf8'));
+const graph = JSON.parse(readText('examples/freshmart.graph.json'));
 graph.meta.name = "literal $& $` $' </script><script>globalThis.INJECTED=true</script>";
 writeFileSync(join(workdir, 'graph.json'), JSON.stringify(graph));
 
@@ -87,7 +88,7 @@ assert.ok(!/[^\x00-\x7f]/.test(embedded[1]), 'embedded graph JSON escapes non-AS
 assert.deepEqual(JSON.parse(embedded[1]), graph, 'embedded graph survives JSON round-trip');
 
 /* ------------------------------------------- encoding recovery & validation */
-const utf8Graph = JSON.parse(readFileSync('examples/freshmart.graph.json', 'utf8'));
+const utf8Graph = JSON.parse(readText('examples/freshmart.graph.json'));
 const utf8Json = JSON.stringify(utf8Graph);
 writeFileSync(join(workdir, 'utf8-bom.json'), Buffer.concat([Buffer.from([0xef, 0xbb, 0xbf]), Buffer.from(utf8Json, 'utf8')]));
 run(['validate', 'utf8-bom.json']);
