@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.loofare/archray",
+  "title": "ArchRay",
+  "description": "3D/2D architecture maps, blast radius, and minimal-safe-version security upgrade triage (no upload)",
+  "version": "0.7.0",
+  "repository": {
+    "url": "https://github.com/loofare/ArchRay",
+    "source": "github"
+  },
+  "websiteUrl": "https://archray.dev",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@archray/mcp",
+      "version": "0.7.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.archray.dev/mcp"
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 {
   "schema_version": "1",
-  "updated_at": "2026-12-09T09:30:00Z",
+  "updated_at": "2026-12-10T06:12:22.826Z",
   "cadence": "daily 08:30 + P0 urgent fast lane",
-  "total": 19,
-  "p0_count": 5,
+  "total": 23,
+  "p0_count": 9,
   "p1_count": 13,
   "ecosystems": [
     "npm",
@@ -11,6 +11,218 @@
     "Docker"
   ],
   "items": [
+    {
+      "advisory_id": "ARC-2026-0120",
+      "component": {
+        "ecosystem": "npm",
+        "name": "mongodb",
+        "tech_id": "mongodb",
+        "category": "data"
+      },
+      "urgency": "P0_URGENT",
+      "public_summary": {
+        "zh-CN": "MongoDB Node 驱动使用 mongodb+srv:// 时，恶意 DNS SRV 记录可把数据库流量重定向到攻击者主机；驱动按重定向后主机校验证书，TLS 不能阻断。升级到 7.8.0，或临时改用显式 mongodb:// 主机列表。",
+        "en": "The MongoDB Node driver trusts malicious DNS SRV targets for mongodb+srv://, redirecting database traffic to an attacker host; TLS follows the redirected host and does not block it. Upgrade to 7.8.0, or temporarily use an explicit mongodb:// host list."
+      },
+      "version_guidance": [
+        {
+          "branch": "7.x",
+          "affected_range": ">=3.3.3 <7.8.0",
+          "minimal_safe_version": "7.8.0",
+          "upgrade_type": "minor",
+          "breaking_change_risk": "medium",
+          "branch_eol": false
+        }
+      ],
+      "signals": {
+        "cve_ids": [
+          "CVE-2026-126837"
+        ],
+        "ghsa_ids": [
+          "GHSA-qmhq-mh7j-xr7c"
+        ],
+        "in_cisa_kev": false,
+        "epss_score": 0.00239,
+        "public_exposure_sensitive": true
+      },
+      "sources": [
+        {
+          "url": "https://github.com/advisories/GHSA-qmhq-mh7j-xr7c",
+          "kind": "ghsa"
+        },
+        {
+          "url": "https://github.com/mongodb/node-mongodb-native/security/advisories/GHSA-qmhq-mh7j-xr7c",
+          "kind": "advisory"
+        }
+      ],
+      "verified_at": "2026-12-10T06:12:22.826Z",
+      "path_en": "https://archray.dev/advisories/mongodb/arc-2026-0120/",
+      "path_zh": "https://archray.dev/zh/advisories/mongodb/arc-2026-0120/",
+      "urgent_pinned": true,
+      "has_static_page": true
+    },
+    {
+      "advisory_id": "ARC-2026-0121",
+      "component": {
+        "ecosystem": "PyPI",
+        "name": "langchain-core",
+        "tech_id": "langchain",
+        "category": "ai"
+      },
+      "urgency": "P0_URGENT",
+      "public_summary": {
+        "zh-CN": "LangChain Core 的 dumps/dumpd 未转义用户可控字典中的内部 lc 键，经 load/loads 可注入任意对象并提取环境变量密钥。升级到 0.3.81 或 1.2.5，并禁止不可信输入直接进入序列化边界。",
+        "en": "LangChain Core dumps/dumpd does not escape an internal lc key in user-controlled dictionaries, allowing arbitrary object injection through load/loads and environment secret extraction. Upgrade to 0.3.81 or 1.2.5 and keep untrusted input out of the serialization boundary."
+      },
+      "version_guidance": [
+        {
+          "branch": "0.x",
+          "affected_range": "<0.3.81",
+          "minimal_safe_version": "0.3.81",
+          "upgrade_type": "patch",
+          "breaking_change_risk": "low",
+          "branch_eol": false
+        },
+        {
+          "branch": "1.x",
+          "affected_range": ">=1.0.0 <1.2.5",
+          "minimal_safe_version": "1.2.5",
+          "upgrade_type": "patch",
+          "breaking_change_risk": "low",
+          "branch_eol": false
+        }
+      ],
+      "signals": {
+        "cve_ids": [
+          "CVE-2025-68664"
+        ],
+        "ghsa_ids": [
+          "GHSA-c67j-w6g6-q2cm"
+        ],
+        "in_cisa_kev": false,
+        "epss_score": 0.44131,
+        "public_exposure_sensitive": true
+      },
+      "sources": [
+        {
+          "url": "https://github.com/advisories/GHSA-c67j-w6g6-q2cm",
+          "kind": "ghsa"
+        },
+        {
+          "url": "https://github.com/langchain-ai/langchain/security/advisories/GHSA-c67j-w6g6-q2cm",
+          "kind": "advisory"
+        }
+      ],
+      "verified_at": "2026-12-10T06:12:22.826Z",
+      "path_en": "https://archray.dev/advisories/langchain/arc-2026-0121/",
+      "path_zh": "https://archray.dev/zh/advisories/langchain/arc-2026-0121/",
+      "urgent_pinned": true,
+      "has_static_page": true
+    },
+    {
+      "advisory_id": "ARC-2026-0122",
+      "component": {
+        "ecosystem": "npm",
+        "name": "next",
+        "tech_id": "nextjs",
+        "category": "frontend"
+      },
+      "urgency": "P0_URGENT",
+      "public_summary": {
+        "zh-CN": "Next.js Image Optimization 在 glibc Linux 上处理恶意 SVG 可触发上游图像库内存漏洞，导致未鉴权远程代码执行。升级到 15.5.28 或 16.4.1，并确保 sharp >=0.35.5 或关闭 dangerouslyAllowSVG。",
+        "en": "Next.js Image Optimization on glibc Linux can trigger an upstream image-library memory flaw when processing malicious SVG, leading to unauthenticated remote code execution. Upgrade to 15.5.28 or 16.4.1 and ensure sharp >=0.35.5 or disable dangerouslyAllowSVG."
+      },
+      "version_guidance": [
+        {
+          "branch": "15.x",
+          "affected_range": ">=10.0.0 <=15.5.27",
+          "minimal_safe_version": "15.5.28",
+          "upgrade_type": "patch",
+          "breaking_change_risk": "low",
+          "branch_eol": false
+        },
+        {
+          "branch": "16.x",
+          "affected_range": ">=16.0.0 <=16.4.0",
+          "minimal_safe_version": "16.4.1",
+          "upgrade_type": "patch",
+          "breaking_change_risk": "low",
+          "branch_eol": false
+        }
+      ],
+      "signals": {
+        "cve_ids": [],
+        "ghsa_ids": [
+          "GHSA-2464-fhr4-w9xw"
+        ],
+        "in_cisa_kev": false,
+        "epss_score": null,
+        "public_exposure_sensitive": true
+      },
+      "sources": [
+        {
+          "url": "https://github.com/advisories/GHSA-2464-fhr4-w9xw",
+          "kind": "ghsa"
+        },
+        {
+          "url": "https://github.com/vercel/next.js/security/advisories/GHSA-2464-fhr4-w9xw",
+          "kind": "advisory"
+        }
+      ],
+      "verified_at": "2026-12-10T06:12:22.826Z",
+      "path_en": "https://archray.dev/advisories/nextjs/arc-2026-0122/",
+      "path_zh": "https://archray.dev/zh/advisories/nextjs/arc-2026-0122/",
+      "urgent_pinned": true,
+      "has_static_page": true
+    },
+    {
+      "advisory_id": "ARC-2026-0123",
+      "component": {
+        "ecosystem": "npm",
+        "name": "astro",
+        "tech_id": "astro",
+        "category": "frontend"
+      },
+      "urgency": "P0_URGENT",
+      "public_summary": {
+        "zh-CN": "Astro 默认 Sharp 图像服务底层 libheif 优化恶意 AVIF 图片可触发远程代码执行，CVSS 9.8。升级到 7.2.8，并确保 sharp >=0.35.4 或关闭不可信远程图片优化。",
+        "en": "Astro's default Sharp image service can trigger remote code execution through libheif when optimizing a malicious AVIF image (CVSS 9.8). Upgrade to 7.2.8 and ensure sharp >=0.35.4 or disable remote optimization for untrusted images."
+      },
+      "version_guidance": [
+        {
+          "branch": "7.x",
+          "affected_range": "<7.2.8",
+          "minimal_safe_version": "7.2.8",
+          "upgrade_type": "patch",
+          "breaking_change_risk": "low",
+          "branch_eol": false
+        }
+      ],
+      "signals": {
+        "cve_ids": [],
+        "ghsa_ids": [
+          "GHSA-26w7-cxv4-gfx2"
+        ],
+        "in_cisa_kev": false,
+        "epss_score": null,
+        "public_exposure_sensitive": true
+      },
+      "sources": [
+        {
+          "url": "https://github.com/advisories/GHSA-26w7-cxv4-gfx2",
+          "kind": "ghsa"
+        },
+        {
+          "url": "https://github.com/withastro/astro/security/advisories/GHSA-26w7-cxv4-gfx2",
+          "kind": "advisory"
+        }
+      ],
+      "verified_at": "2026-12-10T06:12:22.826Z",
+      "path_en": "https://archray.dev/advisories/astro/arc-2026-0123/",
+      "path_zh": "https://archray.dev/zh/advisories/astro/arc-2026-0123/",
+      "urgent_pinned": true,
+      "has_static_page": true
+    },
     {
       "advisory_id": "ARC-2026-0101",
       "component": {

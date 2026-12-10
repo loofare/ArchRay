@@ -556,6 +556,14 @@
   <url><loc>https://archray.dev/zh/advisories/postgresql/arc-2026-0118/</loc></url>
   <url><loc>https://archray.dev/advisories/traefik/arc-2026-0119/</loc></url>
   <url><loc>https://archray.dev/zh/advisories/traefik/arc-2026-0119/</loc></url>
+  <url><loc>https://archray.dev/advisories/mongodb/arc-2026-0120/</loc></url>
+  <url><loc>https://archray.dev/zh/advisories/mongodb/arc-2026-0120/</loc></url>
+  <url><loc>https://archray.dev/advisories/langchain/arc-2026-0121/</loc></url>
+  <url><loc>https://archray.dev/zh/advisories/langchain/arc-2026-0121/</loc></url>
+  <url><loc>https://archray.dev/advisories/nextjs/arc-2026-0122/</loc></url>
+  <url><loc>https://archray.dev/zh/advisories/nextjs/arc-2026-0122/</loc></url>
+  <url><loc>https://archray.dev/advisories/astro/arc-2026-0123/</loc></url>
+  <url><loc>https://archray.dev/zh/advisories/astro/arc-2026-0123/</loc></url>
   <url><loc>https://archray.dev/pro/</loc></url>
   <url><loc>https://archray.dev/zh/pro/</loc></url>
 </urlset>

@@ -1,0 +1,23 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required: []
+    properties:
+      archrayHubUrl:
+        type: string
+        description: Optional ArchRay hub URL (default https://mcp.archray.dev)
+        default: https://mcp.archray.dev
+      archrayApiKey:
+        type: string
+        description: Optional ArchRay Pro API key for playbooks and AI repair packs
+        default: ""
+  commandFunction: |-
+    (config) => ({
+      command: "npx",
+      args: ["-y", "@archray/mcp"],
+      env: {
+        ...(config.archrayHubUrl ? { ARCHRAY_HUB_URL: config.archrayHubUrl } : {}),
+        ...(config.archrayApiKey ? { ARCHRAY_API_KEY: config.archrayApiKey } : {})
+      }
+    })

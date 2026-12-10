@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>next ARC-2026-0122 upgrade advisory — minimum safe versions and impact</title>
+  <meta name="description" content="Next.js Image Optimization on glibc Linux can trigger an upstream image-library memory flaw when processing malicious SVG, leading to unauthenticated remote code executi…" />
+  <meta name="author" content="David Yin" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+  <meta name="theme-color" content="#f9fafb" />
+  <meta property="og:title" content="next ARC-2026-0122 upgrade advisory — minimum safe versions and impact" />
+  <meta property="og:description" content="Next.js Image Optimization on glibc Linux can trigger an upstream image-library memory flaw when processing malicious SVG, leading to unauthenticated remote code executi…" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://archray.dev/advisories/nextjs/arc-2026-0122/" />
+  <meta property="og:site_name" content="ArchRay" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="og:image" content="https://archray.dev/share-en.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="ArchRay security upgrades and continuous guard" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="next ARC-2026-0122 upgrade advisory — minimum safe versions and impact" />
+  <meta name="twitter:description" content="Next.js Image Optimization on glibc Linux can trigger an upstream image-library memory flaw when processing malicious SVG, leading to unauthenticated remote code executi…" />
+  <meta name="twitter:image" content="https://archray.dev/share-en.png" />
+  <meta name="twitter:image:alt" content="ArchRay security upgrades and continuous guard" />
+  <link rel="canonical" href="https://archray.dev/advisories/nextjs/arc-2026-0122/" />
+  <link rel="alternate" hreflang="en" href="https://archray.dev/advisories/nextjs/arc-2026-0122/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/advisories/nextjs/arc-2026-0122/" />
+  <link rel="alternate" hreflang="x-default" href="https://archray.dev/advisories/nextjs/arc-2026-0122/" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" href="https://archray.dev/feed.xml" title="ArchRay Guides & Releases" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" title="ArchRay LLM Summary (EN)" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" title="ArchRay Full LLM Context (ZH)" />
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://archray.dev/#website",
+      "url": "https://archray.dev/",
+      "name": "ArchRay",
+      "inLanguage": [
+        "en",
+        "zh-CN"
+      ],
+      "publisher": {
+        "@id": "https://archray.dev/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://archray.dev/#person",
+      "name": "David Yin",
+      "url": "https://davidyin.dev",
+      "sameAs": [
+        "https://github.com/loofare"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://archray.dev/#software",
+      "name": "ArchRay",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "macOS, Linux, Windows",
+      "url": "https://archray.dev/",
+      "author": {
+        "@id": "https://archray.dev/#person"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://archray.dev/advisories/nextjs/arc-2026-0122/#webpage",
+      "url": "https://archray.dev/advisories/nextjs/arc-2026-0122/",
+      "name": "next ARC-2026-0122 upgrade advisory — minimum safe versions and impact",
+      "description": "Next.js Image Optimization on glibc Linux can trigger an upstream image-library memory flaw when processing malicious SVG, leading to unauthenticated remote code executi…",
+      "inLanguage": "en",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-10T06:12:22.826Z",
+      "isPartOf": {
+        "@id": "https://archray.dev/#website"
+      },
+      "about": {
+        "@id": "https://archray.dev/#software"
+      },
+      "breadcrumb": {
+        "@id": "https://archray.dev/advisories/nextjs/arc-2026-0122/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://archray.dev/advisories/nextjs/arc-2026-0122/#article"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://archray.dev/advisories/nextjs/arc-2026-0122/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ArchRay",
+          "item": "https://archray.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Security advisories",
+          "item": "https://archray.dev/advisories/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "next ARC-2026-0122"
+        }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://archray.dev/advisories/nextjs/arc-2026-0122/#article",
+      "headline": "next ARC-2026-0122 upgrade advisory — minimum safe versions and impact",
+      "description": "Next.js Image Optimization on glibc Linux can trigger an upstream image-library memory flaw when processing malicious SVG, leading to unauthenticated remote code executi…",
+      "inLanguage": "en",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-10",
+      "author": {
+        "@id": "https://archray.dev/#person"
+      },
+      "publisher": {
+        "@id": "https://archray.dev/#person"
+      },
+      "isPartOf": {
+        "@id": "https://archray.dev/#website"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://archray.dev/advisories/nextjs/arc-2026-0122/#webpage"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "@id": "https://archray.dev/#software",
+        "name": "next"
+      },
+      "keywords": "next, npm, GHSA-2464-fhr4-w9xw"
+    }
+  ]
+}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="/styles/tokens.css?v=072" />
+  <link rel="stylesheet" href="/styles/site.css?v=072" />
+  <link rel="stylesheet" href="/styles/guides.css?v=072" />
+  <link rel="stylesheet" href="/styles/advisories.css?v=072" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a class="brand-mark" href="/" aria-label="ArchRay home">
+        <span class="brand-glyph" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
+            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7" />
+            <polyline points="3 7 12 12 21 7" />
+            <line x1="12" y1="12" x2="12" y2="22" />
+          </svg>
+        </span>
+        <span class="brand-name">ArchRay</span>
+      </a>
+      <nav class="nav-links" id="primaryNav" aria-label="Primary navigation">
+        <a href="/">Home</a>
+        <a href="/guides/">Guides</a>
+        <a href="/advisories/" class="is-active" aria-current="page">Advisories</a>
+        <a href="/pro/">Pro</a>
+        <a href="/demo">Live Demo</a>
+      </nav>
+      <div class="nav-tools">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <a href="/advisories/nextjs/arc-2026-0122/" class="lang-option is-active" aria-current="page" hreflang="en" lang="en">EN</a>
+          <a href="/zh/advisories/nextjs/arc-2026-0122/" class="lang-option" hreflang="zh-CN" lang="zh-CN">中文</a>
+        </div>
+        <button type="button" class="pill-ctl" id="themeToggle" aria-label="Switch color theme">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+          <span class="hide-xs" data-theme-label>Dark</span>
+        </button>
+        <button type="button" class="pill-ctl share-ctl" id="shareToggle" aria-label="Share" aria-haspopup="dialog" aria-controls="pageShareDialog" title="Share">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" />
+            <path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" />
+          </svg>
+          <span class="hide-xs">Share</span>
+        </button>
+        <a class="pill-ctl nav-github" href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer" aria-label="ArchRay GitHub repository">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-1.93c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" /></svg>
+          <span>GitHub</span><span class="star-glyph" aria-hidden="true">★</span>
+        </a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primaryNav">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" /></svg>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+  </header>
+  <main class="wrap guide-main">
+    <nav class="guide-crumb" aria-label="Breadcrumb"><a href="/">ArchRay</a><span class="guide-crumb-sep" aria-hidden="true">/</span><a href="/advisories/">Security advisories</a><span class="guide-crumb-sep" aria-hidden="true">/</span><span aria-current="page">next ARC-2026-0122</span></nav>
+    <div class="guide-shell">
+      <article class="guide-article">
+        <div class="adv-detail-head">
+          <span class="sev-badge is-p0">P0 · URGENT</span>
+          <span class="eco-badge">npm</span>
+          <span class="ver-badge">→ 15.5.28</span>
+        </div>
+        <h1>next ARC-2026-0122 security upgrade advisory</h1>
+        <p class="guide-lead">Next.js Image Optimization on glibc Linux can trigger an upstream image-library memory flaw when processing malicious SVG, leading to unauthenticated remote code execution. Upgrade to 15.5.28 or 16.4.1 and ensure sharp &gt;=0.35.5 or disable dangerouslyAllowSVG.</p>
+        <div class="guide-meta">
+          <span>npm · nextjs</span>
+          <time datetime="2026-12-10">Verified 2026-12-10</time>
+          <span>Status · verified</span>
+        </div>
+        <section id="overview" class="answer-box">
+          <div class="answer-box-label">At a glance</div>
+          <p>Next.js Image Optimization on glibc Linux can trigger an upstream image-library memory flaw when processing malicious SVG, leading to unauthenticated remote code execution. Upgrade to 15.5.28 or 16.4.1 and ensure sharp &gt;=0.35.5 or disable dangerouslyAllowSVG.</p>
+          <p><span class="ver-badge">→ 15.5.28</span> is the minimum safe version on the first branch; confirm your installed branch below.</p>
+        </section>
+        <section id="versions">
+          <h2>Minimum safe versions by branch</h2>
+          <p>The table comes from the verified ArchRay advisory card. Confirm against the installed version and official release notes.</p>
+          <div class="table-scroll">
+  <table class="spec-table">
+    <caption>Branch-level minimum safe versions</caption>
+    <thead><tr><th>Branch</th><th>Affected range</th><th>Minimum safe version</th><th>Breaking risk</th></tr></thead>
+    <tbody><tr>
+        <th scope="row"><code>15.x</code></th>
+        <td><code>&gt;=10.0.0 &lt;=15.5.27</code></td>
+        <td class="is-strong"><code>15.5.28</code></td>
+        <td>low</td>
+      </tr>
+<tr>
+        <th scope="row"><code>16.x</code></th>
+        <td><code>&gt;=16.0.0 &lt;=16.4.0</code></td>
+        <td class="is-strong"><code>16.4.1</code></td>
+        <td>low</td>
+      </tr></tbody>
+  </table>
+</div>
+        </section>
+        <section id="signals">
+          <h2>Vulnerability signals</h2>
+          <ul class="adv-detail-signals"><li>GHSA-2464-fhr4-w9xw</li></ul>
+        </section>
+        <section id="sources">
+          <h2>Official primary sources</h2>
+          <ul class="source-list"><li><a href="https://github.com/advisories/GHSA-2464-fhr4-w9xw" rel="noopener noreferrer">https://github.com/advisories/GHSA-2464-fhr4-w9xw</a></li>
+<li><a href="https://github.com/vercel/next.js/security/advisories/GHSA-2464-fhr4-w9xw" rel="noopener noreferrer">https://github.com/vercel/next.js/security/advisories/GHSA-2464-fhr4-w9xw</a></li></ul>
+        </section>
+        <section id="next" class="adv-cta-card">
+          <h2>Turn the advisory into an architecture-aware fix</h2>
+          <p>Compute direct / upstream / mustKeep / flows locally, then let a coding agent make the smallest safe upgrade. No source upload.</p>
+          <div class="code-block">
+  <div class="code-head"><span>local-mcp</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div>
+  <pre><code>npx -y @archray/mcp</code></pre>
+</div>
+          <div class="adv-cta-actions">
+            <a class="btn-solid" href="/pro/">See Pro & enterprise plans</a>
+            <a class="btn-outline" href="/guides/">Local setup guides</a>
+          </div>
+        </section>
+      </article>
+      <aside class="guide-toc" aria-label="On this page">
+  <div class="guide-toc-title">On this page</div>
+  <ul><li><a href="#overview">At a glance</a></li><li><a href="#versions">Minimum safe versions</a></li><li><a href="#signals">Vulnerability signals</a></li><li><a href="#sources">Official sources</a></li><li><a href="#next">Next step</a></li></ul>
+  <p class="guide-toc-meta">ARC-2026-0122</p>
+</aside>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p style="font-size: 0.88rem;"><strong style="color: var(--ink-strong);">ArchRay</strong> · MIT Open-Source Project · AI-First Spatial Architecture Visualizer</p>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/guides/">Guides</a>
+        <a href="/advisories/">Advisories</a>
+        <a href="/pro/">Pro</a>
+        <a href="/demo">Live Demo</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/feed.xml">Feed</a>
+        <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:hello@archray.dev">hello@archray.dev</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/guides.js?v=072" defer></script>
+</body>
+</html>

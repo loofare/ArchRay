@@ -1,6 +1,6 @@
 name: ArchRay SBOM sync
 description: Sync a sanitized SBOM to ArchRay Guard for continuous upgrade advisories.
-author: ArchRay
+author: David Yin
 branding:
   icon: shield
   color: blue

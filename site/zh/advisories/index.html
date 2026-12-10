@@ -113,7 +113,7 @@
     {
       "@type": "ItemList",
       "@id": "https://archray.dev/zh/advisories/#itemlist",
-      "numberOfItems": 19,
+      "numberOfItems": 23,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -228,6 +228,30 @@
           "position": 19,
           "name": "traefik ARC-2026-0119",
           "url": "https://archray.dev/zh/advisories/traefik/arc-2026-0119/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "mongodb ARC-2026-0120",
+          "url": "https://archray.dev/zh/advisories/mongodb/arc-2026-0120/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 21,
+          "name": "langchain-core ARC-2026-0121",
+          "url": "https://archray.dev/zh/advisories/langchain/arc-2026-0121/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 22,
+          "name": "next ARC-2026-0122",
+          "url": "https://archray.dev/zh/advisories/nextjs/arc-2026-0122/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 23,
+          "name": "astro ARC-2026-0123",
+          "url": "https://archray.dev/zh/advisories/astro/arc-2026-0123/"
         }
       ]
     }
@@ -297,12 +321,12 @@
     <h1>安全升级情报</h1>
     <p class="guide-lead">ArchRay 已核验的 npm、PyPI 与 Docker 安全升级情报：P0/P1/P2 紧急度、分支最小安全版本、CVE/GHSA/KEV/EPSS 信号与官方来源。</p>
     <div class="adv-stats">
-      <div class="adv-stat"><strong>19</strong><span>已核验情报</span></div>
-      <div class="adv-stat"><strong>5</strong><span>P0 紧急</span></div>
+      <div class="adv-stat"><strong>23</strong><span>已核验情报</span></div>
+      <div class="adv-stat"><strong>9</strong><span>P0 紧急</span></div>
       <div class="adv-stat"><strong>13</strong><span>P1 重要</span></div>
       <div class="adv-stat"><strong>3</strong><span>生态</span></div>
     </div>
-    <div class="adv-freshness"><span class="adv-live-dot" aria-hidden="true"></span>7 大官方源每日 08:30 自动同步 · P0 紧急快车道实时插播<span class="adv-freshness-date">最近更新 2026-12-09</span></div>
+    <div class="adv-freshness"><span class="adv-live-dot" aria-hidden="true"></span>7 大官方源每日 08:30 自动同步 · P0 紧急快车道实时插播<span class="adv-freshness-date">最近更新 2026-12-10</span></div>
     <label class="adv-search"><span>搜索</span><input id="advSearch" type="search" autocomplete="off" placeholder="包名 / CVE / GHSA / ARC-ID" /></label>
     <div class="adv-filters" role="group" aria-label="筛选情报">
       <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">全部</button>
@@ -312,7 +336,7 @@
       <button type="button" class="filter-btn" data-filter="pypi" aria-pressed="false">PyPI</button>
       <button type="button" class="filter-btn" data-filter="docker" aria-pressed="false">Docker</button>
     </div>
-    <ul class="adv-list" id="advList" data-live-feed="https://mcp.archray.dev/v1/feed.json" data-fallback-feed="/advisories/feed.json" data-locale="zh-CN" data-static-updated="2026-12-09"><li class="adv-item" data-advisory="ARC-2026-0101" data-urgency="p0" data-eco="npm">
+    <ul class="adv-list" id="advList" data-live-feed="https://mcp.archray.dev/v1/feed.json" data-fallback-feed="/advisories/feed.json" data-locale="zh-CN" data-static-updated="2026-12-10"><li class="adv-item" data-advisory="ARC-2026-0101" data-urgency="p0" data-eco="npm">
         <a href="/zh/advisories/nextjs/arc-2026-0101/" class="adv-row" aria-label="next ARC-2026-0101">
           <div class="adv-row-head">
             <span class="sev-badge is-p0">P0 · URGENT</span>
@@ -557,6 +581,58 @@
           <h2 class="adv-row-title">traefik · ARC-2026-0119</h2>
           <p class="adv-row-summary">Traefik 的路径规范化缺陷可让特制 URL 绕过路由上配置的鉴权或限流中间件。升级到 3.6.3/2.11.32，并在边缘层拒绝编码路径穿越。</p>
           <div class="adv-row-meta"><span>CVE-2025-66490 · GHSA-gm3x-23wp-hc2c</span><span>核验于 2026-12-09</span></div>
+        </a>
+      </li>
+<li class="adv-item" data-advisory="ARC-2026-0120" data-urgency="p0" data-eco="npm">
+        <a href="/zh/advisories/mongodb/arc-2026-0120/" class="adv-row" aria-label="mongodb ARC-2026-0120">
+          <div class="adv-row-head">
+            <span class="sev-badge is-p0">P0 · URGENT</span>
+            <span class="eco-badge">npm</span>
+            <span class="ver-badge">→ 7.8.0</span>
+            <span class="adv-row-arrow" aria-hidden="true">查看 →</span>
+          </div>
+          <h2 class="adv-row-title">mongodb · ARC-2026-0120</h2>
+          <p class="adv-row-summary">MongoDB Node 驱动使用 mongodb+srv:// 时，恶意 DNS SRV 记录可把数据库流量重定向到攻击者主机；驱动按重定向后主机校验证书，TLS 不能阻断。升级到 7.8.0，或临时改用显式 mongodb:// 主机列表。</p>
+          <div class="adv-row-meta"><span>CVE-2026-126837 · GHSA-qmhq-mh7j-xr7c</span><span>核验于 2026-12-10</span></div>
+        </a>
+      </li>
+<li class="adv-item" data-advisory="ARC-2026-0121" data-urgency="p0" data-eco="pypi">
+        <a href="/zh/advisories/langchain/arc-2026-0121/" class="adv-row" aria-label="langchain-core ARC-2026-0121">
+          <div class="adv-row-head">
+            <span class="sev-badge is-p0">P0 · URGENT</span>
+            <span class="eco-badge">PyPI</span>
+            <span class="ver-badge">→ 0.3.81</span>
+            <span class="adv-row-arrow" aria-hidden="true">查看 →</span>
+          </div>
+          <h2 class="adv-row-title">langchain-core · ARC-2026-0121</h2>
+          <p class="adv-row-summary">LangChain Core 的 dumps/dumpd 未转义用户可控字典中的内部 lc 键，经 load/loads 可注入任意对象并提取环境变量密钥。升级到 0.3.81 或 1.2.5，并禁止不可信输入直接进入序列化边界。</p>
+          <div class="adv-row-meta"><span>CVE-2025-68664 · GHSA-c67j-w6g6-q2cm</span><span>核验于 2026-12-10</span></div>
+        </a>
+      </li>
+<li class="adv-item" data-advisory="ARC-2026-0122" data-urgency="p0" data-eco="npm">
+        <a href="/zh/advisories/nextjs/arc-2026-0122/" class="adv-row" aria-label="next ARC-2026-0122">
+          <div class="adv-row-head">
+            <span class="sev-badge is-p0">P0 · URGENT</span>
+            <span class="eco-badge">npm</span>
+            <span class="ver-badge">→ 15.5.28</span>
+            <span class="adv-row-arrow" aria-hidden="true">查看 →</span>
+          </div>
+          <h2 class="adv-row-title">next · ARC-2026-0122</h2>
+          <p class="adv-row-summary">Next.js Image Optimization 在 glibc Linux 上处理恶意 SVG 可触发上游图像库内存漏洞，导致未鉴权远程代码执行。升级到 15.5.28 或 16.4.1，并确保 sharp &gt;=0.35.5 或关闭 dangerouslyAllowSVG。</p>
+          <div class="adv-row-meta"><span>GHSA-2464-fhr4-w9xw</span><span>核验于 2026-12-10</span></div>
+        </a>
+      </li>
+<li class="adv-item" data-advisory="ARC-2026-0123" data-urgency="p0" data-eco="npm">
+        <a href="/zh/advisories/astro/arc-2026-0123/" class="adv-row" aria-label="astro ARC-2026-0123">
+          <div class="adv-row-head">
+            <span class="sev-badge is-p0">P0 · URGENT</span>
+            <span class="eco-badge">npm</span>
+            <span class="ver-badge">→ 7.2.8</span>
+            <span class="adv-row-arrow" aria-hidden="true">查看 →</span>
+          </div>
+          <h2 class="adv-row-title">astro · ARC-2026-0123</h2>
+          <p class="adv-row-summary">Astro 默认 Sharp 图像服务底层 libheif 优化恶意 AVIF 图片可触发远程代码执行，CVSS 9.8。升级到 7.2.8，并确保 sharp &gt;=0.35.4 或关闭不可信远程图片优化。</p>
+          <div class="adv-row-meta"><span>GHSA-26w7-cxv4-gfx2</span><span>核验于 2026-12-10</span></div>
         </a>
       </li></ul>
     <p class="adv-empty" id="advEmpty" hidden>没有匹配的情报，试试清除搜索或切换筛选。</p>

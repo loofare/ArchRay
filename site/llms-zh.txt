@@ -135,6 +135,14 @@ curl -fsSL https://github.com/loofare/ArchRay/releases/latest/download/install.s
 
 
 
+
+
+
+
+
+
+
+
 <!-- advisories:start -->
 ## 安全升级情报
 
@@ -180,6 +188,14 @@ curl -fsSL https://github.com/loofare/ArchRay/releases/latest/download/install.s
 - https://archray.dev/zh/advisories/postgresql/arc-2026-0118/
 - https://archray.dev/advisories/traefik/arc-2026-0119/
 - https://archray.dev/zh/advisories/traefik/arc-2026-0119/
+- https://archray.dev/advisories/mongodb/arc-2026-0120/
+- https://archray.dev/zh/advisories/mongodb/arc-2026-0120/
+- https://archray.dev/advisories/langchain/arc-2026-0121/
+- https://archray.dev/zh/advisories/langchain/arc-2026-0121/
+- https://archray.dev/advisories/nextjs/arc-2026-0122/
+- https://archray.dev/zh/advisories/nextjs/arc-2026-0122/
+- https://archray.dev/advisories/astro/arc-2026-0123/
+- https://archray.dev/zh/advisories/astro/arc-2026-0123/
 <!-- advisories:end -->
 
 <!-- pro:start -->

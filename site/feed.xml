@@ -267,5 +267,33 @@
     <updated>2026-12-09T00:00:00Z</updated>
     <summary>Traefik path-normalization flaws let crafted URLs bypass middleware such as auth or rate limiting. Upgrade to 3.6.3/2.11.32 and reject encoded path traversal at the edge.</summary>
   </entry>
+  <entry>
+    <title>mongodb ARC-2026-0120</title>
+    <link href="https://archray.dev/advisories/mongodb/arc-2026-0120/" />
+    <id>https://archray.dev/advisories/mongodb/arc-2026-0120/</id>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <summary>The MongoDB Node driver trusts malicious DNS SRV targets for mongodb+srv://, redirecting database traffic to an attacker host; TLS follows the redirected host and does not block it. Upgrade to 7.8.0, or temporarily use an explicit mongodb:// host list.</summary>
+  </entry>
+  <entry>
+    <title>langchain-core ARC-2026-0121</title>
+    <link href="https://archray.dev/advisories/langchain/arc-2026-0121/" />
+    <id>https://archray.dev/advisories/langchain/arc-2026-0121/</id>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <summary>LangChain Core dumps/dumpd does not escape an internal lc key in user-controlled dictionaries, allowing arbitrary object injection through load/loads and environment secret extraction. Upgrade to 0.3.81 or 1.2.5 and keep untrusted input out of the serialization boundary.</summary>
+  </entry>
+  <entry>
+    <title>next ARC-2026-0122</title>
+    <link href="https://archray.dev/advisories/nextjs/arc-2026-0122/" />
+    <id>https://archray.dev/advisories/nextjs/arc-2026-0122/</id>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <summary>Next.js Image Optimization on glibc Linux can trigger an upstream image-library memory flaw when processing malicious SVG, leading to unauthenticated remote code execution. Upgrade to 15.5.28 or 16.4.1 and ensure sharp &gt;=0.35.5 or disable dangerouslyAllowSVG.</summary>
+  </entry>
+  <entry>
+    <title>astro ARC-2026-0123</title>
+    <link href="https://archray.dev/advisories/astro/arc-2026-0123/" />
+    <id>https://archray.dev/advisories/astro/arc-2026-0123/</id>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <summary>Astro&#39;s default Sharp image service can trigger remote code execution through libheif when optimizing a malicious AVIF image (CVSS 9.8). Upgrade to 7.2.8 and ensure sharp &gt;=0.35.4 or disable remote optimization for untrusted images.</summary>
+  </entry>
   <!-- advisories:end -->
 </feed>

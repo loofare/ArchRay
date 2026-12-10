@@ -113,7 +113,7 @@
     {
       "@type": "ItemList",
       "@id": "https://archray.dev/advisories/#itemlist",
-      "numberOfItems": 19,
+      "numberOfItems": 23,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -228,6 +228,30 @@
           "position": 19,
           "name": "traefik ARC-2026-0119",
           "url": "https://archray.dev/advisories/traefik/arc-2026-0119/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "mongodb ARC-2026-0120",
+          "url": "https://archray.dev/advisories/mongodb/arc-2026-0120/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 21,
+          "name": "langchain-core ARC-2026-0121",
+          "url": "https://archray.dev/advisories/langchain/arc-2026-0121/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 22,
+          "name": "next ARC-2026-0122",
+          "url": "https://archray.dev/advisories/nextjs/arc-2026-0122/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 23,
+          "name": "astro ARC-2026-0123",
+          "url": "https://archray.dev/advisories/astro/arc-2026-0123/"
         }
       ]
     }
@@ -297,12 +321,12 @@
     <h1>Security upgrade advisories</h1>
     <p class="guide-lead">Verified npm, PyPI and Docker security upgrade advisories from ArchRay: P0/P1/P2 urgency, branch safe versions, CVE/GHSA/KEV/EPSS signals and official sources.</p>
     <div class="adv-stats">
-      <div class="adv-stat"><strong>19</strong><span>verified</span></div>
-      <div class="adv-stat"><strong>5</strong><span>P0 urgent</span></div>
+      <div class="adv-stat"><strong>23</strong><span>verified</span></div>
+      <div class="adv-stat"><strong>9</strong><span>P0 urgent</span></div>
       <div class="adv-stat"><strong>13</strong><span>P1 important</span></div>
       <div class="adv-stat"><strong>3</strong><span>ecosystems</span></div>
     </div>
-    <div class="adv-freshness"><span class="adv-live-dot" aria-hidden="true"></span>7 official sources sync daily at 08:30 · P0 urgent fast lane<span class="adv-freshness-date">Updated 2026-12-09</span></div>
+    <div class="adv-freshness"><span class="adv-live-dot" aria-hidden="true"></span>7 official sources sync daily at 08:30 · P0 urgent fast lane<span class="adv-freshness-date">Updated 2026-12-10</span></div>
     <label class="adv-search"><span>Search</span><input id="advSearch" type="search" autocomplete="off" placeholder="package / CVE / GHSA / ARC-ID" /></label>
     <div class="adv-filters" role="group" aria-label="Filter advisories">
       <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
@@ -312,7 +336,7 @@
       <button type="button" class="filter-btn" data-filter="pypi" aria-pressed="false">PyPI</button>
       <button type="button" class="filter-btn" data-filter="docker" aria-pressed="false">Docker</button>
     </div>
-    <ul class="adv-list" id="advList" data-live-feed="https://mcp.archray.dev/v1/feed.json" data-fallback-feed="/advisories/feed.json" data-locale="en" data-static-updated="2026-12-09"><li class="adv-item" data-advisory="ARC-2026-0101" data-urgency="p0" data-eco="npm">
+    <ul class="adv-list" id="advList" data-live-feed="https://mcp.archray.dev/v1/feed.json" data-fallback-feed="/advisories/feed.json" data-locale="en" data-static-updated="2026-12-10"><li class="adv-item" data-advisory="ARC-2026-0101" data-urgency="p0" data-eco="npm">
         <a href="/advisories/nextjs/arc-2026-0101/" class="adv-row" aria-label="next ARC-2026-0101">
           <div class="adv-row-head">
             <span class="sev-badge is-p0">P0 · URGENT</span>
@@ -557,6 +581,58 @@
           <h2 class="adv-row-title">traefik · ARC-2026-0119</h2>
           <p class="adv-row-summary">Traefik path-normalization flaws let crafted URLs bypass middleware such as auth or rate limiting. Upgrade to 3.6.3/2.11.32 and reject encoded path traversal at the edge.</p>
           <div class="adv-row-meta"><span>CVE-2025-66490 · GHSA-gm3x-23wp-hc2c</span><span>Verified 2026-12-09</span></div>
+        </a>
+      </li>
+<li class="adv-item" data-advisory="ARC-2026-0120" data-urgency="p0" data-eco="npm">
+        <a href="/advisories/mongodb/arc-2026-0120/" class="adv-row" aria-label="mongodb ARC-2026-0120">
+          <div class="adv-row-head">
+            <span class="sev-badge is-p0">P0 · URGENT</span>
+            <span class="eco-badge">npm</span>
+            <span class="ver-badge">→ 7.8.0</span>
+            <span class="adv-row-arrow" aria-hidden="true">View →</span>
+          </div>
+          <h2 class="adv-row-title">mongodb · ARC-2026-0120</h2>
+          <p class="adv-row-summary">The MongoDB Node driver trusts malicious DNS SRV targets for mongodb+srv://, redirecting database traffic to an attacker host; TLS follows the redirected host and does not block it. Upgrade to 7.8.0, or temporarily use an explicit mongodb:// host list.</p>
+          <div class="adv-row-meta"><span>CVE-2026-126837 · GHSA-qmhq-mh7j-xr7c</span><span>Verified 2026-12-10</span></div>
+        </a>
+      </li>
+<li class="adv-item" data-advisory="ARC-2026-0121" data-urgency="p0" data-eco="pypi">
+        <a href="/advisories/langchain/arc-2026-0121/" class="adv-row" aria-label="langchain-core ARC-2026-0121">
+          <div class="adv-row-head">
+            <span class="sev-badge is-p0">P0 · URGENT</span>
+            <span class="eco-badge">PyPI</span>
+            <span class="ver-badge">→ 0.3.81</span>
+            <span class="adv-row-arrow" aria-hidden="true">View →</span>
+          </div>
+          <h2 class="adv-row-title">langchain-core · ARC-2026-0121</h2>
+          <p class="adv-row-summary">LangChain Core dumps/dumpd does not escape an internal lc key in user-controlled dictionaries, allowing arbitrary object injection through load/loads and environment secret extraction. Upgrade to 0.3.81 or 1.2.5 and keep untrusted input out of the serialization boundary.</p>
+          <div class="adv-row-meta"><span>CVE-2025-68664 · GHSA-c67j-w6g6-q2cm</span><span>Verified 2026-12-10</span></div>
+        </a>
+      </li>
+<li class="adv-item" data-advisory="ARC-2026-0122" data-urgency="p0" data-eco="npm">
+        <a href="/advisories/nextjs/arc-2026-0122/" class="adv-row" aria-label="next ARC-2026-0122">
+          <div class="adv-row-head">
+            <span class="sev-badge is-p0">P0 · URGENT</span>
+            <span class="eco-badge">npm</span>
+            <span class="ver-badge">→ 15.5.28</span>
+            <span class="adv-row-arrow" aria-hidden="true">View →</span>
+          </div>
+          <h2 class="adv-row-title">next · ARC-2026-0122</h2>
+          <p class="adv-row-summary">Next.js Image Optimization on glibc Linux can trigger an upstream image-library memory flaw when processing malicious SVG, leading to unauthenticated remote code execution. Upgrade to 15.5.28 or 16.4.1 and ensure sharp &gt;=0.35.5 or disable dangerouslyAllowSVG.</p>
+          <div class="adv-row-meta"><span>GHSA-2464-fhr4-w9xw</span><span>Verified 2026-12-10</span></div>
+        </a>
+      </li>
+<li class="adv-item" data-advisory="ARC-2026-0123" data-urgency="p0" data-eco="npm">
+        <a href="/advisories/astro/arc-2026-0123/" class="adv-row" aria-label="astro ARC-2026-0123">
+          <div class="adv-row-head">
+            <span class="sev-badge is-p0">P0 · URGENT</span>
+            <span class="eco-badge">npm</span>
+            <span class="ver-badge">→ 7.2.8</span>
+            <span class="adv-row-arrow" aria-hidden="true">View →</span>
+          </div>
+          <h2 class="adv-row-title">astro · ARC-2026-0123</h2>
+          <p class="adv-row-summary">Astro&#39;s default Sharp image service can trigger remote code execution through libheif when optimizing a malicious AVIF image (CVSS 9.8). Upgrade to 7.2.8 and ensure sharp &gt;=0.35.4 or disable remote optimization for untrusted images.</p>
+          <div class="adv-row-meta"><span>GHSA-26w7-cxv4-gfx2</span><span>Verified 2026-12-10</span></div>
         </a>
       </li></ul>
     <p class="adv-empty" id="advEmpty" hidden>No matching advisories. Clear the search or switch filters.</p>

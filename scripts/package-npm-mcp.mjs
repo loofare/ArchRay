@@ -36,6 +36,7 @@ copyFileSync('NOTICE', join(outDir, 'NOTICE'));
 
 const mcpPkg = {
   name: pkgName,
+  mcpName: 'io.github.loofare/archray',
   version,
   description: 'ArchRay Local Stdio MCP server: architecture graph, deterministic blast radius (impactOf), structure hotspots, exposure-aware dependency/middleware security audit, and offline 3D/2D diagram rendering.',
   type: 'module',
