@@ -41,12 +41,12 @@ const mcpPkg = {
   type: 'module',
   license: 'MIT',
   homepage: 'https://archray.dev',
-  repository: rootPkg.repository,
+  repository: { ...rootPkg.repository, url: 'git+https://github.com/loofare/ArchRay.git' },
   bugs: rootPkg.bugs,
   engines: { node: '>=20' },
   publishConfig: { access: 'public' },
   bin: {
-    'archray-mcp': './cli/bin/archray-mcp.mjs',
+    'archray-mcp': 'cli/bin/archray-mcp.mjs',
   },
   files: [
     'cli/bin/archray-mcp.mjs',
