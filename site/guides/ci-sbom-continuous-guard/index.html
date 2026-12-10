@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5-Line CI SBOM Continuous Guard</title>
+  <meta name="description" content="Add a five-line GitHub Action that scans a lockfile, strips private metadata and refreshes the guarded project so P0 advisories arrive before an upgrade sprint." />
+  <meta name="keywords" content="5-Line CI SBOM Continuous Guard" />
+  <meta name="author" content="David Yin" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+  <meta name="theme-color" content="#f9fafb" />
+  <meta property="og:title" content="5-Line CI SBOM Continuous Guard" />
+  <meta property="og:description" content="Add a five-line GitHub Action that scans a lockfile, strips private metadata and refreshes the guarded project so P0 advisories arrive before an upgrade sprint." />
+  <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2026-12-09" />
+  <meta property="article:modified_time" content="2026-12-09" />
+  <meta property="article:author" content="David Yin" />
+  <meta property="article:section" content="Security &amp; MCP" />
+  <meta property="og:url" content="https://archray.dev/guides/ci-sbom-continuous-guard/" />
+  <meta property="og:site_name" content="ArchRay" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="og:image" content="https://archray.dev/share-en.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="ArchRay share card: a 3D architecture X-ray of your codebase" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="5-Line CI SBOM Continuous Guard" />
+  <meta name="twitter:description" content="Add a five-line GitHub Action that scans a lockfile, strips private metadata and refreshes the guarded project so P0 advisories arrive before an upgrade sprint." />
+  <meta name="twitter:image" content="https://archray.dev/share-en.png" />
+  <meta name="twitter:image:alt" content="ArchRay share card: a 3D architecture X-ray of your codebase" />
+  <link rel="canonical" href="https://archray.dev/guides/ci-sbom-continuous-guard/" />
+  <link rel="alternate" hreflang="en" href="https://archray.dev/guides/ci-sbom-continuous-guard/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/guides/ci-sbom-continuous-guard/" />
+  <link rel="alternate" hreflang="x-default" href="https://archray.dev/guides/ci-sbom-continuous-guard/" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" href="https://archray.dev/feed.xml" title="ArchRay Guides & Releases" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" title="ArchRay LLM Summary (EN)" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-full.txt" title="ArchRay Full LLM Context (EN)" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" title="ArchRay Full LLM Context (ZH)" />
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://archray.dev/#website",
+      "url": "https://archray.dev/",
+      "name": "ArchRay",
+      "description": "AI-first layered architecture visualiser that turns real repository source into offline 3D/2D single-file HTML maps with file-and-line evidence.",
+      "inLanguage": [
+        "en",
+        "zh-CN"
+      ],
+      "publisher": {
+        "@id": "https://archray.dev/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://archray.dev/#person",
+      "name": "David Yin",
+      "url": "https://davidyin.dev",
+      "email": "hello@archray.dev",
+      "sameAs": [
+        "https://github.com/loofare"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://archray.dev/#software",
+      "name": "ArchRay",
+      "description": "AI-first codebase architecture visualiser for Claude Code, Cursor, Antigravity, Pi, and Codex that builds offline single-file 3D/2D HTML architecture maps grounded in verified source paths.",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "Architecture visualization and codebase mapping",
+      "operatingSystem": "macOS, Linux, Windows",
+      "softwareVersion": "0.6.0",
+      "softwareRequirements": "Node.js 20+",
+      "datePublished": "2026-11-17",
+      "dateModified": "2026-12-09",
+      "url": "https://archray.dev/",
+      "image": "https://archray.dev/share-en.png",
+      "screenshot": "https://archray.dev/share-en.png",
+      "downloadUrl": "https://github.com/loofare/ArchRay/releases/latest",
+      "releaseNotes": "https://github.com/loofare/ArchRay/releases/tag/v0.6.0",
+      "codeRepository": "https://github.com/loofare/ArchRay",
+      "license": "https://opensource.org/license/mit",
+      "sameAs": [
+        "https://github.com/loofare/ArchRay"
+      ],
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@id": "https://archray.dev/#person"
+      },
+      "featureList": [
+        "L0-L9 layered 3D Spatial Atrium and 2D Bento architecture maps via deterministic ELK layout",
+        "Zero-upload offline single-file HTML (.archray/index.html)",
+        "Verified source paths and file:line evidence separating measured vs static estimates",
+        "Architecture health hotspots and replaceability migration prompts",
+        "Native integration for Claude Code, Cursor, Antigravity, Pi, and Codex",
+        "Offline embedded 167 vector brand logos and 212 tech classification hints",
+        "Unclipped full-bounds PNG export and offline QR share posters",
+        "Self-contained in-project SHA-256 update and clean uninstall"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://archray.dev/guides/ci-sbom-continuous-guard/#webpage",
+      "url": "https://archray.dev/guides/ci-sbom-continuous-guard/",
+      "name": "5-Line CI SBOM Continuous Guard",
+      "description": "Add a five-line GitHub Action that scans a lockfile, strips private metadata and refreshes the guarded project so P0 advisories arrive before an upgrade sprint.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "isPartOf": {
+        "@id": "https://archray.dev/#website"
+      },
+      "about": {
+        "@id": "https://archray.dev/#software"
+      },
+      "breadcrumb": {
+        "@id": "https://archray.dev/guides/ci-sbom-continuous-guard/#breadcrumb"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://archray.dev/share-en.png",
+        "width": 1200,
+        "height": 630
+      },
+      "mainEntity": {
+        "@id": "https://archray.dev/guides/ci-sbom-continuous-guard/#article"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://archray.dev/guides/ci-sbom-continuous-guard/#article",
+      "url": "https://archray.dev/guides/ci-sbom-continuous-guard/",
+      "headline": "5-Line CI SBOM Continuous Guard",
+      "name": "5-Line CI SBOM Continuous Guard",
+      "description": "Add a five-line GitHub Action that scans a lockfile, strips private metadata and refreshes the guarded project so P0 advisories arrive before an upgrade sprint.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "author": {
+        "@id": "https://archray.dev/#person"
+      },
+      "publisher": {
+        "@id": "https://archray.dev/#person"
+      },
+      "about": {
+        "@id": "https://archray.dev/#software"
+      },
+      "isPartOf": {
+        "@id": "https://archray.dev/#website"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://archray.dev/guides/ci-sbom-continuous-guard/#webpage"
+      },
+      "articleSection": "Security & MCP",
+      "keywords": "5-Line CI SBOM Continuous Guard",
+      "wordCount": 245,
+      "proficiencyLevel": "Beginner to Intermediate",
+      "dependencies": "Node.js 20+",
+      "image": [
+        {
+          "@type": "ImageObject",
+          "url": "https://archray.dev/share-en.png",
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          ".answer-box p",
+          ".guide-faq summary",
+          ".guide-faq p"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://archray.dev/guides/ci-sbom-continuous-guard/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://archray.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://archray.dev/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CI SBOM guard",
+          "item": "https://archray.dev/guides/ci-sbom-continuous-guard/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://archray.dev/guides/ci-sbom-continuous-guard/#faq",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://archray.dev/guides/ci-sbom-continuous-guard/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does the Action upload the lockfile?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It uploads only the sanitized component list produced by the shared CLI sanitizer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the job run on a schedule?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Run it on main-branch pushes and a daily cron; the hub deduplicates repeated project updates."
+          }
+        }
+      ]
+    }
+  ]
+}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="/styles/tokens.css?v=072" />
+  <link rel="stylesheet" href="/styles/site.css?v=072" />
+  <link rel="stylesheet" href="/styles/guides.css?v=072" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a class="brand-mark" href="/" aria-label="ArchRay home">
+        <span class="brand-glyph" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
+            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7" />
+            <polyline points="3 7 12 12 21 7" />
+            <line x1="12" y1="12" x2="12" y2="22" />
+          </svg>
+        </span>
+        <span class="brand-name">ArchRay</span>
+      </a>
+
+      <nav class="nav-links" id="primaryNav" aria-label="Primary navigation">
+        <a href="/">Home</a>
+        <a href="/guides/" class="is-active" aria-current="page">Guides</a>
+        <a href="/advisories/">Advisories</a>
+        <a href="/pro/">Pro</a>
+        <a href="/demo">Live Sandbox</a>
+      </nav>
+
+      <div class="nav-tools">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <a href="/guides/ci-sbom-continuous-guard/" class="lang-option is-active" aria-current="page" hreflang="en" lang="en">EN</a>
+          <a href="/zh/guides/ci-sbom-continuous-guard/" class="lang-option" hreflang="zh-CN" lang="zh-CN">中文</a>
+        </div>
+        <button type="button" class="pill-ctl" id="themeToggle" aria-label="Switch color theme">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+          <span class="hide-xs" data-theme-label>Dark</span>
+        </button>
+        <button type="button" class="pill-ctl share-ctl" id="shareToggle" aria-label="Share" aria-haspopup="dialog" aria-controls="pageShareDialog" title="Share">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" />
+            <path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" />
+          </svg>
+          <span class="hide-xs">Share</span>
+        </button>
+        <a class="pill-ctl nav-github" href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer" aria-label="ArchRay GitHub repository">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-1.93c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+          </svg>
+          <span>GitHub</span>
+          <span class="star-glyph" aria-hidden="true">★</span>
+        </a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primaryNav">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+  </header>
+
+  <main class="wrap guide-main">
+    <nav class="guide-crumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="guide-crumb-sep" aria-hidden="true">/</span><a href="/guides/">Guides</a><span class="guide-crumb-sep" aria-hidden="true">/</span><span aria-current="page">CI SBOM guard</span></nav>
+    <div class="guide-shell">
+  <article class="guide-article">
+    <h1>5-Line CI SBOM Continuous Guard</h1>
+    <p class="guide-lead">Continuous guard should not require uploading source. The Action reuses the same scanner and sanitizer as the CLI, then refreshes one project record on every main-branch build or schedule.</p>
+    <div class="guide-meta">
+      <span>ArchRay v0.6.0</span>
+      <span><a href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">By David Yin</a></span>
+      <span><time datetime="2026-12-09">Updated 2026-12-09</time></span>
+      <span>MIT Open Source</span>
+    </div>
+    <section class="answer-box" aria-label="Direct answer">
+      <div class="answer-box-label">Direct Answer · Key Takeaway</div>
+      <p>Add <code>loofare/archray/actions/sbom-sync@main</code> with a repository secret. Choose standard for layer/exposure context or strict for package names and versions only. P0 goes out immediately; P1 is collected into the weekly report.</p>
+    </section>
+    
+    <section id="action">
+  <h2>1. The five-line Action</h2>
+  <p>The Action delegates to the local CLI, so the scan and sanitization logic stays identical to a developer running <code>archray watch</code> by hand.</p>
+  
+  
+  
+  <div class="code-block">
+  <div class="code-head"><span>GitHub Actions</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div>
+  <pre><code>- uses: loofare/archray/actions/sbom-sync@main
+  with:
+    hub-url: https://mcp.archray.dev
+    api-key: ${{ secrets.ARCHRAY_API_KEY }}
+    project-name: ${{ github.repository }}</code></pre>
+</div>
+</section>
+<section id="privacy">
+  <h2>2. Standard versus strict</h2>
+  <p>Standard sends sanitized package name, version, scope, layer category and exposure booleans. Strict sends only ecosystem, name and version. Source paths, private packages and secrets never leave the runner.</p>
+  
+  
+  <div class="table-scroll">
+  <table class="spec-table">
+    <caption>What leaves the CI runner.</caption>
+    <thead><tr><th scope="col">Field</th><th scope="col">standard</th><th scope="col">strict</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">package + version</th><td>Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">scope / layer / exposure</th><td>Yes</td><td>No</td></tr>
+      <tr><th scope="row">source code / paths / secrets</th><td>Never</td><td>Never</td></tr>
+      <tr><th scope="row">private packages</th><td>Never</td><td>Never</td></tr>
+    </tbody>
+  </table>
+</div>
+  
+</section>
+<section id="tiers">
+  <h2>3. P0 instant, P1 weekly, P2 silent</h2>
+  <p>The guard deduplicates alerts by card, package and version. A P1 that becomes P0 re-triggers. A clean project only receives the optional monthly health report.</p>
+  <ul><li>P0: email plus Slack/Feishu/DingTalk webhook within the patrol window.</li><li>P1: one weekly digest; no repeated daily noise.</li><li>P2: counted but never pushed.</li></ul>
+  
+  
+  
+</section>
+    <section id="faq">
+  <h2>Frequently Asked Questions</h2>
+  <div class="guide-faq">
+    <details class="faq-item" open>
+  <summary>Does the Action upload the lockfile?</summary>
+  <p>No. It uploads only the sanitized component list produced by the shared CLI sanitizer.</p>
+</details>
+<details class="faq-item">
+  <summary>Can the job run on a schedule?</summary>
+  <p>Yes. Run it on main-branch pushes and a daily cron; the hub deduplicates repeated project updates.</p>
+</details>
+  </div>
+</section>
+    <div class="guide-cta-band">
+  <div>
+    <h2>Try ArchRay on your repository in 30 seconds</h2>
+    <p>100% local CLI and single-file offline HTML across Claude Code, Cursor, Antigravity, Pi, and Codex.</p>
+  </div>
+  <div class="guide-cta-actions">
+    <a class="btn-ink" href="/#install">Install ArchRay <span class="arrow-amber" aria-hidden="true">→</span></a>
+    <a class="btn-outline" href="/demo">Open Live Sandbox</a>
+  </div>
+</div>
+    <section style="margin-top: 44px;">
+  <h2>Related Guides & Reference</h2>
+  <div class="related-list"><a class="related-link" href="/guides/local-remote-mcp-setup/">
+  <span>Local and Remote MCP Setup</span>
+  <span>Read guide →</span>
+</a>
+<a class="related-link" href="/guides/architecture-aware-security-upgrade/">
+  <span>Architecture-Aware Security Upgrade Audit</span>
+  <span>Read guide →</span>
+</a></div>
+</section>
+  </article>
+  <aside class="guide-toc" aria-label="On this page">
+  <div class="guide-toc-title">On this page</div>
+  <ul><li><a href="#action">1. The five-line Action</a></li><li><a href="#privacy">2. Standard versus strict</a></li><li><a href="#tiers">3. P0 instant, P1 weekly, P2 silent</a></li><li><a href="#faq">FAQ</a></li></ul>
+</aside>
+</div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p style="font-size: 0.88rem;">
+        <strong style="color: var(--ink-strong);">ArchRay</strong> · MIT Open-Source Project · AI-First Spatial Architecture Visualizer
+      </p>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/guides/">Guides</a>
+        <a href="/compare/mermaid-structurizr-eraser/">Compare</a>
+        <a href="/changelog/">Changelog</a>
+        <a href="/advisories/">Advisories</a>
+        <a href="/pro/">Pro</a>
+        <a href="/demo">Live Demo</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/feed.xml">Feed</a>
+        <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:hello@archray.dev">hello@archray.dev</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/guides.js?v=072" defer></script>
+</body>
+</html>

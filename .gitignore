@@ -10,3 +10,14 @@ viewer/dist/
 
 # Release artifacts
 dist/
+
+# Private security intelligence hub & internal planning docs (never push to public repo)
+hub/
+docs/archray-v3-upgrade-plan.md
+docs/phase0/
+docs/phase1/
+docs/phase2/
+docs/phase3/
+.github/workflows/hub-daily-ingest.yml
+.github/workflows/hub-urgent-p0.yml
+scripts/hub-daily-cron.sh

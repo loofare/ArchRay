@@ -97,4 +97,175 @@
     <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
     <summary type="text">ArchRay v0.6.0（2026-11-19 发布）带来四象限 3D 空间全景默认视图、2D Bento 圆弧连线与自适应换行、无裁切整图 PNG 及离线二维码海报导出，并彻底修复 Windows 下中文变成 ??? 乱码问题。v0.5.x 用户直接运行 ./.archray/archray update 即可无损升级。</summary>
   </entry>
+  <entry>
+    <title>架构感知的安全升级审计</title>
+    <link href="https://archray.dev/zh/guides/architecture-aware-security-upgrade/" rel="alternate" type="text/html"/>
+    <id>https://archray.dev/zh/guides/architecture-aware-security-upgrade/</id>
+    <published>2026-12-09T00:00:00Z</published>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
+    <summary type="text">运行 archray scan 与 archray audit，只保留可达生产路径且已知修复版本的发现；用 impactOf 判断影响面，再让本地 Agent 给出最小补丁与验证步骤。</summary>
+  </entry>
+  <entry>
+    <title>Local 与 Remote MCP 接入</title>
+    <link href="https://archray.dev/zh/guides/local-remote-mcp-setup/" rel="alternate" type="text/html"/>
+    <id>https://archray.dev/zh/guides/local-remote-mcp-setup/</id>
+    <published>2026-12-09T00:00:00Z</published>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
+    <summary type="text">需要私有仓库图谱时接入 Local Stdio MCP；需要共享中台与现成升级 playbook 时接入 Remote HTTP MCP。两者都要求显式 project_path，并只发送脱敏载荷。</summary>
+  </entry>
+  <entry>
+    <title>5 行 CI SBOM 持续守护</title>
+    <link href="https://archray.dev/zh/guides/ci-sbom-continuous-guard/" rel="alternate" type="text/html"/>
+    <id>https://archray.dev/zh/guides/ci-sbom-continuous-guard/</id>
+    <published>2026-12-09T00:00:00Z</published>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
+    <summary type="text">加入 loofare/archray/actions/sbom-sync@main 并配置仓库 Secret。standard 带层级/暴露面，strict 只发包名与版本；P0 即时发送，P1 汇总为周报。</summary>
+  </entry>
+  <entry>
+    <title>AI 依赖升级防越界护栏</title>
+    <link href="https://archray.dev/zh/guides/ai-dependency-upgrade-guardrails/" rel="alternate" type="text/html"/>
+    <id>https://archray.dev/zh/guides/ai-dependency-upgrade-guardrails/</id>
+    <published>2026-12-09T00:00:00Z</published>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
+    <summary type="text">已有情报卡时使用本地提示词；粘贴到 Claude Code、Cursor、Codex 或任意 Agent，要求先给计划、再做最小补丁、最后跑测试与锁文件核验。</summary>
+  </entry>
+  <!-- advisories:start -->
+  <entry>
+    <title>next ARC-2026-0101</title>
+    <link href="https://archray.dev/zh/advisories/nextjs/arc-2026-0101/" />
+    <id>https://archray.dev/zh/advisories/nextjs/arc-2026-0101/</id>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>A Next.js middleware authorization bypass lets crafted requests skip login and permission checks by impersonating internal subrequests. Exploitation is simple and observed in the wild; upgrade public deployments to the fixed release for your branch and strip the spoofed header at the edge.</summary>
+  </entry>
+  <entry>
+    <title>next ARC-2026-0102</title>
+    <link href="https://archray.dev/zh/advisories/nextjs/arc-2026-0102/" />
+    <id>https://archray.dev/zh/advisories/nextjs/arc-2026-0102/</id>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>A denial-of-service flaw in Next.js React Server Components handling lets crafted requests exhaust server resources. It does not expose data, but can take public sites down; upgrade to the fixed patch for your branch and cap RSC concurrency.</summary>
+  </entry>
+  <entry>
+    <title>next ARC-2026-0103</title>
+    <link href="https://archray.dev/zh/advisories/nextjs/arc-2026-0103/" />
+    <id>https://archray.dev/zh/advisories/nextjs/arc-2026-0103/</id>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>Malformed RSC requests can exhaust Next.js server resources, causing denial of service. Patch to the fixed release for your branch and enforce request-size and rate limits for RSC traffic at the edge.</summary>
+  </entry>
+  <entry>
+    <title>express ARC-2026-0104</title>
+    <link href="https://archray.dev/zh/advisories/express/arc-2026-0104/" />
+    <id>https://archray.dev/zh/advisories/express/arc-2026-0104/</id>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>Express failed to encode user input in redirect responses, enabling reflected XSS. Upgrade to 4.20.0 and validate redirect targets against an allowlist.</summary>
+  </entry>
+  <entry>
+    <title>express ARC-2026-0105</title>
+    <link href="https://archray.dev/zh/advisories/express/arc-2026-0105/" />
+    <id>https://archray.dev/zh/advisories/express/arc-2026-0105/</id>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>Crafted URLs could make Express redirect users to attacker-controlled sites, enabling phishing and OAuth code theft. Upgrade to 4.19.2 and restrict redirect targets to trusted origins.</summary>
+  </entry>
+  <entry>
+    <title>axios ARC-2026-0106</title>
+    <link href="https://archray.dev/zh/advisories/axios/arc-2026-0106/" />
+    <id>https://archray.dev/zh/advisories/axios/arc-2026-0106/</id>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>Axios mishandles authentication data in some configurations, letting a network-positioned attacker bypass auth or tamper with requests. Upgrade to 1.15.1, or 1.16.0 to also cover the related MitM flaw.</summary>
+  </entry>
+  <entry>
+    <title>drizzle-orm ARC-2026-0107</title>
+    <link href="https://archray.dev/zh/advisories/drizzle/arc-2026-0107/" />
+    <id>https://archray.dev/zh/advisories/drizzle/arc-2026-0107/</id>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>Drizzle ORM could be tricked into SQL injection when dynamic table or column names contain user input. Upgrade to 0.45.2 and replace dynamic identifiers with allowlisted mappings.</summary>
+  </entry>
+  <entry>
+    <title>esbuild ARC-2026-0108</title>
+    <link href="https://archray.dev/zh/advisories/vite/arc-2026-0108/" />
+    <id>https://archray.dev/zh/advisories/vite/arc-2026-0108/</id>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>esbuild dev servers allowed any website to read local project files cross-origin, exposing developer machines. Upgrade to 0.25.0 and never bind dev servers to public interfaces.</summary>
+  </entry>
+  <entry>
+    <title>body-parser ARC-2026-0109</title>
+    <link href="https://archray.dev/zh/advisories/express/arc-2026-0109/" />
+    <id>https://archray.dev/zh/advisories/express/arc-2026-0109/</id>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>body-parser could be exhausted by malicious URL-encoded form payloads, affecting Express apps by default. Upgrade to 1.20.3 and cap request sizes at the edge.</summary>
+  </entry>
+  <entry>
+    <title>jws ARC-2026-0110</title>
+    <link href="https://archray.dev/zh/advisories/jwt/arc-2026-0110/" />
+    <id>https://archray.dev/zh/advisories/jwt/arc-2026-0110/</id>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>The jws HMAC verification flaw lets attackers forge tokens that pass validation, impersonating users. Because jsonwebtoken and similar auth libraries depend on it, upgrade to 3.2.3/4.0.1 and rotate signing keys.</summary>
+  </entry>
+  <entry>
+    <title>python-multipart ARC-2026-0111</title>
+    <link href="https://archray.dev/zh/advisories/fastapi/arc-2026-0111/" />
+    <id>https://archray.dev/zh/advisories/fastapi/arc-2026-0111/</id>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>python-multipart, used by FastAPI for form uploads, had a ReDoS in Content-Type parsing that could stall the event loop. Upgrade python-multipart to 0.0.7 and FastAPI to 0.109.1 or later.</summary>
+  </entry>
+  <entry>
+    <title>django ARC-2026-0112</title>
+    <link href="https://archray.dev/zh/advisories/django/arc-2026-0112/" />
+    <id>https://archray.dev/zh/advisories/django/arc-2026-0112/</id>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>Django GeoDjango could write files and make server-side requests through crafted spatial queries, requiring an authenticated user and GIS features. Upgrade to 5.2.17/6.0.8; 4.2 is end-of-life.</summary>
+  </entry>
+  <entry>
+    <title>langchain-core ARC-2026-0113</title>
+    <link href="https://archray.dev/zh/advisories/langchain/arc-2026-0113/" />
+    <id>https://archray.dev/zh/advisories/langchain/arc-2026-0113/</id>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>LangChain prompt templates could be exploited through crafted input to evaluate unexpected expressions and leak secrets. Upgrade langchain-core to 0.3.80/1.0.7 and never treat user input as a template.</summary>
+  </entry>
+  <entry>
+    <title>torch ARC-2026-0114</title>
+    <link href="https://archray.dev/zh/advisories/pytorch/arc-2026-0114/" />
+    <id>https://archray.dev/zh/advisories/pytorch/arc-2026-0114/</id>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>Malicious PyTorch checkpoints could escape the weights_only unpickler and execute code. Because models are often downloaded or user-supplied, upgrade to 2.10.0 and load only trusted or safetensors-format weights.</summary>
+  </entry>
+  <entry>
+    <title>mcp ARC-2026-0115</title>
+    <link href="https://archray.dev/zh/advisories/mcp-sdk/arc-2026-0115/" />
+    <id>https://archray.dev/zh/advisories/mcp-sdk/arc-2026-0115/</id>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>A session-validation flaw in the MCP Python SDK could let attackers hijack sessions and invoke tools they are not authorized to use. Upgrade to 1.27.2 and bind every session to an authenticated principal.</summary>
+  </entry>
+  <entry>
+    <title>redis ARC-2026-0116</title>
+    <link href="https://archray.dev/zh/advisories/redis/arc-2026-0116/" />
+    <id>https://archray.dev/zh/advisories/redis/arc-2026-0116/</id>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>A use-after-free in Redis Lua scripting can lead to remote code execution, with public exploit details available. Upgrade to 8.2.2/8.0.4/7.4.6/7.2.11/6.2.20 and restrict scripting privileges.</summary>
+  </entry>
+  <entry>
+    <title>nginx ARC-2026-0117</title>
+    <link href="https://archray.dev/zh/advisories/nginx/arc-2026-0117/" />
+    <id>https://archray.dev/zh/advisories/nginx/arc-2026-0117/</id>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>NGINX could skip client-certificate verification when reusing TLS 1.3 sessions, affecting mTLS-protected sites. Upgrade to 1.26.3/1.27.4, or temporarily disable TLS 1.3 session reuse.</summary>
+  </entry>
+  <entry>
+    <title>postgresql ARC-2026-0118</title>
+    <link href="https://archray.dev/zh/advisories/postgresql/arc-2026-0118/" />
+    <id>https://archray.dev/zh/advisories/postgresql/arc-2026-0118/</id>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>PostgreSQL client escaping functions could be exploited for SQL injection via invalid multibyte encodings. Upgrade to 17.3/16.7/15.11/14.16/13.19 and use parameterized queries.</summary>
+  </entry>
+  <entry>
+    <title>traefik ARC-2026-0119</title>
+    <link href="https://archray.dev/zh/advisories/traefik/arc-2026-0119/" />
+    <id>https://archray.dev/zh/advisories/traefik/arc-2026-0119/</id>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>Traefik path-normalization flaws let crafted URLs bypass middleware such as auth or rate limiting. Upgrade to 3.6.3/2.11.32 and reject encoded path traversal at the edge.</summary>
+  </entry>
+  <!-- advisories:end -->
 </feed>

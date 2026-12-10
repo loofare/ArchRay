@@ -8,7 +8,12 @@
     "resolveJsonModule": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "types": ["node"]
+    "types": [
+      "node"
+    ]
   },
-  "include": ["cli/src/**/*.ts", "scripts/*.ts"]
+  "include": [
+    "cli/src/**/*.ts",
+    "scripts/*.ts"
+  ]
 }

@@ -10,22 +10,22 @@ import {
   chmodSync as chmodSync2,
   closeSync,
   cpSync,
-  existsSync as existsSync2,
+  existsSync as existsSync7,
   linkSync,
   lstatSync as lstatSync2,
-  mkdirSync as mkdirSync2,
+  mkdirSync as mkdirSync5,
   openSync,
-  readdirSync as readdirSync2,
-  readFileSync as readFileSync2,
-  realpathSync as realpathSync2,
+  readdirSync as readdirSync5,
+  readFileSync as readFileSync8,
+  realpathSync as realpathSync4,
   renameSync,
   rmSync as rmSync2,
-  statSync as statSync2,
+  statSync as statSync6,
   unlinkSync,
-  writeFileSync as writeFileSync2
+  writeFileSync as writeFileSync5
 } from "node:fs";
-import { dirname as dirname2, isAbsolute as isAbsolute2, relative as relative2, resolve as resolve2, sep as sep2 } from "node:path";
-import { fileURLToPath } from "node:url";
+import { dirname as dirname6, isAbsolute as isAbsolute3, relative as relative6, resolve as resolve8, sep as sep6 } from "node:path";
+import { fileURLToPath as fileURLToPath2 } from "node:url";
 import { spawn, spawnSync as spawnSync2 } from "node:child_process";
 
 // core/src/i18n.ts
@@ -83,6 +83,13 @@ function graphLayerEntries(graph) {
 function graphLayers(graph) {
   return graphLayerEntries(graph).map((l) => l.id);
 }
+function graphLayerLabel(graph, id, locale) {
+  const canonical = BY_ID.get(id);
+  if (canonical) return t(canonical.label, locale, "en");
+  const layer = graph.layers?.find((l) => l.id === id);
+  if (layer) return t(layer.name, locale, "en");
+  return id;
+}
 var layerKeys = (layer) => [layer.id, t(layer.name, "en", "en"), t(layer.name, "zh-CN", "en")].map((v) => canonicalLayer(v)).filter((v) => !!v);
 function graphLayerKey(graph, raw) {
   if (!raw) return void 0;
@@ -129,8 +136,40 @@ function parseGraphLayers(graph, input) {
   layers.sort((a, b) => (order.get(a) ?? 99) - (order.get(b) ?? 99));
   return { layers, unknown };
 }
+function graphLayerCategory(graph, raw) {
+  if (!raw) return void 0;
+  const layer = graph.layers?.find((l) => l.id === raw);
+  if (layer) {
+    const byId = canonicalLayer(layer.id);
+    if (byId) return byId;
+    const byName = canonicalLayer(t(layer.name, "en", "en")) ?? canonicalLayer(t(layer.name, "zh-CN", "en"));
+    if (byName) return byName;
+  }
+  return canonicalLayer(raw) ?? raw;
+}
 
 // core/src/graph.ts
+function indexGraph(graph) {
+  const byId = /* @__PURE__ */ new Map();
+  const children = /* @__PURE__ */ new Map();
+  for (const n of graph.nodes) byId.set(n.id, n);
+  for (const n of graph.nodes) {
+    const p = n.parent && byId.has(n.parent) ? n.parent : null;
+    const list = children.get(p) ?? [];
+    list.push(n);
+    children.set(p, list);
+  }
+  const edgeById = new Map(graph.edges.map((e) => [e.id, e]));
+  return { graph, byId, children, edgeById };
+}
+function layerOf(idx, id) {
+  let n = idx.byId.get(id);
+  while (n) {
+    if (n.layer) return n.layer;
+    n = n.parent ? idx.byId.get(n.parent) : void 0;
+  }
+  return void 0;
+}
 function applyScenario(graph, scenario) {
   const working = structuredClone(graph);
   let nodes = working.nodes;
@@ -197,6 +236,46 @@ function applyScenario(graph, scenario) {
     if (!result.ok) fail(i, result.errors.map((e) => `${e.path}: ${e.message}`).join("; "));
   });
   return { graph: { ...working, nodes: nodes.map((n) => ({ ...n, alternatives: n.alternatives ? { ...n.alternatives, options: n.alternatives.options?.map((o) => ({ ...o, scenario: void 0 })) } : void 0 })), edges, flows, scenarios: [] }, diff };
+}
+function impactOf(idx, id) {
+  const subtree = /* @__PURE__ */ new Set([id]);
+  const stack = [id];
+  while (stack.length) {
+    const cur = stack.pop();
+    for (const k of idx.children.get(cur) ?? []) if (!subtree.has(k.id)) {
+      subtree.add(k.id);
+      stack.push(k.id);
+    }
+  }
+  const direct = /* @__PURE__ */ new Set();
+  const callers = /* @__PURE__ */ new Map();
+  for (const e of idx.graph.edges) {
+    const list = callers.get(e.target) ?? [];
+    list.push(e.source);
+    callers.set(e.target, list);
+    if (subtree.has(e.source) && !subtree.has(e.target)) direct.add(e.target);
+    if (subtree.has(e.target) && !subtree.has(e.source)) direct.add(e.source);
+  }
+  const upstream = /* @__PURE__ */ new Set();
+  const q = [...subtree];
+  while (q.length) {
+    const cur = q.shift();
+    for (const s of callers.get(cur) ?? []) {
+      if (subtree.has(s) || upstream.has(s)) continue;
+      upstream.add(s);
+      q.push(s);
+    }
+  }
+  const node = idx.byId.get(id);
+  const mustKeep = new Set(node?.contracts?.exposes ?? []);
+  for (const e of idx.graph.edges) {
+    if (subtree.has(e.target) && !subtree.has(e.source)) {
+      const label = typeof e.label === "string" ? e.label : e.label ? Object.values(e.label)[0] : void 0;
+      if (e.protocol || label) mustKeep.add([e.protocol, label].filter(Boolean).join(": "));
+    }
+  }
+  const flows = (idx.graph.flows ?? []).filter((f) => f.steps.some((s) => subtree.has(s.from) || subtree.has(s.to))).map((f) => f.id);
+  return { direct: [...direct], upstream: [...upstream], mustKeep: [...mustKeep], flows };
 }
 
 // node_modules/@sinclair/typebox/build/esm/type/guard/value.mjs
@@ -1402,9 +1481,9 @@ function FromSchema(type, propertyKeys) {
 }
 function Index(type, key, options) {
   if (IsRef(type) || IsRef(key)) {
-    const error = `Index types using Ref parameters require both Type and Key to be of TSchema`;
+    const error2 = `Index types using Ref parameters require both Type and Key to be of TSchema`;
     if (!IsSchema(type) || !IsSchema(key))
-      throw new TypeBoxError(error);
+      throw new TypeBoxError(error2);
     return Computed("Index", [type, key]);
   }
   if (IsMappedResult(key))
@@ -2948,18 +3027,18 @@ __export(type_exports3, {
 var Type = type_exports3;
 
 // node_modules/@sinclair/typebox/build/esm/errors/function.mjs
-function DefaultErrorFunction(error) {
-  switch (error.errorType) {
+function DefaultErrorFunction(error2) {
+  switch (error2.errorType) {
     case ValueErrorType.ArrayContains:
       return "Expected array to contain at least one matching value";
     case ValueErrorType.ArrayMaxContains:
-      return `Expected array to contain no more than ${error.schema.maxContains} matching values`;
+      return `Expected array to contain no more than ${error2.schema.maxContains} matching values`;
     case ValueErrorType.ArrayMinContains:
-      return `Expected array to contain at least ${error.schema.minContains} matching values`;
+      return `Expected array to contain at least ${error2.schema.minContains} matching values`;
     case ValueErrorType.ArrayMaxItems:
-      return `Expected array length to be less or equal to ${error.schema.maxItems}`;
+      return `Expected array length to be less or equal to ${error2.schema.maxItems}`;
     case ValueErrorType.ArrayMinItems:
-      return `Expected array length to be greater or equal to ${error.schema.minItems}`;
+      return `Expected array length to be greater or equal to ${error2.schema.minItems}`;
     case ValueErrorType.ArrayUniqueItems:
       return "Expected array elements to be unique";
     case ValueErrorType.Array:
@@ -2967,43 +3046,43 @@ function DefaultErrorFunction(error) {
     case ValueErrorType.AsyncIterator:
       return "Expected AsyncIterator";
     case ValueErrorType.BigIntExclusiveMaximum:
-      return `Expected bigint to be less than ${error.schema.exclusiveMaximum}`;
+      return `Expected bigint to be less than ${error2.schema.exclusiveMaximum}`;
     case ValueErrorType.BigIntExclusiveMinimum:
-      return `Expected bigint to be greater than ${error.schema.exclusiveMinimum}`;
+      return `Expected bigint to be greater than ${error2.schema.exclusiveMinimum}`;
     case ValueErrorType.BigIntMaximum:
-      return `Expected bigint to be less or equal to ${error.schema.maximum}`;
+      return `Expected bigint to be less or equal to ${error2.schema.maximum}`;
     case ValueErrorType.BigIntMinimum:
-      return `Expected bigint to be greater or equal to ${error.schema.minimum}`;
+      return `Expected bigint to be greater or equal to ${error2.schema.minimum}`;
     case ValueErrorType.BigIntMultipleOf:
-      return `Expected bigint to be a multiple of ${error.schema.multipleOf}`;
+      return `Expected bigint to be a multiple of ${error2.schema.multipleOf}`;
     case ValueErrorType.BigInt:
       return "Expected bigint";
     case ValueErrorType.Boolean:
       return "Expected boolean";
     case ValueErrorType.DateExclusiveMinimumTimestamp:
-      return `Expected Date timestamp to be greater than ${error.schema.exclusiveMinimumTimestamp}`;
+      return `Expected Date timestamp to be greater than ${error2.schema.exclusiveMinimumTimestamp}`;
     case ValueErrorType.DateExclusiveMaximumTimestamp:
-      return `Expected Date timestamp to be less than ${error.schema.exclusiveMaximumTimestamp}`;
+      return `Expected Date timestamp to be less than ${error2.schema.exclusiveMaximumTimestamp}`;
     case ValueErrorType.DateMinimumTimestamp:
-      return `Expected Date timestamp to be greater or equal to ${error.schema.minimumTimestamp}`;
+      return `Expected Date timestamp to be greater or equal to ${error2.schema.minimumTimestamp}`;
     case ValueErrorType.DateMaximumTimestamp:
-      return `Expected Date timestamp to be less or equal to ${error.schema.maximumTimestamp}`;
+      return `Expected Date timestamp to be less or equal to ${error2.schema.maximumTimestamp}`;
     case ValueErrorType.DateMultipleOfTimestamp:
-      return `Expected Date timestamp to be a multiple of ${error.schema.multipleOfTimestamp}`;
+      return `Expected Date timestamp to be a multiple of ${error2.schema.multipleOfTimestamp}`;
     case ValueErrorType.Date:
       return "Expected Date";
     case ValueErrorType.Function:
       return "Expected function";
     case ValueErrorType.IntegerExclusiveMaximum:
-      return `Expected integer to be less than ${error.schema.exclusiveMaximum}`;
+      return `Expected integer to be less than ${error2.schema.exclusiveMaximum}`;
     case ValueErrorType.IntegerExclusiveMinimum:
-      return `Expected integer to be greater than ${error.schema.exclusiveMinimum}`;
+      return `Expected integer to be greater than ${error2.schema.exclusiveMinimum}`;
     case ValueErrorType.IntegerMaximum:
-      return `Expected integer to be less or equal to ${error.schema.maximum}`;
+      return `Expected integer to be less or equal to ${error2.schema.maximum}`;
     case ValueErrorType.IntegerMinimum:
-      return `Expected integer to be greater or equal to ${error.schema.minimum}`;
+      return `Expected integer to be greater or equal to ${error2.schema.minimum}`;
     case ValueErrorType.IntegerMultipleOf:
-      return `Expected integer to be a multiple of ${error.schema.multipleOf}`;
+      return `Expected integer to be a multiple of ${error2.schema.multipleOf}`;
     case ValueErrorType.Integer:
       return "Expected integer";
     case ValueErrorType.IntersectUnevaluatedProperties:
@@ -3013,7 +3092,7 @@ function DefaultErrorFunction(error) {
     case ValueErrorType.Iterator:
       return "Expected Iterator";
     case ValueErrorType.Literal:
-      return `Expected ${typeof error.schema.const === "string" ? `'${error.schema.const}'` : error.schema.const}`;
+      return `Expected ${typeof error2.schema.const === "string" ? `'${error2.schema.const}'` : error2.schema.const}`;
     case ValueErrorType.Never:
       return "Never";
     case ValueErrorType.Not:
@@ -3021,15 +3100,15 @@ function DefaultErrorFunction(error) {
     case ValueErrorType.Null:
       return "Expected null";
     case ValueErrorType.NumberExclusiveMaximum:
-      return `Expected number to be less than ${error.schema.exclusiveMaximum}`;
+      return `Expected number to be less than ${error2.schema.exclusiveMaximum}`;
     case ValueErrorType.NumberExclusiveMinimum:
-      return `Expected number to be greater than ${error.schema.exclusiveMinimum}`;
+      return `Expected number to be greater than ${error2.schema.exclusiveMinimum}`;
     case ValueErrorType.NumberMaximum:
-      return `Expected number to be less or equal to ${error.schema.maximum}`;
+      return `Expected number to be less or equal to ${error2.schema.maximum}`;
     case ValueErrorType.NumberMinimum:
-      return `Expected number to be greater or equal to ${error.schema.minimum}`;
+      return `Expected number to be greater or equal to ${error2.schema.minimum}`;
     case ValueErrorType.NumberMultipleOf:
-      return `Expected number to be a multiple of ${error.schema.multipleOf}`;
+      return `Expected number to be a multiple of ${error2.schema.multipleOf}`;
     case ValueErrorType.Number:
       return "Expected number";
     case ValueErrorType.Object:
@@ -3037,9 +3116,9 @@ function DefaultErrorFunction(error) {
     case ValueErrorType.ObjectAdditionalProperties:
       return "Unexpected property";
     case ValueErrorType.ObjectMaxProperties:
-      return `Expected object to have no more than ${error.schema.maxProperties} properties`;
+      return `Expected object to have no more than ${error2.schema.maxProperties} properties`;
     case ValueErrorType.ObjectMinProperties:
-      return `Expected object to have at least ${error.schema.minProperties} properties`;
+      return `Expected object to have at least ${error2.schema.minProperties} properties`;
     case ValueErrorType.ObjectRequiredProperty:
       return "Expected required property";
     case ValueErrorType.Promise:
@@ -3047,27 +3126,27 @@ function DefaultErrorFunction(error) {
     case ValueErrorType.RegExp:
       return "Expected string to match regular expression";
     case ValueErrorType.StringFormatUnknown:
-      return `Unknown format '${error.schema.format}'`;
+      return `Unknown format '${error2.schema.format}'`;
     case ValueErrorType.StringFormat:
-      return `Expected string to match '${error.schema.format}' format`;
+      return `Expected string to match '${error2.schema.format}' format`;
     case ValueErrorType.StringMaxLength:
-      return `Expected string length less or equal to ${error.schema.maxLength}`;
+      return `Expected string length less or equal to ${error2.schema.maxLength}`;
     case ValueErrorType.StringMinLength:
-      return `Expected string length greater or equal to ${error.schema.minLength}`;
+      return `Expected string length greater or equal to ${error2.schema.minLength}`;
     case ValueErrorType.StringPattern:
-      return `Expected string to match '${error.schema.pattern}'`;
+      return `Expected string to match '${error2.schema.pattern}'`;
     case ValueErrorType.String:
       return "Expected string";
     case ValueErrorType.Symbol:
       return "Expected symbol";
     case ValueErrorType.TupleLength:
-      return `Expected tuple to have ${error.schema.maxItems || 0} elements`;
+      return `Expected tuple to have ${error2.schema.maxItems || 0} elements`;
     case ValueErrorType.Tuple:
       return "Expected tuple";
     case ValueErrorType.Uint8ArrayMaxByteLength:
-      return `Expected byte length less or equal to ${error.schema.maxByteLength}`;
+      return `Expected byte length less or equal to ${error2.schema.maxByteLength}`;
     case ValueErrorType.Uint8ArrayMinByteLength:
-      return `Expected byte length greater or equal to ${error.schema.minByteLength}`;
+      return `Expected byte length greater or equal to ${error2.schema.minByteLength}`;
     case ValueErrorType.Uint8Array:
       return "Expected Uint8Array";
     case ValueErrorType.Undefined:
@@ -3077,7 +3156,7 @@ function DefaultErrorFunction(error) {
     case ValueErrorType.Void:
       return "Expected void";
     case ValueErrorType.Kind:
-      return `Expected kind '${error.schema[Kind]}'`;
+      return `Expected kind '${error2.schema[Kind]}'`;
     default:
       return "Unknown error type";
   }
@@ -3901,9 +3980,9 @@ function* FromInteger3(schema, references, path, value) {
 function* FromIntersect10(schema, references, path, value) {
   let hasError = false;
   for (const inner of schema.allOf) {
-    for (const error of Visit6(inner, references, path, value)) {
+    for (const error2 of Visit6(inner, references, path, value)) {
       hasError = true;
-      yield error;
+      yield error2;
     }
   }
   if (hasError) {
@@ -4247,12 +4326,12 @@ var _AssertError_iterator;
 var _AssertError_Iterator;
 var AssertError = class extends TypeBoxError {
   constructor(iterator) {
-    const error = iterator.First();
-    super(error === void 0 ? "Invalid Value" : error.message);
+    const error2 = iterator.First();
+    super(error2 === void 0 ? "Invalid Value" : error2.message);
     _AssertError_instances.add(this);
     _AssertError_iterator.set(this, void 0);
     __classPrivateFieldSet(this, _AssertError_iterator, iterator, "f");
-    this.error = error;
+    this.error = error2;
   }
   /** Returns an iterator for each error in this value. */
   Errors() {
@@ -5256,27 +5335,27 @@ function Convert(...args) {
 
 // node_modules/@sinclair/typebox/build/esm/value/transform/decode.mjs
 var TransformDecodeCheckError = class extends TypeBoxError {
-  constructor(schema, value, error) {
+  constructor(schema, value, error2) {
     super(`Unable to decode value as it does not match the expected schema`);
     this.schema = schema;
     this.value = value;
-    this.error = error;
+    this.error = error2;
   }
 };
 var TransformDecodeError = class extends TypeBoxError {
-  constructor(schema, path, value, error) {
-    super(error instanceof Error ? error.message : "Unknown error");
+  constructor(schema, path, value, error2) {
+    super(error2 instanceof Error ? error2.message : "Unknown error");
     this.schema = schema;
     this.path = path;
     this.value = value;
-    this.error = error;
+    this.error = error2;
   }
 };
 function Default3(schema, path, value) {
   try {
     return IsTransform(schema) ? schema[TransformKind].Decode(value) : value;
-  } catch (error) {
-    throw new TransformDecodeError(schema, path, value, error);
+  } catch (error2) {
+    throw new TransformDecodeError(schema, path, value, error2);
   }
 }
 function FromArray14(schema, references, path, value) {
@@ -5415,27 +5494,27 @@ function TransformDecode(schema, references, value) {
 
 // node_modules/@sinclair/typebox/build/esm/value/transform/encode.mjs
 var TransformEncodeCheckError = class extends TypeBoxError {
-  constructor(schema, value, error) {
+  constructor(schema, value, error2) {
     super(`The encoded value does not match the expected schema`);
     this.schema = schema;
     this.value = value;
-    this.error = error;
+    this.error = error2;
   }
 };
 var TransformEncodeError = class extends TypeBoxError {
-  constructor(schema, path, value, error) {
-    super(`${error instanceof Error ? error.message : "Unknown error"}`);
+  constructor(schema, path, value, error2) {
+    super(`${error2 instanceof Error ? error2.message : "Unknown error"}`);
     this.schema = schema;
     this.path = path;
     this.value = value;
-    this.error = error;
+    this.error = error2;
   }
 };
 function Default4(schema, path, value) {
   try {
     return IsTransform(schema) ? schema[TransformKind].Encode(value) : value;
-  } catch (error) {
-    throw new TransformEncodeError(schema, path, value, error);
+  } catch (error2) {
+    throw new TransformEncodeError(schema, path, value, error2);
   }
 }
 function FromArray15(schema, references, path, value) {
@@ -5858,8 +5937,8 @@ var ValuePointerRootDeleteError = class extends TypeBoxError {
     this.path = path;
   }
 };
-function Escape2(component) {
-  return component.indexOf("~") === -1 ? component : component.replace(/~1/g, "/").replace(/~0/g, "~");
+function Escape2(component2) {
+  return component2.indexOf("~") === -1 ? component2 : component2.replace(/~1/g, "/").replace(/~0/g, "~");
 }
 function* Format(pointer) {
   if (pointer === "")
@@ -5885,12 +5964,12 @@ function Set4(value, pointer, update) {
   if (pointer === "")
     throw new ValuePointerRootSetError(value, pointer, update);
   let [owner, next, key] = [null, value, ""];
-  for (const component of Format(pointer)) {
-    if (next[component] === void 0)
-      next[component] = {};
+  for (const component2 of Format(pointer)) {
+    if (next[component2] === void 0)
+      next[component2] = {};
     owner = next;
-    next = next[component];
-    key = component;
+    next = next[component2];
+    key = component2;
   }
   owner[key] = update;
 }
@@ -5898,12 +5977,12 @@ function Delete3(value, pointer) {
   if (pointer === "")
     throw new ValuePointerRootDeleteError(value, pointer);
   let [owner, next, key] = [null, value, ""];
-  for (const component of Format(pointer)) {
-    if (next[component] === void 0 || next[component] === null)
+  for (const component2 of Format(pointer)) {
+    if (next[component2] === void 0 || next[component2] === null)
       return;
     owner = next;
-    next = next[component];
-    key = component;
+    next = next[component2];
+    key = component2;
   }
   if (Array.isArray(owner)) {
     const index = parseInt(key);
@@ -5916,12 +5995,12 @@ function Has3(value, pointer) {
   if (pointer === "")
     return true;
   let [owner, next, key] = [null, value, ""];
-  for (const component of Format(pointer)) {
-    if (next[component] === void 0)
+  for (const component2 of Format(pointer)) {
+    if (next[component2] === void 0)
       return false;
     owner = next;
-    next = next[component];
-    key = component;
+    next = next[component2];
+    key = component2;
   }
   return Object.getOwnPropertyNames(owner).includes(key);
 }
@@ -5929,10 +6008,10 @@ function Get3(value, pointer) {
   if (pointer === "")
     return value;
   let current = value;
-  for (const component of Format(pointer)) {
-    if (current[component] === void 0)
+  for (const component2 of Format(pointer)) {
+    if (current[component2] === void 0)
       return void 0;
-    current = current[component];
+    current = current[component2];
   }
   return current;
 }
@@ -6495,6 +6574,7 @@ var ViewState = Open(Type.Object({
   ])),
   lens: Type.Optional(Type.Union([Type.Literal("topology"), Type.Literal("health"), Type.Literal("replaceability"), Type.Literal("flow")])),
   focus: Type.Optional(Id),
+  select: Type.Optional(Id),
   collapsed: Type.Optional(Type.Array(Id)),
   layers: Type.Optional(Type.Array(Type.String({ minLength: 1 }), { description: "Canonical architecture layers to focus; empty means all." })),
   motion: Type.Optional(Type.Union([Type.Literal("full"), Type.Literal("calm"), Type.Literal("off")], { description: "Ambient motion level; defaults to calm when the system asks for reduced motion." })),
@@ -6850,32 +6930,5870 @@ function migrateV1(v1, locale = "en") {
   };
 }
 
-// cli/src/update.ts
+// core/src/advisory.ts
+if (!format_exports.Has("date-time")) format_exports.Set("date-time", (v) => !Number.isNaN(Date.parse(v)));
+var Eco = Type.Union(
+  [
+    Type.Literal("npm"),
+    Type.Literal("PyPI"),
+    Type.Literal("Docker"),
+    Type.Literal("Go"),
+    Type.Literal("Maven"),
+    Type.Literal("RubyGems"),
+    Type.Literal("NuGet"),
+    Type.Literal("Packagist"),
+    Type.Literal("crates.io"),
+    Type.Literal("other")
+  ],
+  { description: "Upstream package/image ecosystem." }
+);
+var AdvisoryComponent = Type.Object({
+  ecosystem: Eco,
+  name: Type.String({ minLength: 1, maxLength: 200 }),
+  tech_id: Type.String({ minLength: 1, pattern: "^[a-z0-9][a-z0-9-]*$" }),
+  category: Type.Union(
+    ["frontend", "backend", "ai", "data", "infra", "security", "tooling", "runtime", "unknown"].map((v) => Type.Literal(v))
+  )
+}, { additionalProperties: false });
+var AdvisorySignals = Type.Object({
+  cve_ids: Type.Array(Type.String({ pattern: "^CVE-[0-9]{4}-[0-9]{4,}$" }), { uniqueItems: true }),
+  ghsa_ids: Type.Array(Type.String({ pattern: "^GHSA-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}$" }), { uniqueItems: true }),
+  in_cisa_kev: Type.Boolean(),
+  epss_score: Type.Union([Type.Number({ minimum: 0, maximum: 1 }), Type.Null()]),
+  public_exposure_sensitive: Type.Boolean()
+}, { additionalProperties: false });
+var AdvisoryVersionGuidance = Type.Object({
+  branch: Type.String({ minLength: 1, maxLength: 80 }),
+  affected_range: Type.String({ minLength: 1, maxLength: 200 }),
+  minimal_safe_version: Type.String({ minLength: 1, maxLength: 100 }),
+  upgrade_type: Type.Union(["patch", "minor", "major", "image-tag", "manual"].map((v) => Type.Literal(v))),
+  breaking_change_risk: Type.Union(["low", "medium", "high"].map((v) => Type.Literal(v))),
+  branch_eol: Type.Boolean(),
+  eol_note: Type.Optional(Type.String({ maxLength: 400 }))
+}, { additionalProperties: false });
+var AdvisoryPlaybook = Type.Object({
+  breaking_changes: Type.Array(Type.String({ minLength: 5, maxLength: 400 }), { minItems: 1 }),
+  related_packages_to_check: Type.Array(Type.String({ minLength: 1, maxLength: 120 })),
+  temporary_mitigation: Type.String({ minLength: 10, maxLength: 800 }),
+  verification_steps: Type.Array(Type.String({ minLength: 5, maxLength: 400 }), { minItems: 2 })
+}, { additionalProperties: false });
+var AdvisorySource = Type.Object({
+  url: Type.String({ pattern: "^https://" }),
+  kind: Type.Union(["advisory", "vendor", "cve", "ghsa", "release", "kev", "epss", "docs"].map((v) => Type.Literal(v))),
+  note: Type.Optional(Type.String({ maxLength: 300 }))
+}, { additionalProperties: false });
+var AdvisoryCard = Type.Object({
+  advisory_id: Type.String({ pattern: "^ARC-[0-9]{4}-[0-9]{4,}$" }),
+  component: AdvisoryComponent,
+  tech_id_new: Type.Optional(Type.Boolean()),
+  urgent_pinned: Type.Optional(Type.Boolean()),
+  urgency: Type.Union(["P0_URGENT", "P1_IMPORTANT", "P2_LOW"].map((v) => Type.Literal(v))),
+  urgency_rationale: Type.String({ minLength: 20, maxLength: 1200 }),
+  signals: AdvisorySignals,
+  version_guidance: Type.Array(AdvisoryVersionGuidance, { minItems: 1 }),
+  upgrade_playbook: AdvisoryPlaybook,
+  agent_prompt_template: Type.String({
+    minLength: 120,
+    maxLength: 3e3,
+    pattern: "\\{\\{minimal_safe_version\\}\\}"
+  }),
+  public_summary: Type.Object({
+    "zh-CN": Type.String({ minLength: 30, maxLength: 1e3 }),
+    en: Type.String({ minLength: 30, maxLength: 1e3 })
+  }, { additionalProperties: false }),
+  sources: Type.Array(AdvisorySource, { minItems: 1 }),
+  verified_at: Type.String({ format: "date-time" }),
+  review_status: Type.Union(["draft", "verified"].map((v) => Type.Literal(v)))
+}, {
+  $id: "https://archray.dev/schemas/advisory-card.schema.json",
+  additionalProperties: false
+});
+var ScannedComponent = Type.Object({
+  ecosystem: Eco,
+  name: Type.String({ minLength: 1 }),
+  version: Type.String(),
+  scope: Type.Union(["production", "development", "build", "unknown"].map((v) => Type.Literal(v))),
+  direct: Type.Boolean(),
+  via: Type.Optional(Type.Array(Type.String())),
+  sourceFile: Type.String({ minLength: 1 }),
+  moduleIds: Type.Array(Type.String()),
+  layerCategories: Type.Array(Type.String()),
+  attribution: Type.Union(["direct", "transitive", "middleware", "unattributed"].map((v) => Type.Literal(v))),
+  workspace: Type.Optional(Type.String()),
+  private: Type.Optional(Type.Boolean()),
+  registry: Type.Optional(Type.String())
+}, { additionalProperties: false });
+var MiddlewareFinding = Type.Object({
+  ecosystem: Type.Literal("Docker"),
+  name: Type.String({ minLength: 1 }),
+  image: Type.String({ minLength: 1 }),
+  version: Type.Optional(Type.String()),
+  tech_id: Type.Optional(Type.String()),
+  layer: Type.Optional(Type.String()),
+  kind: Type.Optional(Type.String()),
+  service: Type.Optional(Type.String()),
+  pinned: Type.Boolean(),
+  unpinned_tag: Type.Boolean(),
+  sourceFile: Type.String({ minLength: 1 })
+}, { additionalProperties: false });
+var ImpactSchema = Type.Object({
+  direct: Type.Array(Type.String()),
+  upstream: Type.Array(Type.String()),
+  mustKeep: Type.Array(Type.String()),
+  flows: Type.Array(Type.String())
+}, { additionalProperties: false });
+var SecurityFinding = Type.Object({
+  vuln_id: Type.String({ minLength: 1 }),
+  aliases: Type.Array(Type.String()),
+  component: Type.Object({
+    ecosystem: Eco,
+    name: Type.String({ minLength: 1 }),
+    version: Type.String()
+  }, { additionalProperties: false }),
+  urgency: Type.Union(["P0_URGENT", "P1_IMPORTANT", "P2_LOW"].map((v) => Type.Literal(v))),
+  candidate: Type.Optional(Type.Boolean()),
+  confidence: Type.Union(["confirmed", "likely", "needs_review"].map((v) => Type.Literal(v))),
+  module_id: Type.Optional(Type.String()),
+  layer: Type.Optional(Type.String()),
+  impact: Type.Optional(ImpactSchema),
+  advisory: Type.Optional(AdvisoryCard),
+  minimal_safe_version: Type.Optional(Type.String()),
+  summary: Type.Optional(Type.String()),
+  severity: Type.Optional(Type.String()),
+  scope: Type.Optional(Type.String()),
+  evidence: Type.Array(Type.String()),
+  source: Type.Union(["osv", "hub", "local", "middleware", "unknown"].map((v) => Type.Literal(v))),
+  checked_at: Type.String({ format: "date-time" })
+}, { additionalProperties: false });
+function validateAdvisoryCard(input) {
+  const errors = [];
+  for (const err of value_exports2.Errors(AdvisoryCard, input)) {
+    errors.push({ path: err.path || "/", message: err.message });
+    if (errors.length > 50) break;
+  }
+  if (errors.length) return { ok: false, errors };
+  const card = input;
+  if (card.review_status === "verified" && Number.isNaN(Date.parse(card.verified_at))) {
+    errors.push({ path: "/verified_at", message: "verified_at must be an ISO 8601 date-time" });
+  }
+  if (!card.public_summary["zh-CN"].trim() || !card.public_summary.en.trim()) {
+    errors.push({ path: "/public_summary", message: "public_summary requires non-empty zh-CN and en text" });
+  }
+  const badSource = card.sources.find((s) => !/^https:\/\//i.test(s.url));
+  if (badSource) errors.push({ path: "/sources", message: `source must be https: ${badSource.url}` });
+  for (const [i, g] of card.version_guidance.entries()) {
+    if (/[\s^~><=*]|(^|\.)x($|\.)/i.test(g.minimal_safe_version)) {
+      errors.push({ path: `/version_guidance/${i}/minimal_safe_version`, message: "minimal_safe_version must be an exact version" });
+    }
+  }
+  const placeholder = /\b(TODO|TBD|FIXME|lorem ipsum)\b/i.exec(JSON.stringify(input));
+  if (placeholder) errors.push({ path: "/", message: `placeholder text is not allowed: ${placeholder[0]}` });
+  return { ok: errors.length === 0, errors };
+}
+var PUBLIC_SCOPES = /* @__PURE__ */ new Set([
+  "@nestjs",
+  "@modelcontextprotocol",
+  "@langchain",
+  "@prisma",
+  "@next",
+  "@types",
+  "@babel",
+  "@vitejs",
+  "@tailwindcss",
+  "@radix-ui",
+  "@tanstack",
+  "@sentry",
+  "@aws-sdk",
+  "@google-cloud",
+  "@azure",
+  "@stripe",
+  "@auth",
+  "@vercel",
+  "@swc",
+  "@esbuild",
+  "@rollup",
+  "@sinclair",
+  "@vitest",
+  "@testing-library",
+  "@emotion",
+  "@mui",
+  "@apollo",
+  "@graphql",
+  "@trpc",
+  "@hookform",
+  "@floating-ui",
+  "@internationalized",
+  "@react-aria",
+  "@react-stately",
+  "@react-types",
+  "@formatjs",
+  "@octokit",
+  "@docusaurus",
+  "@mdx-js",
+  "@playwright",
+  "@puppeteer",
+  "@cypress",
+  "@nx",
+  "@angular",
+  "@ionic",
+  "@capacitor",
+  "@expo",
+  "@react-native",
+  "@sveltejs",
+  "@astrojs",
+  "@nuxt",
+  "@vue",
+  "@iconify",
+  "@headlessui",
+  "@heroicons",
+  "@tabler",
+  "@tiptap",
+  "@codemirror",
+  "@lezer",
+  "@uiw",
+  "@monaco-editor",
+  "@xterm",
+  "@zip.js",
+  "@js-joda",
+  "@noble",
+  "@scure",
+  "@solana",
+  "@ethersproject",
+  "@wagmi",
+  "@rainbow-me",
+  "@metamask",
+  "@walletconnect",
+  "@cosmjs",
+  "@polkadot",
+  "@substrate",
+  "@libp2p",
+  "@multiformats",
+  "@stablelib",
+  "@chainsafe",
+  "@ethereumjs",
+  "@openzeppelin",
+  "@uniswap",
+  "@aave",
+  "@compound",
+  "@makerdao",
+  "@curvefi",
+  "@yearn",
+  "@sushiswap",
+  "@balancer",
+  "@gnosis",
+  "@safe-global",
+  "@ensdomains",
+  "@aragon",
+  "@superfluid",
+  "@0x",
+  "@paraswap",
+  "@kyber",
+  "@bancor",
+  "@loopring",
+  "@dydx",
+  "@synthetix",
+  "@uniswap"
+]);
+var PRIVATE_MARKERS = [
+  /(^|[\s/*])file:/i,
+  /(^|[\s/*])link:/i,
+  /(^|[\s/*])workspace:/i,
+  /(^|[\s/*])portal:/i,
+  /git\+/i,
+  /github:/i,
+  /gitlab:/i,
+  /bitbucket:/i,
+  /ssh:\/\//i,
+  /git@/i,
+  /https?:\/\/(github|gitlab|bitbucket)\.com/i,
+  /(^|\/)(registry\.(internal|local|corp)|localhost:\d+|[^/]+\.(internal|local)\/)/i
+];
+function privateComponent(c) {
+  if (c.private) return true;
+  const scope = c.name.startsWith("@") ? c.name.slice(0, c.name.indexOf("/")) : "";
+  if (scope && !PUBLIC_SCOPES.has(scope)) return true;
+  const hay = [c.name, c.sourceFile, c.workspace ?? "", ...c.via ?? []].join(" ");
+  if (PRIVATE_MARKERS.some((re) => re.test(hay))) return true;
+  if (c.registry && !/^https:\/\/(registry\.npmjs\.org|pypi\.org|files\.pythonhosted\.org|registry\.yarnpkg\.com)/i.test(c.registry)) return true;
+  return false;
+}
+function moduleInfo(graph, component2) {
+  const idx = indexGraph(graph);
+  const moduleIds = component2.moduleIds.filter((id) => idx.byId.has(id));
+  const cats = new Set(component2.layerCategories);
+  for (const id of moduleIds) {
+    const cat = graphLayerCategory(graph, layerOf(idx, id));
+    if (cat) cats.add(cat);
+  }
+  const categories = [...cats];
+  const core = /* @__PURE__ */ new Set(["client", "edge", "gateway", "service"]);
+  const exposed = categories.some((c) => core.has(c)) || component2.attribution === "middleware" && categories.some((c) => c === "data" || c === "gateway");
+  const subtree = new Set(moduleIds);
+  const inCoreFlow = (graph.flows ?? []).some(
+    (f) => f.steps.some((s) => subtree.has(s.from) || subtree.has(s.to)) && (!f.category || f.category === "core")
+  );
+  return { categories, moduleIds, exposed, inCoreFlow };
+}
+function sanitizeForHub(components, graph, mode) {
+  const seen = /* @__PURE__ */ new Set();
+  const out = [];
+  for (const c of components) {
+    if (!c.name || !c.version || privateComponent(c)) continue;
+    const key = `${c.ecosystem}:${c.name}@${c.version}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const info = moduleInfo(graph, c);
+    if (mode === "strict") {
+      out.push({ ecosystem: c.ecosystem, name: c.name, version: c.version });
+    } else {
+      out.push({
+        ecosystem: c.ecosystem,
+        name: c.name,
+        version: c.version,
+        scope: c.scope,
+        layer_category: info.categories[0] ?? c.layerCategories[0] ?? "unknown",
+        exposed: info.exposed,
+        in_core_flow: info.inCoreFlow
+      });
+    }
+  }
+  return out;
+}
+var CORE_LAYERS = /* @__PURE__ */ new Set(["client", "edge", "gateway", "service"]);
+var P1_LAYERS = /* @__PURE__ */ new Set(["client", "gateway", "service", "data", "async"]);
+var MIDDLEWARE_LAYERS = /* @__PURE__ */ new Set(["client", "gateway", "service", "data", "async", "platform"]);
+function normaliseSeverity(v) {
+  const s = String(v ?? "medium").toLowerCase();
+  if (s === "moderate") return "medium";
+  if (s === "critical" || s === "high" || s === "medium" || s === "low" || s === "info") return s;
+  return "medium";
+}
+function triageFinding(input) {
+  const confidence = input.confidence ?? "confirmed";
+  const severity = normaliseSeverity(input.severity);
+  const scope = input.scope ?? (input.dev ? "development" : input.prod === false ? "unknown" : "production");
+  const layer = canonicalLayer(input.layerCategory ?? input.layer) ?? input.layerCategory ?? input.layer ?? "unknown";
+  const coreLayer = CORE_LAYERS.has(layer);
+  const inCoreFlow = Boolean(input.inCoreFlow || (input.flows ?? []).length > 0);
+  const kev = Boolean(input.inCisaKev ?? input.in_cisa_kev ?? input.kev);
+  const classes = [].concat(input.exploitClass ?? input.exploit_classes ?? []);
+  const exploit = new Set(classes.map((c) => String(c).toLowerCase()));
+  const authBypass = exploit.has("auth_bypass") || exploit.has("authbypass") || exploit.has("auth-bypass");
+  const rce = exploit.has("rce");
+  const eol = Boolean(input.eol ?? input.branchEol);
+  const unpinned = Boolean(input.unpinnedTag);
+  const production = scope === "production";
+  const devOnly = scope === "development" || scope === "build";
+  const unattributed = input.attribution === "unattributed" || input.unattributed || layer === "unknown";
+  const reasons = [];
+  if (devOnly || layer === "platform") {
+    reasons.push(devOnly ? "\u4EC5\u5F00\u53D1/\u6784\u5EFA\u4F9D\u8D56\uFF0C\u751F\u4EA7\u8FD0\u884C\u8DEF\u5F84\u4E0D\u53EF\u8FBE" : "\u4EC5\u5E73\u53F0\u5DE5\u5177\u94FE\uFF0C\u672A\u8FDB\u5165\u751F\u4EA7\u6570\u636E\u8DEF\u5F84");
+    return result("P2_LOW", false, confidence, reasons);
+  }
+  if (layer === "external") {
+    reasons.push("\u5916\u90E8 SaaS/\u7B2C\u4E09\u65B9\u8282\u70B9\uFF0C\u9ED8\u8BA4\u4E0D\u8FDB\u5165\u672C\u5730\u5904\u7F6E\u961F\u5217");
+    return result("P2_LOW", false, confidence, reasons);
+  }
+  if (unattributed && severity !== "critical" && severity !== "high") {
+    reasons.push("\u672A\u5F52\u5C5E\u5230\u53EF\u6267\u884C\u6A21\u5757\u7684\u4F4E/\u4E2D\u5371\u4F9D\u8D56");
+    return result("P2_LOW", false, confidence, reasons);
+  }
+  const p0 = production && confidence !== "needs_review" && (kev || (authBypass || rce) && (severity === "critical" || severity === "high") && (coreLayer || inCoreFlow));
+  if (p0) {
+    if (kev) reasons.push("\u547D\u4E2D CISA KEV\uFF08\u5728\u91CE\u5229\u7528\uFF09");
+    if (authBypass) reasons.push("\u9274\u6743\u7ED5\u8FC7\u7C7B\u6F0F\u6D1E");
+    if (rce) reasons.push("\u8FDC\u7A0B\u4EE3\u7801\u6267\u884C\u7C7B\u6F0F\u6D1E");
+    if (coreLayer) reasons.push(`\u4F4D\u4E8E\u751F\u4EA7 ${layer} \u5C42`);
+    if (inCoreFlow) reasons.push("\u89E6\u53CA\u6838\u5FC3\u4E1A\u52A1\u6D41");
+    reasons.push("P0 \u4E3A\u9759\u6001\u53EF\u8FBE\u6027\u5019\u9009\uFF0C\u5B9E\u65BD\u524D\u4ECD\u9700\u4EBA\u5DE5\u786E\u8BA4\u51FD\u6570\u7EA7\u8C03\u7528");
+    return result("P0_URGENT", true, confidence, reasons);
+  }
+  if (production && (severity === "critical" || severity === "high" || severity === "medium" && P1_LAYERS.has(layer) || eol && MIDDLEWARE_LAYERS.has(layer) || unpinned && MIDDLEWARE_LAYERS.has(layer))) {
+    if (severity === "critical" || severity === "high") reasons.push(`\u751F\u4EA7\u8DEF\u5F84\u5B58\u5728 ${severity} \u98CE\u9669`);
+    if (severity === "medium" && P1_LAYERS.has(layer)) reasons.push(`\u751F\u4EA7 ${layer} \u5C42\u7684\u4E2D\u5371\u9879\u9700\u6392\u671F`);
+    if (eol) reasons.push("\u751F\u4EA7\u4E2D\u95F4\u4EF6\u5206\u652F\u5DF2 EOL");
+    if (unpinned) reasons.push("\u751F\u4EA7\u955C\u50CF\u672A\u9501\u5B9A\u8865\u4E01\u7248\u672C");
+    if (confidence === "needs_review") reasons.push("\u5F52\u5C5E\u6216\u8C03\u7528\u5173\u7CFB\u9700\u4EBA\u5DE5\u590D\u6838\uFF0C\u56E0\u6B64\u4E0D\u5347\u7EA7\u4E3A P0");
+    return result("P1_IMPORTANT", false, confidence, reasons);
+  }
+  if (severity === "critical" || severity === "high") {
+    reasons.push("\u9AD8\u5371\u4F46\u751F\u4EA7\u53EF\u8FBE\u6027/\u5F52\u5C5E\u4E0D\u8DB3\uFF0C\u5148\u964D\u7EA7\u89C2\u5BDF");
+  } else {
+    reasons.push("\u4F4E/\u4E2D\u5371\u4E14\u4E0D\u5728\u751F\u4EA7\u5173\u952E\u5C42");
+  }
+  return result("P2_LOW", false, confidence, reasons);
+  function result(urgency, candidate, conf, why) {
+    const rationale = why.length ? why.join("\uFF1B") : "\u672A\u547D\u4E2D P0/P1 \u6761\u4EF6";
+    return { urgency, candidate, confidence: conf, reasons: why, rationale };
+  }
+}
+function safeText(text, locale, fallback) {
+  return text ? t(text, locale, fallback) : fallback;
+}
+function versionFor(finding, card) {
+  if (finding.minimal_safe_version) return finding.minimal_safe_version;
+  if (!card) return void 0;
+  const installed = finding.component.version;
+  const guidance = card.version_guidance.find((g) => {
+    if (g.branch_eol) return false;
+    return g.affected_range.includes(installed) || installed.startsWith(g.branch.replace(/\.x$/, "."));
+  }) ?? card.version_guidance.find((g) => !g.branch_eol) ?? card.version_guidance[0];
+  return guidance?.minimal_safe_version;
+}
+function renderUpgradePrompt(finding, graphIndex, locale) {
+  const zh = locale.toLowerCase().startsWith("zh");
+  const card = finding.advisory;
+  const def = graphIndex?.graph.meta.defaultLocale ?? "en";
+  const nameOf = (id) => {
+    const n = graphIndex?.byId.get(id);
+    return n ? t(n.name, locale, def) || id : id;
+  };
+  const impact = finding.impact ?? (graphIndex && finding.module_id ? impactOf(graphIndex, finding.module_id) : { direct: [], upstream: [], mustKeep: [], flows: [] });
+  const version = versionFor(finding, card) ?? (zh ? "\uFF08\u672A\u77E5\uFF0C\u9700\u67E5\u60C5\u62A5\u5361\uFF09" : "(unknown; check advisory card)");
+  const component2 = `${finding.component.ecosystem}:${finding.component.name}@${finding.component.version}`;
+  const flowNames = impact.flows.map((id) => {
+    const f = graphIndex?.graph.flows?.find((x) => x.id === id);
+    return f ? safeText(f.name, locale, id) : id;
+  });
+  const lines = [];
+  const push = (...xs) => lines.push(...xs);
+  push(
+    zh ? `# ArchRay \u5B89\u5168\u5347\u7EA7\u4EFB\u52A1\uFF1A${component2}` : `# ArchRay security upgrade task: ${component2}`,
+    "",
+    zh ? "## 30 \u79D2\u51B3\u7B56\u5361" : "## 30-second decision card",
+    `- ${zh ? "\u60C5\u62A5\u5361" : "Advisory"}: ${finding.vuln_id}${card ? ` (${card.advisory_id})` : ""}`,
+    `- ${zh ? "\u4F18\u5148\u7EA7" : "Priority"}: ${finding.urgency}${finding.candidate ? zh ? "\uFF08P0 \u9759\u6001\u5019\u9009\uFF0C\u9700\u4EBA\u5DE5\u786E\u8BA4\uFF09" : " (P0 static candidate; human confirmation required)" : ""}`,
+    `- ${zh ? "\u7F6E\u4FE1\u5EA6" : "Confidence"}: ${finding.confidence}`,
+    `- ${zh ? "\u5B89\u5168\u7248\u672C" : "Safe version"}: ${version}`,
+    `- ${zh ? "\u5206\u5C42" : "Layer"}: ${finding.layer ?? "unknown"}${finding.module_id ? ` \xB7 ${finding.module_id}` : ""}`,
+    `- ${zh ? "\u4F9D\u636E" : "Evidence"}: ${finding.evidence.join("; ") || "-"}`,
+    `- ${zh ? "\u6765\u6E90" : "Source"}: ${finding.source} \xB7 ${finding.checked_at}`
+  );
+  if (card) {
+    push(
+      `- ${zh ? "\u4FE1\u53F7" : "Signals"}: CVE ${card.signals.cve_ids.join(", ") || "-"} \xB7 GHSA ${card.signals.ghsa_ids.join(", ") || "-"} \xB7 KEV ${card.signals.in_cisa_kev} \xB7 EPSS ${card.signals.epss_score ?? "-"}`,
+      `- ${zh ? "\u66B4\u9732\u9762" : "Exposure"}: ${card.signals.public_exposure_sensitive ? zh ? "\u516C\u7F51\u654F\u611F" : "public-facing" : zh ? "\u975E\u516C\u7F51\u654F\u611F" : "not public-facing"}`
+    );
+  }
+  push("", zh ? "## \u67B6\u6784\u5F71\u54CD\uFF08\u7531 ArchRay \u4F9D\u8D56\u56FE\u5B9E\u6D4B\uFF09" : "## Blast radius (measured by the ArchRay graph)");
+  push(
+    `- ${zh ? "\u76F4\u63A5\u76F8\u8FDE" : "Direct"}: ${impact.direct.map(nameOf).join(", ") || "-"}`,
+    `- ${zh ? "\u4E0A\u6E38\u8C03\u7528\u65B9\uFF08\u5951\u7EA6\u53D8\u5316\u4F1A\u7834\u574F\uFF09" : "Upstream callers (break if the contract changes)"}: ${impact.upstream.map(nameOf).join(", ") || "-"}`,
+    `- ${zh ? "\u5FC5\u987B\u4FDD\u6301\u7684\u5951\u7EA6" : "Contracts to preserve"}: ${impact.mustKeep.join("; ") || "-"}`,
+    `- ${zh ? "\u6D89\u53CA\u4E1A\u52A1\u6D41" : "Affected flows"}: ${flowNames.join(", ") || "-"}`
+  );
+  push("", zh ? "## \u5347\u7EA7\u8DEF\u5F84" : "## Upgrade path");
+  if (card) {
+    for (const g of card.version_guidance) {
+      push(`- ${g.branch}: ${g.affected_range} \u2192 ${g.minimal_safe_version}${g.branch_eol ? zh ? `\uFF08EOL\uFF1A${g.eol_note ?? "\u9700\u8DE8\u5206\u652F"}\uFF09` : ` (EOL: ${g.eol_note ?? "cross-branch"})` : ""}`);
+    }
+    push("", zh ? "## \u907F\u5751\u70B9\uFF08\u60C5\u62A5\u5361 breaking_changes\uFF09" : "## Pitfalls (advisory breaking_changes)");
+    push(...card.upgrade_playbook.breaking_changes.map((x) => `- ${x}`));
+    push("", zh ? "## \u4E34\u65F6\u7F13\u89E3" : "## Temporary mitigation");
+    push(card.upgrade_playbook.temporary_mitigation);
+    push("", zh ? "## \u5347\u7EA7\u540E\u9A8C\u8BC1\u6B65\u9AA4" : "## Post-upgrade verification");
+    push(...card.upgrade_playbook.verification_steps.map((x) => `- ${x}`));
+    push("", zh ? "## \u4E0A\u6E38 Agent \u6A21\u677F\uFF08\u5DF2\u6E32\u67D3\uFF09" : "## Upstream agent template (rendered)");
+    push(card.agent_prompt_template.replaceAll("{{installed_version}}", finding.component.version).replaceAll("{{minimal_safe_version}}", version).replaceAll("{{advisory_id}}", card.advisory_id));
+  } else {
+    push(zh ? "- \u672A\u5339\u914D\u5230\u672C\u5730\u60C5\u62A5\u5361\uFF1B\u5148\u6838\u5BF9\u4E0A\u6E38\u516C\u544A\u4E0E\u9501\u6587\u4EF6\uFF0C\u518D\u6267\u884C\u7248\u672C\u5347\u7EA7\u3002" : "- No local advisory card matched; verify the upstream advisory and lockfile before upgrading.");
+  }
+  push(
+    "",
+    zh ? "## \u9632\u8D8A\u754C\u62A4\u680F\uFF08\u5FC5\u987B\u9075\u5B88\uFF09" : "## Guardrails (mandatory)",
+    zh ? "- \u53EA\u4FEE\u6539\u4E0E\u672C\u6761\u547D\u4E2D\u76F4\u63A5\u76F8\u5173\u7684\u4F9D\u8D56\u4E0E\u9501\u6587\u4EF6\uFF1B\u4E0D\u5F97\u987A\u624B\u5347\u7EA7\u65E0\u5173\u4F9D\u8D56\u6216\u91CD\u6784\u65E0\u5173\u4EE3\u7801\u3002" : "- Touch only the dependency and lockfile entries directly related to this finding; do not opportunistically upgrade unrelated dependencies or refactor unrelated code.",
+    zh ? "- \u5148\u6838\u5BF9\u5FC5\u987B\u4FDD\u6301\u7684\u5951\u7EA6\u4E0E\u4E1A\u52A1\u6D41\uFF1B\u8DE8\u5927\u7248\u672C\u5FC5\u987B\u5148\u8F93\u51FA\u8FC1\u79FB\u3001\u56DE\u6EDA\u4E0E\u9A8C\u8BC1\u8BA1\u5212\uFF0C\u7B49\u5F85\u7528\u6237\u6388\u6743\u540E\u518D\u5B9E\u65BD\u3002" : "- Verify the contracts and flows above first; for a major upgrade, produce a migration, rollback and verification plan and wait for user authorisation before changing code.",
+    zh ? "- \u4E0D\u5F97\u81EA\u52A8\u6267\u884C npm publish\u3001docker push\u3001git push\uFF0C\u4E0D\u5F97\u4FEE\u6539\u751F\u4EA7\u73AF\u5883\u6216 secrets\u3002" : "- Do not run npm publish, docker push, git push, or modify production/secrets automatically.",
+    "",
+    zh ? "## \u8BF7\u6C42" : "## Request",
+    zh ? `\u8BF7\u5148\u590D\u6838\u4E0A\u8FF0\u6E90\u7801\u4E0E\u56FE\u8C31\u4E8B\u5B9E\uFF0C\u8BF4\u660E\u76EE\u6807\u3001\u4F9D\u636E\u4E0E\u672A\u77E5\uFF1B\u7ED9\u51FA\u4FDD\u6301\u5951\u7EA6\u7684\u6700\u5C0F\u5347\u7EA7\u3001\u56DE\u6EDA\u4E0E\u9A8C\u8BC1\u6B65\u9AA4\u3002\u5B8C\u6210\u540E\u62A5\u544A\u5B9E\u9645\u547D\u4EE4\u4E0E\u89C2\u5BDF\u7ED3\u679C\u3002` : "Review the source and graph facts above, state the goal, evidence and unknowns, then propose the minimal contract-preserving upgrade, rollback and verification steps. Report the exact commands and observations afterwards."
+  );
+  return lines.join("\n");
+}
+
+// cli/src/scan/lockfiles.ts
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { basename, dirname, join, relative, resolve, sep } from "node:path";
+var read = (path) => readFileSync(path, "utf8");
+var rel = (root2, path) => relative(root2, path).split(sep).join("/") || ".";
+var isFile = (path) => {
+  try {
+    return statSync(path).isFile();
+  } catch {
+    return false;
+  }
+};
+var unquote = (s) => s.trim().replace(/^["']|["']$/g, "");
+var canonPy = (name) => name.toLowerCase().replace(/[_.]+/g, "-");
+function component(ecosystem, name, version, scope, direct, sourceFile, workspace, via = []) {
+  return {
+    ecosystem,
+    name,
+    version: version || "unknown",
+    scope,
+    direct,
+    ...via.length ? { via } : {},
+    sourceFile,
+    moduleIds: [],
+    layerCategories: [],
+    attribution: direct ? "direct" : "transitive",
+    ...workspace ? { workspace } : {}
+  };
+}
+function mergeComponents(list) {
+  const out = /* @__PURE__ */ new Map();
+  const rank = { production: 3, development: 2, build: 1, unknown: 0 };
+  for (const c of list) {
+    const key = `${c.ecosystem}:${c.name}@${c.version}`;
+    const prev = out.get(key);
+    if (!prev) {
+      out.set(key, { ...c, via: [...c.via ?? []] });
+      continue;
+    }
+    prev.direct = prev.direct || c.direct;
+    const nextScope = c.scope;
+    if ((rank[nextScope] ?? 0) > (rank[prev.scope] ?? 0)) prev.scope = nextScope;
+    prev.via = [.../* @__PURE__ */ new Set([...prev.via ?? [], ...c.via ?? []])];
+    if (!prev.workspace && c.workspace) prev.workspace = c.workspace;
+    if (prev.attribution === "transitive" && c.attribution === "direct") prev.attribution = "direct";
+  }
+  return [...out.values()];
+}
+function matchesWorkspace(relPath, patterns) {
+  return patterns.some((p) => {
+    const clean = p.replace(/^\.\//, "").replace(/\/$/, "");
+    if (clean === "*" || clean === "") return true;
+    if (clean.endsWith("/*")) return relPath.startsWith(`${clean.slice(0, -2)}/`) && !relPath.slice(clean.length).includes("/");
+    return relPath === clean || relPath.startsWith(`${clean}/`);
+  });
+}
+function readPackageManifests(projectPath) {
+  const rootAbs = resolve(projectPath);
+  const rootPkgPath = join(rootAbs, "package.json");
+  if (!isFile(rootPkgPath)) return [];
+  const manifests = [];
+  let root2 = {};
+  try {
+    root2 = JSON.parse(read(rootPkgPath));
+  } catch {
+    return [];
+  }
+  const patterns = Array.isArray(root2.workspaces) ? root2.workspaces : Array.isArray(root2.workspaces?.packages) ? root2.workspaces.packages : [];
+  const add = (dir) => {
+    const absDir = resolve(rootAbs, dir);
+    const p = join(absDir, "package.json");
+    if (!isFile(p)) return;
+    try {
+      const pkg = JSON.parse(read(p));
+      manifests.push({
+        path: rel(rootAbs, p),
+        workspace: {
+          path: dir === "" ? "." : rel(rootAbs, absDir),
+          name: String(pkg.name ?? (dir || "app")),
+          private: Boolean(pkg.private),
+          dependencies: pkg.dependencies ?? {},
+          devDependencies: pkg.devDependencies ?? {}
+        }
+      });
+    } catch {
+    }
+  };
+  add("");
+  const dirs = /* @__PURE__ */ new Set();
+  const walk = (dir, depth) => {
+    if (depth > 3) return;
+    let entries;
+    try {
+      entries = readdirSync(dir);
+    } catch {
+      return;
+    }
+    for (const entry of entries) {
+      if (entry === "node_modules" || entry === ".git" || entry === "dist" || entry === "build" || entry === ".next") continue;
+      const abs = join(dir, entry);
+      let st;
+      try {
+        st = statSync(abs);
+      } catch {
+        continue;
+      }
+      if (!st.isDirectory()) continue;
+      const rp = rel(rootAbs, abs);
+      if (isFile(join(abs, "package.json")) && (patterns.length === 0 || matchesWorkspace(rp, patterns) || depth <= 2)) {
+        if (!dirs.has(abs)) {
+          dirs.add(abs);
+          add(rp);
+        }
+      }
+      if (depth < 2) walk(abs, depth + 1);
+    }
+  };
+  for (const pat of patterns) {
+    const base = pat.replace(/\/\*.*$/, "").replace(/^\.\//, "");
+    const dir = resolve(rootAbs, base || ".");
+    if (base && isFile(join(dir, "package.json"))) add(base);
+    if (existsSync(dir)) walk(dir, 0);
+  }
+  if (!patterns.length) {
+    for (const d of ["apps", "packages", "services", "libs"]) {
+      const base = join(rootAbs, d);
+      if (!existsSync(base)) continue;
+      for (const entry of readdirSync(base)) {
+        const abs = join(base, entry);
+        if (isFile(join(abs, "package.json"))) add(`${d}/${entry}`);
+      }
+    }
+  }
+  return manifests;
+}
+function npmNameFromPath(path) {
+  const marker = "node_modules/";
+  const idx = path.lastIndexOf(marker);
+  return idx >= 0 ? path.slice(idx + marker.length) : path;
+}
+function resolveNpmPath(entries, base, name) {
+  let cur = base;
+  while (true) {
+    const candidate = cur ? `${cur}/node_modules/${name}` : `node_modules/${name}`;
+    if (entries.has(candidate)) return candidate;
+    if (!cur) break;
+    const marker = cur.lastIndexOf("/node_modules/");
+    if (marker >= 0) cur = cur.slice(0, marker);
+    else if (cur.startsWith("node_modules/")) cur = "";
+    else {
+      const slash = cur.lastIndexOf("/");
+      cur = slash >= 0 ? cur.slice(0, slash) : "";
+    }
+  }
+  return void 0;
+}
+function parseNpmLock(text, sourceFile) {
+  let lock;
+  try {
+    lock = JSON.parse(text);
+  } catch {
+    return [];
+  }
+  if (!lock || typeof lock !== "object") return [];
+  const packages = lock.packages;
+  if (packages && typeof packages === "object") {
+    const entries = new Map(Object.entries(packages));
+    const depsOf = (path) => {
+      const e = entries.get(path) ?? {};
+      return Object.keys({ ...e.dependencies ?? {}, ...e.optionalDependencies ?? {} });
+    };
+    const workspaceManifests = [];
+    for (const [path, e] of entries) {
+      if (!e || typeof e !== "object" || path.includes("node_modules/")) continue;
+      if (e.link || path !== "" && e.name === void 0) continue;
+      workspaceManifests.push({ path, name: String(e.name ?? (path || "app")), deps: { ...e.dependencies ?? {}, ...e.optionalDependencies ?? {} }, dev: e.devDependencies ?? {} });
+    }
+    const roots = [];
+    for (const w of workspaceManifests) {
+      for (const name of Object.keys(w.deps)) {
+        const record = resolveNpmPath(entries, w.path, name);
+        if (record) roots.push({ record, kind: "production", workspace: w.path });
+      }
+      for (const name of Object.keys(w.dev ?? {})) {
+        const record = resolveNpmPath(entries, w.path, name);
+        if (record) roots.push({ record, kind: "development", workspace: w.path });
+      }
+    }
+    const prod = /* @__PURE__ */ new Set();
+    const dev = /* @__PURE__ */ new Set();
+    const via = /* @__PURE__ */ new Map();
+    const visit = (start, kind, rootName) => {
+      const q = [start];
+      const seen = /* @__PURE__ */ new Set();
+      while (q.length) {
+        const cur = q.shift();
+        if (seen.has(cur)) continue;
+        seen.add(cur);
+        if (kind === "production") prod.add(cur);
+        else if (!prod.has(cur)) dev.add(cur);
+        const list = via.get(cur) ?? /* @__PURE__ */ new Set();
+        if (cur !== start) list.add(rootName);
+        via.set(cur, list);
+        const e = entries.get(cur) ?? {};
+        const base = cur;
+        for (const dep of depsOf(cur)) {
+          const next = resolveNpmPath(entries, base, dep);
+          if (next) q.push(next);
+        }
+      }
+    };
+    for (const r of roots) {
+      const e = entries.get(r.record);
+      visit(r.record, r.kind, String(e?.name ?? npmNameFromPath(r.record)));
+    }
+    const out2 = [];
+    for (const [path, e] of entries) {
+      if (!e || typeof e !== "object" || path === "" || path.includes("node_modules/") === false && e.link) continue;
+      if (path === "" || e.link || !path.includes("node_modules/") && path !== "") continue;
+      const name = String(e.name ?? npmNameFromPath(path));
+      const version = String(e.version ?? "");
+      if (!name || !version) continue;
+      const scope = prod.has(path) ? "production" : dev.has(path) ? "development" : "unknown";
+      const rootSet = via.get(path) ?? /* @__PURE__ */ new Set();
+      const viaNames = [...rootSet];
+      out2.push(component("npm", name, version, scope, false, sourceFile, void 0, viaNames));
+    }
+    const rootByRecord = new Map(roots.map((r) => [r.record, r]));
+    for (const c of out2) {
+      const hit = [...entries.keys()].find((p) => {
+        const e = entries.get(p);
+        return e && String(e.name ?? npmNameFromPath(p)) === c.name && String(e.version ?? "") === c.version && rootByRecord.has(p);
+      });
+      if (hit) {
+        c.direct = true;
+        c.attribution = "direct";
+        c.workspace = rootByRecord.get(hit).workspace;
+      }
+    }
+    return mergeComponents(out2);
+  }
+  const out = [];
+  const walk = (deps, parent, direct, depth) => {
+    if (!deps || depth > 20) return;
+    for (const [name, e] of Object.entries(deps)) {
+      if (!e || typeof e !== "object") continue;
+      const version = String(e.version ?? "");
+      if (version) out.push(component("npm", name, version, "unknown", direct, sourceFile, void 0, direct ? [] : parent ? [parent] : []));
+      if (e.dependencies) walk(e.dependencies, name, false, depth + 1);
+    }
+  };
+  walk(lock.dependencies ?? {}, "", true, 0);
+  return mergeComponents(out);
+}
+function cleanPnpmKey(raw) {
+  let key = unquote(raw).replace(/^\//, "");
+  key = key.replace(/\([^)]*\)$/g, "");
+  if (key.startsWith("@")) {
+    const slash2 = key.indexOf("/");
+    const at2 = key.indexOf("@", slash2 + 1);
+    if (at2 >= 0) return { name: key.slice(0, at2), version: key.slice(at2 + 1).replace(/\(.*$/, "") };
+    const parts = key.split("/");
+    if (parts.length >= 3) return { name: `${parts[0]}/${parts[1]}`, version: parts[2] };
+    return { name: key, version: "" };
+  }
+  const at = key.lastIndexOf("@");
+  if (at > 0) return { name: key.slice(0, at), version: key.slice(at + 1) };
+  const slash = key.lastIndexOf("/");
+  if (slash > 0) return { name: key.slice(0, slash), version: key.slice(slash + 1) };
+  return { name: key, version: "" };
+}
+function parsePnpmLock(text, sourceFile) {
+  const pkgs = /* @__PURE__ */ new Map();
+  const importers = /* @__PURE__ */ new Map();
+  let section = "";
+  let importer = "";
+  let importerKind = "production";
+  let inImporterDeps = false;
+  let currentImporterDep = null;
+  let inImporterDepVersion = false;
+  let currentPkg = null;
+  let pkgSectionDeps = false;
+  const ensureImporter = (name) => {
+    if (!importers.has(name)) importers.set(name, []);
+  };
+  for (const rawLine of text.split(/\r?\n/)) {
+    if (!rawLine.trim() || /^\s*#/.test(rawLine)) continue;
+    const indent = rawLine.match(/^\s*/)?.[0].length ?? 0;
+    const line = rawLine.trim();
+    if (indent === 0) {
+      const key = line.replace(/:.*$/, "");
+      if (key === "importers" || key === "packages" || key === "snapshots") {
+        section = key;
+        currentPkg = null;
+        inImporterDeps = false;
+        currentImporterDep = null;
+      } else {
+        section = "";
+      }
+      continue;
+    }
+    if (section === "importers") {
+      if (indent === 2 && line.endsWith(":")) {
+        importer = unquote(line.slice(0, -1));
+        ensureImporter(importer);
+        inImporterDeps = false;
+        currentImporterDep = null;
+      } else if (indent === 4 && /^(dependencies|devDependencies|optionalDependencies):$/.test(line)) {
+        importerKind = line.startsWith("dev") ? "development" : "production";
+        inImporterDeps = true;
+        currentImporterDep = null;
+      } else if (indent === 6 && inImporterDeps) {
+        if (line.endsWith(":")) {
+          currentImporterDep = unquote(line.slice(0, -1));
+          inImporterDepVersion = false;
+        } else {
+          const m = /^((?:@[^/]+\/)?[^:]+):\s*(.+)$/.exec(line);
+          if (m) {
+            importers.get(importer)?.push({ name: unquote(m[1]), version: unquote(m[2]), kind: importerKind });
+          }
+        }
+      } else if (indent === 8 && currentImporterDep && /^version:/.test(line)) {
+        const version = unquote(line.replace(/^version:\s*/, ""));
+        importers.get(importer)?.push({ name: currentImporterDep, version, kind: importerKind });
+        inImporterDepVersion = true;
+      } else if (indent <= 4) {
+        inImporterDeps = false;
+        currentImporterDep = null;
+      }
+      continue;
+    }
+    if (section === "packages" || section === "snapshots") {
+      if (indent === 2 || section === "packages" && indent === 2 || section === "snapshots" && indent === 2) {
+        const key = line.replace(/:.*$/, "").trim();
+        const { name, version } = cleanPnpmKey(key);
+        if (name && version) {
+          currentPkg = pkgs.get(`${name}@${version}`) ?? { name, version, dev: false, deps: [] };
+          if (!pkgs.has(`${name}@${version}`)) pkgs.set(`${name}@${version}`, currentPkg);
+          pkgSectionDeps = false;
+        }
+      } else if (currentPkg && indent === 4 && /^dev:$/.test(line)) {
+        currentPkg.dev = true;
+      } else if (currentPkg && indent === 4 && /^(dependencies|optionalDependencies):$/.test(line)) {
+        pkgSectionDeps = true;
+      } else if (currentPkg && indent === 4 && !/^(dependencies|optionalDependencies):$/.test(line)) {
+        pkgSectionDeps = false;
+      } else if (currentPkg && indent === 6 && pkgSectionDeps) {
+        const m = /^((?:@[^/]+\/)?[^:]+):\s*(.+)$/.exec(line);
+        if (m) currentPkg.deps.push(`${unquote(m[1])}@${unquote(m[2]).replace(/\(.*$/, "")}`);
+      }
+    }
+  }
+  const keyOf2 = (name, version) => `${name}@${version.replace(/\(.*$/, "")}`;
+  const byName = /* @__PURE__ */ new Map();
+  for (const p of pkgs.values()) {
+    const list = byName.get(p.name) ?? [];
+    list.push(p);
+    byName.set(p.name, list);
+  }
+  const resolve9 = (name, version) => {
+    const clean = version.replace(/\(.*$/, "");
+    return pkgs.get(keyOf2(name, clean)) ?? pkgs.get(keyOf2(name, version)) ?? byName.get(name)?.[0];
+  };
+  const roots = [];
+  for (const [path, deps] of importers) {
+    for (const d of deps) {
+      const p = resolve9(d.name, d.version);
+      if (p) roots.push({ pkg: p, kind: d.kind, workspace: path });
+    }
+  }
+  const prod = /* @__PURE__ */ new Set();
+  const dev = /* @__PURE__ */ new Set();
+  const via = /* @__PURE__ */ new Map();
+  for (const root2 of roots) {
+    const q = [root2.pkg];
+    const seen = /* @__PURE__ */ new Set();
+    while (q.length) {
+      const cur = q.shift();
+      if (seen.has(cur)) continue;
+      seen.add(cur);
+      if (root2.kind === "production") prod.add(cur);
+      else if (!prod.has(cur)) dev.add(cur);
+      const set = via.get(cur) ?? /* @__PURE__ */ new Set();
+      if (cur !== root2.pkg) set.add(root2.pkg.name);
+      via.set(cur, set);
+      for (const dep of cur.deps) {
+        const sepAt = dep.startsWith("@") ? dep.indexOf("@", dep.indexOf("/") + 1) : dep.lastIndexOf("@");
+        const n = sepAt > 0 ? dep.slice(0, sepAt) : dep;
+        const v = sepAt > 0 ? dep.slice(sepAt + 1) : "";
+        const p = resolve9(n, v);
+        if (p) q.push(p);
+      }
+    }
+  }
+  const out = [];
+  for (const p of pkgs.values()) {
+    const scope = prod.has(p) ? "production" : dev.has(p) ? "development" : "unknown";
+    out.push(component("npm", p.name, p.version, scope, false, sourceFile, void 0, [...via.get(p) ?? []]));
+  }
+  const directKeys = new Set(roots.map((r) => keyOf2(r.pkg.name, r.pkg.version)));
+  for (const c of out) if (directKeys.has(keyOf2(c.name, c.version))) {
+    c.direct = true;
+    c.attribution = "direct";
+    const r = roots.find((x) => keyOf2(x.pkg.name, x.pkg.version) === keyOf2(c.name, c.version));
+    if (r && r.workspace !== ".") c.workspace = r.workspace;
+  }
+  return mergeComponents(out);
+}
+function descriptorName(desc) {
+  const d = unquote(desc);
+  const from = d.startsWith("@") ? d.indexOf("/", 1) + 1 : 0;
+  const at = d.indexOf("@", from);
+  if (at > 0) return { name: d.slice(0, at), range: d.slice(at + 1) };
+  return { name: d, range: "" };
+}
+function versionRank(v) {
+  return v.split(/[.+-]/).map((x) => Number(x) || 0).slice(0, 4);
+}
+function greaterVersion(a, b) {
+  const aa = versionRank(a), bb = versionRank(b);
+  for (let i = 0; i < 4; i++) if ((aa[i] ?? 0) !== (bb[i] ?? 0)) return (aa[i] ?? 0) > (bb[i] ?? 0);
+  return false;
+}
+function parseYarnLock(text, sourceFile, projectPath) {
+  const blocks = [];
+  let cur = null;
+  let inDeps = false;
+  for (const raw of text.split(/\r?\n/)) {
+    if (!raw.trim() || raw.trim().startsWith("#")) continue;
+    const indent = raw.match(/^\s*/)?.[0].length ?? 0;
+    const line = raw.trim();
+    if (indent === 0 && line.endsWith(":")) {
+      const head = unquote(line.slice(0, -1));
+      const descriptors = head.split(/,\s+/).map(unquote).filter(Boolean);
+      const name = descriptors[0] ? descriptorName(descriptors[0]).name : "";
+      cur = { descriptors, name, version: "", resolution: "", linkType: "", deps: [] };
+      blocks.push(cur);
+      inDeps = false;
+      continue;
+    }
+    if (!cur) continue;
+    if (indent === 2) {
+      if (/^version(?::|\s)/.test(line)) cur.version = unquote(line.replace(/^version:?\s*/, ""));
+      else if (/^resolution:/.test(line)) cur.resolution = unquote(line.replace(/^resolution:\s*/, ""));
+      else if (/^linkType:/.test(line)) cur.linkType = unquote(line.replace(/^linkType:\s*/, ""));
+      inDeps = /^(dependencies|optionalDependencies):$/.test(line);
+    } else if (indent >= 4 && inDeps) {
+      const m = /^((?:@[^/]+\/)?[^:\s]+):\s*(.+)$/.exec(line) ?? /^((?:@[^/]+\/)?[^:\s]+)\s+["'](.+)["']$/.exec(line);
+      if (m) cur.deps.push(`${unquote(m[1])}@${unquote(m[2]).replace(/^npm:/, "")}`);
+    }
+  }
+  const real = blocks.filter((b) => b.version && b.name !== "__metadata" && !b.resolution.includes("@workspace:") && b.linkType !== "soft");
+  const byName = /* @__PURE__ */ new Map();
+  for (const b of real) {
+    const list = byName.get(b.name) ?? [];
+    list.push(b);
+    byName.set(b.name, list);
+  }
+  const resolveBlock = (name, range) => {
+    const candidates = byName.get(name) ?? [];
+    if (!candidates.length) return void 0;
+    const pinned = resolutionFor(name);
+    const wanted = pinned ?? range;
+    const cleanRange = wanted.replace(/^npm:/, "");
+    const exact = candidates.find((b) => b.descriptors.some((d) => {
+      const x = descriptorName(d);
+      const r = x.range.replace(/^npm:/, "");
+      return x.name === name && (r === wanted || r === cleanRange);
+    }));
+    if (exact) return exact;
+    return candidates.slice().sort((a, b) => greaterVersion(a.version, b.version) ? -1 : 1)[0];
+  };
+  const baseDir = projectPath ? resolve(projectPath) : dirname(resolve(sourceFile));
+  let root2 = {};
+  try {
+    root2 = JSON.parse(read(join(baseDir, "package.json")));
+  } catch {
+  }
+  const resolutions = root2.resolutions ?? {};
+  const resolutionFor = (name) => {
+    if (resolutions[name]) return String(resolutions[name]);
+    for (const [key, value] of Object.entries(resolutions)) {
+      const bare = key.replace(/^\*\*\//, "").replace(/^\*\//, "");
+      if (bare === name || bare.endsWith(`/${name}`)) return String(value);
+    }
+    return void 0;
+  };
+  const roots = [];
+  const addRoot = (name, range, kind) => {
+    const b = resolveBlock(name, range);
+    if (b) roots.push({ block: b, kind });
+  };
+  for (const [name, range] of Object.entries(root2.dependencies ?? {})) addRoot(name, String(range), "production");
+  for (const [name, range] of Object.entries(root2.optionalDependencies ?? {})) addRoot(name, String(range), "production");
+  for (const [name, range] of Object.entries(root2.devDependencies ?? {})) addRoot(name, String(range), "development");
+  for (const w of readPackageManifests(baseDir)) {
+    for (const [name, range] of Object.entries(w.workspace.dependencies)) addRoot(name, String(range), "production");
+    for (const [name, range] of Object.entries(w.workspace.devDependencies)) addRoot(name, String(range), "development");
+  }
+  const prod = /* @__PURE__ */ new Set();
+  const dev = /* @__PURE__ */ new Set();
+  const via = /* @__PURE__ */ new Map();
+  for (const rootEntry of roots) {
+    const q = [rootEntry.block];
+    const seen = /* @__PURE__ */ new Set();
+    while (q.length) {
+      const cur2 = q.shift();
+      if (seen.has(cur2)) continue;
+      seen.add(cur2);
+      if (rootEntry.kind === "production") prod.add(cur2);
+      else if (!prod.has(cur2)) dev.add(cur2);
+      const set = via.get(cur2) ?? /* @__PURE__ */ new Set();
+      if (cur2 !== rootEntry.block) set.add(rootEntry.block.name);
+      via.set(cur2, set);
+      for (const dep of cur2.deps) {
+        const { name, range } = descriptorName(dep);
+        if (!name || range.startsWith("workspace:") || range.startsWith("link:") || range.startsWith("portal:")) continue;
+        const b = resolveBlock(name, range);
+        if (b) q.push(b);
+      }
+    }
+  }
+  const out = [];
+  for (const b of real) {
+    const scope = prod.has(b) ? "production" : dev.has(b) ? "development" : "unknown";
+    out.push(component("npm", b.name, b.version, scope, false, sourceFile, void 0, [...via.get(b) ?? []]));
+  }
+  const directSet = new Set(roots.map((r) => r.block));
+  for (const c of out) {
+    const b = real.find((x) => x.name === c.name && x.version === c.version);
+    if (b && directSet.has(b)) {
+      c.direct = true;
+      c.attribution = "direct";
+    }
+  }
+  return mergeComponents(out);
+}
+function parseRequirements(text, sourceFile, scope = "production") {
+  const out = [];
+  const lines = text.replace(/\\\r?\n/g, " ").split(/\r?\n/);
+  for (const raw of lines) {
+    const line = raw.split(/\s+#/)[0].trim();
+    if (!line || line.startsWith("#") || line.startsWith("-")) continue;
+    if (/^(git\+|https?:|file:|\.{0,2}\/)/i.test(line)) continue;
+    const m = /^([A-Za-z0-9][A-Za-z0-9._-]*)(?:\[[^\]]+\])?\s*(?:(===|==)\s*([^\s;]+))?/.exec(line);
+    if (!m) continue;
+    const name = canonPy(m[1]);
+    const version = m[3] ? m[3].trim() : "unknown";
+    out.push(component("PyPI", name, version, scope, true, sourceFile));
+  }
+  return mergeComponents(out);
+}
+function tomlStringArray(body) {
+  return [...body.matchAll(/["']([^"']+)["']/g)].map((m) => m[1]);
+}
+function parsePyproject(text, sourceFile) {
+  const out = [];
+  const addSpec = (spec, scope) => {
+    const m = /^([A-Za-z0-9][A-Za-z0-9._-]*)(?:\[[^\]]+\])?\s*(?:[<>=!~]=?\s*([^;,\s]+))?/.exec(spec.trim());
+    if (!m) return;
+    out.push(component("PyPI", canonPy(m[1]), m[2] ?? "unknown", scope, true, sourceFile));
+  };
+  const project = /\[project\][\s\S]*?(?=\n\[|$)/.exec(text)?.[0] ?? "";
+  const dep = /dependencies\s*=\s*\[([\s\S]*?)\]/.exec(project);
+  if (dep) for (const spec of tomlStringArray(dep[1])) addSpec(spec, "production");
+  const optional = /\[project\.optional-dependencies\][\s\S]*?(?=\n\[|$)/.exec(text)?.[0] ?? "";
+  for (const m of optional.matchAll(/^([A-Za-z0-9_-]+)\s*=\s*\[([\s\S]*?)\]/gm)) {
+    for (const spec of tomlStringArray(m[2])) addSpec(spec, "development");
+  }
+  const groups = /\[dependency-groups\][\s\S]*?(?=\n\[|$)/.exec(text)?.[0] ?? "";
+  for (const m of groups.matchAll(/^([A-Za-z0-9_-]+)\s*=\s*\[([\s\S]*?)\]/gm)) {
+    for (const spec of tomlStringArray(m[2])) addSpec(spec, "development");
+  }
+  const poetry = /\[tool\.poetry\.dependencies\][\s\S]*?(?=\n\[|$)/.exec(text)?.[0] ?? "";
+  for (const line of poetry.split(/\r?\n/)) {
+    const m = /^\s*([A-Za-z0-9_.-]+)\s*=\s*(.+)$/.exec(line);
+    if (!m || m[1] === "python") continue;
+    const val = m[2].trim();
+    const quoted = /^["']([^"']+)["']/.exec(val);
+    addSpec(`${m[1]}${quoted ? `==${quoted[1]}` : ""}`, "production");
+  }
+  const poetryDev = /\[tool\.poetry\.(?:group\.[^.]+\.)?dev-dependencies\][\s\S]*?(?=\n\[|$)/.exec(text)?.[0] ?? "";
+  for (const line of poetryDev.split(/\r?\n/)) {
+    const m = /^\s*([A-Za-z0-9_.-]+)\s*=\s*(.+)$/.exec(line);
+    if (!m) continue;
+    const quoted = /^["']([^"']+)["']/.exec(m[2].trim());
+    addSpec(`${m[1]}${quoted ? `==${quoted[1]}` : ""}`, "development");
+  }
+  return mergeComponents(out);
+}
+function parseTomlPackages(text, sourceFile, ecosystem = "PyPI") {
+  const out = [];
+  const blocks = text.split(/^\[\[package\]\]$/m).slice(1);
+  for (const block of blocks) {
+    const name = /^name\s*=\s*["']([^"']+)["']/m.exec(block)?.[1];
+    const version = /^version\s*=\s*["']([^"']+)["']/m.exec(block)?.[1];
+    if (!name || !version) continue;
+    const category = /^category\s*=\s*["']([^"']+)["']/m.exec(block)?.[1];
+    const groups = /^groups\s*=\s*\[([^\]]*)\]/m.exec(block)?.[1] ?? "";
+    const scope = category === "dev" || groups && !/["']main["']/.test(groups) ? "development" : "production";
+    out.push(component(ecosystem, canonPy(name), version, scope, false, sourceFile));
+  }
+  return mergeComponents(out);
+}
+function parsePoetryLock(text, sourceFile) {
+  return parseTomlPackages(text, sourceFile);
+}
+function parseUvLock(text, sourceFile) {
+  return parseTomlPackages(text, sourceFile);
+}
+function findFiles(root2, names, maxDepth = 2) {
+  const out = [];
+  const walk = (dir, depth) => {
+    if (depth > maxDepth) return;
+    let entries;
+    try {
+      entries = readdirSync(dir);
+    } catch {
+      return;
+    }
+    for (const entry of entries) {
+      if (entry === "node_modules" || entry === ".git" || entry === "dist" || entry === "build" || entry === ".next" || entry === "__pycache__") continue;
+      const abs = join(dir, entry);
+      let st;
+      try {
+        st = statSync(abs);
+      } catch {
+        continue;
+      }
+      if (st.isDirectory()) walk(abs, depth + 1);
+      else if (names.includes(entry)) out.push(abs);
+    }
+  };
+  walk(root2, 0);
+  return out;
+}
+function pythonScope(file) {
+  return /(^|[._-])(dev|development|test|tests|testing|ci)([._-]|$)/i.test(basename(file)) ? "development" : "production";
+}
+function scanDependencies(projectPath, _options = {}) {
+  const root2 = resolve(projectPath);
+  const manifests = readPackageManifests(root2);
+  const workspaces = manifests.map((m) => m.workspace);
+  const components = [];
+  const lockfiles = [];
+  const manifestFiles = manifests.map((m) => m.path);
+  const warnings = [];
+  const add = (list) => components.push(...list);
+  const npmLock = join(root2, "package-lock.json");
+  if (isFile(npmLock)) {
+    lockfiles.push("package-lock.json");
+    add(parseNpmLock(read(npmLock), "package-lock.json"));
+  }
+  const pnpmLock = join(root2, "pnpm-lock.yaml");
+  if (isFile(pnpmLock)) {
+    lockfiles.push("pnpm-lock.yaml");
+    add(parsePnpmLock(read(pnpmLock), "pnpm-lock.yaml"));
+  }
+  const yarnLock = join(root2, "yarn.lock");
+  if (isFile(yarnLock)) {
+    lockfiles.push("yarn.lock");
+    add(parseYarnLock(read(yarnLock), "yarn.lock", root2));
+  }
+  const pyDirs = /* @__PURE__ */ new Set([root2]);
+  for (const f of findFiles(root2, ["pyproject.toml", "poetry.lock", "uv.lock", "requirements.txt"], 3)) pyDirs.add(dirname(f));
+  const directPy = /* @__PURE__ */ new Set();
+  for (const dir of pyDirs) {
+    const reqs = [
+      ...isFile(join(dir, "requirements.txt")) ? [join(dir, "requirements.txt")] : [],
+      ...["requirements-dev.txt", "requirements-test.txt", "dev-requirements.txt"].map((n) => join(dir, n)).filter(isFile)
+    ];
+    for (const file of reqs) {
+      const p = rel(root2, file);
+      if (!manifestFiles.includes(p)) manifestFiles.push(p);
+      add(parseRequirements(read(file), p, pythonScope(file)));
+    }
+    const pyproject = join(dir, "pyproject.toml");
+    if (isFile(pyproject)) {
+      const p = rel(root2, pyproject);
+      if (!manifestFiles.includes(p)) manifestFiles.push(p);
+      const list = parsePyproject(read(pyproject), p);
+      add(list);
+      for (const c of list) if (c.direct) directPy.add(c.name);
+    }
+    const poetry = join(dir, "poetry.lock");
+    if (isFile(poetry)) {
+      const p = rel(root2, poetry);
+      lockfiles.push(p);
+      add(parsePoetryLock(read(poetry), p));
+    }
+    const uv = join(dir, "uv.lock");
+    if (isFile(uv)) {
+      const p = rel(root2, uv);
+      lockfiles.push(p);
+      add(parseUvLock(read(uv), p));
+    }
+  }
+  const py = components.filter((c) => c.ecosystem === "PyPI");
+  if (directPy.size) {
+    const roots = py.filter((c) => directPy.has(c.name));
+    for (const c of py) {
+      if (roots.some((r) => r.name === c.name && r.version === c.version)) {
+        c.direct = true;
+        c.attribution = "direct";
+      } else {
+        const via = roots.filter((r) => r.name !== c.name).map((r) => r.name);
+        if (via.length && !c.via?.length) c.via = [...new Set(via)].slice(0, 20);
+      }
+    }
+  }
+  const merged = mergeComponents(components);
+  if (!merged.length) warnings.push("No supported dependency manifest or lockfile found.");
+  return {
+    projectPath: root2,
+    scannedAt: (/* @__PURE__ */ new Date()).toISOString(),
+    lockfiles: [...new Set(lockfiles)],
+    manifests: [...new Set(manifestFiles)],
+    workspaces,
+    components: merged,
+    middleware: [],
+    modules: [],
+    warnings
+  };
+}
+
+// cli/src/scan/middleware.ts
+import { readFileSync as readFileSync2, readdirSync as readdirSync2, statSync as statSync2 } from "node:fs";
+import { basename as basename2, join as join2, relative as relative2, resolve as resolve2, sep as sep2 } from "node:path";
+
+// knowledge/tech.json
+var tech_default = {
+  version: 1,
+  updated: "2026-11-17",
+  note: "Classification hints for AI analysis. Layer ids must exist in the graph; this file is not proof of source usage.",
+  categories: [
+    "frontend",
+    "backend",
+    "data",
+    "messaging",
+    "infra",
+    "ai",
+    "mobile",
+    "saas",
+    "tooling",
+    "security",
+    "observability"
+  ],
+  layers: [
+    "client",
+    "edge",
+    "gateway",
+    "service",
+    "async",
+    "data",
+    "ai",
+    "external",
+    "platform",
+    "observability"
+  ],
+  entries: [
+    {
+      id: "airflow",
+      name: "Airflow",
+      category: "data",
+      layers: [
+        "data",
+        "async"
+      ],
+      kinds: [
+        "worker"
+      ],
+      aliases: [
+        "apache airflow"
+      ]
+    },
+    {
+      id: "amplitude",
+      name: "Amplitude",
+      category: "saas",
+      layers: [
+        "external"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "android",
+      name: "Android",
+      category: "mobile",
+      layers: [
+        "client"
+      ],
+      kinds: [
+        "client"
+      ],
+      aliases: []
+    },
+    {
+      id: "angular",
+      name: "Angular",
+      category: "frontend",
+      layers: [
+        "client"
+      ],
+      kinds: [
+        "library",
+        "client"
+      ],
+      aliases: [
+        "angularjs"
+      ]
+    },
+    {
+      id: "ansible",
+      name: "Ansible",
+      category: "infra",
+      layers: [
+        "platform"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: []
+    },
+    {
+      id: "anthropic",
+      name: "Anthropic",
+      category: "ai",
+      layers: [
+        "ai",
+        "external"
+      ],
+      kinds: [
+        "ai-model",
+        "external-api"
+      ],
+      aliases: [
+        "claude"
+      ]
+    },
+    {
+      id: "apple",
+      name: "Apple",
+      category: "mobile",
+      layers: [
+        "client"
+      ],
+      kinds: [
+        "client"
+      ],
+      aliases: [
+        "ios",
+        "macos"
+      ]
+    },
+    {
+      id: "argo",
+      name: "Argo CD",
+      category: "infra",
+      layers: [
+        "platform"
+      ],
+      kinds: [
+        "worker"
+      ],
+      aliases: [
+        "argocd",
+        "argo cd"
+      ]
+    },
+    {
+      id: "astro",
+      name: "Astro",
+      category: "frontend",
+      layers: [
+        "client"
+      ],
+      kinds: [
+        "client"
+      ],
+      aliases: []
+    },
+    {
+      id: "auth0",
+      name: "Auth0",
+      category: "security",
+      layers: [
+        "gateway",
+        "external"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "aws",
+      name: "AWS",
+      category: "infra",
+      layers: [
+        "platform",
+        "external"
+      ],
+      kinds: [
+        "external-api",
+        "service"
+      ],
+      aliases: [
+        "amazon",
+        "amazon web services",
+        "s3",
+        "ec2",
+        "lambda"
+      ]
+    },
+    {
+      id: "azure",
+      name: "Azure",
+      category: "infra",
+      layers: [
+        "platform"
+      ],
+      kinds: [
+        "external-api",
+        "service"
+      ],
+      aliases: [
+        "microsoft azure"
+      ]
+    },
+    {
+      id: "bigquery",
+      name: "BigQuery",
+      category: "data",
+      layers: [
+        "data"
+      ],
+      kinds: [
+        "database"
+      ],
+      aliases: [
+        "google bigquery"
+      ]
+    },
+    {
+      id: "biome",
+      name: "Biome",
+      category: "tooling",
+      layers: [
+        "platform"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: [
+        "biomejs"
+      ]
+    },
+    {
+      id: "bitbucket",
+      name: "Bitbucket",
+      category: "tooling",
+      layers: [
+        "platform"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "bullmq",
+      name: "BullMQ",
+      category: "messaging",
+      layers: [
+        "async"
+      ],
+      kinds: [
+        "queue"
+      ],
+      aliases: [
+        "bull mq"
+      ]
+    },
+    {
+      id: "bun",
+      name: "Bun",
+      category: "backend",
+      layers: [
+        "service"
+      ],
+      kinds: [
+        "service"
+      ],
+      aliases: []
+    },
+    {
+      id: "calcom",
+      name: "Cal.com",
+      category: "saas",
+      layers: [
+        "external"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: [
+        "cal.com"
+      ]
+    },
+    {
+      id: "calendly",
+      name: "Calendly",
+      category: "saas",
+      layers: [
+        "external"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "capacitor",
+      name: "Capacitor",
+      category: "mobile",
+      layers: [
+        "client"
+      ],
+      kinds: [
+        "client"
+      ],
+      aliases: []
+    },
+    {
+      id: "cassandra",
+      name: "Cassandra",
+      category: "data",
+      layers: [
+        "data"
+      ],
+      kinds: [
+        "database"
+      ],
+      aliases: [
+        "apache cassandra"
+      ]
+    },
+    {
+      id: "celery",
+      name: "Celery",
+      category: "backend",
+      layers: [
+        "async"
+      ],
+      kinds: [
+        "worker"
+      ],
+      aliases: []
+    },
+    {
+      id: "circleci",
+      name: "CircleCI",
+      category: "infra",
+      layers: [
+        "platform"
+      ],
+      kinds: [
+        "worker"
+      ],
+      aliases: [
+        "circle ci"
+      ]
+    },
+    {
+      id: "clerk",
+      name: "Clerk",
+      category: "saas",
+      layers: [
+        "external",
+        "gateway"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "clickhouse",
+      name: "ClickHouse",
+      category: "data",
+      layers: [
+        "data"
+      ],
+      kinds: [
+        "database"
+      ],
+      aliases: []
+    },
+    {
+      id: "cloudflare",
+      name: "Cloudflare",
+      category: "infra",
+      layers: [
+        "edge",
+        "gateway"
+      ],
+      kinds: [
+        "gateway",
+        "external-api"
+      ],
+      aliases: [
+        "cf"
+      ]
+    },
+    {
+      id: "cloudformation",
+      name: "CloudFormation",
+      category: "infra",
+      layers: [
+        "platform"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: [
+        "aws cloudformation"
+      ]
+    },
+    {
+      id: "cockroachdb",
+      name: "CockroachDB",
+      category: "data",
+      layers: [
+        "data"
+      ],
+      kinds: [
+        "database"
+      ],
+      aliases: [
+        "cockroach"
+      ]
+    },
+    {
+      id: "confluence",
+      name: "Confluence",
+      category: "saas",
+      layers: [
+        "external"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "cordova",
+      name: "Apache Cordova",
+      category: "mobile",
+      layers: [
+        "client"
+      ],
+      kinds: [
+        "client"
+      ],
+      aliases: [
+        "apache cordova"
+      ]
+    },
+    {
+      id: "css3",
+      name: "CSS3",
+      category: "frontend",
+      layers: [
+        "client"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: [
+        "css"
+      ]
+    },
+    {
+      id: "cypress",
+      name: "Cypress",
+      category: "tooling",
+      layers: [
+        "platform"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: []
+    },
+    {
+      id: "dagster",
+      name: "Dagster",
+      category: "data",
+      layers: [
+        "data",
+        "async"
+      ],
+      kinds: [
+        "worker"
+      ],
+      aliases: []
+    },
+    {
+      id: "daily",
+      name: "Daily",
+      category: "saas",
+      layers: [
+        "external"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: [
+        "dailyco",
+        "daily.co"
+      ]
+    },
+    {
+      id: "databricks",
+      name: "Databricks",
+      category: "data",
+      layers: [
+        "data"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "datadog",
+      name: "Datadog",
+      category: "observability",
+      layers: [
+        "observability"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "dbt",
+      name: "dbt",
+      category: "data",
+      layers: [
+        "data"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: [
+        "data build tool"
+      ]
+    },
+    {
+      id: "deno",
+      name: "Deno",
+      category: "backend",
+      layers: [
+        "service"
+      ],
+      kinds: [
+        "service"
+      ],
+      aliases: []
+    },
+    {
+      id: "discord",
+      name: "Discord",
+      category: "saas",
+      layers: [
+        "external"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "django",
+      name: "Django",
+      category: "backend",
+      layers: [
+        "service",
+        "data"
+      ],
+      kinds: [
+        "service"
+      ],
+      aliases: []
+    },
+    {
+      id: "docker",
+      name: "Docker",
+      category: "infra",
+      layers: [
+        "platform"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: []
+    },
+    {
+      id: "dotnet",
+      name: ".NET",
+      category: "backend",
+      layers: [
+        "service"
+      ],
+      kinds: [
+        "service"
+      ],
+      aliases: [
+        ".net",
+        "net"
+      ]
+    },
+    {
+      id: "drizzle",
+      name: "Drizzle ORM",
+      category: "data",
+      layers: [
+        "data"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: [
+        "drizzle orm"
+      ]
+    },
+    {
+      id: "duckdb",
+      name: "DuckDB",
+      category: "data",
+      layers: [
+        "data"
+      ],
+      kinds: [
+        "database"
+      ],
+      aliases: []
+    },
+    {
+      id: "elasticsearch",
+      name: "Elasticsearch",
+      category: "data",
+      layers: [
+        "data"
+      ],
+      kinds: [
+        "search",
+        "database"
+      ],
+      aliases: [
+        "elastic",
+        "es"
+      ]
+    },
+    {
+      id: "envoy",
+      name: "Envoy",
+      category: "infra",
+      layers: [
+        "gateway"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: []
+    },
+    {
+      id: "esbuild",
+      name: "esbuild",
+      category: "tooling",
+      layers: [
+        "platform"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: []
+    },
+    {
+      id: "eslint",
+      name: "ESLint",
+      category: "tooling",
+      layers: [
+        "platform"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: []
+    },
+    {
+      id: "expo",
+      name: "Expo",
+      category: "mobile",
+      layers: [
+        "client"
+      ],
+      kinds: [
+        "client",
+        "service"
+      ],
+      aliases: []
+    },
+    {
+      id: "express",
+      name: "Express",
+      category: "backend",
+      layers: [
+        "service"
+      ],
+      kinds: [
+        "library",
+        "service"
+      ],
+      aliases: [
+        "expressjs"
+      ]
+    },
+    {
+      id: "fastapi",
+      name: "FastAPI",
+      category: "backend",
+      layers: [
+        "service"
+      ],
+      kinds: [
+        "service"
+      ],
+      aliases: []
+    },
+    {
+      id: "fastify",
+      name: "Fastify",
+      category: "backend",
+      layers: [
+        "service"
+      ],
+      kinds: [
+        "library",
+        "service"
+      ],
+      aliases: [
+        "fastifyjs"
+      ]
+    },
+    {
+      id: "figma",
+      name: "Figma",
+      category: "saas",
+      layers: [
+        "external"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "firebase",
+      name: "Firebase",
+      category: "data",
+      layers: [
+        "data",
+        "service"
+      ],
+      kinds: [
+        "database",
+        "service"
+      ],
+      aliases: []
+    },
+    {
+      id: "flask",
+      name: "Flask",
+      category: "backend",
+      layers: [
+        "service"
+      ],
+      kinds: [
+        "service"
+      ],
+      aliases: []
+    },
+    {
+      id: "flink",
+      name: "Apache Flink",
+      category: "data",
+      layers: [
+        "data"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: [
+        "apache flink"
+      ]
+    },
+    {
+      id: "flutter",
+      name: "Flutter",
+      category: "mobile",
+      layers: [
+        "client"
+      ],
+      kinds: [
+        "client"
+      ],
+      aliases: []
+    },
+    {
+      id: "gcp",
+      name: "Google Cloud",
+      category: "infra",
+      layers: [
+        "platform"
+      ],
+      kinds: [
+        "external-api",
+        "service"
+      ],
+      aliases: [
+        "google cloud",
+        "google cloud platform"
+      ]
+    },
+    {
+      id: "gemini",
+      name: "Google Gemini",
+      category: "ai",
+      layers: [
+        "ai",
+        "external"
+      ],
+      kinds: [
+        "ai-model",
+        "external-api"
+      ],
+      aliases: [
+        "google gemini"
+      ]
+    },
+    {
+      id: "git",
+      name: "Git",
+      category: "tooling",
+      layers: [
+        "platform"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: []
+    },
+    {
+      id: "github",
+      name: "GitHub",
+      category: "tooling",
+      layers: [
+        "platform"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "githubactions",
+      name: "GitHub Actions",
+      category: "infra",
+      layers: [
+        "platform"
+      ],
+      kinds: [
+        "worker"
+      ],
+      aliases: [
+        "gha",
+        "github actions"
+      ]
+    },
+    {
+      id: "gitlab",
+      name: "GitLab",
+      category: "tooling",
+      layers: [
+        "platform"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "go",
+      name: "Go",
+      category: "backend",
+      layers: [
+        "service"
+      ],
+      kinds: [
+        "service"
+      ],
+      aliases: [
+        "golang"
+      ]
+    },
+    {
+      id: "googleanalytics",
+      name: "Google Analytics",
+      category: "saas",
+      layers: [
+        "external"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: [
+        "google analytics",
+        "ga4"
+      ]
+    },
+    {
+      id: "googlecalendar",
+      name: "Google Calendar",
+      category: "saas",
+      layers: [
+        "external"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: [
+        "google calendar"
+      ]
+    },
+    {
+      id: "grafana",
+      name: "Grafana",
+      category: "observability",
+      layers: [
+        "observability"
+      ],
+      kinds: [
+        "client"
+      ],
+      aliases: []
+    },
+    {
+      id: "graphql",
+      name: "GraphQL",
+      category: "backend",
+      layers: [
+        "service"
+      ],
+      kinds: [
+        "service"
+      ],
+      aliases: []
+    },
+    {
+      id: "groq",
+      name: "Groq",
+      category: "ai",
+      layers: [
+        "ai",
+        "external"
+      ],
+      kinds: [
+        "ai-model",
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "grpc",
+      name: "gRPC",
+      category: "backend",
+      layers: [
+        "service"
+      ],
+      kinds: [
+        "service"
+      ],
+      aliases: []
+    },
+    {
+      id: "hadoop",
+      name: "Apache Hadoop",
+      category: "data",
+      layers: [
+        "data"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: [
+        "apache hadoop"
+      ]
+    },
+    {
+      id: "helm",
+      name: "Helm",
+      category: "infra",
+      layers: [
+        "platform"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: []
+    },
+    {
+      id: "hono",
+      name: "Hono",
+      category: "backend",
+      layers: [
+        "service"
+      ],
+      kinds: [
+        "library",
+        "service"
+      ],
+      aliases: [
+        "honojs"
+      ]
+    },
+    {
+      id: "html5",
+      name: "HTML5",
+      category: "frontend",
+      layers: [
+        "client"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: [
+        "html"
+      ]
+    },
+    {
+      id: "hubspot",
+      name: "HubSpot",
+      category: "saas",
+      layers: [
+        "external"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "huggingface",
+      name: "Hugging Face",
+      category: "ai",
+      layers: [
+        "ai"
+      ],
+      kinds: [
+        "ai-model"
+      ],
+      aliases: [
+        "hugging face",
+        "hf"
+      ]
+    },
+    {
+      id: "influxdb",
+      name: "InfluxDB",
+      category: "data",
+      layers: [
+        "data"
+      ],
+      kinds: [
+        "database"
+      ],
+      aliases: [
+        "influx"
+      ]
+    },
+    {
+      id: "insomnia",
+      name: "Insomnia",
+      category: "tooling",
+      layers: [
+        "platform"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "intercom",
+      name: "Intercom",
+      category: "saas",
+      layers: [
+        "external"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "ionic",
+      name: "Ionic",
+      category: "mobile",
+      layers: [
+        "client"
+      ],
+      kinds: [
+        "library",
+        "client"
+      ],
+      aliases: []
+    },
+    {
+      id: "istio",
+      name: "Istio",
+      category: "infra",
+      layers: [
+        "gateway"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: []
+    },
+    {
+      id: "jaeger",
+      name: "Jaeger",
+      category: "observability",
+      layers: [
+        "observability"
+      ],
+      kinds: [
+        "service"
+      ],
+      aliases: []
+    },
+    {
+      id: "java",
+      name: "Java",
+      category: "backend",
+      layers: [
+        "service"
+      ],
+      kinds: [
+        "service"
+      ],
+      aliases: [
+        "openjdk",
+        "jdk"
+      ]
+    },
+    {
+      id: "javascript",
+      name: "JavaScript",
+      category: "frontend",
+      layers: [
+        "client",
+        "service"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: [
+        "js"
+      ]
+    },
+    {
+      id: "jenkins",
+      name: "Jenkins",
+      category: "infra",
+      layers: [
+        "platform"
+      ],
+      kinds: [
+        "worker"
+      ],
+      aliases: []
+    },
+    {
+      id: "jest",
+      name: "Jest",
+      category: "tooling",
+      layers: [
+        "platform"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: []
+    },
+    {
+      id: "jetpackcompose",
+      name: "Jetpack Compose",
+      category: "mobile",
+      layers: [
+        "client"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: [
+        "jetpack compose"
+      ]
+    },
+    {
+      id: "jira",
+      name: "Jira",
+      category: "saas",
+      layers: [
+        "external"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "jwt",
+      name: "JWT",
+      category: "security",
+      layers: [
+        "gateway"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: [
+        "jsonwebtoken"
+      ]
+    },
+    {
+      id: "kafka",
+      name: "Kafka",
+      category: "messaging",
+      layers: [
+        "async"
+      ],
+      kinds: [
+        "queue"
+      ],
+      aliases: [
+        "apache kafka"
+      ]
+    },
+    {
+      id: "keycloak",
+      name: "Keycloak",
+      category: "security",
+      layers: [
+        "gateway"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "knex",
+      name: "Knex",
+      category: "data",
+      layers: [
+        "data"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: []
+    },
+    {
+      id: "koa",
+      name: "Koa",
+      category: "backend",
+      layers: [
+        "service"
+      ],
+      kinds: [
+        "library",
+        "service"
+      ],
+      aliases: [
+        "koajs"
+      ]
+    },
+    {
+      id: "kotlin",
+      name: "Kotlin",
+      category: "mobile",
+      layers: [
+        "client"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: []
+    },
+    {
+      id: "kubernetes",
+      name: "Kubernetes",
+      category: "infra",
+      layers: [
+        "platform"
+      ],
+      kinds: [
+        "service"
+      ],
+      aliases: [
+        "k8s"
+      ]
+    },
+    {
+      id: "kysely",
+      name: "Kysely",
+      category: "data",
+      layers: [
+        "data"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: []
+    },
+    {
+      id: "langchain",
+      name: "LangChain",
+      category: "ai",
+      layers: [
+        "ai",
+        "service"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: []
+    },
+    {
+      id: "laravel",
+      name: "Laravel",
+      category: "backend",
+      layers: [
+        "service"
+      ],
+      kinds: [
+        "service"
+      ],
+      aliases: []
+    },
+    {
+      id: "launchdarkly",
+      name: "LaunchDarkly",
+      category: "saas",
+      layers: [
+        "external"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: [
+        "ld"
+      ]
+    },
+    {
+      id: "linear",
+      name: "Linear",
+      category: "saas",
+      layers: [
+        "external"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "linux",
+      name: "Linux",
+      category: "infra",
+      layers: [
+        "platform"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: []
+    },
+    {
+      id: "loki",
+      name: "Loki",
+      category: "observability",
+      layers: [
+        "observability"
+      ],
+      kinds: [
+        "service"
+      ],
+      aliases: []
+    },
+    {
+      id: "mailchimp",
+      name: "Mailchimp",
+      category: "saas",
+      layers: [
+        "external"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "mariadb",
+      name: "MariaDB",
+      category: "data",
+      layers: [
+        "data"
+      ],
+      kinds: [
+        "database"
+      ],
+      aliases: []
+    },
+    {
+      id: "minio",
+      name: "MinIO",
+      category: "data",
+      layers: [
+        "data"
+      ],
+      kinds: [
+        "storage"
+      ],
+      aliases: []
+    },
+    {
+      id: "mistral",
+      name: "Mistral AI",
+      category: "ai",
+      layers: [
+        "ai",
+        "external"
+      ],
+      kinds: [
+        "ai-model",
+        "external-api"
+      ],
+      aliases: [
+        "mistral ai"
+      ]
+    },
+    {
+      id: "mixpanel",
+      name: "Mixpanel",
+      category: "saas",
+      layers: [
+        "external"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "mongodb",
+      name: "MongoDB",
+      category: "data",
+      layers: [
+        "data"
+      ],
+      kinds: [
+        "database"
+      ],
+      aliases: [
+        "mongo"
+      ]
+    },
+    {
+      id: "mysql",
+      name: "MySQL",
+      category: "data",
+      layers: [
+        "data"
+      ],
+      kinds: [
+        "database"
+      ],
+      aliases: []
+    },
+    {
+      id: "nats",
+      name: "NATS",
+      category: "messaging",
+      layers: [
+        "async"
+      ],
+      kinds: [
+        "queue"
+      ],
+      aliases: []
+    },
+    {
+      id: "neo4j",
+      name: "Neo4j",
+      category: "data",
+      layers: [
+        "data"
+      ],
+      kinds: [
+        "database"
+      ],
+      aliases: []
+    },
+    {
+      id: "nestjs",
+      name: "NestJS",
+      category: "backend",
+      layers: [
+        "service"
+      ],
+      kinds: [
+        "service"
+      ],
+      aliases: [
+        "nest.js"
+      ]
+    },
+    {
+      id: "netlify",
+      name: "Netlify",
+      category: "infra",
+      layers: [
+        "edge",
+        "platform"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "newrelic",
+      name: "New Relic",
+      category: "observability",
+      layers: [
+        "observability"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: [
+        "new relic"
+      ]
+    },
+    {
+      id: "nextauth",
+      name: "NextAuth",
+      category: "security",
+      layers: [
+        "gateway"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: [
+        "next-auth",
+        "auth.js"
+      ]
+    },
+    {
+      id: "nextjs",
+      name: "Next.js",
+      category: "frontend",
+      layers: [
+        "client",
+        "service"
+      ],
+      kinds: [
+        "client",
+        "service"
+      ],
+      aliases: [
+        "next",
+        "next.js"
+      ]
+    },
+    {
+      id: "nginx",
+      name: "Nginx",
+      category: "infra",
+      layers: [
+        "edge",
+        "gateway"
+      ],
+      kinds: [
+        "gateway"
+      ],
+      aliases: []
+    },
+    {
+      id: "nodejs",
+      name: "Node.js",
+      category: "backend",
+      layers: [
+        "service",
+        "async"
+      ],
+      kinds: [
+        "service",
+        "worker"
+      ],
+      aliases: [
+        "node",
+        "node.js"
+      ]
+    },
+    {
+      id: "notion",
+      name: "Notion",
+      category: "saas",
+      layers: [
+        "external"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "npm",
+      name: "npm",
+      category: "tooling",
+      layers: [
+        "platform"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: []
+    },
+    {
+      id: "numpy",
+      name: "NumPy",
+      category: "ai",
+      layers: [
+        "ai"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: []
+    },
+    {
+      id: "nuxt",
+      name: "Nuxt",
+      category: "frontend",
+      layers: [
+        "client",
+        "service"
+      ],
+      kinds: [
+        "client",
+        "service"
+      ],
+      aliases: [
+        "nuxtjs"
+      ]
+    },
+    {
+      id: "nx",
+      name: "Nx",
+      category: "tooling",
+      layers: [
+        "platform"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: [
+        "nxjs",
+        "nrwl"
+      ]
+    },
+    {
+      id: "oauth",
+      name: "OAuth",
+      category: "security",
+      layers: [
+        "gateway"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: [
+        "oauth2"
+      ]
+    },
+    {
+      id: "oidc",
+      name: "OpenID Connect",
+      category: "security",
+      layers: [
+        "gateway"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: [
+        "openid connect"
+      ]
+    },
+    {
+      id: "okta",
+      name: "Okta",
+      category: "security",
+      layers: [
+        "gateway",
+        "external"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "ollama",
+      name: "Ollama",
+      category: "ai",
+      layers: [
+        "ai"
+      ],
+      kinds: [
+        "ai-model"
+      ],
+      aliases: []
+    },
+    {
+      id: "openai",
+      name: "OpenAI",
+      category: "ai",
+      layers: [
+        "ai",
+        "external"
+      ],
+      kinds: [
+        "ai-model",
+        "external-api"
+      ],
+      aliases: [
+        "open ai",
+        "chatgpt",
+        "gpt"
+      ]
+    },
+    {
+      id: "opentelemetry",
+      name: "OpenTelemetry",
+      category: "observability",
+      layers: [
+        "observability"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: [
+        "otel"
+      ]
+    },
+    {
+      id: "outlook",
+      name: "Microsoft Outlook",
+      category: "saas",
+      layers: [
+        "external"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: [
+        "microsoft outlook"
+      ]
+    },
+    {
+      id: "paddle",
+      name: "Paddle",
+      category: "saas",
+      layers: [
+        "external"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "pagerduty",
+      name: "PagerDuty",
+      category: "observability",
+      layers: [
+        "observability"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "pandas",
+      name: "pandas",
+      category: "ai",
+      layers: [
+        "ai",
+        "data"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: []
+    },
+    {
+      id: "parcel",
+      name: "Parcel",
+      category: "tooling",
+      layers: [
+        "platform"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: []
+    },
+    {
+      id: "paypal",
+      name: "PayPal",
+      category: "saas",
+      layers: [
+        "external"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "php",
+      name: "PHP",
+      category: "backend",
+      layers: [
+        "service"
+      ],
+      kinds: [
+        "service"
+      ],
+      aliases: []
+    },
+    {
+      id: "pinecone",
+      name: "Pinecone",
+      category: "data",
+      layers: [
+        "data"
+      ],
+      kinds: [
+        "database"
+      ],
+      aliases: []
+    },
+    {
+      id: "playwright",
+      name: "Playwright",
+      category: "tooling",
+      layers: [
+        "platform"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: []
+    },
+    {
+      id: "pnpm",
+      name: "pnpm",
+      category: "tooling",
+      layers: [
+        "platform"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: []
+    },
+    {
+      id: "postgresql",
+      name: "PostgreSQL",
+      category: "data",
+      layers: [
+        "data"
+      ],
+      kinds: [
+        "database"
+      ],
+      aliases: [
+        "postgres",
+        "psql",
+        "pg"
+      ]
+    },
+    {
+      id: "postman",
+      name: "Postman",
+      category: "tooling",
+      layers: [
+        "platform"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "postmark",
+      name: "Postmark",
+      category: "saas",
+      layers: [
+        "external"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "prefect",
+      name: "Prefect",
+      category: "data",
+      layers: [
+        "data",
+        "async"
+      ],
+      kinds: [
+        "worker"
+      ],
+      aliases: []
+    },
+    {
+      id: "prettier",
+      name: "Prettier",
+      category: "tooling",
+      layers: [
+        "platform"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: []
+    },
+    {
+      id: "prisma",
+      name: "Prisma",
+      category: "data",
+      layers: [
+        "data",
+        "service"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: []
+    },
+    {
+      id: "prometheus",
+      name: "Prometheus",
+      category: "observability",
+      layers: [
+        "observability"
+      ],
+      kinds: [
+        "service"
+      ],
+      aliases: []
+    },
+    {
+      id: "pulumi",
+      name: "Pulumi",
+      category: "infra",
+      layers: [
+        "platform"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: []
+    },
+    {
+      id: "python",
+      name: "Python",
+      category: "backend",
+      layers: [
+        "service",
+        "ai"
+      ],
+      kinds: [
+        "service",
+        "worker"
+      ],
+      aliases: [
+        "py"
+      ]
+    },
+    {
+      id: "pytorch",
+      name: "PyTorch",
+      category: "ai",
+      layers: [
+        "ai"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: [
+        "torch"
+      ]
+    },
+    {
+      id: "qdrant",
+      name: "Qdrant",
+      category: "data",
+      layers: [
+        "data"
+      ],
+      kinds: [
+        "database"
+      ],
+      aliases: []
+    },
+    {
+      id: "rabbitmq",
+      name: "RabbitMQ",
+      category: "messaging",
+      layers: [
+        "async"
+      ],
+      kinds: [
+        "queue"
+      ],
+      aliases: [
+        "rabbit mq"
+      ]
+    },
+    {
+      id: "radixui",
+      name: "Radix UI",
+      category: "frontend",
+      layers: [
+        "client"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: [
+        "radix ui",
+        "radix"
+      ]
+    },
+    {
+      id: "rails",
+      name: "Ruby on Rails",
+      category: "backend",
+      layers: [
+        "service",
+        "data"
+      ],
+      kinds: [
+        "service"
+      ],
+      aliases: [
+        "rubyonrails"
+      ]
+    },
+    {
+      id: "react",
+      name: "React",
+      category: "frontend",
+      layers: [
+        "client"
+      ],
+      kinds: [
+        "library",
+        "client"
+      ],
+      aliases: [
+        "reactjs",
+        "react.js",
+        "react native",
+        "reactnative"
+      ]
+    },
+    {
+      id: "redis",
+      name: "Redis",
+      category: "data",
+      layers: [
+        "data",
+        "async"
+      ],
+      kinds: [
+        "cache",
+        "queue"
+      ],
+      aliases: []
+    },
+    {
+      id: "redux",
+      name: "Redux",
+      category: "frontend",
+      layers: [
+        "client"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: [
+        "reduxjs"
+      ]
+    },
+    {
+      id: "resend",
+      name: "Resend",
+      category: "saas",
+      layers: [
+        "external"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "rollup",
+      name: "Rollup",
+      category: "tooling",
+      layers: [
+        "platform"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: []
+    },
+    {
+      id: "ruby",
+      name: "Ruby",
+      category: "backend",
+      layers: [
+        "service"
+      ],
+      kinds: [
+        "service"
+      ],
+      aliases: []
+    },
+    {
+      id: "rust",
+      name: "Rust",
+      category: "backend",
+      layers: [
+        "service"
+      ],
+      kinds: [
+        "service"
+      ],
+      aliases: [
+        "rustlang"
+      ]
+    },
+    {
+      id: "salesforce",
+      name: "Salesforce",
+      category: "saas",
+      layers: [
+        "external"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "saml",
+      name: "SAML",
+      category: "security",
+      layers: [
+        "gateway"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: []
+    },
+    {
+      id: "sass",
+      name: "Sass",
+      category: "frontend",
+      layers: [
+        "client"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: [
+        "scss"
+      ]
+    },
+    {
+      id: "segment",
+      name: "Segment",
+      category: "saas",
+      layers: [
+        "external"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "sendgrid",
+      name: "SendGrid",
+      category: "saas",
+      layers: [
+        "external"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "sentry",
+      name: "Sentry",
+      category: "observability",
+      layers: [
+        "observability"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "sequelize",
+      name: "Sequelize",
+      category: "data",
+      layers: [
+        "data"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: []
+    },
+    {
+      id: "shadcn",
+      name: "shadcn/ui",
+      category: "frontend",
+      layers: [
+        "client"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: [
+        "shadcn ui",
+        "shadcn/ui"
+      ]
+    },
+    {
+      id: "shopify",
+      name: "Shopify",
+      category: "saas",
+      layers: [
+        "external"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "sidekiq",
+      name: "Sidekiq",
+      category: "backend",
+      layers: [
+        "async"
+      ],
+      kinds: [
+        "worker"
+      ],
+      aliases: []
+    },
+    {
+      id: "slack",
+      name: "Slack",
+      category: "saas",
+      layers: [
+        "external"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "snowflake",
+      name: "Snowflake",
+      category: "data",
+      layers: [
+        "data"
+      ],
+      kinds: [
+        "database"
+      ],
+      aliases: []
+    },
+    {
+      id: "snyk",
+      name: "Snyk",
+      category: "security",
+      layers: [
+        "external"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "socketio",
+      name: "Socket.IO",
+      category: "messaging",
+      layers: [
+        "async"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: [
+        "socket.io"
+      ]
+    },
+    {
+      id: "sonarqube",
+      name: "SonarQube",
+      category: "security",
+      layers: [
+        "external"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: [
+        "sonar",
+        "sonar qube"
+      ]
+    },
+    {
+      id: "spark",
+      name: "Apache Spark",
+      category: "data",
+      layers: [
+        "data"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: [
+        "apache spark"
+      ]
+    },
+    {
+      id: "splunk",
+      name: "Splunk",
+      category: "observability",
+      layers: [
+        "observability"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "spring",
+      name: "Spring",
+      category: "backend",
+      layers: [
+        "service"
+      ],
+      kinds: [
+        "service"
+      ],
+      aliases: [
+        "springboot",
+        "spring boot"
+      ]
+    },
+    {
+      id: "sqlite",
+      name: "SQLite",
+      category: "data",
+      layers: [
+        "data"
+      ],
+      kinds: [
+        "database"
+      ],
+      aliases: [
+        "sqlite3"
+      ]
+    },
+    {
+      id: "square",
+      name: "Square",
+      category: "saas",
+      layers: [
+        "external"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "storybook",
+      name: "Storybook",
+      category: "tooling",
+      layers: [
+        "platform"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: []
+    },
+    {
+      id: "strapi",
+      name: "Strapi",
+      category: "backend",
+      layers: [
+        "service"
+      ],
+      kinds: [
+        "service"
+      ],
+      aliases: []
+    },
+    {
+      id: "stripe",
+      name: "Stripe",
+      category: "saas",
+      layers: [
+        "external"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "supabase",
+      name: "Supabase",
+      category: "data",
+      layers: [
+        "data",
+        "service"
+      ],
+      kinds: [
+        "database",
+        "service"
+      ],
+      aliases: []
+    },
+    {
+      id: "svelte",
+      name: "Svelte",
+      category: "frontend",
+      layers: [
+        "client"
+      ],
+      kinds: [
+        "library",
+        "client"
+      ],
+      aliases: [
+        "sveltekit"
+      ]
+    },
+    {
+      id: "swc",
+      name: "SWC",
+      category: "tooling",
+      layers: [
+        "platform"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: []
+    },
+    {
+      id: "swift",
+      name: "Swift",
+      category: "mobile",
+      layers: [
+        "client"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: []
+    },
+    {
+      id: "swiftui",
+      name: "SwiftUI",
+      category: "mobile",
+      layers: [
+        "client"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: []
+    },
+    {
+      id: "tailwindcss",
+      name: "Tailwind CSS",
+      category: "frontend",
+      layers: [
+        "client"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: [
+        "tailwind"
+      ]
+    },
+    {
+      id: "temporal",
+      name: "Temporal",
+      category: "backend",
+      layers: [
+        "async"
+      ],
+      kinds: [
+        "worker"
+      ],
+      aliases: [
+        "temporal.io"
+      ]
+    },
+    {
+      id: "tensorflow",
+      name: "TensorFlow",
+      category: "ai",
+      layers: [
+        "ai"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: [
+        "tf"
+      ]
+    },
+    {
+      id: "terraform",
+      name: "Terraform",
+      category: "infra",
+      layers: [
+        "platform"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: [
+        "hcl"
+      ]
+    },
+    {
+      id: "traefik",
+      name: "Traefik",
+      category: "infra",
+      layers: [
+        "gateway"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: []
+    },
+    {
+      id: "trino",
+      name: "Trino",
+      category: "data",
+      layers: [
+        "data"
+      ],
+      kinds: [
+        "database"
+      ],
+      aliases: [
+        "prestosql"
+      ]
+    },
+    {
+      id: "trpc",
+      name: "tRPC",
+      category: "backend",
+      layers: [
+        "service"
+      ],
+      kinds: [
+        "service"
+      ],
+      aliases: []
+    },
+    {
+      id: "turborepo",
+      name: "Turborepo",
+      category: "tooling",
+      layers: [
+        "platform"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: [
+        "turbo"
+      ]
+    },
+    {
+      id: "twilio",
+      name: "Twilio",
+      category: "saas",
+      layers: [
+        "external"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "typeorm",
+      name: "TypeORM",
+      category: "data",
+      layers: [
+        "data"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: []
+    },
+    {
+      id: "typescript",
+      name: "TypeScript",
+      category: "frontend",
+      layers: [
+        "client",
+        "service"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: [
+        "ts"
+      ]
+    },
+    {
+      id: "ubuntu",
+      name: "Ubuntu",
+      category: "infra",
+      layers: [
+        "platform"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: []
+    },
+    {
+      id: "unleash",
+      name: "Unleash",
+      category: "saas",
+      layers: [
+        "external"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "vault",
+      name: "HashiCorp Vault",
+      category: "security",
+      layers: [
+        "external"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: [
+        "hashicorp vault"
+      ]
+    },
+    {
+      id: "vercel",
+      name: "Vercel",
+      category: "infra",
+      layers: [
+        "edge",
+        "platform"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "vite",
+      name: "Vite",
+      category: "frontend",
+      layers: [
+        "client"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: [
+        "vitejs"
+      ]
+    },
+    {
+      id: "vitest",
+      name: "Vitest",
+      category: "tooling",
+      layers: [
+        "platform"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: []
+    },
+    {
+      id: "vue",
+      name: "Vue",
+      category: "frontend",
+      layers: [
+        "client"
+      ],
+      kinds: [
+        "library",
+        "client"
+      ],
+      aliases: [
+        "vuejs",
+        "vue.js"
+      ]
+    },
+    {
+      id: "weaviate",
+      name: "Weaviate",
+      category: "data",
+      layers: [
+        "data"
+      ],
+      kinds: [
+        "database"
+      ],
+      aliases: []
+    },
+    {
+      id: "webpack",
+      name: "webpack",
+      category: "frontend",
+      layers: [
+        "platform"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: []
+    },
+    {
+      id: "wise",
+      name: "Wise",
+      category: "saas",
+      layers: [
+        "external"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "yarn",
+      name: "Yarn",
+      category: "tooling",
+      layers: [
+        "platform"
+      ],
+      kinds: [
+        "library"
+      ],
+      aliases: []
+    },
+    {
+      id: "zendesk",
+      name: "Zendesk",
+      category: "saas",
+      layers: [
+        "external"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    },
+    {
+      id: "zoom",
+      name: "Zoom",
+      category: "saas",
+      layers: [
+        "external"
+      ],
+      kinds: [
+        "external-api"
+      ],
+      aliases: []
+    }
+  ]
+};
+
+// cli/src/scan/middleware.ts
+var TECH = tech_default.entries;
+var BY_TOKEN = /* @__PURE__ */ new Map();
+for (const entry of TECH) {
+  for (const token of [entry.id, entry.name, ...entry.aliases]) {
+    BY_TOKEN.set(token.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""), entry);
+  }
+}
+var IMAGE_ALIASES = {
+  postgres: "postgresql",
+  postgresql: "postgresql",
+  "postgres-alpine": "postgresql",
+  mongo: "mongodb",
+  mongodb: "mongodb",
+  "apache/kafka": "kafka",
+  "confluentinc/cp-kafka": "kafka",
+  kafka: "kafka",
+  "quay.io/keycloak/keycloak": "keycloak",
+  keycloak: "keycloak",
+  "docker.io/library/redis": "redis",
+  "redis/redis-stack": "redis",
+  redis: "redis",
+  "docker.io/library/nginx": "nginx",
+  nginx: "nginx",
+  "docker.io/library/traefik": "traefik",
+  traefik: "traefik",
+  "docker.io/library/rabbitmq": "rabbitmq",
+  rabbitmq: "rabbitmq",
+  "docker.io/library/elasticsearch": "elasticsearch",
+  elasticsearch: "elasticsearch",
+  "docker.io/library/node": "nodejs",
+  node: "nodejs",
+  nodejs: "nodejs",
+  "docker.io/library/python": "python",
+  python: "python",
+  "docker.io/library/mysql": "mysql",
+  mysql: "mysql"
+};
+var isFile2 = (p) => {
+  try {
+    return statSync2(p).isFile();
+  } catch {
+    return false;
+  }
+};
+var rel2 = (root2, p) => relative2(root2, p).split(sep2).join("/");
+function imageParts(image) {
+  const value = image.trim().replace(/^["']|["']$/g, "");
+  const at = value.indexOf("@");
+  const digest = at >= 0 ? value.slice(at + 1) : void 0;
+  const noDigest = at >= 0 ? value.slice(0, at) : value;
+  const slash = noDigest.lastIndexOf("/");
+  const colon = noDigest.indexOf(":", slash + 1);
+  const repo = colon >= 0 ? noDigest.slice(0, colon) : noDigest;
+  const tag = colon >= 0 ? noDigest.slice(colon + 1) : void 0;
+  return { repo, tag, digest };
+}
+function techFor(repo) {
+  const full = repo.toLowerCase();
+  const short = full.split("/").pop() ?? full;
+  const alias = IMAGE_ALIASES[full] ?? IMAGE_ALIASES[short] ?? short;
+  const direct = BY_TOKEN.get(alias.replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""));
+  if (direct) return direct;
+  const candidates = [short, full.replace(/^docker\.io\/library\//, "")];
+  for (const c of candidates) {
+    const hit = BY_TOKEN.get(c.replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""));
+    if (hit) return hit;
+  }
+  return void 0;
+}
+function makeFinding(image, sourceFile, service) {
+  const { repo, tag, digest } = imageParts(image);
+  const tech = techFor(repo);
+  const version = digest ? `sha256:${digest.slice(0, 12)}` : tag;
+  const pinned = Boolean(digest) || Boolean(tag && /\d+\.\d+\.\d+/.test(tag));
+  return {
+    ecosystem: "Docker",
+    name: tech?.id ?? repo,
+    image,
+    ...version ? { version } : {},
+    ...tech ? { tech_id: tech.id, layer: tech.layers[0] ?? "platform", kind: tech.kinds[0] ?? "service" } : { layer: "platform", kind: "service" },
+    ...service ? { service } : {},
+    pinned,
+    unpinned_tag: !pinned,
+    sourceFile
+  };
+}
+function parseDockerfile(text, sourceFile) {
+  const out = [];
+  for (const line of text.split(/\r?\n/)) {
+    const m = /^\s*FROM\s+(?:--\S+\s+)*([^\s]+)/i.exec(line);
+    if (!m) continue;
+    const image = m[1];
+    if (/^\$|^scratch$/i.test(image)) continue;
+    out.push(makeFinding(image, sourceFile));
+  }
+  return out;
+}
+function parseCompose(text, sourceFile) {
+  const out = [];
+  let inServices = false;
+  let service = "";
+  let serviceIndent = -1;
+  for (const raw of text.split(/\r?\n/)) {
+    if (!raw.trim() || raw.trim().startsWith("#")) continue;
+    const indent = raw.match(/^\s*/)?.[0].length ?? 0;
+    const line = raw.trim();
+    if (indent === 0) {
+      inServices = line === "services:";
+      service = "";
+      serviceIndent = -1;
+      continue;
+    }
+    if (!inServices) continue;
+    if (serviceIndent < 0 && line.endsWith(":")) {
+      service = line.slice(0, -1).trim();
+      serviceIndent = indent;
+      continue;
+    }
+    if (indent === serviceIndent && line.endsWith(":")) {
+      service = line.slice(0, -1).trim();
+      continue;
+    }
+    if (service && indent > serviceIndent && /^image:\s*/.test(line)) {
+      const image = line.replace(/^image:\s*/, "").split(/\s+#/)[0].trim().replace(/^["']|["']$/g, "");
+      if (image && !image.includes("${")) out.push(makeFinding(image, sourceFile, service));
+    }
+  }
+  return out;
+}
+function findComposeFiles(root2) {
+  const out = [];
+  const walk = (dir, depth) => {
+    if (depth > 3) return;
+    let entries;
+    try {
+      entries = readdirSync2(dir);
+    } catch {
+      return;
+    }
+    for (const entry of entries) {
+      if (entry === "node_modules" || entry === ".git" || entry === "dist" || entry === "build" || entry === ".next") continue;
+      const abs = join2(dir, entry);
+      let st;
+      try {
+        st = statSync2(abs);
+      } catch {
+        continue;
+      }
+      if (st.isDirectory()) walk(abs, depth + 1);
+      else if (/^docker-compose.*\.ya?ml$/i.test(entry)) out.push(abs);
+    }
+  };
+  walk(root2, 0);
+  return out;
+}
+function findDockerfiles(root2) {
+  const out = [];
+  const walk = (dir, depth) => {
+    if (depth > 3) return;
+    let entries;
+    try {
+      entries = readdirSync2(dir);
+    } catch {
+      return;
+    }
+    for (const entry of entries) {
+      if (entry === "node_modules" || entry === ".git" || entry === "dist" || entry === "build" || entry === ".next") continue;
+      const abs = join2(dir, entry);
+      let st;
+      try {
+        st = statSync2(abs);
+      } catch {
+        continue;
+      }
+      if (st.isDirectory()) walk(abs, depth + 1);
+      else if (/^Dockerfile(\..+)?$/i.test(entry)) out.push(abs);
+    }
+  };
+  walk(root2, 0);
+  return out;
+}
+function scanMiddleware(projectPath) {
+  const root2 = resolve2(projectPath);
+  const out = [];
+  const dockerfiles = new Set(findDockerfiles(root2));
+  for (const file of ["Dockerfile", "Dockerfile.prod", "Dockerfile.dev"]) {
+    const abs = join2(root2, file);
+    if (isFile2(abs)) dockerfiles.add(abs);
+  }
+  for (const abs of dockerfiles) {
+    out.push(...parseDockerfile(readFileSync2(abs, "utf8"), rel2(root2, abs)));
+  }
+  for (const abs of findComposeFiles(root2)) {
+    out.push(...parseCompose(readFileSync2(abs, "utf8"), rel2(root2, abs)));
+  }
+  const seen = /* @__PURE__ */ new Set();
+  return out.filter((f) => {
+    const key = `${f.sourceFile}|${f.image}|${f.service ?? ""}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+// cli/src/scan/mapper.ts
 import { createHash } from "node:crypto";
+import { existsSync as existsSync2, mkdirSync, readFileSync as readFileSync3, readdirSync as readdirSync3, realpathSync, statSync as statSync3, writeFileSync } from "node:fs";
+import { homedir } from "node:os";
+import { basename as basename3, dirname as dirname2, join as join3, relative as relative3, resolve as resolve3, sep as sep3 } from "node:path";
+var isFile3 = (p) => {
+  try {
+    return statSync3(p).isFile();
+  } catch {
+    return false;
+  }
+};
+var isDir = (p) => {
+  try {
+    return statSync3(p).isDirectory();
+  } catch {
+    return false;
+  }
+};
+var rel3 = (root2, p) => relative3(root2, p).split(sep3).join("/") || ".";
+var slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "module";
+var norm2 = (p) => p.replace(/\\/g, "/").replace(/^\.\//, "").replace(/\/$/, "");
+var SKIP_DIRS = /* @__PURE__ */ new Set(["node_modules", ".git", "dist", "build", ".next", ".turbo", "coverage", "__pycache__", ".venv", "venv"]);
+var TEST_RE = /(^|\/)(__tests__|tests?|e2e|cypress|playwright|__mocks__)(\/|$)|[-_.](test|spec|stories|mock)\.[^.]+$|integration-test\./i;
+function packageNameFromImport(spec) {
+  if (!spec || spec.startsWith(".") || spec.startsWith("/") || spec.startsWith("~") || spec.startsWith("#")) return null;
+  if (/^(node:|https?:|data:|virtual:)/.test(spec)) return null;
+  if (spec.startsWith("@")) {
+    const parts = spec.split("/");
+    return parts.length >= 2 ? `${parts[0]}/${parts[1]}` : spec;
+  }
+  return spec.split("/")[0];
+}
+function pythonNameFromImport(spec) {
+  if (!spec || spec.startsWith(".")) return null;
+  return spec.split(".")[0].toLowerCase().replace(/_/g, "-");
+}
+function scanFileImports(text) {
+  const out = /* @__PURE__ */ new Set();
+  const js = [
+    /\bfrom\s+['"]([^'"]+)['"]/g,
+    /\brequire\(\s*['"]([^'"]+)['"]\s*\)/g,
+    /\bimport\(\s*['"]([^'"]+)['"]\s*\)/g,
+    /\bimport\s+['"]([^'"]+)['"]/g
+  ];
+  for (const re of js) for (const m of text.matchAll(re)) {
+    const name = packageNameFromImport(m[1]);
+    if (name) out.add(name);
+  }
+  for (const m of text.matchAll(/^\s*(?:from|import)\s+([A-Za-z0-9_.]+)/gm)) {
+    const name = pythonNameFromImport(m[1]);
+    if (name) out.add(name);
+  }
+  return [...out];
+}
+function ownerOf(graph, file) {
+  const f = norm2(file);
+  let best = null;
+  let bestLen = -1;
+  for (const n of graph.nodes) {
+    for (const raw of n.sourcePaths ?? []) {
+      const p = norm2(raw);
+      if (!p) continue;
+      const hit = f === p || f.startsWith(`${p}/`) || p === ".";
+      if (hit && p.length > bestLen) {
+        best = n.id;
+        bestLen = p.length;
+      }
+    }
+  }
+  return best;
+}
+function scanImports(projectPath, graph, maxFiles = 2e4) {
+  const root2 = resolve3(projectPath);
+  const byNode = /* @__PURE__ */ new Map();
+  const fileByPackage = /* @__PURE__ */ new Map();
+  const warnings = [];
+  let scannedFiles = 0;
+  const budget = Math.max(100, maxFiles);
+  const seen = /* @__PURE__ */ new Set();
+  const visit = (nodeId, path, perRoot) => {
+    if (scannedFiles >= budget || perRoot.count >= 6e3) return;
+    const abs = resolve3(root2, path);
+    if (!abs.startsWith(root2)) return;
+    if (!existsSync2(abs)) return;
+    if (isFile3(abs)) {
+      if (seen.has(abs) || TEST_RE.test(rel3(root2, abs))) return;
+      seen.add(abs);
+      let st;
+      try {
+        st = statSync3(abs);
+      } catch {
+        return;
+      }
+      if (st.size > 3e5) return;
+      let text;
+      try {
+        text = readFileSync3(abs, "utf8");
+      } catch {
+        return;
+      }
+      scannedFiles++;
+      perRoot.count++;
+      const owner = ownerOf(graph, rel3(root2, abs)) ?? nodeId;
+      const set = byNode.get(owner) ?? /* @__PURE__ */ new Set();
+      for (const pkg of scanFileImports(text)) {
+        set.add(pkg);
+        if (!fileByPackage.has(pkg)) fileByPackage.set(pkg, rel3(root2, abs));
+      }
+      byNode.set(owner, set);
+      return;
+    }
+    if (!isDir(abs)) return;
+    let entries;
+    try {
+      entries = readdirSync3(abs);
+    } catch {
+      return;
+    }
+    for (const entry of entries) {
+      if (SKIP_DIRS.has(entry) || TEST_RE.test(entry)) continue;
+      visit(nodeId, rel3(root2, join3(abs, entry)), perRoot);
+    }
+  };
+  for (const n of graph.nodes) {
+    const perRoot = { count: 0 };
+    for (const p of n.sourcePaths ?? []) visit(n.id, p, perRoot);
+  }
+  if (scannedFiles >= budget) warnings.push(`Import scan stopped at ${budget} files.`);
+  return { byNode, fileByPackage, scannedFiles, warnings };
+}
+function workspaceNode(graph, workspace) {
+  if (!workspace || workspace === ".") return null;
+  const w = norm2(workspace);
+  let best = null;
+  let bestLen = -1;
+  for (const n of graph.nodes) {
+    for (const raw of n.sourcePaths ?? []) {
+      const p = norm2(raw);
+      if (!p) continue;
+      if ((p === w || p.startsWith(`${w}/`) || w.startsWith(`${p}/`)) && p.length > bestLen) {
+        best = n.id;
+        bestLen = p.length;
+      }
+    }
+  }
+  return best;
+}
+function mapScan(graph, scan, projectPath) {
+  const idx = indexGraph(graph);
+  const imports = scanImports(projectPath, graph);
+  const warnings = [...scan.warnings, ...imports.warnings];
+  const modules = /* @__PURE__ */ new Map();
+  const location = (id) => {
+    const n = idx.byId.get(id);
+    return n?.sourcePaths?.[0];
+  };
+  const addModule = (id, pkg, direct, file) => {
+    const m = modules.get(id) ?? { moduleId: id, packageNames: [], directPackageNames: [], sourceFiles: [] };
+    if (!m.packageNames.includes(pkg)) m.packageNames.push(pkg);
+    if (direct && !m.directPackageNames.includes(pkg)) m.directPackageNames.push(pkg);
+    if (file && !m.sourceFiles.includes(file)) m.sourceFiles.push(file);
+    modules.set(id, m);
+  };
+  const byPkg = /* @__PURE__ */ new Map();
+  for (const [id, pkgs] of imports.byNode) for (const p of pkgs) {
+    const list = byPkg.get(p) ?? [];
+    if (!list.includes(id)) list.push(id);
+    byPkg.set(p, list);
+  }
+  for (const c of scan.components) {
+    const directHits = byPkg.get(c.name) ?? [];
+    const viaHits = (c.via ?? []).flatMap((v) => byPkg.get(v) ?? []);
+    const hits = [.../* @__PURE__ */ new Set([...directHits, ...viaHits])];
+    const wsNode = workspaceNode(graph, c.workspace);
+    if (!c.moduleIds.length) {
+      if (hits.length) c.moduleIds = hits;
+      else if (wsNode) c.moduleIds = [wsNode];
+    }
+    if (!c.attribution || c.attribution === "transitive" || c.attribution === "direct") {
+      if (hits.length) c.attribution = directHits.length ? "direct" : "transitive";
+      else if (wsNode) c.attribution = "direct";
+      else c.attribution = "unattributed";
+    }
+    c.moduleIds = [...new Set(c.moduleIds.filter((id) => idx.byId.has(id)))];
+    const cats = new Set(c.layerCategories);
+    for (const id of c.moduleIds) {
+      const cat = graphLayerCategory(graph, layerOf(idx, id));
+      if (cat) cats.add(cat);
+      addModule(id, c.name, c.direct, imports.fileByPackage.get(c.name) ?? location(id));
+    }
+    c.layerCategories = [...cats];
+  }
+  const mappedMiddleware = scan.middleware.map((m) => {
+    const tech = tech_default.entries.find((t2) => t2.id === m.tech_id || t2.name.toLowerCase() === m.name.toLowerCase() || t2.aliases.some((a) => a.toLowerCase() === m.name.toLowerCase()));
+    const tokens = new Set([m.tech_id, m.name, m.image.split("/").pop()?.split(":")[0], tech?.id, tech?.name].filter((x) => Boolean(x)).map((x) => x.toLowerCase()));
+    const node = graph.nodes.find((n) => {
+      const stack = (n.techStack ?? []).map((s) => s.toLowerCase());
+      return stack.some((s) => tokens.has(s)) || tokens.has(n.id.toLowerCase()) || ["database", "cache", "queue", "gateway", "search"].includes(n.kind) && stack.some((s) => tokens.has(s));
+    });
+    if (!node) return m;
+    return { ...m, tech_id: tech?.id ?? m.tech_id, layer: graphLayerCategory(graph, layerOf(idx, node.id)) ?? m.layer };
+  });
+  return { ...scan, middleware: mappedMiddleware, modules: [...modules.values()], warnings };
+}
+function projectName(root2) {
+  try {
+    const pkg = JSON.parse(readFileSync3(join3(root2, "package.json"), "utf8"));
+    if (pkg.name) return String(pkg.name);
+  } catch {
+  }
+  return basename3(root2);
+}
+function sourceDirs(root2) {
+  const out = [];
+  for (const dir of ["src", "app", "lib", "server", "api", "routes"]) {
+    if (isDir(join3(root2, dir))) out.push(dir);
+  }
+  for (const parent of ["apps", "packages", "services", "libs"]) {
+    if (!isDir(join3(root2, parent))) continue;
+    for (const entry of readdirSync3(join3(root2, parent))) {
+      if (isDir(join3(root2, parent, entry))) out.push(`${parent}/${entry}`);
+    }
+  }
+  return out.slice(0, 24);
+}
+function inferLayer(path, name) {
+  const s = `${path} ${name}`.toLowerCase();
+  if (/web|front|ui|client|dashboard|marketing/.test(s)) return "client";
+  if (/db|database|data|prisma|drizzle|schema/.test(s)) return "data";
+  if (/worker|job|queue|task|async/.test(s)) return "async";
+  if (/gateway|api|server|service|backend/.test(s)) return "service";
+  return "service";
+}
+function layerDefs(ids) {
+  const wanted = new Set(ids);
+  return LAYERS.filter((l) => wanted.has(l.id)).map((l) => ({
+    id: l.id,
+    name: l.label,
+    order: l.order
+  }));
+}
+function uniqueId(base, used) {
+  let id = base || "module";
+  let n = 2;
+  while (used.has(id)) id = `${base}-${n++}`;
+  used.add(id);
+  return id;
+}
+function skeletonCachePath(projectPath, cacheDir) {
+  let real = resolve3(projectPath);
+  try {
+    real = realpathSync(real);
+  } catch {
+  }
+  const hash = createHash("sha256").update(real).digest("hex").slice(0, 16);
+  const base = cacheDir ?? process.env.ARCHRAY_CACHE_DIR ?? join3(homedir(), ".cache", "archray");
+  return join3(base, hash, "skeleton.graph.json");
+}
+function buildSkeletonGraph(projectPath, scan, opts = {}) {
+  const root2 = resolve3(projectPath);
+  const name = projectName(root2);
+  const nodes = [];
+  const edges = [];
+  const used = /* @__PURE__ */ new Set();
+  const rootId = uniqueId("app", used);
+  const workspaces = scan.workspaces.filter((w) => w.path !== ".");
+  const dirs = workspaces.length ? [] : sourceDirs(root2);
+  const childNodes = [];
+  const addNode = (node) => {
+    nodes.push(node);
+    return node;
+  };
+  if (workspaces.length || dirs.length) {
+    addNode({
+      id: rootId,
+      name,
+      kind: "group",
+      layer: "platform",
+      summary: "Deterministic scan root",
+      extensions: { origin: "measured" }
+    });
+    for (const w of workspaces) {
+      const id = uniqueId(slug(w.path), used);
+      const layer = inferLayer(w.path, w.name);
+      childNodes.push(addNode({
+        id,
+        name: w.name,
+        kind: w.name.includes("ui") ? "library" : "service",
+        parent: rootId,
+        layer,
+        sourcePaths: [norm2(w.path)],
+        techStack: Object.keys(w.dependencies).slice(0, 20),
+        extensions: { origin: "measured" }
+      }));
+    }
+    for (const dir of dirs) {
+      const id = uniqueId(slug(dir), used);
+      childNodes.push(addNode({
+        id,
+        name: dir,
+        kind: "service",
+        parent: rootId,
+        layer: inferLayer(dir, dir),
+        sourcePaths: [dir],
+        extensions: { origin: "measured" }
+      }));
+    }
+  } else {
+    addNode({
+      id: rootId,
+      name,
+      kind: "service",
+      layer: "service",
+      sourcePaths: ["."],
+      summary: "Deterministic scan root",
+      extensions: { origin: "measured" }
+    });
+    childNodes.push(nodes[0]);
+  }
+  const middlewareNodes = /* @__PURE__ */ new Map();
+  const mwSeen = /* @__PURE__ */ new Set();
+  for (const m of scan.middleware) {
+    const key = `${m.tech_id ?? m.name}@${m.version ?? ""}`;
+    if (mwSeen.has(key)) continue;
+    mwSeen.add(key);
+    const base = `mw-${slug(m.tech_id ?? m.name)}`;
+    const id = uniqueId(base, used);
+    const layer = ["client", "edge", "gateway", "service", "async", "data", "ai", "external", "platform", "observability"].includes(m.layer ?? "") ? m.layer : "platform";
+    const kind = ["database", "cache", "queue", "gateway", "search", "storage", "external-api", "runtime"].includes(m.kind ?? "") ? m.kind : "service";
+    const node = {
+      id,
+      name: m.tech_id ?? m.name,
+      kind,
+      layer,
+      sourcePaths: [m.sourceFile],
+      techStack: [m.tech_id ?? m.name],
+      extensions: { origin: "measured", image: m.image, ...m.version ? { version: m.version } : {} }
+    };
+    middlewareNodes.set(key, addNode(node));
+  }
+  let edgeNo = 0;
+  for (const svc of childNodes) {
+    for (const mw of middlewareNodes.values()) {
+      const protocol = mw.kind === "database" ? "sql" : mw.kind === "cache" ? "redis" : mw.kind === "queue" ? "amqp" : "http";
+      edges.push({ id: `scan-edge-${++edgeNo}`, source: svc.id, target: mw.id, protocol, label: "uses" });
+    }
+  }
+  const usedLayers = [...new Set(nodes.map((n) => n.layer).filter((x) => Boolean(x)))];
+  const graph = {
+    schemaVersion: "2.0",
+    meta: {
+      name,
+      description: "Cold-start skeleton produced by archray scan (deterministic, no LLM).",
+      locales: ["en"],
+      defaultLocale: "en",
+      generatedAt: (/* @__PURE__ */ new Date()).toISOString(),
+      generator: "archray scan/phase1",
+      stats: {
+        packages: { value: scan.components.length, unit: "packages", origin: "measured" },
+        middleware: { value: scan.middleware.length, unit: "images", origin: "measured" }
+      }
+    },
+    layers: layerDefs(usedLayers),
+    nodes,
+    edges,
+    extensions: { origin: "measured" }
+  };
+  const check = validateGraph(graph);
+  if (!check.ok) throw new Error(`Skeleton graph failed validation: ${check.errors.map((e) => `${e.path}: ${e.message}`).join("; ")}`);
+  if (opts.writeCache !== false) {
+    const path = skeletonCachePath(root2, opts.cacheDir);
+    mkdirSync(dirname2(path), { recursive: true });
+    writeFileSync(path, JSON.stringify(graph, null, 2) + "\n");
+  }
+  return graph;
+}
+function loadProjectGraph(projectPath, scan, opts = {}) {
+  const root2 = resolve3(projectPath);
+  const path = opts.graphPath ? resolve3(opts.graphPath) : join3(root2, ".archray", "graph.json");
+  if (isFile3(path)) {
+    try {
+      const graph = JSON.parse(readFileSync3(path, "utf8"));
+      const check = validateGraph(graph);
+      if (check.ok) return { graph, source: "existing", path };
+      throw new Error(check.errors.map((e) => `${e.path}: ${e.message}`).join("; "));
+    } catch (e) {
+      throw new Error(`Invalid graph ${path}: ${e.message}`);
+    }
+  }
+  return { graph: buildSkeletonGraph(root2, scan, { cacheDir: opts.cacheDir }), source: "skeleton" };
+}
+
+// cli/src/scan/audit.ts
+import { existsSync as existsSync4, readFileSync as readFileSync5 } from "node:fs";
+import { resolve as resolve4 } from "node:path";
+
+// cli/src/scan/osv.ts
+import { existsSync as existsSync3, mkdirSync as mkdirSync2, readFileSync as readFileSync4, writeFileSync as writeFileSync2 } from "node:fs";
+import { homedir as homedir2 } from "node:os";
+import { dirname as dirname3, join as join4 } from "node:path";
+var TTL = 24 * 60 * 60 * 1e3;
+var API = "https://api.osv.dev/v1";
+function osvCachePath(cacheDir) {
+  return join4(cacheDir ?? process.env.ARCHRAY_CACHE_DIR ?? join4(homedir2(), ".cache", "archray"), "osv-cache.json");
+}
+function emptyCache() {
+  return { version: 2, updated_at: 0, queries: {}, details: {} };
+}
+function readOsvCache(cacheDir) {
+  const path = osvCachePath(cacheDir);
+  if (!existsSync3(path)) return emptyCache();
+  try {
+    const parsed = JSON.parse(readFileSync4(path, "utf8"));
+    if (parsed?.version !== 2) return emptyCache();
+    return { version: 2, updated_at: parsed.updated_at ?? 0, queries: parsed.queries ?? {}, details: parsed.details ?? {} };
+  } catch {
+    return emptyCache();
+  }
+}
+function writeOsvCache(cache, cacheDir) {
+  const path = osvCachePath(cacheDir);
+  mkdirSync2(dirname3(path), { recursive: true });
+  writeFileSync2(path, JSON.stringify(cache) + "\n");
+}
+var keyOf = (c) => `${c.ecosystem}:${c.name}@${c.version}`;
+async function jsonFetch(url, init) {
+  const res = await fetch(url, init);
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`OSV ${res.status} ${res.statusText}`);
+  return res.json();
+}
+async function queryOsv(components, opts = {}) {
+  const cache = readOsvCache(opts.cacheDir);
+  const warnings = [];
+  const supported = components.filter(
+    (c) => c.version && c.version !== "unknown" && (c.ecosystem === "npm" || c.ecosystem === "PyPI")
+  );
+  const skipped = components.filter((c) => c.ecosystem === "Docker");
+  if (skipped.length) warnings.push(`OSV \u4E0D\u63A5\u53D7 Docker \u751F\u6001\u67E5\u8BE2\uFF1B${skipped.length} \u4E2A\u955C\u50CF\u6761\u76EE\u4EC5\u505A unpinned/EOL \u536B\u751F\u68C0\u67E5\u3002`);
+  const entries = [];
+  const want = /* @__PURE__ */ new Map();
+  for (const c of supported) {
+    const key = keyOf(c);
+    const hit = cache.queries[key];
+    if (hit && (opts.offline || Date.now() - hit.at < TTL)) {
+      entries.push({ component: c, ids: hit.ids });
+    } else {
+      want.set(key, c);
+    }
+  }
+  let cacheState = "fresh";
+  if (want.size) {
+    if (opts.offline) {
+      cacheState = "offline";
+      for (const c of want.values()) warnings.push(`\u79BB\u7EBF\u7F13\u5B58\u7F3A\u5C11 ${keyOf(c)}\u3002`);
+    } else {
+      const list = [...want.values()];
+      for (let i = 0; i < list.length; i += 400) {
+        const chunk = list.slice(i, i + 400);
+        try {
+          const body = { queries: chunk.map((c) => ({ package: { ecosystem: c.ecosystem, name: c.name }, version: c.version })) };
+          const data = await jsonFetch(`${API}/querybatch`, {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify(body)
+          });
+          const results = data?.results ?? [];
+          chunk.forEach((c, j) => {
+            const ids2 = (results[j]?.vulns ?? []).map((v) => v.id);
+            cache.queries[keyOf(c)] = { at: Date.now(), ids: ids2 };
+            entries.push({ component: c, ids: ids2 });
+          });
+          cache.updated_at = Date.now();
+          writeOsvCache(cache, opts.cacheDir);
+        } catch (e) {
+          cacheState = "stale";
+          warnings.push(`OSV \u6279\u91CF\u67E5\u8BE2\u5931\u8D25\uFF0C\u4F7F\u7528\u5DF2\u6709\u7F13\u5B58\uFF1A${e.message}`);
+          for (const c of chunk) {
+            const hit = cache.queries[keyOf(c)];
+            if (hit) entries.push({ component: c, ids: hit.ids });
+            else warnings.push(`\u65E0\u7F13\u5B58\u53EF\u56DE\u9000\uFF1A${keyOf(c)}`);
+          }
+        }
+      }
+    }
+  } else if (!supported.length) {
+    cacheState = "missing";
+  }
+  const ids = [...new Set(entries.flatMap((e) => e.ids))];
+  const details = /* @__PURE__ */ new Map();
+  for (const id of ids) {
+    const hit = cache.details[id];
+    if (hit && (opts.offline || Date.now() - hit.at < TTL)) {
+      if (hit.data) details.set(id, hit.data);
+      continue;
+    }
+    if (opts.offline) {
+      if (hit?.data) details.set(id, hit.data);
+      continue;
+    }
+    try {
+      const data = await jsonFetch(`${API}/vulns/${encodeURIComponent(id)}`);
+      cache.details[id] = { at: Date.now(), data: data ?? null };
+      if (data) details.set(id, data);
+    } catch (e) {
+      warnings.push(`OSV \u8BE6\u60C5 ${id} \u83B7\u53D6\u5931\u8D25\uFF1A${e.message}`);
+    }
+  }
+  if (!opts.offline && ids.length) writeOsvCache(cache, opts.cacheDir);
+  return { entries, details, cacheState, warnings, queries: want.size };
+}
+function cvss3Score(vector) {
+  const parts = vector.replace(/^CVSS:3\.[01]\//, "").split("/");
+  const m = {};
+  for (const part of parts) {
+    const [k, v] = part.split(":");
+    if (k && v) m[k] = v;
+  }
+  const AV = { N: 0.85, A: 0.62, L: 0.55, P: 0.2 }[m.AV ?? ""];
+  const AC = { L: 0.77, H: 0.44 }[m.AC ?? ""];
+  const UI = { N: 0.85, R: 0.62 }[m.UI ?? ""];
+  const scopeChanged = m.S === "C";
+  const PR = (scopeChanged ? { N: 0.85, L: 0.68, H: 0.5 } : { N: 0.85, L: 0.62, H: 0.27 })[m.PR ?? ""];
+  const cia = (x) => ({ H: 0.56, L: 0.22, N: 0 })[x ?? ""] ?? 0;
+  if (AV === void 0 || AC === void 0 || UI === void 0 || PR === void 0) return null;
+  const iss = 1 - (1 - cia(m.C)) * (1 - cia(m.I)) * (1 - cia(m.A));
+  const impact = scopeChanged ? 7.52 * (iss - 0.029) - 3.25 * Math.pow(iss - 0.02, 15) : 6.42 * iss;
+  const exploit = 8.22 * AV * AC * PR * UI;
+  const raw = impact <= 0 ? 0 : scopeChanged ? Math.min(1.08 * (impact + exploit), 10) : Math.min(impact + exploit, 10);
+  return Math.ceil(raw * 10) / 10;
+}
+function severityOf(vuln) {
+  const db = String(vuln.database_specific?.severity ?? "").toLowerCase();
+  if (db === "critical" || db === "high" || db === "medium" || db === "low") return db;
+  for (const s of vuln.severity ?? []) {
+    if (s.score) {
+      const score = /^CVSS:/.test(s.score) ? cvss3Score(s.score) : Number(s.score);
+      if (score !== null && Number.isFinite(score)) {
+        if (score >= 9) return "critical";
+        if (score >= 7) return "high";
+        if (score >= 4) return "medium";
+        return "low";
+      }
+    }
+  }
+  return "medium";
+}
+var AUTH_RE = /(authentication|authorization|auth) bypass|bypass(?:es)? (?:authentication|authorization)|improper (authentication|authorization)|signature (verification|forgery)|forged? signature|verif(?:y|ies|ication).{0,30}signature|session fixation|privilege escalation|tenant isolation|impersonat|token (validation|forgery)/i;
+var RCE_RE = /remote code execution|arbitrary code execution|command injection|os command|\brce\b/i;
+function exploitClasses(vuln) {
+  const text = `${vuln.summary ?? ""} ${(vuln.details ?? "").slice(0, 1200)}`;
+  const out = [];
+  if (AUTH_RE.test(text)) out.push("auth_bypass");
+  if (RCE_RE.test(text)) out.push("rce");
+  return out;
+}
+function affectedRange(vuln, name) {
+  const ranges = (vuln.affected ?? []).filter((a) => a.package?.name?.toLowerCase() === name.toLowerCase());
+  const out = [];
+  for (const a of ranges) {
+    for (const r of a.ranges ?? []) {
+      const ev = (r.events ?? []).map((e) => e.fixed ? `<${e.fixed}` : e.introduced ? `>=${e.introduced}` : e.last_affected ? `<=${e.last_affected}` : "").filter(Boolean);
+      if (ev.length) out.push(ev.join(" "));
+    }
+  }
+  return out.join(", ") || "\u8303\u56F4\u89C1\u4E0A\u6E38\u516C\u544A";
+}
+
+// cli/src/scan/audit.ts
+function loadAdvisoryCards(path) {
+  const warnings = [];
+  if (!existsSync4(path)) return { cards: [], warnings: [`\u60C5\u62A5\u5361\u6587\u4EF6\u4E0D\u5B58\u5728\uFF1A${path}`] };
+  let raw;
+  try {
+    raw = JSON.parse(readFileSync5(path, "utf8"));
+  } catch (e) {
+    return { cards: [], warnings: [`\u60C5\u62A5\u5361 JSON \u65E0\u6548\uFF1A${e.message}`] };
+  }
+  const list = Array.isArray(raw) ? raw : raw?.cards;
+  if (!Array.isArray(list)) return { cards: [], warnings: ["\u60C5\u62A5\u5361\u6587\u4EF6\u5E94\u4E3A\u6570\u7EC4\u6216 { cards: [] }"] };
+  const cards = [];
+  for (const item of list) {
+    const checked = validateAdvisoryCard(item);
+    if (checked.ok) cards.push(item);
+    else warnings.push(`\u8DF3\u8FC7\u65E0\u6548\u60C5\u62A5\u5361 ${item?.advisory_id ?? "?"}\uFF1A${checked.errors[0]?.message ?? "invalid"}`);
+  }
+  return { cards, warnings };
+}
+function matchAdvisory(card, ecosystem, name, ids) {
+  if (card.component.ecosystem !== ecosystem) return false;
+  if (card.component.name.toLowerCase() !== name.toLowerCase()) return false;
+  const signals = new Set([...card.signals.cve_ids, ...card.signals.ghsa_ids].map((x) => x.toUpperCase()));
+  return ids.some((id) => signals.has(id.toUpperCase()));
+}
+function versionParts(v) {
+  const [main2 = "", pre = ""] = v.split("-", 2);
+  const parts = [];
+  for (const x of main2.replace(/^v/, "").split(".")) parts.push(/^\d+$/.test(x) ? Number(x) : x);
+  if (pre) for (const x of pre.split(".")) parts.push(/^\d+$/.test(x) ? Number(x) : x);
+  return parts;
+}
+function compareVersions(a, b) {
+  const aa = versionParts(a), bb = versionParts(b);
+  for (let i = 0; i < Math.max(aa.length, bb.length); i++) {
+    const x = aa[i], y = bb[i];
+    if (x === void 0) return -1;
+    if (y === void 0) return 1;
+    if (typeof x === "number" && typeof y === "number") {
+      if (x !== y) return x - y;
+    } else {
+      const xs = String(x), ys = String(y);
+      if (xs !== ys) return xs < ys ? -1 : 1;
+    }
+  }
+  return 0;
+}
+function satisfiesRange(version, range) {
+  const cleaned = range.trim();
+  if (!cleaned) return true;
+  const alternatives = cleaned.split(/\s*\|\|\s*/);
+  return alternatives.some((alt) => {
+    const tokens = alt.match(/(?:>=|<=|>|<|==|=)?\s*[0-9][0-9A-Za-z.+~-]*/g) ?? [];
+    return tokens.every((token) => {
+      const m = /^(>=|<=|>|<|==|=)?\s*(.+)$/.exec(token.trim());
+      if (!m) return true;
+      const op = m[1] ?? "=";
+      const target = m[2];
+      const cmp = compareVersions(version, target);
+      if (op === ">=") return cmp >= 0;
+      if (op === "<=") return cmp <= 0;
+      if (op === ">") return cmp > 0;
+      if (op === "<") return cmp < 0;
+      return cmp === 0;
+    });
+  });
+}
+function safeVersion(card, installed) {
+  if (!card) return void 0;
+  const branchOf = (g) => g.branch.replace(/\.x$/i, ".");
+  const hit = card.version_guidance.find((g) => satisfiesRange(installed, g.affected_range) || installed.startsWith(branchOf(g)));
+  const nonEol = hit && !hit.branch_eol ? hit : card.version_guidance.find((g) => !g.branch_eol);
+  return (nonEol ?? hit ?? card.version_guidance[0])?.minimal_safe_version;
+}
+function remoteMatchToCard(match) {
+  const component2 = match?.component ?? {};
+  const playbook = match?.upgrade_playbook ?? {
+    breaking_changes: ["\u8BF7\u4EE5\u4E2D\u53F0\u516C\u5F00\u7248\u672C\u6307\u5F15\u548C\u5B98\u65B9 release notes \u4E3A\u51C6\uFF0C\u5347\u7EA7\u524D\u5148\u505A\u517C\u5BB9\u6027\u9A8C\u8BC1\u3002"],
+    related_packages_to_check: [String(component2.name ?? "dependency")],
+    temporary_mitigation: "\u5347\u7EA7\u524D\u56FA\u5B9A\u5F53\u524D\u9501\u6587\u4EF6\u5E76\u51C6\u5907\u56DE\u6EDA\u8DEF\u5F84\uFF1B\u5728\u9694\u79BB\u73AF\u5883\u9A8C\u8BC1\u542F\u52A8\u3001\u6D4B\u8BD5\u548C\u5173\u952E\u63A5\u53E3\u3002",
+    verification_steps: ["\u786E\u8BA4\u9501\u6587\u4EF6\u4E0E\u8FD0\u884C\u8FDB\u7A0B\u4E2D\u7684\u5B9E\u9645\u7248\u672C\u4E00\u81F4", "\u8FD0\u884C\u9879\u76EE\u6D4B\u8BD5\u3001\u6784\u5EFA\u548C\u542F\u52A8\u5192\u70DF\u68C0\u67E5"]
+  };
+  const prompt = match?.agent_prompt_template ?? `\u76EE\u6807\uFF1A\u628A ${String(component2.name ?? "\u4F9D\u8D56")} \u4ECE {{installed_version}} \u5347\u7EA7\u5230\u6700\u5C0F\u5B89\u5168\u7248\u672C {{minimal_safe_version}}\uFF08\u60C5\u62A5\u5361 {{advisory_id}}\uFF09\u3002\u5148\u5B9A\u4F4D\u9501\u6587\u4EF6\u4E0E\u4F7F\u7528\u70B9\uFF0C\u9A8C\u8BC1\u7248\u672C\u4E00\u81F4\u540E\u518D\u5408\u5E76\uFF1B\u4E0D\u5F97\u6267\u884C npm publish\u3001git push \u6216\u76F4\u63A5\u64CD\u4F5C\u751F\u4EA7\u73AF\u5883\uFF0C\u8DE8\u5927\u7248\u672C\u9700\u5148\u8F93\u51FA\u8FC1\u79FB\u4E0E\u56DE\u6EDA\u65B9\u6848\u7B49\u5F85\u786E\u8BA4\u3002`;
+  const guidance = {
+    branch: String(match?.branch ?? "unknown"),
+    affected_range: String(match?.affected_range ?? "<0.0.0"),
+    minimal_safe_version: String(match?.minimal_safe_version ?? component2.version ?? "0.0.0"),
+    upgrade_type: "patch",
+    breaking_change_risk: "medium",
+    branch_eol: Boolean(match?.branch_eol),
+    ...match?.eol_note ? { eol_note: String(match.eol_note) } : {}
+  };
+  const reasons = Array.isArray(match?.priority_reasons) && match.priority_reasons.length ? match.priority_reasons.join("\uFF1B") : "\u4E2D\u53F0\u6309\u8131\u654F\u4F9D\u8D56\u7EC4\u4EF6\u4E0E\u516C\u5F00\u66B4\u9732\u9762\u8BC4\u4F30\u3002";
+  return {
+    advisory_id: String(match?.advisory_id),
+    component: {
+      ecosystem: component2.ecosystem ?? "npm",
+      name: String(component2.name ?? "unknown"),
+      tech_id: String(match?.tech_id ?? component2.tech_id ?? "unknown"),
+      category: match?.category ?? "unknown"
+    },
+    urgency: match?.urgency ?? "P2_LOW",
+    urgency_rationale: reasons.length >= 20 ? reasons : `${reasons}\uFF1B\u5EFA\u8BAE\u7ED3\u5408\u672C\u5730\u67B6\u6784\u5F71\u54CD\u590D\u6838\u3002`,
+    signals: {
+      cve_ids: Array.isArray(match?.cve_ids) ? match.cve_ids : [],
+      ghsa_ids: Array.isArray(match?.ghsa_ids) ? match.ghsa_ids : [],
+      in_cisa_kev: Boolean(match?.in_cisa_kev),
+      epss_score: typeof match?.epss_score === "number" ? match.epss_score : null,
+      public_exposure_sensitive: true
+    },
+    version_guidance: [guidance],
+    upgrade_playbook: playbook,
+    agent_prompt_template: prompt,
+    public_summary: match?.public_summary ?? { "zh-CN": "\u4E2D\u53F0\u5339\u914D\u5230\u8BE5\u4F9D\u8D56\u7684\u5347\u7EA7\u60C5\u62A5\u3002", en: "The hub matched an upgrade advisory for this dependency." },
+    sources: Array.isArray(match?.sources) ? match.sources : [],
+    verified_at: (/* @__PURE__ */ new Date()).toISOString(),
+    review_status: "verified"
+  };
+}
+async function fetchHubCards(hubUrl, graph, scan, privacy, apiKey) {
+  const components = sanitizeForHub(scan.components, graph, privacy);
+  try {
+    const res = await fetch(`${hubUrl.replace(/\/$/, "")}/v1/audit/match`, {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        ...apiKey ? { authorization: `Bearer ${apiKey}` } : {}
+      },
+      body: JSON.stringify({ privacy_mode: privacy, components })
+    });
+    if (!res.ok) return { cards: [], matches: 0, warnings: [`\u4E2D\u53F0\u5339\u914D\u5931\u8D25\uFF1AHTTP ${res.status}`] };
+    const body = await res.json();
+    const raw = Array.isArray(body) ? body : body?.matches ?? body?.cards ?? [];
+    const cards = [];
+    const warnings = [];
+    const seen = /* @__PURE__ */ new Set();
+    for (const item of raw) {
+      if (!item || !item.advisory_id) continue;
+      const key = `${item.advisory_id}|${item.component?.ecosystem}:${item.component?.name}@${item.component?.version}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const card = remoteMatchToCard(item);
+      const checked = validateAdvisoryCard(card);
+      if (checked.ok) cards.push(card);
+      else warnings.push(`\u4E2D\u53F0\u8FD4\u56DE\u65E0\u6548\u60C5\u62A5\u5361\uFF1A${checked.errors[0]?.message ?? "invalid"}`);
+    }
+    return { cards, matches: raw.length, warnings };
+  } catch (e) {
+    return { cards: [], matches: 0, warnings: [`\u4E2D\u53F0\u4E0D\u53EF\u7528\uFF0C\u7EE7\u7EED\u4F7F\u7528\u672C\u5730/OSV\uFF1A${e.message}`] };
+  }
+}
+function countsOf(findings) {
+  const counts = { P0_URGENT: 0, P1_IMPORTANT: 0, P2_LOW: 0, total: findings.length };
+  for (const f of findings) {
+    if (f.urgency === "P0_URGENT") counts.P0_URGENT += 1;
+    else if (f.urgency === "P1_IMPORTANT") counts.P1_IMPORTANT += 1;
+    else counts.P2_LOW += 1;
+  }
+  return counts;
+}
+async function auditProject(projectPath, options = {}) {
+  const root2 = resolve4(projectPath);
+  const scan = scanDependencies(root2, options);
+  scan.middleware = scanMiddleware(root2);
+  const loaded = loadProjectGraph(root2, scan, { graphPath: options.graphPath, cacheDir: options.cacheDir });
+  const mapped = mapScan(loaded.graph, scan, root2);
+  const warnings = [...mapped.warnings];
+  const cards = [];
+  if (options.advisories) {
+    const local = loadAdvisoryCards(resolve4(options.advisories));
+    cards.push(...local.cards);
+    warnings.push(...local.warnings);
+  }
+  if (options.hubUrl) {
+    const hub = await fetchHubCards(options.hubUrl, loaded.graph, mapped, options.privacy ?? "standard", options.apiKey);
+    cards.push(...hub.cards);
+    warnings.push(...hub.warnings);
+  }
+  const includeDev = Boolean(options.includeDev);
+  const queryList = mapped.components.filter((c) => includeDev || c.scope === "production" || c.scope === "unknown");
+  const osv = await queryOsv(queryList, { offline: options.offline, cacheDir: options.cacheDir, includeDev });
+  warnings.push(...osv.warnings);
+  const idx = indexGraph(loaded.graph);
+  const findings = [];
+  const seen = /* @__PURE__ */ new Set();
+  const checkedAt = (/* @__PURE__ */ new Date()).toISOString();
+  for (const entry of osv.entries) {
+    if (!includeDev && entry.component.scope !== "production" && entry.component.scope !== "unknown") continue;
+    for (const id of entry.ids) {
+      const vuln = osv.details.get(id);
+      if (!vuln) continue;
+      const aliases = vuln.aliases ?? [];
+      const ids = [id, ...aliases];
+      const card = cards.find((c) => matchAdvisory(c, entry.component.ecosystem, entry.component.name, ids));
+      const moduleId = entry.component.moduleIds[0];
+      const layer = entry.component.layerCategories[0] ?? (moduleId ? graphLayerCategory(loaded.graph, idx.byId.get(moduleId)?.layer) : void 0);
+      const classes = exploitClasses(vuln);
+      const impact = moduleId ? impactOf(idx, moduleId) : void 0;
+      const inFlow = Boolean(impact?.flows.length);
+      const triage = triageFinding({
+        severity: severityOf(vuln),
+        confidence: entry.component.version === "unknown" ? "needs_review" : "confirmed",
+        scope: entry.component.scope,
+        layer,
+        exploitClass: classes,
+        inCoreFlow: inFlow,
+        flows: impact?.flows,
+        attribution: entry.component.attribution
+      });
+      const key = `${id}|${entry.component.ecosystem}:${entry.component.name}@${entry.component.version}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const range = affectedRange(vuln, entry.component.name);
+      findings.push({
+        vuln_id: id,
+        aliases,
+        component: { ecosystem: entry.component.ecosystem, name: entry.component.name, version: entry.component.version },
+        urgency: triage.urgency,
+        candidate: triage.candidate,
+        confidence: triage.confidence,
+        ...moduleId ? { module_id: moduleId } : {},
+        ...layer ? { layer } : {},
+        ...impact ? { impact } : {},
+        ...card ? { advisory: card } : {},
+        ...safeVersion(card, entry.component.version) ? { minimal_safe_version: safeVersion(card, entry.component.version) } : {},
+        ...vuln.summary ? { summary: vuln.summary } : {},
+        severity: severityOf(vuln),
+        scope: entry.component.scope,
+        evidence: [
+          `${entry.component.ecosystem}:${entry.component.name}@${entry.component.version}`,
+          `affected: ${range}`,
+          `attribution: ${entry.component.attribution}${entry.component.via?.length ? ` via ${entry.component.via.slice(0, 5).join(", ")}` : ""}`
+        ],
+        source: "osv",
+        checked_at: checkedAt
+      });
+    }
+  }
+  for (const c of mapped.components) {
+    if (!includeDev && c.scope !== "production" && c.scope !== "unknown") continue;
+    for (const card of cards) {
+      if (card.component.ecosystem !== c.ecosystem || card.component.name.toLowerCase() !== c.name.toLowerCase()) continue;
+      const guidance = card.version_guidance.find((g) => satisfiesRange(c.version, g.affected_range));
+      if (!guidance) continue;
+      const vulnId = card.signals.ghsa_ids[0] ?? card.signals.cve_ids[0] ?? card.advisory_id;
+      const key = `${vulnId}|${c.ecosystem}:${c.name}@${c.version}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const moduleId = c.moduleIds[0];
+      const layer = c.layerCategories[0] ?? (moduleId ? graphLayerCategory(loaded.graph, idx.byId.get(moduleId)?.layer) : void 0);
+      const impact = moduleId ? impactOf(idx, moduleId) : void 0;
+      const severity = card.urgency === "P0_URGENT" ? "critical" : card.urgency === "P1_IMPORTANT" ? "high" : "medium";
+      const triage = triageFinding({
+        severity,
+        confidence: "confirmed",
+        scope: c.scope,
+        layer,
+        exploitClass: card.urgency === "P0_URGENT" ? ["auth_bypass"] : [],
+        inCoreFlow: Boolean(impact?.flows.length),
+        attribution: c.attribution
+      });
+      findings.push({
+        vuln_id: vulnId,
+        aliases: [...card.signals.cve_ids, ...card.signals.ghsa_ids],
+        component: { ecosystem: c.ecosystem, name: c.name, version: c.version },
+        urgency: triage.urgency,
+        candidate: triage.candidate,
+        confidence: "confirmed",
+        ...moduleId ? { module_id: moduleId } : {},
+        ...layer ? { layer } : {},
+        ...impact ? { impact } : {},
+        advisory: card,
+        minimal_safe_version: guidance.minimal_safe_version,
+        summary: card.public_summary["zh-CN"],
+        severity,
+        scope: c.scope,
+        evidence: [`${c.ecosystem}:${c.name}@${c.version}`, `advisory: ${card.advisory_id}`, `affected: ${guidance.affected_range}`, `attribution: ${c.attribution}`],
+        source: "local",
+        checked_at: checkedAt
+      });
+    }
+  }
+  for (const m of mapped.middleware) {
+    if (!m.unpinned_tag) continue;
+    const layer = m.layer ?? "platform";
+    const triage = triageFinding({
+      severity: "medium",
+      confidence: "confirmed",
+      scope: "production",
+      layer,
+      unpinnedTag: true,
+      middleware: true,
+      attribution: "middleware"
+    });
+    const id = `HYGIENE-${m.tech_id ?? m.name}`;
+    const key = `${id}|Docker:${m.name}@${m.version ?? "latest"}|${m.sourceFile}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    findings.push({
+      vuln_id: id,
+      aliases: [],
+      component: { ecosystem: "Docker", name: m.name, version: m.version ?? "latest" },
+      urgency: triage.urgency,
+      candidate: false,
+      confidence: "confirmed",
+      ...m.layer ? { layer: m.layer } : {},
+      severity: "medium",
+      scope: "production",
+      evidence: [`image: ${m.image}`, `pinned: false`, `source: ${m.sourceFile}`],
+      source: "middleware",
+      checked_at: checkedAt
+    });
+  }
+  findings.sort((a, b) => {
+    const rank = { P0_URGENT: 0, P1_IMPORTANT: 1, P2_LOW: 2 };
+    return (rank[a.urgency] ?? 9) - (rank[b.urgency] ?? 9) || a.component.name.localeCompare(b.component.name);
+  });
+  const report = {
+    security_baseline: {
+      packages_scanned: mapped.components.length,
+      osv_entries: osv.entries.reduce((n, e) => n + e.ids.length, 0),
+      unique_advisories: osv.details.size,
+      cache: osv.cacheState,
+      network: !options.offline
+    },
+    counts: countsOf(findings),
+    findings,
+    middleware_hygiene: mapped.middleware,
+    privacy_mode: options.privacy ?? "standard",
+    checked_at: checkedAt,
+    graph_source: loaded.source,
+    warnings: [...new Set(warnings)]
+  };
+  return { report, scan: { ...mapped, middleware: mapped.middleware }, graph: loaded.graph, graphSource: loaded.source, cards };
+}
+
+// cli/src/scan/watch.ts
+import { basename as basename4, resolve as resolve5 } from "node:path";
+function middlewareComponents(scan, graph) {
+  const out = [];
+  for (const mw of scan.middleware) {
+    if (!mw.pinned || !mw.version) continue;
+    const id = mw.tech_id ?? mw.name;
+    out.push({
+      ecosystem: "Docker",
+      name: id,
+      version: mw.version,
+      scope: "production",
+      direct: true,
+      sourceFile: mw.sourceFile,
+      moduleIds: [],
+      layerCategories: mw.layer ? [mw.layer] : [],
+      attribution: "middleware"
+    });
+  }
+  return out;
+}
+async function watchProject(projectPath, opts = {}) {
+  const root2 = resolve5(projectPath);
+  const privacyMode = opts.privacyMode === "strict" ? "strict" : "standard";
+  const scan = await scanDependencies(root2);
+  scan.middleware = scanMiddleware(root2);
+  const loaded = loadProjectGraph(root2, scan);
+  const mapped = mapScan(loaded.graph, scan, root2);
+  const merged = [...mapped.components, ...middlewareComponents(scan, loaded.graph)];
+  const components = sanitizeForHub(merged, loaded.graph, privacyMode);
+  const payload = {
+    ...opts.projectId ? { project_id: opts.projectId } : {},
+    name: opts.name ?? basename4(root2),
+    privacy_mode: privacyMode,
+    components,
+    notify: {
+      emails: opts.emails ?? [],
+      ...opts.webhooks?.length ? { webhooks: opts.webhooks } : {},
+      p0_instant: Boolean(opts.p0Instant),
+      p1_weekly: Boolean(opts.p1Weekly ?? true),
+      monthly_clean_report: Boolean(opts.monthlyCleanReport ?? true)
+    }
+  };
+  const warnings = [...scan.warnings];
+  if (opts.dryRun) {
+    return {
+      payload,
+      dryRun: true,
+      components: components.length,
+      middleware: scan.middleware.length,
+      warnings,
+      graphSource: loaded.source
+    };
+  }
+  const hubUrl = (opts.hubUrl ?? process.env.ARCHRAY_HUB_URL ?? "").replace(/\/+$/, "");
+  const apiKey = opts.apiKey ?? process.env.ARCHRAY_API_KEY;
+  if (!hubUrl) throw new Error("watch needs --hub <url> or ARCHRAY_HUB_URL (use --dry-run to inspect locally)");
+  if (!apiKey) throw new Error("watch needs --api-key <key> or ARCHRAY_API_KEY");
+  const fetchImpl = opts.fetchImpl ?? fetch;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), Math.max(1e3, opts.timeoutMs ?? 2e4));
+  try {
+    const res = await fetchImpl(`${hubUrl}/v1/guard/projects`, {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: `Bearer ${apiKey}` },
+      body: JSON.stringify(payload),
+      signal: controller.signal
+    });
+    const text = await res.text();
+    if (!res.ok) throw new Error(`Hub sync failed: HTTP ${res.status} ${text.slice(0, 400)}`);
+    let projectId;
+    try {
+      const body = JSON.parse(text);
+      projectId = body.project?.project_id;
+    } catch {
+    }
+    return {
+      payload,
+      dryRun: false,
+      hubUrl,
+      status: res.status,
+      ...projectId ? { projectId } : {},
+      components: components.length,
+      middleware: scan.middleware.length,
+      warnings,
+      graphSource: loaded.source
+    };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// cli/src/mcp/server.ts
+import { createInterface } from "node:readline";
+
+// cli/src/mcp/tools.ts
+import { existsSync as existsSync5, mkdirSync as mkdirSync3, readFileSync as readFileSync6, realpathSync as realpathSync2, statSync as statSync4, writeFileSync as writeFileSync3 } from "node:fs";
+import { dirname as dirname4, isAbsolute, join as join5, relative as relative4, resolve as resolve6, sep as sep4 } from "node:path";
+import { fileURLToPath } from "node:url";
+var projectProperty = {
+  type: "string",
+  description: "Absolute or relative path to the repository/project to inspect."
+};
+var layerListProperty = {
+  type: "array",
+  items: { type: "string" },
+  description: 'Optional layer filter, e.g. ["client","gateway","data"].'
+};
+var TOOLS = [
+  {
+    name: "get_architecture",
+    description: "Read a repository architecture graph (semantic .archray/graph.json or deterministic measured skeleton), with modules, dependencies, source paths and flows. Use when an agent asks how a codebase is structured, what modules exist, or which layer a component belongs to.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        project_path: projectProperty,
+        layers: layerListProperty,
+        detail: { type: "string", enum: ["summary", "full"], default: "summary", description: "summary returns compact module cards; full adds descriptions, health and alternatives." },
+        refresh: { type: "boolean", default: false, description: "Recompute the measured skeleton instead of relying on a cached scan." },
+        locale: { type: "string", description: "Preferred locale for localized names, e.g. zh-CN or en." }
+      },
+      required: ["project_path"],
+      additionalProperties: false
+    }
+  },
+  {
+    name: "get_impact",
+    description: "Compute the deterministic blast radius of replacing or changing a module: direct neighbors, transitive upstream callers, contracts that must be preserved, and affected user flows. Use before a refactor, dependency upgrade, or module replacement.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        project_path: projectProperty,
+        module_id: { type: "string", description: "Architecture graph node id, e.g. auth." },
+        file_path: { type: "string", description: "Repository-relative source file; resolved to the most specific sourcePaths owner." }
+      },
+      required: ["project_path"],
+      anyOf: [{ required: ["module_id"] }, { required: ["file_path"] }],
+      additionalProperties: false
+    }
+  },
+  {
+    name: "list_structure_issues",
+    description: "List static architecture health hotspots, coupling findings and low-replaceability lock-in modules with file evidence. Use when an agent asks what is risky, tightly coupled, hard to replace, or worth refactoring. This is architecture analysis, not a security vulnerability scan.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        project_path: projectProperty,
+        min_severity: { type: "string", enum: ["info", "warn", "critical"], default: "warn" },
+        issue_types: { type: "array", items: { type: "string" }, description: 'Optional filter, e.g. ["security","lock-in","coupling"].' },
+        module_id: { type: "string", description: "Restrict to one graph node." },
+        locale: { type: "string" }
+      },
+      required: ["project_path"],
+      additionalProperties: false
+    }
+  },
+  {
+    name: "audit_dependencies",
+    description: "Run an architecture-aware dependency security audit: OSV and local advisory cards, exposure triage (P0/P1/P2), EOL/unpinned middleware, impact on modules and flows, and an AI upgrade prompt. Use when an agent asks about vulnerable packages, dependency upgrades, CVE/GHSA exposure, or supply-chain risk.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        project_path: projectProperty,
+        ecosystems: { type: "array", items: { type: "string" }, description: 'Optional ecosystem filter, e.g. ["npm","PyPI","Docker"].' },
+        include_dev: { type: "boolean", default: false },
+        offline: { type: "boolean", default: false },
+        privacy_mode: { type: "string", enum: ["standard", "strict"], default: "standard" },
+        hub_url: { type: "string", description: "Optional ArchRay security intelligence hub URL; defaults to ARCHRAY_HUB_URL." },
+        api_key: { type: "string", description: "Optional hub API key; defaults to ARCHRAY_API_KEY." },
+        advisories_path: { type: "string", description: "Local advisory-card JSON for offline/reproducible audits." },
+        include_prompt: { type: "boolean", default: true, description: "Generate AI repair prompts for top P0/P1 findings only." },
+        max_findings: { type: "number", default: 20, description: "Maximum P0/P1 findings returned; P2 is summarized only." }
+      },
+      required: ["project_path"],
+      additionalProperties: false
+    }
+  },
+  {
+    name: "render_diagram",
+    description: "Write a single-file interactive architecture diagram (3D/2D viewer) for a repository without opening a browser. Use when an agent or user asks for a visual map, architecture diagram, or a shareable HTML overview.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        project_path: projectProperty,
+        output_path: { type: "string", description: "Output HTML path; defaults to <project>/.archray/index.html." },
+        layers: layerListProperty,
+        select_module_id: { type: "string", description: "Module to focus/select in the generated view." },
+        lens: { type: "string", enum: ["topology", "health", "replaceability"] },
+        style: { type: "string", enum: ["tech", "blueprint", "glass", "paper"] },
+        locale: { type: "string" }
+      },
+      required: ["project_path"],
+      additionalProperties: false
+    }
+  }
+];
+var moduleRoot = dirname4(fileURLToPath(import.meta.url));
+function viewerHtmlPath() {
+  for (const candidate of [resolve6(moduleRoot, "../.."), resolve6(moduleRoot, "../../..")]) {
+    const file = join5(candidate, "viewer", "dist", "viewer.html");
+    if (existsSync5(file)) return file;
+  }
+  throw new Error('Viewer build not found. Run "npm run build" before rendering a diagram.');
+}
+function projectRoot(projectPath) {
+  if (typeof projectPath !== "string" || !projectPath.trim()) throw new Error("project_path is required.");
+  const root2 = resolve6(projectPath);
+  let st;
+  try {
+    st = statSync4(root2);
+  } catch {
+    throw new Error(`Project not found: ${root2}`);
+  }
+  if (!st.isDirectory()) throw new Error(`project_path is not a directory: ${root2}`);
+  return existsSync5(root2) ? realpathSync2(root2) : root2;
+}
+function loadArchitecture(projectPath, opts = {}) {
+  const root2 = projectRoot(projectPath);
+  const scan = scanDependencies(root2);
+  scan.middleware = scanMiddleware(root2);
+  const loaded = loadProjectGraph(root2, scan);
+  const locale = opts.locale && typeof opts.locale === "string" ? opts.locale : loaded.graph.meta.defaultLocale ?? loaded.graph.meta.locales[0] ?? "en";
+  return { root: root2, loaded, graph: loaded.graph, locale };
+}
+function localized(text, locale, fallback = "en") {
+  return t(text, locale, fallback);
+}
+function nodeCard(graph, node, locale, detail, dependsOn, dependedBy) {
+  const base = {
+    id: node.id,
+    name: localized(node.name, locale),
+    kind: node.kind,
+    ...node.layer ? { layer: node.layer } : {},
+    ...node.parent ? { parent: node.parent } : {},
+    source_paths: node.sourcePaths ?? [],
+    tech_stack: node.techStack ?? [],
+    depends_on: dependsOn,
+    depended_by: dependedBy
+  };
+  if (detail !== "full") return base;
+  return {
+    ...base,
+    summary: localized(node.summary, locale),
+    description: localized(node.description, locale),
+    health: node.health ?? null,
+    contracts: node.contracts ?? null,
+    alternatives: node.alternatives ?? null,
+    metrics: node.metrics ?? null
+  };
+}
+function layerFilter(graph, input) {
+  if (input === void 0 || input === null) return null;
+  if (!Array.isArray(input) || !input.every((x) => typeof x === "string")) {
+    throw new Error("layers must be an array of strings.");
+  }
+  if (!input.length) return null;
+  const parsed = parseGraphLayers(graph, input);
+  if (parsed.unknown.length) {
+    const available = graphLayers(graph).join(", ") || "(none)";
+    throw new Error(`Unknown layer: ${parsed.unknown.join(", ")}. Available: ${available}.`);
+  }
+  return new Set(parsed.layers);
+}
+function matchesLayer(graph, node, wanted, idx = indexGraph(graph)) {
+  if (!wanted) return true;
+  const raw = node.layer ?? layerOf(idx, node.id);
+  if (!raw) return false;
+  if (wanted.has(raw)) return true;
+  const category = graphLayerCategory(graph, raw);
+  return Boolean(category && wanted.has(category));
+}
+function filteredGraph(graph, layers) {
+  if (!layers) return graph;
+  const idx = indexGraph(graph);
+  const nodes = graph.nodes.filter((n) => matchesLayer(graph, n, layers, idx));
+  const ids = new Set(nodes.map((n) => n.id));
+  const edges = graph.edges.filter((e) => ids.has(e.source) && ids.has(e.target));
+  const flows = (graph.flows ?? []).filter((f) => f.steps.some((s) => ids.has(s.from) || ids.has(s.to)));
+  return { ...graph, nodes, edges, ...graph.flows ? { flows } : {} };
+}
+function graphSummary(graph, locale) {
+  const layers = graphLayers(graph);
+  const modules = graph.nodes.filter((n) => !(idxChildren(graph, n.id).length > 0 && n.kind === "group")).length;
+  return {
+    name: localized(graph.meta.name, locale),
+    modules,
+    nodes: graph.nodes.length,
+    edges: graph.edges.length,
+    flows: graph.flows?.length ?? 0,
+    layers: layers.length,
+    generated_at: graph.meta.generatedAt,
+    origin: graph.extensions?.origin === "measured" ? "measured" : "semantic"
+  };
+}
+function idxChildren(graph, id) {
+  return graph.nodes.filter((n) => n.parent === id).map((n) => n.id);
+}
+async function callTool(name, input = {}) {
+  switch (name) {
+    case "get_architecture":
+      return getArchitecture(input);
+    case "get_impact":
+      return getImpact(input);
+    case "list_structure_issues":
+      return listStructureIssues(input);
+    case "audit_dependencies":
+      return auditDependencies(input);
+    case "render_diagram":
+      return renderDiagram(input);
+    default:
+      throw new Error(`Unknown tool: ${name}`);
+  }
+}
+function getArchitecture(input) {
+  const arch = loadArchitecture(input.project_path, { refresh: input.refresh === true, locale: typeof input.locale === "string" ? input.locale : void 0 });
+  const wanted = layerFilter(arch.graph, input.layers);
+  const graph = filteredGraph(arch.graph, wanted);
+  const idx = indexGraph(graph);
+  const detail = input.detail === "full" ? "full" : "summary";
+  const nodes = graph.nodes;
+  const edgePairs = graph.edges;
+  const modules = nodes.map((n) => {
+    const dependsOn = edgePairs.filter((e) => e.source === n.id).map((e) => e.target);
+    const dependedBy = edgePairs.filter((e) => e.target === n.id).map((e) => e.source);
+    return nodeCard(graph, n, arch.locale, detail, dependsOn, dependedBy);
+  });
+  const flows = (graph.flows ?? []).map((f) => ({
+    id: f.id,
+    name: localized(f.name, arch.locale),
+    category: f.category,
+    steps: f.steps.map((s) => ({ from: s.from, to: s.to, action: localized(s.action, arch.locale), edge: s.edge }))
+  }));
+  const layerCards = graphLayers(graph).map((id) => ({
+    id,
+    label: graphLayerLabel(graph, id, arch.locale),
+    module_count: nodes.filter((n) => matchesLayer(graph, n, /* @__PURE__ */ new Set([id]), idx)).length
+  }));
+  return {
+    project: arch.root,
+    graph_origin: arch.loaded.source === "existing" ? "semantic" : "measured",
+    graph_path: arch.loaded.path ?? null,
+    summary: graphSummary(graph, arch.locale),
+    layers: layerCards,
+    modules,
+    flows,
+    meta: {
+      locale: arch.locale,
+      detail,
+      filtered: Boolean(wanted),
+      note: arch.loaded.source === "existing" ? "Architecture is read from the repository semantic graph." : "Architecture is a deterministic measured skeleton; source inspection and a semantic graph can refine it."
+    }
+  };
+}
+function getImpact(input) {
+  const arch = loadArchitecture(input.project_path, { locale: typeof input.locale === "string" ? input.locale : void 0 });
+  const idx = indexGraph(arch.graph);
+  let id;
+  if (typeof input.module_id === "string" && input.module_id.trim()) {
+    id = input.module_id.trim();
+  } else if (typeof input.file_path === "string" && input.file_path.trim()) {
+    const target = normalizeRel(arch.root, input.file_path.trim());
+    let best = "";
+    for (const n of arch.graph.nodes) {
+      for (const raw of n.sourcePaths ?? []) {
+        const p = raw.replace(/\\/g, "/").replace(/^\.\//, "").replace(/\/$/, "");
+        if (p === "." || target === p || target.startsWith(p + "/")) {
+          if (p.length > best.length) {
+            best = p;
+            id = n.id;
+          }
+        }
+      }
+    }
+    if (!id) throw new Error(`No module owns file: ${input.file_path}`);
+  } else {
+    throw new Error("Provide module_id or file_path.");
+  }
+  if (!id || !idx.byId.has(id)) throw new Error(`Unknown module: ${id}`);
+  const imp = impactOf(idx, id);
+  const node = idx.byId.get(id);
+  return {
+    project: arch.root,
+    module: {
+      id,
+      name: localized(node.name, arch.locale),
+      kind: node.kind,
+      layer: node.layer ?? layerOf(idx, id),
+      source_paths: node.sourcePaths ?? [],
+      tech_stack: node.techStack ?? []
+    },
+    direct: imp.direct,
+    upstream: imp.upstream,
+    mustKeep: imp.mustKeep,
+    flows: imp.flows,
+    flow_names: imp.flows.map((f) => localized(arch.graph.flows?.find((x) => x.id === f)?.name, arch.locale)),
+    graph_origin: arch.loaded.source === "existing" ? "semantic" : "measured"
+  };
+}
+var SEVERITY_RANK = { info: 0, warn: 1, critical: 2 };
+function listStructureIssues(input) {
+  const arch = loadArchitecture(input.project_path, { locale: typeof input.locale === "string" ? input.locale : void 0 });
+  const min = typeof input.min_severity === "string" && input.min_severity in SEVERITY_RANK ? input.min_severity : "warn";
+  const minRank = SEVERITY_RANK[min];
+  const typeFilter = Array.isArray(input.issue_types) && input.issue_types.length ? new Set(input.issue_types.filter((x) => typeof x === "string").map((x) => x.toLowerCase())) : null;
+  const onlyModule = typeof input.module_id === "string" && input.module_id.trim() ? input.module_id.trim() : null;
+  const issues = [];
+  for (const n of arch.graph.nodes) {
+    if (onlyModule && n.id !== onlyModule) continue;
+    const module = { id: n.id, name: localized(n.name, arch.locale), kind: n.kind, layer: n.layer };
+    const findings = n.health?.findings ?? [];
+    for (const f of findings) {
+      const rawSeverity = String(f.severity ?? "info").toLowerCase();
+      if ((SEVERITY_RANK[rawSeverity] ?? 0) < minRank) continue;
+      if (typeFilter && !typeFilter.has(String(f.type).toLowerCase())) continue;
+      issues.push({
+        module_id: n.id,
+        module,
+        type: f.type,
+        severity: rawSeverity,
+        text: localized(f.text, arch.locale),
+        evidence: f.evidence ?? [],
+        analysis: "static architecture finding, not a security vulnerability"
+      });
+    }
+    if ((n.alternatives?.replaceability ?? "").toLowerCase() === "low") {
+      if (SEVERITY_RANK.warn < minRank) continue;
+      if (typeFilter && !typeFilter.has("lock-in") && !typeFilter.has("replaceability")) continue;
+      issues.push({
+        module_id: n.id,
+        module,
+        type: "lock-in",
+        severity: "warn",
+        text: localized(n.alternatives?.rationale, arch.locale) || `Low replaceability: ${localized(n.name, arch.locale)} is tightly coupled to its current implementation.`,
+        evidence: n.sourcePaths ?? [],
+        lock_in: n.alternatives?.lockIn ?? [],
+        analysis: "static architecture finding, not a security vulnerability"
+      });
+    }
+  }
+  const counts = { info: 0, warn: 0, critical: 0, total: issues.length };
+  for (const issue of issues) {
+    const sev = String(issue.severity);
+    if (sev in counts) counts[sev] += 1;
+  }
+  return {
+    project: arch.root,
+    graph_origin: arch.loaded.source === "existing" ? "semantic" : "measured",
+    disclaimer: "Structural architecture analysis only. These are not security vulnerability findings; use audit_dependencies for package/CVE exposure.",
+    issues,
+    summary: { ...counts, low_replaceability: issues.filter((i) => i.type === "lock-in").length, min_severity: min },
+    meta: { note: 'health findings and alternatives.replaceability === "low" from the selected architecture graph.' }
+  };
+}
+async function auditDependencies(input) {
+  const root2 = projectRoot(input.project_path);
+  const hubUrl = typeof input.hub_url === "string" && input.hub_url.trim() ? input.hub_url.trim() : process.env.ARCHRAY_HUB_URL;
+  const apiKey = typeof input.api_key === "string" && input.api_key.trim() ? input.api_key.trim() : process.env.ARCHRAY_API_KEY;
+  const opts = {
+    offline: input.offline === true,
+    includeDev: input.include_dev === true,
+    privacy: input.privacy_mode === "strict" ? "strict" : "standard",
+    ...typeof input.advisories_path === "string" && input.advisories_path.trim() ? { advisories: resolve6(input.advisories_path) } : {},
+    ...hubUrl ? { hubUrl } : {},
+    ...apiKey ? { apiKey } : {}
+  };
+  const run = await auditProject(root2, opts);
+  const ecosystems = Array.isArray(input.ecosystems) && input.ecosystems.length ? new Set(input.ecosystems.filter((x) => typeof x === "string").map((x) => x.toLowerCase())) : null;
+  const all = run.report.findings.filter((f) => !ecosystems || ecosystems.has(f.component.ecosystem.toLowerCase()));
+  const p0p1 = all.filter((f) => f.urgency === "P0_URGENT" || f.urgency === "P1_IMPORTANT");
+  const p2 = all.filter((f) => f.urgency === "P2_LOW");
+  const max = Math.max(1, Math.min(100, Number.isFinite(input.max_findings) ? Number(input.max_findings) : 20));
+  const idx = indexGraph(run.graph);
+  const includePrompt = input.include_prompt !== false;
+  const findings = p0p1.slice(0, max).map((f) => {
+    const copy = {
+      vuln_id: f.vuln_id,
+      aliases: f.aliases,
+      component: f.component,
+      urgency: f.urgency,
+      confidence: f.confidence,
+      module_id: f.module_id,
+      layer: f.layer,
+      impact: f.impact,
+      minimal_safe_version: f.minimal_safe_version,
+      severity: f.severity,
+      summary: f.summary,
+      evidence: f.evidence,
+      source: f.source,
+      advisory_id: f.advisory?.advisory_id
+    };
+    if (includePrompt) copy.decision_prompt = renderUpgradePrompt(f, idx, run.graph.meta.defaultLocale ?? run.graph.meta.locales[0] ?? "en");
+    return copy;
+  });
+  const counts = {
+    P0_URGENT: p0p1.filter((f) => f.urgency === "P0_URGENT").length,
+    P1_IMPORTANT: p0p1.filter((f) => f.urgency === "P1_IMPORTANT").length,
+    P2_LOW: p2.length,
+    total: all.length
+  };
+  const middleware = run.report.middleware_hygiene.filter((m) => !ecosystems || ecosystems.has("docker"));
+  return {
+    project: root2,
+    graph_origin: run.graphSource === "existing" ? "semantic" : "measured",
+    graph_path: null,
+    security_baseline: {
+      ...run.report.security_baseline,
+      packages_scanned: ecosystems ? run.scan.components.filter((c) => ecosystems.has(c.ecosystem.toLowerCase())).length : run.report.security_baseline.packages_scanned
+    },
+    counts,
+    findings,
+    middleware_hygiene: middleware,
+    p2_summary: { count: p2.length, note: "P2 low/dev/orphan findings are collapsed; ask for the full report via the CLI if needed." },
+    privacy_mode: run.report.privacy_mode,
+    checked_at: run.report.checked_at,
+    warnings: run.report.warnings,
+    meta: {
+      hub_connected: Boolean(hubUrl),
+      hub_authenticated: Boolean(apiKey),
+      returned_findings: findings.length,
+      total_p0_p1: p0p1.length,
+      ...!hubUrl && p0p1.length ? { upgrade_hint: "\u672C\u5730\u7ED3\u679C\u53EA\u57FA\u4E8E\u516C\u5F00 OSV \u4E0E\u672C\u5730\u60C5\u62A5\u5361\u3002\u63A5\u5165 ArchRay \u5B89\u5168\u5347\u7EA7\u60C5\u62A5\u4E2D\u53F0\u53EF\u89E3\u9501 P0/P1 \u7684\u4F18\u5148\u7EA7\u7814\u5224\u3001\u907F\u5751\u624B\u518C\u4E0E\u6BCF\u65E5\u81EA\u52A8\u5B88\u62A4\uFF1B\u5728\u6B64\u4E4B\u524D\u8BF7\u6309 P0/P1 \u8BC1\u636E\u4EBA\u5DE5\u590D\u6838\u3002" } : {}
+    }
+  };
+}
+function normalizeRel(root2, file) {
+  const abs = isAbsolute(file) ? file : resolve6(root2, file);
+  return relative4(root2, abs).split(sep4).join("/").replace(/^\.\//, "");
+}
+function renderDiagram(input) {
+  const arch = loadArchitecture(input.project_path, { locale: typeof input.locale === "string" ? input.locale : void 0 });
+  const graph = arch.graph;
+  const layers = layerFilter(graph, input.layers);
+  if (layers) {
+    const parsed = parseGraphLayers(graph, input.layers);
+    parsed.layers = parsed.layers.filter((l) => layers.has(l));
+  }
+  const select = typeof input.select_module_id === "string" && input.select_module_id.trim() ? input.select_module_id.trim() : void 0;
+  if (select && !graph.nodes.some((n) => n.id === select)) throw new Error(`Unknown select_module_id: ${select}`);
+  const lens = ["topology", "health", "replaceability"].includes(String(input.lens)) ? input.lens : void 0;
+  const STYLE = { tech: "midnight", blueprint: "blueprint", glass: "glass", paper: "paper" };
+  const style = typeof input.style === "string" ? input.style : "tech";
+  if (!STYLE[style]) throw new Error(`Unknown style: ${style}. Use tech, blueprint, glass or paper.`);
+  const locale = typeof input.locale === "string" && input.locale.trim() ? input.locale.trim() : arch.locale;
+  if (!graph.meta.locales.includes(locale)) {
+    throw new Error(`Language ${locale} is not in this graph (${graph.meta.locales.join(", ")}).`);
+  }
+  const view = {
+    viewVersion: "1",
+    locale,
+    theme: STYLE[style],
+    ...layers ? { layers: [...layers] } : {},
+    ...select ? { select } : {},
+    ...lens ? { lens } : {}
+  };
+  const check = validateView(view);
+  if (!check.ok) throw new Error(check.errors.map((e) => `${e.path}: ${e.message}`).join("\n"));
+  const output = typeof input.output_path === "string" && input.output_path.trim() ? isAbsolute(input.output_path) ? input.output_path : resolve6(arch.root, input.output_path) : join5(arch.root, ".archray", "index.html");
+  mkdirSync3(dirname4(output), { recursive: true });
+  let html = readFileSync6(viewerHtmlPath(), "utf8");
+  const embed = (value) => JSON.stringify(value).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029").replace(/[\u007f-\uffff]/g, (ch) => "\\u" + ch.charCodeAt(0).toString(16).padStart(4, "0"));
+  const name = graph.meta.name;
+  const title = typeof name === "string" ? name : Object.values(name)[0] ?? "ArchRay";
+  const escapedTitle = String(title).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${escapedTitle} \u2014 ArchRay</title>`);
+  html = html.replace("</head>", () => `<script>window.__ARCHRAY_DATA__=${embed(graph)};window.__ARCHRAY_VIEW__=${embed(view)};</script></head>`);
+  writeFileSync3(output, html);
+  return {
+    path: output,
+    file_url: `file://${output}`,
+    select_module_id: select ?? null,
+    lens: lens ?? "topology",
+    views: { layers: view.layers ?? graphLayers(graph), lens: lens ?? "topology", style, locale, select: select ?? null },
+    note: "Single-file offline architecture diagram. Static view only; no security conclusion is implied."
+  };
+}
+
+// cli/src/mcp/server.ts
+var VERSION = true ? "0.6.0" : "dev";
+var SUPPORTED_PROTOCOLS = ["2025-03-26", "2024-11-05"];
+var LATEST_PROTOCOL = "2025-03-26";
+var error = (id, code, message, data) => ({
+  jsonrpc: "2.0",
+  id,
+  error: { code, message, ...data === void 0 ? {} : { data } }
+});
+var ok = (id, result) => ({ jsonrpc: "2.0", id, result });
+function toolList() {
+  return TOOLS.map((tool) => ({
+    name: tool.name,
+    description: tool.description,
+    inputSchema: tool.inputSchema
+  }));
+}
+function initializeResult(params) {
+  const requested = typeof params?.protocolVersion === "string" ? params.protocolVersion : "";
+  const protocolVersion = SUPPORTED_PROTOCOLS.includes(requested) ? requested : LATEST_PROTOCOL;
+  return {
+    protocolVersion,
+    capabilities: { tools: { listChanged: false } },
+    serverInfo: { name: "archray", version: VERSION },
+    instructions: "ArchRay exposes read-only architecture, impact, structure, dependency-audit and diagram tools. Every tool takes an explicit project_path."
+  };
+}
+async function callToolRequest(id, params) {
+  if (!params || typeof params.name !== "string") return error(id, -32602, "tools/call requires a tool name");
+  const args = params.arguments;
+  if (args !== void 0 && (typeof args !== "object" || args === null || Array.isArray(args))) {
+    return error(id, -32602, "tools/call arguments must be an object");
+  }
+  try {
+    const result = await callTool(params.name, args ?? {});
+    return ok(id, {
+      content: [{ type: "text", text: JSON.stringify(result, null, 2) }],
+      structuredContent: result,
+      isError: false
+    });
+  } catch (e) {
+    return ok(id, {
+      content: [{ type: "text", text: String(e?.message ?? e) }],
+      isError: true
+    });
+  }
+}
+async function handleMcpRequest(message) {
+  if (!message || typeof message !== "object" || Array.isArray(message)) {
+    return error(null, -32600, "Invalid Request");
+  }
+  const msg = message;
+  const hasId = Object.prototype.hasOwnProperty.call(msg, "id");
+  const id = msg.id ?? null;
+  if (msg.jsonrpc !== "2.0" || typeof msg.method !== "string") {
+    return hasId ? error(id, -32600, "Invalid Request") : null;
+  }
+  if (!hasId) {
+    if (msg.method === "notifications/initialized" || msg.method === "notifications/cancelled") return null;
+    return null;
+  }
+  switch (msg.method) {
+    case "initialize":
+      return ok(id, initializeResult(msg.params));
+    case "ping":
+      return ok(id, {});
+    case "tools/list":
+      return ok(id, { tools: toolList() });
+    case "tools/call":
+      return callToolRequest(id, msg.params);
+    case "notifications/initialized":
+    case "notifications/cancelled":
+      return null;
+    default:
+      return error(id, -32601, `Method not found: ${msg.method}`);
+  }
+}
+function startStdioServer() {
+  process.stdout.on("error", (e) => {
+    if (e.code === "EPIPE") process.exit(0);
+  });
+  const rl = createInterface({ input: process.stdin, crlfDelay: Infinity });
+  let queue = Promise.resolve();
+  rl.on("line", (line) => {
+    if (!line.trim()) return;
+    queue = queue.then(async () => {
+      let parsed;
+      try {
+        parsed = JSON.parse(line);
+      } catch {
+        process.stdout.write(JSON.stringify(error(null, -32700, "Parse error")) + "\n");
+        return;
+      }
+      const response = await handleMcpRequest(parsed);
+      if (response) process.stdout.write(JSON.stringify(response) + "\n");
+    }).catch((e) => {
+      process.stderr.write(`archray-mcp internal error: ${e?.message ?? e}
+`);
+    });
+  });
+  rl.on("close", () => {
+  });
+}
+
+// cli/src/update.ts
+import { createHash as createHash2 } from "node:crypto";
 import {
   chmodSync,
-  existsSync,
+  existsSync as existsSync6,
   lstatSync,
-  mkdirSync,
+  mkdirSync as mkdirSync4,
   mkdtempSync,
-  readFileSync,
-  readdirSync,
-  realpathSync,
+  readFileSync as readFileSync7,
+  readdirSync as readdirSync4,
+  realpathSync as realpathSync3,
   rmSync,
-  statSync,
-  writeFileSync
+  statSync as statSync5,
+  writeFileSync as writeFileSync4
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
+import { basename as basename5, dirname as dirname5, isAbsolute as isAbsolute2, join as join6, relative as relative5, resolve as resolve7, sep as sep5 } from "node:path";
 import { spawnSync } from "node:child_process";
 var DEFAULT_MANIFEST = process.env.ARCHRAY_UPDATE_MANIFEST ?? "https://github.com/loofare/ArchRay/releases/latest/download/latest.json";
 var MAX_MANIFEST_BYTES = 64 * 1024;
 var MAX_ARCHIVE_BYTES = 25 * 1024 * 1024;
 var NETWORK_TIMEOUT_MS = 3e4;
-var exists = (p) => existsSync(p);
-var isDir = (p) => {
+var exists = (p) => existsSync6(p);
+var isDir2 = (p) => {
   try {
-    return statSync(p).isDirectory();
+    return statSync5(p).isDirectory();
   } catch {
     return false;
   }
@@ -6888,9 +12806,9 @@ var isLink = (p) => {
   }
 };
 function readInstallManifest(target) {
-  const path = resolve(target, ".archray/install.json");
+  const path = resolve7(target, ".archray/install.json");
   try {
-    const value = JSON.parse(readFileSync(path, "utf8"));
+    const value = JSON.parse(readFileSync7(path, "utf8"));
     if (typeof value?.version !== "string" || !Array.isArray(value?.agents)) return null;
     const agents = value.agents.filter((x) => typeof x === "string" && isAgent(x));
     return { version: value.version, agents, installedAt: typeof value.installedAt === "string" ? value.installedAt : "" };
@@ -6899,21 +12817,21 @@ function readInstallManifest(target) {
   }
 }
 function writeInstallManifest(target, version, agents) {
-  const path = resolve(target, ".archray/install.json");
-  mkdirSync(dirname(path), { recursive: true });
-  writeFileSync(path, JSON.stringify({ version, agents, installedAt: (/* @__PURE__ */ new Date()).toISOString() }, null, 2) + "\n");
+  const path = resolve7(target, ".archray/install.json");
+  mkdirSync4(dirname5(path), { recursive: true });
+  writeFileSync4(path, JSON.stringify({ version, agents, installedAt: (/* @__PURE__ */ new Date()).toISOString() }, null, 2) + "\n");
 }
 function detectAgents(target) {
-  const root2 = resolve(target);
+  const root2 = resolve7(target);
   const found = [];
   const add = (a) => {
     if (!found.includes(a)) found.push(a);
   };
-  if (exists(join(root2, ".claude/skills/archray/SKILL.md")) || exists(join(root2, ".claude/commands/archray.md"))) add("claude");
-  if (exists(join(root2, ".cursor/rules/archray.mdc")) || exists(join(root2, ".cursor/commands/archray.md"))) add("cursor");
-  if (exists(join(root2, ".agent/skills/archray/SKILL.md")) || exists(join(root2, ".agent/commands/archray.md"))) add("antigravity");
-  const hasPi = exists(join(root2, ".pi/prompts/archray.md"));
-  const hasShared = exists(join(root2, ".agents/skills/archray/SKILL.md"));
+  if (exists(join6(root2, ".claude/skills/archray/SKILL.md")) || exists(join6(root2, ".claude/commands/archray.md"))) add("claude");
+  if (exists(join6(root2, ".cursor/rules/archray.mdc")) || exists(join6(root2, ".cursor/commands/archray.md"))) add("cursor");
+  if (exists(join6(root2, ".agent/skills/archray/SKILL.md")) || exists(join6(root2, ".agent/commands/archray.md"))) add("antigravity");
+  const hasPi = exists(join6(root2, ".pi/prompts/archray.md"));
+  const hasShared = exists(join6(root2, ".agents/skills/archray/SKILL.md"));
   if (hasPi) add("pi");
   if (hasShared) add("codex");
   return found;
@@ -6939,15 +12857,15 @@ function resolveAgents(target, raw) {
   return [...new Set(parts)];
 }
 function wrapperFiles(target) {
-  const dir = resolve(target, ".archray");
+  const dir = resolve7(target, ".archray");
   return [
     {
-      path: join(dir, "archray"),
+      path: join6(dir, "archray"),
       mode: 493,
       data: '#!/bin/sh\nset -eu\nhere=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)\nexec node "$here/tool/cli/bin/archray.mjs" "$@"\n'
     },
     {
-      path: join(dir, "archray.cmd"),
+      path: join6(dir, "archray.cmd"),
       mode: 420,
       data: '@echo off\r\nnode "%~dp0tool\\cli\\bin\\archray.mjs" %*\r\n'
     }
@@ -6956,22 +12874,22 @@ function wrapperFiles(target) {
 var PRESET_KEYS = ["frontend", "backend", "data", "network", "security", "full"];
 var PRESET_NAMES = ["archray", ...PRESET_KEYS.map((k) => `archray-${k}`)];
 function assertSafePath(root2, path) {
-  const abs = resolve(path);
+  const abs = resolve7(path);
   const parentReal = (() => {
     try {
-      return realpathSync(dirname(abs));
+      return realpathSync3(dirname5(abs));
     } catch {
-      return resolve(dirname(abs));
+      return resolve7(dirname5(abs));
     }
   })();
-  const rel = relative(root2, parentReal);
-  if (rel.startsWith(`..${sep}`) || isAbsolute(rel)) {
+  const rel4 = relative5(root2, parentReal);
+  if (rel4.startsWith(`..${sep5}`) || isAbsolute2(rel4)) {
     throw new Error(`Refusing path outside the project: ${path}`);
   }
-  const parts = relative(root2, abs).split(sep);
+  const parts = relative5(root2, abs).split(sep5);
   let cur = root2;
   for (const part of parts) {
-    cur = join(cur, part);
+    cur = join6(cur, part);
     try {
       if (lstatSync(cur).isSymbolicLink()) throw new Error(`Refusing symbolic-link path: ${cur}`);
     } catch (e) {
@@ -6999,10 +12917,10 @@ function pruneEmptyHostDirs(root2, agents, remaining) {
     candidateDirs.push(".agents/skills/archray", ".agents/skills", ".agents");
   }
   for (const d of candidateDirs) {
-    const abs = join(root2, d);
+    const abs = join6(root2, d);
     try {
       assertSafePath(root2, abs);
-      if (!isLink(abs) && lstatSync(abs).isDirectory() && readdirSync(abs).length === 0) {
+      if (!isLink(abs) && lstatSync(abs).isDirectory() && readdirSync4(abs).length === 0) {
         rmSync(abs, { recursive: true, force: true });
       }
     } catch {
@@ -7010,12 +12928,12 @@ function pruneEmptyHostDirs(root2, agents, remaining) {
   }
 }
 function removeHostFiles(target, agents, remaining, dry) {
-  const root2 = realpathSync(target);
+  const root2 = realpathSync3(target);
   const paths = [];
   const add = (p) => {
-    const abs = resolve(root2, p);
+    const abs = resolve7(root2, p);
     assertSafePath(root2, abs);
-    if (exists(abs) || isDir(abs)) paths.push(abs);
+    if (exists(abs) || isDir2(abs)) paths.push(abs);
   };
   if (agents.includes("claude")) {
     add(".claude/commands/archray.md");
@@ -7042,22 +12960,22 @@ function removeHostFiles(target, agents, remaining, dry) {
   return [...new Set(paths)];
 }
 function removeOwnIgnore(root2) {
-  const path = join(root2, ".archray/.gitignore");
+  const path = join6(root2, ".archray/.gitignore");
   assertSafePath(root2, path);
   if (!exists(path)) return;
-  const lines = readFileSync(path, "utf8").split(/\r?\n/);
+  const lines = readFileSync7(path, "utf8").split(/\r?\n/);
   const kept = lines.filter((line) => line.trim() !== "tool/" && line.trim() !== ".archray/tool/");
   const text = kept.join("\n").replace(/\n+$/, "\n");
-  if (text.trim()) writeFileSync(path, text);
+  if (text.trim()) writeFileSync4(path, text);
   else rmSync(path, { force: true });
 }
 async function runUpdate(opts) {
-  const target = resolve(opts.target);
+  const target = resolve7(opts.target);
   const installManifest = readInstallManifest(target);
   const agents = installManifest?.agents.length ? installManifest.agents : opts.agent ? resolveAgents(target, opts.agent) : detectAgents(target);
   if (!agents.length) throw new Error("No installed ArchRay host was detected; pass --agent claude|cursor|antigravity|pi|codex.");
   const manifest = await readManifest(opts.manifest);
-  const cmp = compareVersions(manifest.version, opts.currentVersion);
+  const cmp = compareVersions2(manifest.version, opts.currentVersion);
   if (cmp <= 0 && !opts.force) {
     console.log(`ArchRay is up to date (v${opts.currentVersion}).`);
     console.log("Run ./.archray/archray update --check to verify again; --check reads the release manifest over the network.");
@@ -7075,25 +12993,25 @@ async function runUpdate(opts) {
   if (manifest.minNode && major < manifest.minNode) {
     throw new Error(`ArchRay v${manifest.version} requires Node ${manifest.minNode}+ (running ${process.version}).`);
   }
-  const tmp = mkdtempSync(join(tmpdir(), "archray-update-"));
+  const tmp = mkdtempSync(join6(tmpdir(), "archray-update-"));
   try {
     const assetUrl = resolveAsset(opts.manifest, manifest.asset);
     console.log(`Downloading ArchRay v${manifest.version}\u2026`);
     const bytes = await readBytes(assetUrl);
-    const digest = createHash("sha256").update(bytes).digest("hex");
+    const digest = createHash2("sha256").update(bytes).digest("hex");
     if (digest !== manifest.sha256.toLowerCase()) {
       throw new Error(`Checksum mismatch for ${manifest.asset}.
 Expected ${manifest.sha256}
 Received ${digest}
 Refusing to install.`);
     }
-    const archive = join(tmp, manifest.asset);
-    writeFileSync(archive, bytes);
+    const archive = join6(tmp, manifest.asset);
+    writeFileSync4(archive, bytes);
     assertArchiveSafe(archive);
     const result = spawnSync("tar", ["-xzf", archive, "-C", tmp], { encoding: "utf8" });
     if (result.status !== 0) throw new Error(`Could not extract ${manifest.asset}: ${result.stderr || result.error?.message || "tar failed"}`);
-    const pkg = join(tmp, `archray-${manifest.version}`);
-    const inner = join(pkg, "cli/bin/archray.mjs");
+    const pkg = join6(tmp, `archray-${manifest.version}`);
+    const inner = join6(pkg, "cli/bin/archray.mjs");
     if (!exists(inner)) throw new Error(`Release ${manifest.asset} does not contain cli/bin/archray.mjs.`);
     assertNoLinks(tmp, tmp);
     const candidate = spawnSync(process.execPath, [inner, "version"], { encoding: "utf8" });
@@ -7117,13 +13035,13 @@ Refusing to install.`);
   }
 }
 function assertNotUserAlias(root2, path) {
-  const protectedPaths = ["graph.json", "view.json", "index.html"].map((name) => join(root2, ".archray", name));
+  const protectedPaths = ["graph.json", "view.json", "index.html"].map((name) => join6(root2, ".archray", name));
   for (const userPath of protectedPaths) {
     if (!exists(path) || !exists(userPath)) continue;
     try {
-      const a = statSync(path), b = statSync(userPath);
+      const a = statSync5(path), b = statSync5(userPath);
       if (a.ino === b.ino && a.dev === b.dev) throw new Error(`Refusing to write over user data: ${path}`);
-      if (realpathSync(path) === realpathSync(userPath)) throw new Error(`Refusing to write over user data: ${path}`);
+      if (realpathSync3(path) === realpathSync3(userPath)) throw new Error(`Refusing to write over user data: ${path}`);
     } catch (e) {
       if (e.message?.startsWith("Refusing")) throw e;
       if (e.code === "ENOENT") continue;
@@ -7132,8 +13050,8 @@ function assertNotUserAlias(root2, path) {
   }
 }
 function uninstallProject(target, opts) {
-  const root2 = realpathSync(resolve(target));
-  const archray = join(root2, ".archray");
+  const root2 = realpathSync3(resolve7(target));
+  const archray = join6(root2, ".archray");
   assertSafePath(root2, archray);
   const manifest = readInstallManifest(root2);
   const installed = manifest?.agents.length ? manifest.agents : detectAgents(root2);
@@ -7146,17 +13064,17 @@ function uninstallProject(target, opts) {
   }
   const remaining = opts.purge ? [] : installed.filter((a) => !removed.includes(a));
   const paths = removeHostFiles(root2, removed, remaining, true);
-  assertSafePath(root2, join(archray, ".gitignore"));
-  assertNotUserAlias(root2, join(archray, ".gitignore"));
-  const manifestPath = join(archray, "install.json");
+  assertSafePath(root2, join6(archray, ".gitignore"));
+  assertNotUserAlias(root2, join6(archray, ".gitignore"));
+  const manifestPath = join6(archray, "install.json");
   assertSafePath(root2, manifestPath);
   assertNotUserAlias(root2, manifestPath);
   const removeTool = opts.purge || remaining.length === 0;
   if (removeTool) {
     for (const p of ["archray", "archray.cmd", "tool", "SKILL.md", "graph.schema.json", "view.schema.json", "tech.json", "install.json"]) {
-      const abs = join(archray, p);
+      const abs = join6(archray, p);
       assertSafePath(root2, abs);
-      if (exists(abs) || isDir(abs)) paths.push(abs);
+      if (exists(abs) || isDir2(abs)) paths.push(abs);
     }
   } else {
     console.log(`Keeping ArchRay for: ${remaining.join(", ")}`);
@@ -7177,7 +13095,7 @@ function uninstallProject(target, opts) {
     rmSync(archray, { recursive: true, force: true });
   } else {
     try {
-      if (isDir(archray) && readdirSync(archray).length === 0) rmSync(archray, { recursive: true, force: true });
+      if (isDir2(archray) && readdirSync4(archray).length === 0) rmSync(archray, { recursive: true, force: true });
     } catch {
     }
   }
@@ -7190,7 +13108,7 @@ async function readManifest(source) {
   const value = JSON.parse(await readText(source));
   if (!value || typeof value !== "object") throw new Error("Invalid latest.json: expected an object.");
   if (typeof value.version !== "string" || !/^\d+\.\d+\.\d+$/.test(value.version)) throw new Error("Invalid latest.json: version must be x.y.z.");
-  if (typeof value.asset !== "string" || basename(value.asset) !== value.asset || !value.asset.endsWith(".tgz")) throw new Error("Invalid latest.json: asset must be a .tgz file name.");
+  if (typeof value.asset !== "string" || basename5(value.asset) !== value.asset || !value.asset.endsWith(".tgz")) throw new Error("Invalid latest.json: asset must be a .tgz file name.");
   if (typeof value.sha256 !== "string" || !/^[0-9a-f]{64}$/i.test(value.sha256)) throw new Error("Invalid latest.json: sha256 must be 64 hex characters.");
   if (value.minNode !== void 0 && (!Number.isInteger(value.minNode) || value.minNode < 18)) throw new Error("Invalid latest.json: minNode must be an integer >= 18.");
   return value;
@@ -7198,7 +13116,7 @@ async function readManifest(source) {
 function resolveAsset(manifestSource, asset) {
   if (/^https?:\/\//i.test(manifestSource)) return new URL(asset, manifestSource).href;
   if (manifestSource.startsWith("file://")) return new URL(asset, manifestSource).href;
-  return resolve(dirname(manifestSource), asset);
+  return resolve7(dirname5(manifestSource), asset);
 }
 function isRemote(source) {
   return /^https?:\/\//i.test(source);
@@ -7260,8 +13178,8 @@ async function readText(source) {
     if (Buffer.byteLength(text) > MAX_MANIFEST_BYTES) throw new Error("Release manifest is too large.");
     return text;
   }
-  if (source.startsWith("file://")) return readFileSync(new URL(source), "utf8");
-  return readFileSync(source, "utf8");
+  if (source.startsWith("file://")) return readFileSync7(new URL(source), "utf8");
+  return readFileSync7(source, "utf8");
 }
 async function readBytes(source) {
   if (isRemote(source)) {
@@ -7272,8 +13190,8 @@ async function readBytes(source) {
     if (bytes.length > MAX_ARCHIVE_BYTES) throw new Error("Release archive is too large.");
     return bytes;
   }
-  if (source.startsWith("file://")) return readFileSync(new URL(source));
-  return readFileSync(source);
+  if (source.startsWith("file://")) return readFileSync7(new URL(source));
+  return readFileSync7(source);
 }
 function assertArchiveSafe(archive) {
   const list = spawnSync("tar", ["-tzf", archive], { encoding: "utf8" });
@@ -7290,15 +13208,15 @@ function assertArchiveSafe(archive) {
   }
 }
 function assertNoLinks(root2, dir) {
-  for (const name of readdirSync(dir)) {
-    const p = join(dir, name);
+  for (const name of readdirSync4(dir)) {
+    const p = join6(dir, name);
     if (isLink(p)) throw new Error(`Release archive contains a symbolic link: ${p}`);
-    if (!isDir(p) && statSync(p).nlink > 1) throw new Error(`Release archive contains a hard link: ${p}`);
-    if (resolve(p) !== p || !p.startsWith(root2 + sep)) throw new Error(`Unsafe archive path: ${p}`);
-    if (isDir(p)) assertNoLinks(root2, p);
+    if (!isDir2(p) && statSync5(p).nlink > 1) throw new Error(`Release archive contains a hard link: ${p}`);
+    if (resolve7(p) !== p || !p.startsWith(root2 + sep5)) throw new Error(`Unsafe archive path: ${p}`);
+    if (isDir2(p)) assertNoLinks(root2, p);
   }
 }
-function compareVersions(a, b) {
+function compareVersions2(a, b) {
   const pa = a.split(".").map(Number), pb = b.split(".").map(Number);
   for (let i = 0; i < 3; i++) {
     if ((pa[i] ?? 0) !== (pb[i] ?? 0)) return (pa[i] ?? 0) - (pb[i] ?? 0);
@@ -7307,14 +13225,18 @@ function compareVersions(a, b) {
 }
 
 // cli/src/main.ts
-var root = resolve2(dirname2(fileURLToPath(import.meta.url)), "../..");
-var VERSION = true ? "0.6.0" : "dev";
-var HELP = `ArchRay v${VERSION}
+var root = resolve8(dirname6(fileURLToPath2(import.meta.url)), "../..");
+var VERSION2 = true ? "0.6.0" : "dev";
+var HELP = `ArchRay v${VERSION2}
 
 Usage: archray <command> [options]
 
   validate [graph]          check a v2 graph (default .archray/graph.json)
   build [graph] [options]   build a single-file HTML view
+  scan [dir] [options]       deterministic dependency/middleware scan
+  audit [dir] [options]      architecture-aware security upgrade audit
+  watch [dir] [options]      sanitized SBOM registration/refresh for the hub guard
+  mcp                        start the local stdio MCP server (5 architecture tools)
   migrate <v1.json>         convert a v1 graph to v2 (original kept)
   schema [graph|view]       print a JSON schema
   init [options]            write .archray templates for your AI agent
@@ -7358,6 +13280,36 @@ uninstall options:
   --purge                   remove ALL .archray data, including graph/view/index; cannot be combined with --agent
   --dry-run                 list files without deleting (recommended first)
   --agent <name>            remove only these hosts (default: installed manifest/detection)
+
+scan options:
+  --json                    machine-readable component/module summary
+  --write-skeleton <file>   write the generated v2 skeleton graph
+
+mcp:
+  Runs a local, read-only MCP server over stdio. Add it to your agent's MCP config;
+  stdout carries JSON-RPC only, diagnostics go to stderr.
+
+audit options:
+  --json                    full AuditReport with decision cards and AI prompts
+  --offline                 use the 24h OSV cache only (no network)
+  --include-dev             include development/build dependencies
+  --privacy <standard|strict>  hub payload whitelist (default standard)
+  --advisories <file>       local advisory-card JSON (offline friendly)
+  --hub <url>               optional Phase 2B matching hub (ARCHRAY_HUB_URL)
+  --advisory <ARC-id>       focus one advisory; with --prompt print the local AI repair package
+  --prompt                  print only the copy-ready AI repair package (strict-mode local command)
+
+watch options:
+  --hub <url>               hub URL (ARCHRAY_HUB_URL)
+  --api-key <key>           pro API key (ARCHRAY_API_KEY)
+  --name <project>          project name shown in guard emails
+  --project-id <id>         idempotent project id
+  --privacy <standard|strict>  hub payload whitelist (default standard)
+  --email <a,b>             notification recipients
+  --webhook <type=url>      slack|feishu|dingtalk|generic
+  --monthly                 enable monthly clean report
+  --dry-run                 print the exact sanitized payload, no network
+  --json                    machine-readable result
 
 migrate / schema options:
   --output <file>           write to a file instead of stdout / default path
@@ -7414,14 +13366,14 @@ function decodeJsonBuffer(buf, path) {
   }
 }
 function readJson(path) {
-  if (!existsSync2(path)) {
+  if (!existsSync7(path)) {
     throw new Error(
       `Cannot read ${path}: file not found.
 Run /archray in your AI session (or "archray init" from a source checkout) to write the graph, or pass the correct path.`
     );
   }
   try {
-    return JSON.parse(decodeJsonBuffer(readFileSync2(path), path));
+    return JSON.parse(decodeJsonBuffer(readFileSync8(path), path));
   } catch (e) {
     throw new Error(`Cannot read ${path}: ${e.message}`);
   }
@@ -7432,12 +13384,12 @@ function assertValid(value, view = false) {
   return value;
 }
 function identity(path) {
-  const absolute = resolve2(path);
-  if (existsSync2(absolute)) return realpathSync2(absolute);
-  return resolve2(identity(dirname2(absolute)), absolute.slice(dirname2(absolute).length + 1));
+  const absolute = resolve8(path);
+  if (existsSync7(absolute)) return realpathSync4(absolute);
+  return resolve8(identity(dirname6(absolute)), absolute.slice(dirname6(absolute).length + 1));
 }
 function guard(path, input, args) {
-  const sameAlias = input && (identity(path) === identity(input) || existsSync2(path) && existsSync2(input) && statSync2(path).ino === statSync2(input).ino && statSync2(path).dev === statSync2(input).dev);
+  const sameAlias = input && (identity(path) === identity(input) || existsSync7(path) && existsSync7(input) && statSync6(path).ino === statSync6(input).ino && statSync6(path).dev === statSync6(input).dev);
   if (sameAlias) throw new Error(`Refusing to write output over its input: ${path}.
 Choose a different --output.`);
   let present = false;
@@ -7455,11 +13407,11 @@ Re-run with --force to replace it, or choose another --output.`);
   }
 }
 function guardInstallPath(path, targetRoot, protectedPaths, args, allowExisting = false) {
-  const abs = resolve2(path);
-  const parentReal = identity(dirname2(abs));
+  const abs = resolve8(path);
+  const parentReal = identity(dirname6(abs));
   const rootReal = identity(targetRoot);
-  const rel = relative2(rootReal, parentReal);
-  if (rel.startsWith(`..${sep2}`) || isAbsolute2(rel)) {
+  const rel4 = relative6(rootReal, parentReal);
+  if (rel4.startsWith(`..${sep6}`) || isAbsolute3(rel4)) {
     throw new Error(`Refusing install path outside the project: ${abs}`);
   }
   try {
@@ -7468,10 +13420,10 @@ function guardInstallPath(path, targetRoot, protectedPaths, args, allowExisting 
     if (e.code !== "ENOENT") throw e;
   }
   for (const protectedPath of protectedPaths) {
-    if (!existsSync2(protectedPath)) continue;
+    if (!existsSync7(protectedPath)) continue;
     if (identity(abs) === identity(protectedPath)) throw new Error(`Refusing install path over user data: ${abs}`);
     try {
-      if (existsSync2(abs) && statSync2(abs).ino === statSync2(protectedPath).ino && statSync2(abs).dev === statSync2(protectedPath).dev) {
+      if (existsSync7(abs) && statSync6(abs).ino === statSync6(protectedPath).ino && statSync6(abs).dev === statSync6(protectedPath).dev) {
         throw new Error(`Refusing install path over user data: ${abs}`);
       }
     } catch (e) {
@@ -7481,14 +13433,14 @@ function guardInstallPath(path, targetRoot, protectedPaths, args, allowExisting 
   if (!allowExisting) guard(abs, void 0, args);
 }
 function writeOutput(path, data, args, input, quiet = false) {
-  const target = resolve2(path);
+  const target = resolve8(path);
   guard(target, input, args);
-  mkdirSync2(dirname2(target), { recursive: true });
+  mkdirSync5(dirname6(target), { recursive: true });
   const temp = `${target}.tmp-${process.pid}-${Math.random().toString(36).slice(2)}`;
   try {
     const fd = openSync(temp, "wx");
     try {
-      writeFileSync2(fd, data, "utf8");
+      writeFileSync5(fd, data, "utf8");
     } finally {
       closeSync(fd);
     }
@@ -7500,7 +13452,7 @@ function writeOutput(path, data, args, input, quiet = false) {
       unlinkSync(temp);
     }
   } finally {
-    if (existsSync2(temp)) unlinkSync(temp);
+    if (existsSync7(temp)) unlinkSync(temp);
   }
   if (!quiet) console.log(target);
 }
@@ -7512,21 +13464,21 @@ function cmdDoctor() {
     ...CORE_TEMPLATES.map(([source]) => [`template ${source}`, source]),
     ...COMMAND_FILES.map(([source]) => [`command ${source}`, source])
   ];
-  let ok = Number(process.versions.node.split(".")[0]) >= 20;
-  console.log(`archray ${VERSION} \xB7 node ${process.version}${ok ? "" : " (Node 20+ required)"}`);
+  let ok2 = Number(process.versions.node.split(".")[0]) >= 20;
+  console.log(`archray ${VERSION2} \xB7 node ${process.version}${ok2 ? "" : " (Node 20+ required)"}`);
   for (const [label, file] of checks) {
-    const path = resolve2(root, file);
-    const exists2 = existsSync2(path);
-    if (!exists2) ok = false;
+    const path = resolve8(root, file);
+    const exists2 = existsSync7(path);
+    if (!exists2) ok2 = false;
     console.log(`${exists2 ? "ok  " : "MISS"} ${label}: ${path}`);
   }
   const hasTar = !spawnSync2("tar", ["--version"], { stdio: "ignore" }).error;
   console.log(`${hasTar ? "ok  " : "WARN"} system tar: ${hasTar ? "available" : "missing (required for archray update)"}`);
-  if (!ok) console.log("Missing files: re-extract the release package or rebuild with npm run build.");
-  if (!ok) process.exitCode = 1;
+  if (!ok2) console.log("Missing files: re-extract the release package or rebuild with npm run build.");
+  if (!ok2) process.exitCode = 1;
 }
 function cmdVersion() {
-  console.log(`archray ${VERSION}`);
+  console.log(`archray ${VERSION2}`);
 }
 function cmdValidate(args) {
   const path = args.positional[0] ?? ".archray/graph.json";
@@ -7537,7 +13489,7 @@ function cmdValidate(args) {
 }
 function cmdSchema(args) {
   const kind = args.positional[0] === "view" ? "view" : "graph";
-  const data = readFileSync2(resolve2(root, `schema/${kind}.schema.json`), "utf8");
+  const data = readFileSync8(resolve8(root, `schema/${kind}.schema.json`), "utf8");
   if (has(args, "output")) writeOutput(flag(args, "output", ""), data, args);
   else process.stdout.write(data);
 }
@@ -7589,18 +13541,18 @@ function planInit(target, agents, cliPath) {
     }
   }
   return files.map(([source, destination]) => ({
-    path: resolve2(target, destination),
-    data: readFileSync2(resolve2(root, source), "utf8").replaceAll("__ARCHRAY_CLI__", cliPath)
+    path: resolve8(target, destination),
+    data: readFileSync8(resolve8(root, source), "utf8").replaceAll("__ARCHRAY_CLI__", cliPath)
   }));
 }
 function cmdInit(args) {
-  const target = resolve2(flag(args, "target", "."));
+  const target = resolve8(flag(args, "target", "."));
   const agentRaw = flag(args, "agent", "none");
   const agents = agentRaw === "none" ? [] : resolveAgents(target, agentRaw);
-  const cliPath = has(args, "cli") ? flag(args, "cli", "") : resolve2(root, "cli/bin/archray.mjs");
+  const cliPath = has(args, "cli") ? flag(args, "cli", "") : resolve8(root, "cli/bin/archray.mjs");
   const planned = planInit(target, agents, cliPath);
   const rootReal = identity(target);
-  const protectedPaths = ["graph.json", "view.json", "index.html"].map((name) => resolve2(target, ".archray", name));
+  const protectedPaths = ["graph.json", "view.json", "index.html"].map((name) => resolve8(target, ".archray", name));
   for (const file of planned) guardInstallPath(file.path, rootReal, protectedPaths, args);
   for (const file of planned) writeOutput(file.path, file.data, args);
 }
@@ -7608,15 +13560,15 @@ function cmdInstall(args) {
   if (Number(process.versions.node.split(".")[0]) < 20) {
     throw new Error(`Node 20+ is required (running ${process.version}).`);
   }
-  const target = resolve2(flag(args, "target", "."));
+  const target = resolve8(flag(args, "target", "."));
   const agentRaw = flag(args, "agent", "claude");
   if (agentRaw === "none") throw new Error("install needs at least one host; use claude, cursor, antigravity, pi, codex, all or auto.");
   const requested = resolveAgents(target, agentRaw);
   const existing = readInstallManifest(target)?.agents ?? detectAgents(target);
   const agents = [.../* @__PURE__ */ new Set([...existing, ...requested])];
-  const archrayDir = resolve2(target, ".archray");
-  const toolDir = resolve2(archrayDir, "tool");
-  const ignoreFile = resolve2(archrayDir, ".gitignore");
+  const archrayDir = resolve8(target, ".archray");
+  const toolDir = resolve8(archrayDir, "tool");
+  const ignoreFile = resolve8(archrayDir, ".gitignore");
   const isLink2 = (path) => {
     try {
       return lstatSync2(path).isSymbolicLink();
@@ -7627,114 +13579,114 @@ function cmdInstall(args) {
   for (const path of [archrayDir, toolDir, ignoreFile]) {
     if (isLink2(path)) throw new Error(`Refusing symbolic-link install path: ${path}`);
   }
-  const rootReal = realpathSync2(target);
-  const protectedPaths = ["graph.json", "view.json", "index.html"].map((name) => resolve2(archrayDir, name));
+  const rootReal = realpathSync4(target);
+  const protectedPaths = ["graph.json", "view.json", "index.html"].map((name) => resolve8(archrayDir, name));
   guardInstallPath(ignoreFile, rootReal, protectedPaths, args, true);
   const cliPath = ".archray/tool/cli/bin/archray.mjs";
   const planned = planInit(target, agents, cliPath);
-  const extraPaths = [...wrapperFiles(target).map((w) => w.path), resolve2(archrayDir, "install.json")];
+  const extraPaths = [...wrapperFiles(target).map((w) => w.path), resolve8(archrayDir, "install.json")];
   for (const file of planned) guardInstallPath(file.path, rootReal, protectedPaths, args);
   for (const path of extraPaths) guardInstallPath(path, rootReal, protectedPaths, args);
-  if (existsSync2(toolDir) && !has(args, "force")) {
+  if (existsSync7(toolDir) && !has(args, "force")) {
     throw new Error(`${toolDir} already exists.
 Re-run with --force to update the vendored tool.`);
   }
   const createdDirs = [];
   const ensureDir = (dir) => {
-    const abs = resolve2(dir);
+    const abs = resolve8(dir);
     const missing = [];
     let cur = abs;
-    while (!existsSync2(cur)) {
+    while (!existsSync7(cur)) {
       missing.push(cur);
-      const parent = dirname2(cur);
+      const parent = dirname6(cur);
       if (parent === cur) break;
       cur = parent;
     }
     if (missing.length) {
-      mkdirSync2(abs, { recursive: true });
+      mkdirSync5(abs, { recursive: true });
       createdDirs.push(...missing.reverse());
     }
   };
   ensureDir(archrayDir);
-  const stage = resolve2(archrayDir, `.tool-stage-${process.pid}-${Date.now()}`);
-  mkdirSync2(stage, { recursive: true });
+  const stage = resolve8(archrayDir, `.tool-stage-${process.pid}-${Date.now()}`);
+  mkdirSync5(stage, { recursive: true });
   const snapshots = /* @__PURE__ */ new Map();
   const snapshot = (path) => {
     if (!snapshots.has(path)) {
       snapshots.set(
         path,
-        existsSync2(path) ? { existed: true, data: readFileSync2(path), mode: lstatSync2(path).mode & 511 } : { existed: false }
+        existsSync7(path) ? { existed: true, data: readFileSync8(path), mode: lstatSync2(path).mode & 511 } : { existed: false }
       );
     }
   };
   const restore = () => {
     for (const [path, before] of [...snapshots].reverse()) {
       if (before.existed) {
-        writeFileSync2(path, before.data);
+        writeFileSync5(path, before.data);
         if (before.mode !== void 0) chmodSync2(path, before.mode);
-      } else if (existsSync2(path)) {
+      } else if (existsSync7(path)) {
         unlinkSync(path);
       }
     }
     for (const dir of [...new Set(createdDirs)].reverse()) {
       try {
-        if (!isLink2(dir) && lstatSync2(dir).isDirectory() && readdirSync2(dir).length === 0) {
+        if (!isLink2(dir) && lstatSync2(dir).isDirectory() && readdirSync5(dir).length === 0) {
           rmSync2(dir, { recursive: true, force: true });
         }
       } catch {
       }
     }
   };
-  const toolBackup = resolve2(archrayDir, `.tool-old-${process.pid}-${Date.now()}`);
-  const hadTool = existsSync2(toolDir);
+  const toolBackup = resolve8(archrayDir, `.tool-old-${process.pid}-${Date.now()}`);
+  const hadTool = existsSync7(toolDir);
   try {
     for (const dir of ["cli", "schema", "skill", "commands", "knowledge", "viewer"]) {
-      const source = resolve2(root, dir);
-      if (!existsSync2(source)) throw new Error(`Missing package directory: ${source}`);
-      cpSync(source, resolve2(stage, dir), { recursive: true });
+      const source = resolve8(root, dir);
+      if (!existsSync7(source)) throw new Error(`Missing package directory: ${source}`);
+      cpSync(source, resolve8(stage, dir), { recursive: true });
     }
     for (const file of planned) {
-      ensureDir(dirname2(file.path));
+      ensureDir(dirname6(file.path));
       snapshot(file.path);
       writeOutput(file.path, file.data, args, void 0, true);
     }
     for (const wrapper of wrapperFiles(target)) {
       snapshot(wrapper.path);
-      writeFileSync2(wrapper.path, wrapper.data, { mode: wrapper.mode });
+      writeFileSync5(wrapper.path, wrapper.data, { mode: wrapper.mode });
       chmodSync2(wrapper.path, wrapper.mode);
     }
-    const manifestPath = resolve2(archrayDir, "install.json");
+    const manifestPath = resolve8(archrayDir, "install.json");
     snapshot(manifestPath);
-    writeInstallManifest(target, VERSION, agents);
+    writeInstallManifest(target, VERSION2, agents);
     snapshot(ignoreFile);
-    const existing2 = existsSync2(ignoreFile) ? readFileSync2(ignoreFile, "utf8") : "";
+    const existing2 = existsSync7(ignoreFile) ? readFileSync8(ignoreFile, "utf8") : "";
     const eol = existing2.includes("\r\n") ? "\r\n" : "\n";
     if (!existing2.split(/\r?\n/).some((line) => line.trim() === "tool/")) {
       const prefix = existing2.length === 0 || existing2.endsWith("\n") ? existing2 : `${existing2}${eol}`;
-      writeFileSync2(ignoreFile, `${prefix}tool/${eol}`);
+      writeFileSync5(ignoreFile, `${prefix}tool/${eol}`);
     }
     if (hadTool) renameSync(toolDir, toolBackup);
     try {
       renameSync(stage, toolDir);
-    } catch (error) {
+    } catch (error2) {
       if (hadTool) renameSync(toolBackup, toolDir);
-      throw error;
+      throw error2;
     }
-  } catch (error) {
-    if (existsSync2(stage)) rmSync2(stage, { recursive: true, force: true });
-    if (existsSync2(toolBackup)) {
-      if (existsSync2(toolDir)) rmSync2(toolDir, { recursive: true, force: true });
+  } catch (error2) {
+    if (existsSync7(stage)) rmSync2(stage, { recursive: true, force: true });
+    if (existsSync7(toolBackup)) {
+      if (existsSync7(toolDir)) rmSync2(toolDir, { recursive: true, force: true });
       renameSync(toolBackup, toolDir);
-    } else if (!hadTool && existsSync2(toolDir)) {
+    } else if (!hadTool && existsSync7(toolDir)) {
       rmSync2(toolDir, { recursive: true, force: true });
     }
     restore();
-    throw error;
+    throw error2;
   } finally {
-    if (existsSync2(stage)) rmSync2(stage, { recursive: true, force: true });
+    if (existsSync7(stage)) rmSync2(stage, { recursive: true, force: true });
   }
   if (hadTool) rmSync2(toolBackup, { recursive: true, force: true });
-  console.log(`Installed ArchRay v${VERSION} into ${target}`);
+  console.log(`Installed ArchRay v${VERSION2} into ${target}`);
   const entry = {
     claude: "/archray",
     cursor: "/archray",
@@ -7749,13 +13701,13 @@ Re-run with --force to update the vendored tool.`);
   console.log("If this host does not show the command, reload the window/session.");
 }
 async function cmdUpdate(args) {
-  const target = resolve2(flag(args, "target", resolve2(root, "../..")));
-  if (!existsSync2(resolve2(target, ".archray/tool/cli/bin/archray.mjs"))) {
+  const target = resolve8(flag(args, "target", resolve8(root, "../..")));
+  if (!existsSync7(resolve8(target, ".archray/tool/cli/bin/archray.mjs"))) {
     throw new Error("update must run from an installed project (.archray/tool).\nUse the installed wrapper: .archray/archray update");
   }
   await runUpdate({
     target,
-    currentVersion: VERSION,
+    currentVersion: VERSION2,
     check: has(args, "check"),
     force: has(args, "force"),
     manifest: flag(args, "manifest", process.env.ARCHRAY_UPDATE_MANIFEST ?? "https://github.com/loofare/ArchRay/releases/latest/download/latest.json"),
@@ -7766,8 +13718,8 @@ function cmdUninstall(args) {
   if (has(args, "purge") && typeof args.flags.agent === "string") {
     throw new Error("--purge removes all ArchRay data and cannot be combined with --agent.\nRun uninstall --agent <host> to remove one host, or uninstall --purge for a full removal.");
   }
-  const target = resolve2(flag(args, "target", resolve2(root, "../..")));
-  if (!existsSync2(resolve2(target, ".archray/tool/cli/bin/archray.mjs"))) {
+  const target = resolve8(flag(args, "target", resolve8(root, "../..")));
+  if (!existsSync7(resolve8(target, ".archray/tool/cli/bin/archray.mjs"))) {
     throw new Error("uninstall must run from an installed project (.archray/tool).\nUse the installed wrapper: .archray/archray uninstall");
   }
   uninstallProject(target, {
@@ -7775,6 +13727,134 @@ function cmdUninstall(args) {
     dry: has(args, "dry-run"),
     ...typeof args.flags.agent === "string" ? { agent: args.flags.agent } : {}
   });
+}
+async function cmdScan(args) {
+  const dir = resolve8(args.positional[0] ?? ".");
+  const scan = scanDependencies(dir);
+  scan.middleware = scanMiddleware(dir);
+  const loaded = loadProjectGraph(dir, scan);
+  const mapped = mapScan(loaded.graph, scan, dir);
+  const skeletonArg = has(args, "write-skeleton") ? flag(args, "write-skeleton", "") : void 0;
+  if (has(args, "write-skeleton") && !skeletonArg) throw new Error("--write-skeleton needs a file path.");
+  const skeletonPath = skeletonArg ? resolve8(skeletonArg) : void 0;
+  if (skeletonPath) {
+    const skeleton = buildSkeletonGraph(dir, scan, { writeCache: false });
+    mkdirSync5(dirname6(skeletonPath), { recursive: true });
+    writeFileSync5(skeletonPath, json(skeleton));
+  }
+  if (has(args, "json")) {
+    process.stdout.write(json({
+      project: dir,
+      scannedAt: mapped.scannedAt,
+      lockfiles: mapped.lockfiles,
+      manifests: mapped.manifests,
+      workspaces: mapped.workspaces.map((w) => w.path),
+      graph: { source: loaded.source, path: loaded.path, nodes: loaded.graph.nodes.length, edges: loaded.graph.edges.length },
+      components: mapped.components,
+      middleware: mapped.middleware,
+      modules: mapped.modules,
+      warnings: mapped.warnings
+    }));
+    return;
+  }
+  const scope = (s) => mapped.components.filter((c) => c.scope === s).length;
+  const unpinned = mapped.middleware.filter((m) => m.unpinned_tag).length;
+  console.log(`ArchRay scan \xB7 ${dir}`);
+  console.log(`  packages: ${mapped.components.length} (production ${scope("production")}, development ${scope("development")}, unknown ${scope("unknown")})`);
+  console.log(`  lockfiles: ${mapped.lockfiles.join(", ") || "none"} \xB7 manifests: ${mapped.manifests.length}`);
+  console.log(`  workspaces: ${mapped.workspaces.length} \xB7 middleware images: ${mapped.middleware.length} (${unpinned} unpinned)`);
+  console.log(`  modules mapped: ${mapped.modules.length} \xB7 graph: ${loaded.source}${loaded.path ? ` (${loaded.path})` : ""}`);
+  if (mapped.warnings.length) console.error(`  warnings: ${mapped.warnings.length} (run with --json for details)`);
+  if (skeletonPath) console.log(`  skeleton: ${skeletonPath}`);
+}
+async function cmdAudit(args) {
+  const dir = resolve8(args.positional[0] ?? ".");
+  const privacyRaw = flag(args, "privacy", "standard");
+  if (privacyRaw !== "standard" && privacyRaw !== "strict") throw new Error("--privacy must be standard or strict.");
+  const hub = typeof args.flags.hub === "string" ? args.flags.hub : process.env.ARCHRAY_HUB_URL;
+  const run = await auditProject(dir, {
+    offline: has(args, "offline"),
+    includeDev: has(args, "include-dev"),
+    privacy: privacyRaw,
+    ...typeof args.flags.advisories === "string" ? { advisories: args.flags.advisories } : {},
+    ...hub ? { hubUrl: hub } : {}
+  });
+  const locale = run.graph.meta.defaultLocale ?? run.graph.meta.locales[0] ?? "en";
+  const idx = indexGraph(run.graph);
+  let enriched = run.report.findings.map((f) => ({
+    ...f,
+    decision_prompt: renderUpgradePrompt(f, idx, locale)
+  }));
+  const advisoryId = flag(args, "advisory", "");
+  if (advisoryId) {
+    const target = enriched.find((f) => f.advisory?.advisory_id === advisoryId);
+    if (!target) throw new Error(`Advisory ${advisoryId} did not match any finding in this project.
+Use --advisories <file> or --hub <url> to supply the card.`);
+    if (has(args, "prompt")) {
+      process.stdout.write(renderUpgradePrompt(target, idx, "zh-CN") + "\n");
+      return;
+    }
+    enriched = [target];
+  }
+  if (has(args, "json")) {
+    process.stdout.write(json({ ...run.report, graph_source: run.graphSource, findings: enriched }));
+    return;
+  }
+  const c = run.report.counts;
+  const top = enriched.slice(0, 8);
+  console.log(`ArchRay audit \xB7 ${dir}`);
+  console.log(`  graph: ${run.graphSource} \xB7 privacy: ${run.report.privacy_mode} \xB7 network: ${run.report.security_baseline.network ? "yes" : "offline"}`);
+  console.log(`  baseline: ${run.report.security_baseline.packages_scanned} packages \xB7 ${run.report.security_baseline.osv_entries} OSV entries \xB7 cache ${run.report.security_baseline.cache}`);
+  console.log(`  findings: P0 ${c.P0_URGENT} \xB7 P1 ${c.P1_IMPORTANT} \xB7 P2 ${c.P2_LOW} \xB7 total ${c.total}`);
+  for (const f of top) {
+    console.log(`  ${f.urgency.padEnd(11)} ${f.component.ecosystem}:${f.component.name}@${f.component.version} ${f.vuln_id}${f.minimal_safe_version ? ` -> ${f.minimal_safe_version}` : ""}${f.module_id ? ` @ ${f.module_id}` : ""}`);
+  }
+  if (run.report.warnings.length) console.error(`  warnings: ${run.report.warnings.length} (run with --json for details)`);
+}
+async function cmdWatch(args) {
+  const dir = resolve8(args.positional[0] ?? ".");
+  const privacyRaw = flag(args, "privacy", "standard");
+  if (privacyRaw !== "standard" && privacyRaw !== "strict") throw new Error("--privacy must be standard or strict.");
+  const webhookRaw = typeof args.flags.webhook === "string" ? args.flags.webhook : "";
+  const webhooks = [];
+  if (webhookRaw) {
+    for (const part of webhookRaw.split(",")) {
+      const [type, ...rest] = part.split("=");
+      const url = rest.join("=");
+      if (!type || !url || !["slack", "feishu", "dingtalk", "generic"].includes(type)) {
+        throw new Error("--webhook must be slack=https://..., feishu=https://..., dingtalk=... or generic=...");
+      }
+      webhooks.push({ type, url });
+    }
+  }
+  const emailsRaw = flag(args, "email", "");
+  const result = await watchProject(dir, {
+    ...typeof args.flags.hub === "string" ? { hubUrl: args.flags.hub } : {},
+    ...typeof args.flags["api-key"] === "string" ? { apiKey: args.flags["api-key"] } : {},
+    ...typeof args.flags.name === "string" ? { name: args.flags.name } : {},
+    ...typeof args.flags["project-id"] === "string" ? { projectId: args.flags["project-id"] } : {},
+    privacyMode: privacyRaw,
+    ...emailsRaw ? { emails: emailsRaw.split(",").map((x) => x.trim()).filter(Boolean) } : {},
+    ...webhooks.length ? { webhooks } : {},
+    p0Instant: true,
+    p1Weekly: true,
+    monthlyCleanReport: has(args, "monthly"),
+    dryRun: has(args, "dry-run")
+  });
+  if (has(args, "json")) {
+    process.stdout.write(json(result));
+    return;
+  }
+  if (result.dryRun) {
+    console.log(`ArchRay watch \xB7 ${dir} (dry-run, no network)`);
+    console.log(`  components: ${result.components} \xB7 middleware: ${result.middleware} \xB7 graph: ${result.graphSource}`);
+    console.log(JSON.stringify(result.payload, null, 2));
+    return;
+  }
+  console.log(`ArchRay watch \xB7 ${dir}`);
+  console.log(`  project: ${result.projectId ?? result.payload.name} \xB7 components: ${result.components} \xB7 middleware: ${result.middleware}`);
+  console.log(`  hub: ${result.hubUrl} \xB7 status: ${result.status}`);
+  if (result.warnings.length) console.error(`  warnings: ${result.warnings.length}`);
 }
 function cmdMigrate(args) {
   const path = args.positional[0];
@@ -7847,12 +13927,12 @@ Use full, calm or off.`);
     ...motion ? { motion } : {}
   } : void 0;
   if (merged) assertValid(merged, true);
-  const viewerPath = resolve2(root, "viewer/dist/viewer.html");
-  if (!existsSync2(viewerPath)) {
+  const viewerPath = resolve8(root, "viewer/dist/viewer.html");
+  if (!existsSync7(viewerPath)) {
     throw new Error(`Viewer build not found: ${viewerPath}.
 Run "npm run build" in the ArchRay checkout first.`);
   }
-  let html = readFileSync2(viewerPath, "utf8");
+  let html = readFileSync8(viewerPath, "utf8");
   const embed = (value) => JSON.stringify(value).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029").replace(/[\u007f-\uffff]/g, (ch) => "\\u" + ch.charCodeAt(0).toString(16).padStart(4, "0"));
   const name = graph.meta.name;
   const title = typeof name === "string" ? name : Object.values(name)[0] ?? "ArchRay";
@@ -7860,7 +13940,7 @@ Run "npm run build" in the ArchRay checkout first.`);
   html = html.replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${escapedTitle} \u2014 ArchRay</title>`);
   html = html.replace("</head>", () => `<script>window.__ARCHRAY_DATA__=${embed(graph)};${merged ? `window.__ARCHRAY_VIEW__=${embed(merged)};` : ""}</script></head>`);
   writeOutput(output, html, args, input);
-  if (!has(args, "no-open")) openInBrowser(resolve2(output));
+  if (!has(args, "no-open")) openInBrowser(resolve8(output));
 }
 function openInBrowser(path) {
   const opener = process.platform === "darwin" ? "open" : process.platform === "win32" ? "explorer" : "xdg-open";
@@ -7901,6 +13981,18 @@ async function main(argv) {
     case "uninstall":
       cmdUninstall(args);
       break;
+    case "scan":
+      await cmdScan(args);
+      break;
+    case "audit":
+      await cmdAudit(args);
+      break;
+    case "watch":
+      await cmdWatch(args);
+      break;
+    case "mcp":
+      startStdioServer();
+      break;
     case "migrate":
       cmdMigrate(args);
       break;
@@ -7912,6 +14004,9 @@ async function main(argv) {
 Run "archray help" to see available commands.`);
   }
 }
+process.stdout.on("error", (e) => {
+  if (e.code === "EPIPE") process.exit(0);
+});
 main(process.argv.slice(2)).catch((e) => {
   console.error(e.message);
   process.exitCode = 1;

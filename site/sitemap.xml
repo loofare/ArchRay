@@ -412,4 +412,150 @@
       <image:title>ArchRay 更新日志（v0.6.0）与宿主兼容性</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>https://archray.dev/guides/architecture-aware-security-upgrade/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/guides/architecture-aware-security-upgrade/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/guides/architecture-aware-security-upgrade/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/guides/architecture-aware-security-upgrade/"/>
+    <image:image>
+      <image:loc>https://archray.dev/share-en.png</image:loc>
+      <image:title>Architecture-Aware Security Upgrade Audit</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://archray.dev/zh/guides/architecture-aware-security-upgrade/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/guides/architecture-aware-security-upgrade/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/guides/architecture-aware-security-upgrade/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/guides/architecture-aware-security-upgrade/"/>
+    <image:image>
+      <image:loc>https://archray.dev/share.png</image:loc>
+      <image:title>架构感知的安全升级审计</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://archray.dev/guides/local-remote-mcp-setup/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/guides/local-remote-mcp-setup/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/guides/local-remote-mcp-setup/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/guides/local-remote-mcp-setup/"/>
+    <image:image>
+      <image:loc>https://archray.dev/share-en.png</image:loc>
+      <image:title>Local and Remote MCP Setup</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://archray.dev/zh/guides/local-remote-mcp-setup/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/guides/local-remote-mcp-setup/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/guides/local-remote-mcp-setup/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/guides/local-remote-mcp-setup/"/>
+    <image:image>
+      <image:loc>https://archray.dev/share.png</image:loc>
+      <image:title>Local 与 Remote MCP 接入</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://archray.dev/guides/ci-sbom-continuous-guard/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/guides/ci-sbom-continuous-guard/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/guides/ci-sbom-continuous-guard/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/guides/ci-sbom-continuous-guard/"/>
+    <image:image>
+      <image:loc>https://archray.dev/share-en.png</image:loc>
+      <image:title>5-Line CI SBOM Continuous Guard</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://archray.dev/zh/guides/ci-sbom-continuous-guard/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/guides/ci-sbom-continuous-guard/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/guides/ci-sbom-continuous-guard/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/guides/ci-sbom-continuous-guard/"/>
+    <image:image>
+      <image:loc>https://archray.dev/share.png</image:loc>
+      <image:title>5 行 CI SBOM 持续守护</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://archray.dev/guides/ai-dependency-upgrade-guardrails/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/guides/ai-dependency-upgrade-guardrails/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/guides/ai-dependency-upgrade-guardrails/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/guides/ai-dependency-upgrade-guardrails/"/>
+    <image:image>
+      <image:loc>https://archray.dev/share-en.png</image:loc>
+      <image:title>AI Dependency Upgrade Guardrails</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://archray.dev/zh/guides/ai-dependency-upgrade-guardrails/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/guides/ai-dependency-upgrade-guardrails/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/guides/ai-dependency-upgrade-guardrails/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/guides/ai-dependency-upgrade-guardrails/"/>
+    <image:image>
+      <image:loc>https://archray.dev/share.png</image:loc>
+      <image:title>AI 依赖升级防越界护栏</image:title>
+    </image:image>
+  </url>
+  <url><loc>https://archray.dev/advisories/</loc></url>
+  <url><loc>https://archray.dev/zh/advisories/</loc></url>
+  <url><loc>https://archray.dev/advisories/nextjs/arc-2026-0101/</loc></url>
+  <url><loc>https://archray.dev/zh/advisories/nextjs/arc-2026-0101/</loc></url>
+  <url><loc>https://archray.dev/advisories/nextjs/arc-2026-0102/</loc></url>
+  <url><loc>https://archray.dev/zh/advisories/nextjs/arc-2026-0102/</loc></url>
+  <url><loc>https://archray.dev/advisories/nextjs/arc-2026-0103/</loc></url>
+  <url><loc>https://archray.dev/zh/advisories/nextjs/arc-2026-0103/</loc></url>
+  <url><loc>https://archray.dev/advisories/express/arc-2026-0104/</loc></url>
+  <url><loc>https://archray.dev/zh/advisories/express/arc-2026-0104/</loc></url>
+  <url><loc>https://archray.dev/advisories/express/arc-2026-0105/</loc></url>
+  <url><loc>https://archray.dev/zh/advisories/express/arc-2026-0105/</loc></url>
+  <url><loc>https://archray.dev/advisories/axios/arc-2026-0106/</loc></url>
+  <url><loc>https://archray.dev/zh/advisories/axios/arc-2026-0106/</loc></url>
+  <url><loc>https://archray.dev/advisories/drizzle/arc-2026-0107/</loc></url>
+  <url><loc>https://archray.dev/zh/advisories/drizzle/arc-2026-0107/</loc></url>
+  <url><loc>https://archray.dev/advisories/vite/arc-2026-0108/</loc></url>
+  <url><loc>https://archray.dev/zh/advisories/vite/arc-2026-0108/</loc></url>
+  <url><loc>https://archray.dev/advisories/express/arc-2026-0109/</loc></url>
+  <url><loc>https://archray.dev/zh/advisories/express/arc-2026-0109/</loc></url>
+  <url><loc>https://archray.dev/advisories/jwt/arc-2026-0110/</loc></url>
+  <url><loc>https://archray.dev/zh/advisories/jwt/arc-2026-0110/</loc></url>
+  <url><loc>https://archray.dev/advisories/fastapi/arc-2026-0111/</loc></url>
+  <url><loc>https://archray.dev/zh/advisories/fastapi/arc-2026-0111/</loc></url>
+  <url><loc>https://archray.dev/advisories/django/arc-2026-0112/</loc></url>
+  <url><loc>https://archray.dev/zh/advisories/django/arc-2026-0112/</loc></url>
+  <url><loc>https://archray.dev/advisories/langchain/arc-2026-0113/</loc></url>
+  <url><loc>https://archray.dev/zh/advisories/langchain/arc-2026-0113/</loc></url>
+  <url><loc>https://archray.dev/advisories/pytorch/arc-2026-0114/</loc></url>
+  <url><loc>https://archray.dev/zh/advisories/pytorch/arc-2026-0114/</loc></url>
+  <url><loc>https://archray.dev/advisories/mcp-sdk/arc-2026-0115/</loc></url>
+  <url><loc>https://archray.dev/zh/advisories/mcp-sdk/arc-2026-0115/</loc></url>
+  <url><loc>https://archray.dev/advisories/redis/arc-2026-0116/</loc></url>
+  <url><loc>https://archray.dev/zh/advisories/redis/arc-2026-0116/</loc></url>
+  <url><loc>https://archray.dev/advisories/nginx/arc-2026-0117/</loc></url>
+  <url><loc>https://archray.dev/zh/advisories/nginx/arc-2026-0117/</loc></url>
+  <url><loc>https://archray.dev/advisories/postgresql/arc-2026-0118/</loc></url>
+  <url><loc>https://archray.dev/zh/advisories/postgresql/arc-2026-0118/</loc></url>
+  <url><loc>https://archray.dev/advisories/traefik/arc-2026-0119/</loc></url>
+  <url><loc>https://archray.dev/zh/advisories/traefik/arc-2026-0119/</loc></url>
+  <url><loc>https://archray.dev/pro/</loc></url>
+  <url><loc>https://archray.dev/zh/pro/</loc></url>
 </urlset>

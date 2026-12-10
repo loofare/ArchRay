@@ -87,6 +87,12 @@
       "description": "Stable kebab/slug id. Never translated.",
       "type": "string"
     },
+    "select": {
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+      "description": "Stable kebab/slug id. Never translated.",
+      "type": "string"
+    },
     "collapsed": {
       "type": "array",
       "items": {

@@ -50,6 +50,7 @@ function noticeText(code: string, U: (k: UiKey) => string, locale: string): stri
     case 'invalid': return field === 'view' ? U('notice.invalidView') : `${U('notice.invalid')} · ${fieldLabel} · ${U('notice.usingDefault')}`;
     case 'stale':
       if (field === 'focus') return U('notice.staleFocus');
+      if (field === 'select') return U('notice.staleSelect');
       if (field === 'scenario') return U('notice.staleScenario');
       if (field === 'locale') return U('notice.staleLocale');
       if (field === 'layers') return U('notice.staleLayers');
@@ -109,7 +110,7 @@ function Viewer({ graph: base }: { graph: ArchGraph }) {
     }
     return new Set(groups);
   });
-  const [selected, setSelected] = useState<string | null>(null);
+  const [selected, setSelected] = useState<string | null>(() => (v0.select && baseIdx.byId.has(v0.select) ? v0.select : null));
   const [scenarioId, setScenarioId] = useState<string | null>(v0.scenario ?? null);
   const [layers, setLayers] = useState<string[]>(v0.layers ?? []);
   const [activeTech, setActiveTech] = useState<string | null>(null);
@@ -206,6 +207,16 @@ function Viewer({ graph: base }: { graph: ArchGraph }) {
     changeCamera({ x: 0, y: 0, zoom: 1, rotate: 0 });
     sendCmd3d('reset');
   };
+
+  useEffect(() => {
+    if (!v0.select) return;
+    const ancs = ancestors(baseIdx, v0.select);
+    if (ancs.length) setExpanded((prev) => new Set([...prev, ...ancs]));
+    if ((baseIdx.children.get(v0.select)?.length ?? 0) > 0) setExpanded((prev) => new Set([...prev, v0.select!]));
+    if (viewMode === '3d') sendCmd3d('focusLayer', layerOf(baseIdx, v0.select));
+    // The URL param is an entry point; do not re-apply after the user navigates.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const scen = base.scenarios?.find((s) => s.id === scenarioId) ?? null;
   const { graph, diff } = useMemo(() => (scen ? applyScenario(base, scen) : { graph: base, diff: null }), [base, scen]);
@@ -440,6 +451,7 @@ function Viewer({ graph: base }: { graph: ArchGraph }) {
       camera: { x: camera.x, y: camera.y, zoom: camera.zoom, ...(camera.rotate ? { rotate: camera.rotate } : {}) },
       $schema: './view.schema.json', viewVersion: '1', locale, theme: themeId, projection: viewMode, lens,
       ...(root ? { focus: root } : {}),
+      ...(selected ? { select: selected } : {}),
       collapsed: [...idx.children.keys()].filter((g): g is string => !!g && !expanded.has(g)),
       ...(layers.length ? { layers } : {}),
       motion: activeMotion,
@@ -464,8 +476,14 @@ function Viewer({ graph: base }: { graph: ArchGraph }) {
       setScenarioId(v.scenario ?? null);
       setCameraEpoch((e) => e + 1);
       changeCamera(v.camera ? { ...v.camera, rotate: v.camera.rotate ?? 0 } : { x: 0, y: 0, zoom: 1, rotate: 0 });
-      setExpanded(new Set(base.nodes.filter((n) => base.nodes.some((c) => c.parent === n.id) && !v.collapsed?.includes(n.id)).map((n) => n.id)));
-      setSelected(null);
+      const nextExpanded = new Set(base.nodes.filter((n) => base.nodes.some((c) => c.parent === n.id) && !v.collapsed?.includes(n.id)).map((n) => n.id));
+      if (v.select) {
+        ancestors(baseIdx, v.select).forEach((a) => nextExpanded.add(a));
+        if ((baseIdx.children.get(v.select)?.length ?? 0) > 0) nextExpanded.add(v.select);
+      }
+      setExpanded(nextExpanded);
+      setSelected(v.select ?? null);
+      if (v.select && mapViewMode(v.projection) === '3d') sendCmd3d('focusLayer', layerOf(baseIdx, v.select));
       setLayers(v.layers ?? []);
       setMotion(v.motion ?? (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'calm' : 'full'));
       setMotionOverride(false);

@@ -1,0 +1,8 @@
+# Copy into .gitlab-ci.yml. Keep ARCHRAY_API_KEY masked in CI/CD variables.
+archray-sbom:
+  image: node:20
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+  script:
+    - node cli/bin/archray.mjs watch . --hub "$ARCHRAY_HUB_URL" --api-key "$ARCHRAY_API_KEY" --name "$CI_PROJECT_PATH"

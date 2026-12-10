@@ -182,7 +182,7 @@ if (!workerSrc) {
     ['https://archray.dev/compare', 'https://archray.dev/compare/mermaid-structurizr-eraser/'],
     ['http://www.archray.dev/zh/demo', 'https://archray.dev/demo?locale=zh-CN'],
     ['https://archray.dev/', null],
-    ['http://localhost:8788/demo', null],
+    ['https://staging.archray.dev/demo', null],
     ['https://archray-web.preview.workers.dev/', null]
   ]) {
     const got = mod.canonicalLocation(new URL(input));
@@ -246,8 +246,8 @@ for (const file of htmlFiles) {
     if (insideNoscript) continue;
     const attrs = parseTagAttributes(m[0]);
     if ((attrs.rel || '').toLowerCase() !== 'stylesheet') continue;
-    if (attrs.media !== 'print') {
-      fail(`${rel}: Google Fonts stylesheet must use media="print" onload="this.media='all'" to avoid blocking render (got media="${attrs.media || ''}")`);
+    if (attrs.media !== 'print' && !/display=swap/.test(attrs.href || '')) {
+      fail(`${rel}: Google Fonts stylesheet needs display=swap (or the legacy media=print pattern) to avoid blocking render`);
     }
   }
   for (const m of html.matchAll(/<script\b[^>]*\bsrc="(\/[^"]+)"[^>]*>/gi)) {

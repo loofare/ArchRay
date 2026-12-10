@@ -1,0 +1,112 @@
+[
+  {
+    "advisory_id": "ARC-2026-0110",
+    "component": {
+      "ecosystem": "npm",
+      "name": "jws",
+      "tech_id": "jwt",
+      "category": "security"
+    },
+    "urgency": "P0_URGENT",
+    "urgency_rationale": "Synthetic test fixture for HMAC signature verification bypass on authentication paths.",
+    "signals": {
+      "cve_ids": ["CVE-2025-65945"],
+      "ghsa_ids": ["GHSA-869p-cjfg-cm3x"],
+      "in_cisa_kev": false,
+      "epss_score": 0.42,
+      "public_exposure_sensitive": true
+    },
+    "version_guidance": [
+      {
+        "branch": "3.x",
+        "affected_range": "<3.2.3",
+        "minimal_safe_version": "3.2.3",
+        "upgrade_type": "patch",
+        "breaking_change_risk": "low",
+        "branch_eol": false
+      },
+      {
+        "branch": "4.x",
+        "affected_range": "<4.0.1",
+        "minimal_safe_version": "4.0.1",
+        "upgrade_type": "patch",
+        "breaking_change_risk": "low",
+        "branch_eol": false
+      }
+    ],
+    "upgrade_playbook": {
+      "breaking_changes": ["Patch-only update within the existing 3.x or 4.x branch."],
+      "related_packages_to_check": ["jsonwebtoken"],
+      "temporary_mitigation": "Explicitly restrict accepted signing algorithms at the gateway edge until upgraded.",
+      "verification_steps": [
+        "Confirm lockfile resolves jws to the patched version on the current branch.",
+        "Run authentication and token verification integration tests."
+      ]
+    },
+    "agent_prompt_template": "Upgrade jws to {{minimal_safe_version}} within its current major branch, verify all authentication callers and upstream boundaries, and do not modify unrelated business logic or upgrade unrelated dependencies.",
+    "public_summary": {
+      "en": "jws HMAC signature verification bypass when verifying attacker-controlled tokens; upgrade to 3.2.3+ on 3.x or 4.0.1+ on 4.x.",
+      "zh-CN": "jws 在 HMAC 验签路径存在绕过风险，公网鉴权服务应立即升级至 3.2.3+（3.x）或 4.0.1+（4.x）。"
+    },
+    "sources": [
+      {
+        "url": "https://github.com/advisories/GHSA-869p-cjfg-cm3x",
+        "kind": "ghsa",
+        "note": "Primary GitHub Security Advisory fixture reference"
+      }
+    ],
+    "verified_at": "2026-12-09T00:00:00Z",
+    "review_status": "verified"
+  },
+  {
+    "advisory_id": "ARC-2026-0199",
+    "component": {
+      "ecosystem": "npm",
+      "name": "cross-spawn",
+      "tech_id": "node",
+      "category": "tooling"
+    },
+    "urgency": "P2_LOW",
+    "urgency_rationale": "Synthetic test fixture for local build-time CLI ReDoS with low runtime exposure.",
+    "signals": {
+      "cve_ids": ["CVE-2024-21538"],
+      "ghsa_ids": ["GHSA-3xgq-45jj-v275"],
+      "in_cisa_kev": false,
+      "epss_score": 0.02,
+      "public_exposure_sensitive": false
+    },
+    "version_guidance": [
+      {
+        "branch": "7.x",
+        "affected_range": "<7.0.5",
+        "minimal_safe_version": "7.0.5",
+        "upgrade_type": "patch",
+        "breaking_change_risk": "low",
+        "branch_eol": false
+      }
+    ],
+    "upgrade_playbook": {
+      "breaking_changes": ["No breaking API changes within 7.x patch releases."],
+      "related_packages_to_check": ["execa"],
+      "temporary_mitigation": "Avoid passing untrusted external input into local build scripts.",
+      "verification_steps": [
+        "Confirm cross-spawn resolves to 7.0.5 or newer in the lockfile.",
+        "Run the standard build and test suite."
+      ]
+    },
+    "agent_prompt_template": "Upgrade cross-spawn to {{minimal_safe_version}} within the 7.x branch during routine maintenance, verify local CLI build scripts, and keep all unrelated packages unchanged.",
+    "public_summary": {
+      "en": "cross-spawn ReDoS on crafted command arguments in local tooling; upgrade to 7.0.5+ during routine maintenance.",
+      "zh-CN": "cross-spawn 存在 ReDoS 风险，通常仅影响本地构建工具链，可在例行维护窗口升级至 7.0.5+。"
+    },
+    "sources": [
+      {
+        "url": "https://github.com/advisories/GHSA-3xgq-45jj-v275",
+        "kind": "ghsa",
+        "note": "Primary GitHub Security Advisory fixture reference"
+      }
+    ],
+    "verified_at": "2026-12-09T00:00:00Z",
+    "review_status": "verified"
+  }
+]

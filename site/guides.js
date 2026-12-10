@@ -137,3 +137,91 @@
     initScrollBar();
   }
 })();
+
+/* ==========================================================================
+   v072 — universal page share dialog for generated content pages
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  function initShare() {
+    var trigger = document.getElementById('shareToggle');
+    if (!trigger) return;
+
+    var dialog = document.getElementById('pageShareDialog');
+    if (!dialog) {
+      dialog = document.createElement('div');
+      dialog.id = 'pageShareDialog';
+      dialog.className = 'page-share-backdrop';
+      dialog.hidden = true;
+      dialog.innerHTML = [
+        '<div class="page-share-dialog" role="dialog" aria-modal="true" aria-labelledby="pageShareTitle">',
+        '  <div class="page-share-head">',
+        '    <div><p class="page-share-kicker">ArchRay</p><h2 id="pageShareTitle">分享此页</h2></div>',
+        '    <button type="button" class="page-share-close" data-share-close aria-label="关闭共享弹窗">×</button>',
+        '  </div>',
+        '  <div class="page-share-url"><input type="text" readonly data-share-url aria-label="当前页面链接" /><button type="button" data-share-copy>复制链接</button></div>',
+        '  <div class="page-share-actions">',
+        '    <button type="button" data-share-native hidden>系统分享</button>',
+        '    <a data-share-x href="#" target="_blank" rel="noopener noreferrer">X</a>',
+        '    <a data-share-li href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>',
+        '    <a href="/#top">首页二维码海报</a>',
+        '  </div>',
+        '  <p class="page-share-status" data-share-status aria-live="polite"></p>',
+        '  <p class="page-share-hint">分享的是干净链接，不包含本地路径、密钥或私有项目信息。</p>',
+        '</div>'
+      ].join('');
+      document.body.appendChild(dialog);
+    }
+
+    var isZh = document.documentElement.lang === 'zh-CN';
+    var input = dialog.querySelector('[data-share-url]');
+    var status = dialog.querySelector('[data-share-status]');
+    var nativeBtn = dialog.querySelector('[data-share-native]');
+    var cleanUrl = location.origin + location.pathname + location.search;
+    var title = document.title;
+
+    dialog.querySelector('#pageShareTitle').textContent = title;
+    input.value = cleanUrl;
+    dialog.querySelector('[data-share-x]').href = 'https://twitter.com/intent/tweet?url=' + encodeURIComponent(cleanUrl) + '&text=' + encodeURIComponent(title);
+    dialog.querySelector('[data-share-li]').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(cleanUrl);
+    if (navigator.share) nativeBtn.hidden = false;
+
+    function open() {
+      dialog.hidden = false;
+      document.body.style.overflow = 'hidden';
+      input.focus();
+      input.select();
+    }
+    function close() {
+      dialog.hidden = true;
+      document.body.style.overflow = '';
+      trigger.focus();
+    }
+    function say(text) { status.textContent = text; }
+
+    trigger.addEventListener('click', open);
+    dialog.querySelector('[data-share-close]').addEventListener('click', close);
+    dialog.addEventListener('click', function (event) { if (event.target === dialog) close(); });
+    document.addEventListener('keydown', function (event) { if (event.key === 'Escape' && !dialog.hidden) close(); });
+
+    dialog.querySelector('[data-share-copy]').addEventListener('click', function () {
+      var done = function () { say(isZh ? '链接已复制' : 'Link copied'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(cleanUrl).then(done).catch(function () { input.select(); document.execCommand('copy'); done(); });
+      } else {
+        input.select();
+        document.execCommand('copy');
+        done();
+      }
+    });
+
+    nativeBtn.addEventListener('click', function () {
+      if (!navigator.share) return;
+      navigator.share({ title: title, url: cleanUrl }).catch(function () {});
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initShare);
+  else initShare();
+})();

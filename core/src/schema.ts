@@ -224,6 +224,7 @@ export const ViewState = Open(Type.Object({
   ])),
   lens: Type.Optional(Type.Union([Type.Literal('topology'),Type.Literal('health'),Type.Literal('replaceability'),Type.Literal('flow')])),
   focus: Type.Optional(Id),
+  select: Type.Optional(Id),
   collapsed: Type.Optional(Type.Array(Id)),
   layers: Type.Optional(Type.Array(Type.String({ minLength: 1 }), { description: 'Canonical architecture layers to focus; empty means all.' })),
   motion: Type.Optional(Type.Union([Type.Literal('full'), Type.Literal('calm'), Type.Literal('off')], { description: 'Ambient motion level; defaults to calm when the system asks for reduced motion.' })),

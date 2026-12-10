@@ -141,4 +141,8 @@ Comma-separated lists (`claude,cursor`) and `all` are supported. All CLI assets 
 - Offline Codebase Architecture Audit & Real Benchmarks: https://archray.dev/guides/offline-codebase-architecture-audit/
 - L0–L9 Layers, Node Kinds & Graph v2 Reference: https://archray.dev/guides/architecture-layers-reference/
 - ArchRay Changelog (v0.6.0) & Compatibility: https://archray.dev/changelog/
+- Architecture-Aware Security Upgrade Audit: https://archray.dev/guides/architecture-aware-security-upgrade/
+- Local and Remote MCP Setup: https://archray.dev/guides/local-remote-mcp-setup/
+- 5-Line CI SBOM Continuous Guard: https://archray.dev/guides/ci-sbom-continuous-guard/
+- AI Dependency Upgrade Guardrails: https://archray.dev/guides/ai-dependency-upgrade-guardrails/
 - Chinese Full LLM Context: https://archray.dev/llms-zh.txt

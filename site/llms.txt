@@ -21,6 +21,10 @@
 - [Offline Codebase Architecture Audit & Real Benchmarks (EN)](https://archray.dev/guides/offline-codebase-architecture-audit/) | [大型 Monorepo 离线架构审计与实测基准 (ZH)](https://archray.dev/zh/guides/offline-codebase-architecture-audit/)
 - [L0–L9 Layers, Node Kinds & Graph v2 Reference (EN)](https://archray.dev/guides/architecture-layers-reference/) | [L0–L9 十层架构、节点类型与 CLI 技术参考 (ZH)](https://archray.dev/zh/guides/architecture-layers-reference/)
 - [ArchRay Changelog (v0.6.0) & Compatibility (EN)](https://archray.dev/changelog/) | [ArchRay 更新日志（v0.6.0）与宿主兼容性 (ZH)](https://archray.dev/zh/changelog/)
+- [Architecture-Aware Security Upgrade Audit (EN)](https://archray.dev/guides/architecture-aware-security-upgrade/) | [架构感知的安全升级审计 (ZH)](https://archray.dev/zh/guides/architecture-aware-security-upgrade/)
+- [Local and Remote MCP Setup (EN)](https://archray.dev/guides/local-remote-mcp-setup/) | [Local 与 Remote MCP 接入 (ZH)](https://archray.dev/zh/guides/local-remote-mcp-setup/)
+- [5-Line CI SBOM Continuous Guard (EN)](https://archray.dev/guides/ci-sbom-continuous-guard/) | [5 行 CI SBOM 持续守护 (ZH)](https://archray.dev/zh/guides/ci-sbom-continuous-guard/)
+- [AI Dependency Upgrade Guardrails (EN)](https://archray.dev/guides/ai-dependency-upgrade-guardrails/) | [AI 依赖升级防越界护栏 (ZH)](https://archray.dev/zh/guides/ai-dependency-upgrade-guardrails/)
 
 ## Machine-Readable Schemas & Feeds
 
@@ -50,3 +54,59 @@ Replace `all` with `claude`, `cursor`, `antigravity`, `pi`, `codex`, or a comma-
 
 - [Full English LLM Context](https://archray.dev/llms-full.txt)
 - [完整中文 LLM 文档](https://archray.dev/llms-zh.txt)
+
+<!-- advisories:start -->
+## Security upgrade advisories
+
+Verified branch-level minimum safe versions and vulnerability signals for npm, PyPI and Docker.
+
+- https://archray.dev/advisories/
+- https://archray.dev/zh/advisories/
+- https://archray.dev/advisories/nextjs/arc-2026-0101/
+- https://archray.dev/zh/advisories/nextjs/arc-2026-0101/
+- https://archray.dev/advisories/nextjs/arc-2026-0102/
+- https://archray.dev/zh/advisories/nextjs/arc-2026-0102/
+- https://archray.dev/advisories/nextjs/arc-2026-0103/
+- https://archray.dev/zh/advisories/nextjs/arc-2026-0103/
+- https://archray.dev/advisories/express/arc-2026-0104/
+- https://archray.dev/zh/advisories/express/arc-2026-0104/
+- https://archray.dev/advisories/express/arc-2026-0105/
+- https://archray.dev/zh/advisories/express/arc-2026-0105/
+- https://archray.dev/advisories/axios/arc-2026-0106/
+- https://archray.dev/zh/advisories/axios/arc-2026-0106/
+- https://archray.dev/advisories/drizzle/arc-2026-0107/
+- https://archray.dev/zh/advisories/drizzle/arc-2026-0107/
+- https://archray.dev/advisories/vite/arc-2026-0108/
+- https://archray.dev/zh/advisories/vite/arc-2026-0108/
+- https://archray.dev/advisories/express/arc-2026-0109/
+- https://archray.dev/zh/advisories/express/arc-2026-0109/
+- https://archray.dev/advisories/jwt/arc-2026-0110/
+- https://archray.dev/zh/advisories/jwt/arc-2026-0110/
+- https://archray.dev/advisories/fastapi/arc-2026-0111/
+- https://archray.dev/zh/advisories/fastapi/arc-2026-0111/
+- https://archray.dev/advisories/django/arc-2026-0112/
+- https://archray.dev/zh/advisories/django/arc-2026-0112/
+- https://archray.dev/advisories/langchain/arc-2026-0113/
+- https://archray.dev/zh/advisories/langchain/arc-2026-0113/
+- https://archray.dev/advisories/pytorch/arc-2026-0114/
+- https://archray.dev/zh/advisories/pytorch/arc-2026-0114/
+- https://archray.dev/advisories/mcp-sdk/arc-2026-0115/
+- https://archray.dev/zh/advisories/mcp-sdk/arc-2026-0115/
+- https://archray.dev/advisories/redis/arc-2026-0116/
+- https://archray.dev/zh/advisories/redis/arc-2026-0116/
+- https://archray.dev/advisories/nginx/arc-2026-0117/
+- https://archray.dev/zh/advisories/nginx/arc-2026-0117/
+- https://archray.dev/advisories/postgresql/arc-2026-0118/
+- https://archray.dev/zh/advisories/postgresql/arc-2026-0118/
+- https://archray.dev/advisories/traefik/arc-2026-0119/
+- https://archray.dev/zh/advisories/traefik/arc-2026-0119/
+<!-- advisories:end -->
+
+<!-- pro:start -->
+## Pro and enterprise plans
+
+Private upgrade intelligence hub, continuous per-project guard, Remote MCP and enterprise partnership.
+
+- https://archray.dev/pro/
+- https://archray.dev/zh/pro/
+<!-- pro:end -->

@@ -1,109 +1,132 @@
 /* ==========================================================================
-   ArchRay Official Website v2 — Impeccable Gallery Studio Design Tokens
-   Default: Crisp Architectural Gallery Light (oklch 97.8% 0 0)
-   Secondary: Precision Obsidian Studio ([data-theme="dark"])
+   ArchRay — Refined Editorial Studio tokens (v072)
+   Soft modern technical editorial: cool mist canvas, white floating surfaces,
+   one restrained cobalt accent, layered ambient shadows.
    ========================================================================== */
-
 :root {
-  /* Gallery Light Ground & Tactile Surfaces */
-  --bg-page: oklch(97.8% 0.002 90);
-  --bg-subtle: oklch(95.2% 0.003 90);
-  --bg-console: oklch(96.2% 0.003 90);
-  --surface: oklch(100% 0 0);
-  --surface-hover: oklch(98.8% 0.002 90);
-  --surface-terminal: oklch(13.5% 0.004 260);
-  --surface-terminal-bar: oklch(18% 0.005 260);
+  --bg-page: #F8F9FB;
+  --bg-subtle: #F1F4F9;
+  --bg-console: #F1F4F9;
+  --surface: #FFFFFF;
+  --surface-hover: #FBFCFE;
+  --surface-terminal: #1E2433;
+  --surface-terminal-bar: #283044;
 
-  /* Specimen Tinted Grounds (inspired by architectural paper samples) */
-  --tint-sand: oklch(93.5% 0.022 75);
-  --tint-blueprint: oklch(95.5% 0.014 250);
-  --tint-sage: oklch(95% 0.018 165);
-  --tint-cream: oklch(96.2% 0.014 88);
-  --tint-slate: oklch(94.8% 0.01 255);
+  --tint-sand: #FAF7F0;
+  --tint-blueprint: #EFF6FF;
+  --tint-sage: #F0FDF4;
+  --tint-cream: #FFFBEB;
+  --tint-slate: #F1F5F9;
 
-  /* Ink Hierarchy */
-  --ink-strong: oklch(13% 0.004 260);
-  --ink: oklch(22% 0.005 260);
-  --ink-muted: oklch(43% 0.006 260);
-  --ink-faint: oklch(56% 0.006 260);
-  --ink-on-dark: oklch(96% 0.003 90);
-  --ink-on-dark-muted: oklch(72% 0.008 260);
+  --ink-strong: #0F172A;
+  --ink: #334155;
+  --ink-muted: #64748B;
+  --ink-faint: #7C8A9E;
+  --ink-on-dark: #E2E8F0;
+  --ink-on-dark-muted: #94A3B8;
 
-  /* Borders & Hairlines */
-  --line: oklch(90% 0.004 90);
-  --line-strong: oklch(82% 0.006 90);
-  --line-dark: oklch(26% 0.008 260);
+  --line: rgba(15, 23, 42, 0.08);
+  --line-strong: rgba(15, 23, 42, 0.14);
+  --line-dark: rgba(255, 255, 255, 0.08);
+  --border-hard: rgba(15, 23, 42, 0.08);
+  --grid-line: rgba(15, 23, 42, 0.018);
 
-  /* Precision Signal Accents: amber = action, emerald = success; data-view colour belongs to the SVG artifact. */
-  --amber: oklch(81% 0.175 82);
-  --amber-ink: oklch(16% 0.02 80);
-  --amber-border: oklch(74% 0.165 80);
-  --amber-on-dark: oklch(83% 0.17 82);
+  --signal: #2563EB;
+  --signal-soft: #EFF6FF;
+  --signal-ink: #FFFFFF;
+  --signal-hover: #1D4ED8;
+  --cobalt: #2563EB;
+  --cobalt-soft: #EFF6FF;
+  --hazard: #BE123C;
+  --hazard-bg: #FFF1F2;
+  --hazard-border: rgba(190, 18, 60, 0.18);
+  --emerald: #047857;
+  --emerald-text: #047857;
+  --emerald-soft: #ECFDF5;
 
-  --emerald: oklch(68% 0.15 168);
-  --emerald-text: oklch(40% 0.11 168);
-  --emerald-soft: oklch(94% 0.035 168);
+  --amber: #FDE68A;
+  --amber-ink: #B45309;
+  --amber-soft: #FFFBEB;
+  --amber-border: rgba(180, 83, 9, 0.18);
+  --amber-on-dark: #FCD34D;
 
+  --cta-bg: #111827;
+  --cta-fg: #FFFFFF;
+  --cta-hover: #1E293B;
 
-  /* Primary Action */
-  --cta-bg: oklch(13% 0.004 260);
-  --cta-fg: oklch(99% 0 0);
-  --cta-hover: oklch(23% 0.006 260);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -8px rgba(15, 23, 42, 0.07);
+  --shadow-window: 0 2px 4px rgba(15, 23, 42, 0.04), 0 20px 48px -16px rgba(15, 23, 42, 0.12);
+  --shadow-keycap: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-pill: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-hard: rgba(15, 23, 42, 0.08);
 
-  /* Elevation & Keycap Physics */
-  --shadow-card: 0 24px 60px -18px oklch(15% 0.01 260 / 0.08), 0 2px 6px oklch(15% 0.01 260 / 0.04);
-  --shadow-window: 0 32px 80px -20px oklch(12% 0.01 260 / 0.14), 0 4px 16px oklch(12% 0.01 260 / 0.05);
-  --shadow-keycap: 0 2px 0 oklch(84% 0.005 90), 0 4px 10px oklch(15% 0.01 260 / 0.05);
-  --shadow-pill: 0 2px 8px oklch(15% 0.01 260 / 0.08);
+  --font-display: 'Plus Jakarta Sans', 'Inter', 'PingFang SC', 'Noto Sans SC', sans-serif;
+  --font-sans: 'Inter', 'PingFang SC', 'Noto Sans SC', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
-  /* Typography */
-  --font-display: 'Alumni Sans', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
-  --font-sans: 'Albert Sans', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-
-  /* Radii & Motion */
   --r-xs: 6px;
-  --r-sm: 10px;
-  --r-md: 14px;
-  --r-lg: 20px;
-  --r-xl: 26px;
-  --r-pill: 999px;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --r-sm: 8px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-xl: 18px;
+  --r-pill: 9px;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
 }
 
 [data-theme="dark"] {
-  --bg-page: oklch(11.5% 0.005 260);
-  --bg-subtle: oklch(15% 0.006 260);
-  --bg-console: oklch(14.5% 0.006 260);
-  --surface: oklch(17% 0.007 260);
-  --surface-hover: oklch(20% 0.008 260);
-  --surface-terminal: oklch(9.5% 0.004 260);
-  --surface-terminal-bar: oklch(13% 0.005 260);
+  --bg-page: #0D1117;
+  --bg-subtle: #161B22;
+  --bg-console: #11161E;
+  --surface: #161B22;
+  --surface-hover: #1C232D;
+  --surface-terminal: #0B0F15;
+  --surface-terminal-bar: #161B22;
 
-  --tint-sand: oklch(19% 0.02 75);
-  --tint-blueprint: oklch(18% 0.02 250);
-  --tint-sage: oklch(18.5% 0.02 168);
-  --tint-cream: oklch(18.5% 0.015 85);
-  --tint-slate: oklch(18% 0.012 255);
+  --tint-sand: #1B1914;
+  --tint-blueprint: #111B2E;
+  --tint-sage: #0F2019;
+  --tint-cream: #1C1A12;
+  --tint-slate: #161B22;
 
-  --ink-strong: oklch(96.5% 0.003 90);
-  --ink: oklch(88% 0.005 90);
-  --ink-muted: oklch(68% 0.008 260);
-  --ink-faint: oklch(54% 0.008 260);
+  --ink-strong: #F1F5F9;
+  --ink: #CBD5E1;
+  --ink-muted: #94A3B8;
+  --ink-faint: #758399;
+  --ink-on-dark: #E2E8F0;
+  --ink-on-dark-muted: #94A3B8;
 
-  --line: oklch(24% 0.007 260);
-  --line-strong: oklch(32% 0.009 260);
-  --line-dark: oklch(26% 0.008 260);
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.14);
+  --line-dark: rgba(255, 255, 255, 0.08);
+  --border-hard: rgba(255, 255, 255, 0.08);
+  --grid-line: rgba(255, 255, 255, 0.02);
 
-  --emerald-text: oklch(76% 0.14 168);
-  --emerald-soft: oklch(22% 0.04 168);
+  --signal: #3B82F6;
+  --signal-soft: rgba(59, 130, 246, 0.14);
+  --signal-ink: #FFFFFF;
+  --signal-hover: #60A5FA;
+  --cobalt: #60A5FA;
+  --cobalt-soft: rgba(37, 99, 235, 0.18);
+  --hazard: #FB7185;
+  --hazard-bg: rgba(190, 18, 60, 0.16);
+  --hazard-border: rgba(251, 113, 133, 0.22);
+  --emerald: #34D399;
+  --emerald-text: #6EE7B7;
+  --emerald-soft: rgba(5, 150, 105, 0.16);
 
-  --cta-bg: oklch(96% 0.003 90);
-  --cta-fg: oklch(13% 0.004 260);
-  --cta-hover: oklch(88% 0.01 90);
+  --amber: #FCD34D;
+  --amber-ink: #FCD34D;
+  --amber-soft: rgba(245, 158, 11, 0.14);
+  --amber-border: rgba(252, 211, 77, 0.2);
+  --amber-on-dark: #FCD34D;
 
-  --shadow-card: 0 28px 64px -20px oklch(0% 0 0 / 0.55);
-  --shadow-window: 0 36px 90px -20px oklch(0% 0 0 / 0.7);
-  --shadow-keycap: 0 2px 0 oklch(8% 0.004 260), 0 4px 12px oklch(0% 0 0 / 0.35);
-  --shadow-pill: 0 2px 10px oklch(0% 0 0 / 0.4);
+  --cta-bg: #E2E8F0;
+  --cta-fg: #0F172A;
+  --cta-hover: #F1F5F9;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -12px rgba(0, 0, 0, 0.5);
+  --shadow-window: 0 2px 6px rgba(0, 0, 0, 0.35), 0 24px 60px -20px rgba(0, 0, 0, 0.6);
+  --shadow-keycap: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-pill: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-hard: rgba(255, 255, 255, 0.08);
 }

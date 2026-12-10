@@ -21,6 +21,8 @@
       'nav.install': '安装',
       'nav.privacy': '隐私与联系',
       'nav.guides': '指南',
+      'nav.advisories': '安全情报',
+      'nav.pro': 'Pro 方案',
       'nav.themeToDark': '深色',
       'nav.themeToLight': '浅色',
       'nav.themeAria': '切换深浅主题',
@@ -281,6 +283,8 @@
       'nav.install': 'Install',
       'nav.privacy': 'Privacy & Contact',
       'nav.guides': 'Guides',
+      'nav.advisories': 'Advisories',
+      'nav.pro': 'Pro',
       'nav.themeToDark': 'Dark',
       'nav.themeToLight': 'Light',
       'nav.themeAria': 'Switch color theme',
@@ -1745,7 +1749,6 @@
     const bar = document.getElementById('scrollProgressBar');
     const frame = document.querySelector('.artifact-frame-outer');
     const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
-    const navDot = document.querySelector('.nav-links .nav-dot');
     const sectionIds = ['live', 'console', 'detector', 'principles', 'install', 'privacy'];
 
     const cards = Array.from(document.querySelectorAll(
@@ -1797,25 +1800,16 @@
         frame.style.setProperty('--hero-parallax', offset.toFixed(1) + 'px');
       }
 
-      let activeHref = '#top';
-      if (scrollY >= 140) {
-        for (const id of sectionIds) {
-          const sec = document.getElementById(id);
-          if (sec && sec.getBoundingClientRect().top <= 180) {
-            activeHref = '#' + id;
-          }
-        }
-        if (scrollY + window.innerHeight >= doc.scrollHeight - 24) {
-          activeHref = '#privacy';
-        }
+      let activeHref = '/';
+      const live = document.getElementById('live');
+      if (live) {
+        const rect = live.getBoundingClientRect();
+        if (rect.top <= 180 && rect.bottom > 180) activeHref = '/demo';
       }
 
       navLinks.forEach((link) => {
         const match = link.getAttribute('href') === activeHref;
         link.classList.toggle('is-active', match);
-        if (match && navDot && link.firstElementChild !== navDot) {
-          link.insertBefore(navDot, link.firstChild);
-        }
       });
 
       armRevealOnScroll();

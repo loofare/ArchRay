@@ -145,7 +145,7 @@
       "@type": "ItemList",
       "@id": "https://archray.dev/guides/#itemlist",
       "name": "ArchRay Guides & Technical Reference",
-      "numberOfItems": 10,
+      "numberOfItems": 14,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -216,6 +216,34 @@
           "name": "ArchRay Changelog (v0.6.0) & Host Compatibility",
           "description": "Release history from v0.4.0 to v0.6.0, Windows UTF-8 encoding protection, and transparent per-host verification boundaries.",
           "url": "https://archray.dev/changelog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "Architecture-Aware Security Upgrade Audit",
+          "description": "Turn OSV noise into a small verified queue with impactOf blast radius and branch-level minimum safe versions.",
+          "url": "https://archray.dev/guides/architecture-aware-security-upgrade/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "Local & Remote MCP Setup",
+          "description": "Connect Claude Code, Cursor and Codex through Local Stdio MCP or the shared Remote HTTP hub.",
+          "url": "https://archray.dev/guides/local-remote-mcp-setup/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "5-Line CI SBOM Continuous Guard",
+          "description": "Ship a five-line GitHub Action that scans, sanitizes and refreshes a guarded project without source upload.",
+          "url": "https://archray.dev/guides/ci-sbom-continuous-guard/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "AI Dependency Upgrade Guardrails",
+          "description": "Give coding agents an exact branch, safe version, blast radius and stop conditions instead of a vague upgrade prompt.",
+          "url": "https://archray.dev/guides/ai-dependency-upgrade-guardrails/"
         }
       ]
     },
@@ -241,11 +269,11 @@
 }</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Alumni+Sans:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Alumni+Sans:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="/styles/tokens.css?v=065" />
-  <link rel="stylesheet" href="/styles/site.css?v=065" />
-  <link rel="stylesheet" href="/styles/guides.css?v=065" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="/styles/tokens.css?v=072" />
+  <link rel="stylesheet" href="/styles/site.css?v=072" />
+  <link rel="stylesheet" href="/styles/guides.css?v=072" />
 </head>
 <body>
   <header class="site-header">
@@ -263,11 +291,10 @@
 
       <nav class="nav-links" id="primaryNav" aria-label="Primary navigation">
         <a href="/">Home</a>
-        <a href="/guides/" class="is-active">Guides</a>
-        <a href="/compare/mermaid-structurizr-eraser/">Compare</a>
-        <a href="/changelog/">Changelog</a>
-        <a href="/demo">Live Demo</a>
-        <a href="/#install">Install</a>
+        <a href="/guides/" class="is-active" aria-current="page">Guides</a>
+        <a href="/advisories/">Advisories</a>
+        <a href="/pro/">Pro</a>
+        <a href="/demo">Live Sandbox</a>
       </nav>
 
       <div class="nav-tools">
@@ -282,12 +309,12 @@
           </svg>
           <span class="hide-xs" data-theme-label>Dark</span>
         </button>
-        <button type="button" class="nav-toggle" id="navToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primaryNav">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <line x1="4" y1="7" x2="20" y2="7" />
-            <line x1="4" y1="12" x2="20" y2="12" />
-            <line x1="4" y1="17" x2="20" y2="17" />
+        <button type="button" class="pill-ctl share-ctl" id="shareToggle" aria-label="Share" aria-haspopup="dialog" aria-controls="pageShareDialog" title="Share">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" />
+            <path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" />
           </svg>
+          <span class="hide-xs">Share</span>
         </button>
         <a class="pill-ctl nav-github" href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer" aria-label="ArchRay GitHub repository">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -296,6 +323,13 @@
           <span>GitHub</span>
           <span class="star-glyph" aria-hidden="true">★</span>
         </a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primaryNav">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
       </div>
     </div>
     <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
@@ -318,116 +352,181 @@
       <p>Every guide here documents real commands, host file paths, and measured benchmarks from ArchRay v0.6.0. Use these playbooks to generate architecture diagrams from source code, onboard onto legacy repos, compare ArchRay against Mermaid, Structurizr, PlantUML, and D2, or inspect the Graph v2 schema.</p>
     </section>
     <p style="margin-top: 16px; font-size: 0.9rem; color: var(--ink-muted);">Direct resources: <a href="/schema/v2/graph.json">Graph v2 JSON Schema</a> · <a href="/schema/v2/view.json">View v1 JSON Schema</a> · <a href="/demo">Live 3D FreshMart Sandbox</a></p>
-    <section class="hub-section">
+    <div class="hub-filters" role="group" aria-label="Filter guides">
+  <button type="button" class="hub-filter is-active" data-filter="all">All</button>
+  <button type="button" class="hub-filter" data-filter="core">Core & AI hosts</button>
+  <button type="button" class="hub-filter" data-filter="security">Security & guard</button>
+  <button type="button" class="hub-filter" data-filter="comparison">Comparisons</button>
+  <button type="button" class="hub-filter" data-filter="release">Specs & releases</button>
+</div>
+    <section class="hub-section" data-category="core">
   <h2>Core Workflows &amp; Onboarding</h2>
   <ul class="hub-list" style="list-style:none;margin:0;padding:0;">
-    <li class="hub-row">
+    <li class="hub-row" data-category="core">
   <a class="hub-row-link" href="/guides/generate-architecture-diagram-from-codebase/">
     <div>
       <span class="hub-row-title">Generate an Architecture Diagram From a Codebase (Source to 3D/2D)</span>
       <span class="hub-row-desc">End-to-end codebase-to-architecture workflow with real file:line citations, C4 hierarchical grouping, and verified repo metrics.</span>
+      <span class="hub-row-meta"><span>Core architecture</span><span>2026-11-30</span></span>
     </div>
     <span class="hub-row-arrow" aria-hidden="true">Read →</span>
   </a>
 </li>
-<li class="hub-row">
+<li class="hub-row" data-category="core">
   <a class="hub-row-link" href="/guides/codebase-onboarding-health-migration/">
     <div>
       <span class="hub-row-title">Codebase Onboarding, Health Hotspots &amp; Migration Planning</span>
       <span class="hub-row-desc">Audit unfamiliar repositories with 3 inspection lenses, measured vs ≈ estimates, and Passport-to-Clerk replaceability diffs.</span>
+      <span class="hub-row-meta"><span>Core architecture</span><span>2026-11-30</span></span>
     </div>
     <span class="hub-row-arrow" aria-hidden="true">Read →</span>
   </a>
 </li>
-<li class="hub-row">
+<li class="hub-row" data-category="core">
   <a class="hub-row-link" href="/guides/offline-codebase-architecture-audit/">
     <div>
       <span class="hub-row-title">Offline Codebase Architecture Audit &amp; Monorepo Benchmarks</span>
       <span class="hub-row-desc">How ArchRay handles 7,712-file monorepos (calcom/cal.com in 196ms), zero-upload security, and Windows UTF-8 safety.</span>
+      <span class="hub-row-meta"><span>Core architecture</span><span>2026-11-30</span></span>
     </div>
     <span class="hub-row-arrow" aria-hidden="true">Read →</span>
   </a>
 </li>
   </ul>
 </section>
-<section class="hub-section">
+<section class="hub-section" data-category="comparison">
   <h2>Architecture Diagram Tool Comparisons</h2>
   <ul class="hub-list" style="list-style:none;margin:0;padding:0;">
-    <li class="hub-row">
+    <li class="hub-row" data-category="comparison">
   <a class="hub-row-link" href="/compare/mermaid-structurizr-eraser/">
     <div>
       <span class="hub-row-title">ArchRay vs Mermaid, Structurizr, Eraser &amp; Draw.io</span>
       <span class="hub-row-desc">Direct feature matrix comparing source truth, ELK layout determinism, 3D/2D views, file:line evidence, and offline security.</span>
+      <span class="hub-row-meta"><span>Comparison</span><span>2026-11-30</span></span>
     </div>
     <span class="hub-row-arrow" aria-hidden="true">Read →</span>
   </a>
 </li>
-<li class="hub-row">
+<li class="hub-row" data-category="comparison">
   <a class="hub-row-link" href="/compare/plantuml-d2-icepanel/">
     <div>
       <span class="hub-row-title">ArchRay vs PlantUML, D2 &amp; IcePanel</span>
       <span class="hub-row-desc">Compare text-first diagram DSLs (PlantUML, D2) and hosted C4 workspaces (IcePanel) against source-backed offline ArchRay maps.</span>
+      <span class="hub-row-meta"><span>Comparison</span><span>2026-11-30</span></span>
     </div>
     <span class="hub-row-arrow" aria-hidden="true">Read →</span>
   </a>
 </li>
   </ul>
 </section>
-<section class="hub-section">
+<section class="hub-section" data-category="core">
   <h2>AI Coding Agent Playbooks</h2>
   <ul class="hub-list" style="list-style:none;margin:0;padding:0;">
-    <li class="hub-row">
+    <li class="hub-row" data-category="core">
   <a class="hub-row-link" href="/guides/claude-code-architecture-diagram/">
     <div>
       <span class="hub-row-title">Claude Code Architecture Diagram Guide (/archray)</span>
       <span class="hub-row-desc">Install ArchRay into .claude/skills and .claude/commands, slice layers without re-scanning, and verify source citations.</span>
+      <span class="hub-row-meta"><span>Core architecture</span><span>2026-11-30</span></span>
     </div>
     <span class="hub-row-arrow" aria-hidden="true">Read →</span>
   </a>
 </li>
-<li class="hub-row">
+<li class="hub-row" data-category="core">
   <a class="hub-row-link" href="/guides/cursor-codebase-visualization/">
     <div>
       <span class="hub-row-title">Cursor Codebase Visualization Guide (/archray)</span>
       <span class="hub-row-desc">Wire .cursor/rules/archray.mdc and slash commands to explore large repositories visually in 3D and 2D Bento views.</span>
+      <span class="hub-row-meta"><span>Core architecture</span><span>2026-11-30</span></span>
     </div>
     <span class="hub-row-arrow" aria-hidden="true">Read →</span>
   </a>
 </li>
-<li class="hub-row">
+<li class="hub-row" data-category="core">
   <a class="hub-row-link" href="/guides/codex-pi-antigravity/">
     <div>
       <span class="hub-row-title">Codex, Pi &amp; Antigravity Integration Guide</span>
       <span class="hub-row-desc">Use $archray in Codex, /skill:archray in Pi, or unified --agent all multi-host setup across teams.</span>
+      <span class="hub-row-meta"><span>Core architecture</span><span>2026-11-30</span></span>
     </div>
     <span class="hub-row-arrow" aria-hidden="true">Read →</span>
   </a>
 </li>
   </ul>
 </section>
-<section class="hub-section">
+<section class="hub-section" data-category="release">
   <h2>Specifications, Schemas &amp; Releases</h2>
   <ul class="hub-list" style="list-style:none;margin:0;padding:0;">
-    <li class="hub-row">
+    <li class="hub-row" data-category="release">
   <a class="hub-row-link" href="/guides/architecture-layers-reference/">
     <div>
       <span class="hub-row-title">Canonical Layers (L0–L9), 19 Node Kinds &amp; Graph v2 Reference</span>
       <span class="hub-row-desc">Complete lookup for all 10 layers, 19 node kinds, 14 edge protocols, 167 logos, 212 hints, and CLI subcommands.</span>
+      <span class="hub-row-meta"><span>Specs &amp; releases</span><span>2026-11-30</span></span>
     </div>
     <span class="hub-row-arrow" aria-hidden="true">Read →</span>
   </a>
 </li>
-<li class="hub-row">
+<li class="hub-row" data-category="release">
   <a class="hub-row-link" href="/changelog/">
     <div>
       <span class="hub-row-title">ArchRay Changelog (v0.6.0) &amp; Host Compatibility</span>
       <span class="hub-row-desc">Release history from v0.4.0 to v0.6.0, Windows UTF-8 encoding protection, and transparent per-host verification boundaries.</span>
+      <span class="hub-row-meta"><span>Specs &amp; releases</span><span>2026-11-30</span></span>
     </div>
     <span class="hub-row-arrow" aria-hidden="true">Read →</span>
   </a>
 </li>
   </ul>
 </section>
+<section class="hub-section" data-category="security">
+  <h2>Security, MCP &amp; Continuous Guard</h2>
+  <ul class="hub-list" style="list-style:none;margin:0;padding:0;">
+    <li class="hub-row" data-category="security">
+  <a class="hub-row-link" href="/guides/architecture-aware-security-upgrade/">
+    <div>
+      <span class="hub-row-title">Architecture-Aware Security Upgrade Audit</span>
+      <span class="hub-row-desc">Turn OSV noise into a small verified queue with impactOf blast radius and branch-level minimum safe versions.</span>
+      <span class="hub-row-meta"><span>Security</span><span>2026-12-09</span></span>
+    </div>
+    <span class="hub-row-arrow" aria-hidden="true">Read →</span>
+  </a>
+</li>
+<li class="hub-row" data-category="security">
+  <a class="hub-row-link" href="/guides/local-remote-mcp-setup/">
+    <div>
+      <span class="hub-row-title">Local &amp; Remote MCP Setup</span>
+      <span class="hub-row-desc">Connect Claude Code, Cursor and Codex through Local Stdio MCP or the shared Remote HTTP hub.</span>
+      <span class="hub-row-meta"><span>MCP</span><span>2026-12-09</span></span>
+    </div>
+    <span class="hub-row-arrow" aria-hidden="true">Read →</span>
+  </a>
+</li>
+<li class="hub-row" data-category="security">
+  <a class="hub-row-link" href="/guides/ci-sbom-continuous-guard/">
+    <div>
+      <span class="hub-row-title">5-Line CI SBOM Continuous Guard</span>
+      <span class="hub-row-desc">Ship a five-line GitHub Action that scans, sanitizes and refreshes a guarded project without source upload.</span>
+      <span class="hub-row-meta"><span>CI</span><span>2026-12-09</span></span>
+    </div>
+    <span class="hub-row-arrow" aria-hidden="true">Read →</span>
+  </a>
+</li>
+<li class="hub-row" data-category="security">
+  <a class="hub-row-link" href="/guides/ai-dependency-upgrade-guardrails/">
+    <div>
+      <span class="hub-row-title">AI Dependency Upgrade Guardrails</span>
+      <span class="hub-row-desc">Give coding agents an exact branch, safe version, blast radius and stop conditions instead of a vague upgrade prompt.</span>
+      <span class="hub-row-meta"><span>AI</span><span>2026-12-09</span></span>
+    </div>
+    <span class="hub-row-arrow" aria-hidden="true">Read →</span>
+  </a>
+</li>
+  </ul>
+</section>
+    <script>
+    (function(){var b=document.querySelectorAll('.hub-filter'),s=document.querySelectorAll('.hub-section');b.forEach(function(x){x.addEventListener('click',function(){var f=x.getAttribute('data-filter');b.forEach(function(y){y.classList.toggle('is-active',y===x)});s.forEach(function(sec){sec.hidden=f!=='all'&&sec.getAttribute('data-category')!==f});});});})();
+    </script>
   </article>
 </div>
   </main>
@@ -442,6 +541,8 @@
         <a href="/guides/">Guides</a>
         <a href="/compare/mermaid-structurizr-eraser/">Compare</a>
         <a href="/changelog/">Changelog</a>
+        <a href="/advisories/">Advisories</a>
+        <a href="/pro/">Pro</a>
         <a href="/demo">Live Demo</a>
         <a href="/llms.txt">llms.txt</a>
         <a href="/feed.xml">Feed</a>
@@ -451,6 +552,6 @@
     </div>
   </footer>
 
-  <script src="/guides.js?v=065" defer></script>
+  <script src="/guides.js?v=072" defer></script>
 </body>
 </html>

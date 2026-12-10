@@ -280,12 +280,13 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Alumni+Sans:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <noscript>
-    <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Alumni+Sans:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </noscript>
-  <link rel="stylesheet" href="/styles/tokens.css?v=065" />
-  <link rel="stylesheet" href="/styles/site.css?v=065" />
+  <link rel="stylesheet" href="/styles/tokens.css?v=072" />
+  <link rel="stylesheet" href="/styles/site.css?v=072" />
+  <link rel="stylesheet" href="/styles/advisories.css?v=072" />
 </head>
 <body>
   <header class="site-header">
@@ -302,14 +303,11 @@
       </a>
 
       <nav class="nav-links" id="primaryNav" aria-label="主导航">
-        <a href="#top" class="is-active"><span class="nav-dot" aria-hidden="true"></span><span data-i18n="nav.home">首页</span></a>
-        <a href="#live" data-i18n="nav.live">实机沙盒</a>
-        <a href="#console" data-i18n="nav.console">命令与分层</a>
-        <a href="#detector" data-i18n="nav.detector">痛点解剖</a>
-        <a href="#principles" data-i18n="nav.principles">真实工程</a>
-        <a href="#install" data-i18n="nav.install">安装</a>
-        <a href="#privacy" data-i18n="nav.privacy">隐私与联系</a>
+        <a href="/" class="is-active"><span data-i18n="nav.home">首页</span></a>
         <a href="/zh/guides/" data-href-en="/guides/" data-href-zh="/zh/guides/" data-i18n="nav.guides">指南</a>
+        <a href="/zh/advisories/" data-href-en="/advisories/" data-href-zh="/zh/advisories/" data-i18n="nav.advisories">安全情报</a>
+        <a href="/zh/pro/" data-href-en="/pro/" data-href-zh="/zh/pro/" data-i18n="nav.pro">Pro 方案</a>
+        <a href="/demo" data-i18n="nav.live">实机沙盒</a>
       </nav>
 
       <div class="nav-tools">
@@ -333,13 +331,7 @@
           </svg>
           <span class="hide-xs" data-i18n="share.label">分享</span>
         </button>
-        <button type="button" class="nav-toggle" id="navToggle" aria-label="打开导航" aria-expanded="false" aria-controls="primaryNav">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <line x1="4" y1="7" x2="20" y2="7" />
-            <line x1="4" y1="12" x2="20" y2="12" />
-            <line x1="4" y1="17" x2="20" y2="17" />
-          </svg>
-        </button>
+
         <a class="pill-ctl nav-github" href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer" aria-label="ArchRay GitHub repository">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-1.93c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
@@ -347,6 +339,13 @@
           <span>GitHub</span>
           <span class="star-glyph" aria-hidden="true">★</span>
         </a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="打开导航" aria-expanded="false" aria-controls="primaryNav">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
       </div>
     </div>
     <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
@@ -1116,6 +1115,27 @@
     </section>
 
     <!-- 6. INSTALL ARCHRAY (Clean 2-Column Stepper) -->
+    <!-- home-highlights:start -->
+    <section class="section-band home-highlights" id="updates">
+      <div class="wrap">
+        <div class="section-intro">
+          <p class="home-kicker">持续更新</p>
+          <h2>最新安全情报与工程指南</h2>
+          <p>静态页面供搜索引擎与 AI 零 JS 索引；P0 紧急情报通过快车道实时插播。</p>
+        </div>
+        <div class="home-highlight-grid">
+          <div class="home-highlight-col">
+            <div class="home-col-head"><span>安全升级情报</span><a href="/zh/advisories/">查看全部 →</a></div>
+            <div class="home-adv-list" id="advList" data-live-feed="/advisories/feed.json" data-locale="zh-CN" data-static-updated="2026-12-09T09:30:00Z"><a class="home-adv-card" data-advisory="ARC-2026-0101" href="/zh/advisories/nextjs/arc-2026-0101/"><span class="sev-badge is-p0">P0 · URGENT</span><span class="eco-badge">npm</span><strong>next · ARC-2026-0101</strong><span class="home-adv-copy">Next.js 的 middleware 存在鉴权绕过：攻击者通过特制请求头可让 middleware 误以为请求来自内部，从而跳过登录检查。该漏洞利用简单且已有活跃利用，公网应用应尽快升级到对应分支的安全版本，并在网关层剥离相关请求头。</span><span class="ver-badge">→ 15.2.3</span></a><a class="home-adv-card" data-advisory="ARC-2026-0110" href="/zh/advisories/jwt/arc-2026-0110/"><span class="sev-badge is-p0">P0 · URGENT</span><span class="eco-badge">npm</span><strong>jws · ARC-2026-0110</strong><span class="home-adv-copy">JWT 底层库 jws 的 HMAC 验签可被绕过，攻击者能伪造 token 冒充任意用户。该库被 jsonwebtoken 等常用认证库依赖，应优先升级到 3.2.3/4.0.1，并轮换签名密钥。</span><span class="ver-badge">→ 3.2.3</span></a><a class="home-adv-card" data-advisory="ARC-2026-0114" href="/zh/advisories/pytorch/arc-2026-0114/"><span class="sev-badge is-p0">P0 · URGENT</span><span class="eco-badge">PyPI</span><strong>torch · ARC-2026-0114</strong><span class="home-adv-copy">PyTorch 加载模型时即使开启 weights_only 也可能被恶意 checkpoint 突破并执行代码。模型文件常来自外部，风险极高；升级到 2.10.0，并只加载可信来源或 safetensors 格式。</span><span class="ver-badge">→ 2.10.0</span></a></div>
+          </div>
+          <div class="home-highlight-col">
+            <div class="home-col-head"><span>精选工程指南</span><a href="/zh/guides/">查看全部 →</a></div>
+            <div class="home-guide-list"><a class="home-guide-card" href="/zh/guides/architecture-aware-security-upgrade/"><span class="home-guide-tag">Security</span><strong>架构感知安全升级审计</strong><span>阅读指南 →</span></a><a class="home-guide-card" href="/zh/guides/local-remote-mcp-setup/"><span class="home-guide-tag">MCP</span><strong>Local 与 Remote MCP 接入</strong><span>阅读指南 →</span></a><a class="home-guide-card" href="/zh/guides/ci-sbom-continuous-guard/"><span class="home-guide-tag">CI</span><strong>5 行 CI SBOM 持续守护</strong><span>阅读指南 →</span></a><a class="home-guide-card" href="/zh/guides/ai-dependency-upgrade-guardrails/"><span class="home-guide-tag">AI</span><strong>AI 依赖升级防越界护栏</strong><span>阅读指南 →</span></a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- home-highlights:end -->
     <section id="install" class="section-band">
       <div class="wrap install-layout">
         <div class="section-intro-copy">
@@ -1449,6 +1469,7 @@
     </div>
   </dialog>
 
-  <script src="/app.js?v=065" defer></script>
+  <script src="/advisories-live.js?v=072" defer></script>
+  <script src="/app.js?v=072" defer></script>
 </body>
 </html>

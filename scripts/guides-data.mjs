@@ -20,7 +20,11 @@ export const PAIRS = [
   { key: 'multi-host', en: '/guides/codex-pi-antigravity/', zh: '/zh/guides/codex-pi-antigravity/', priority: '0.80', lastmod: LASTMOD },
   { key: 'audit', en: '/guides/offline-codebase-architecture-audit/', zh: '/zh/guides/offline-codebase-architecture-audit/', priority: '0.85', lastmod: LASTMOD },
   { key: 'reference', en: '/guides/architecture-layers-reference/', zh: '/zh/guides/architecture-layers-reference/', priority: '0.85', lastmod: LASTMOD },
-  { key: 'changelog', en: '/changelog/', zh: '/zh/changelog/', priority: '0.80', lastmod: LASTMOD }
+  { key: 'changelog', en: '/changelog/', zh: '/zh/changelog/', priority: '0.80', lastmod: LASTMOD },
+  { key: 'security-upgrade', en: '/guides/architecture-aware-security-upgrade/', zh: '/zh/guides/architecture-aware-security-upgrade/', priority: '0.9', lastmod: LASTMOD },
+  { key: 'mcp-setup', en: '/guides/local-remote-mcp-setup/', zh: '/zh/guides/local-remote-mcp-setup/', priority: '0.9', lastmod: LASTMOD },
+  { key: 'ci-sbom-guard', en: '/guides/ci-sbom-continuous-guard/', zh: '/zh/guides/ci-sbom-continuous-guard/', priority: '0.85', lastmod: LASTMOD },
+  { key: 'ai-upgrade-guardrails', en: '/guides/ai-dependency-upgrade-guardrails/', zh: '/zh/guides/ai-dependency-upgrade-guardrails/', priority: '0.85', lastmod: LASTMOD }
 ];
 
 export const PAIR_BY_KEY = Object.fromEntries(PAIRS.map((p) => [p.key, p]));
@@ -196,6 +200,15 @@ export const PAGES = [
             desc: 'Release history from v0.4.0 to v0.6.0, Windows UTF-8 encoding protection, and transparent per-host verification boundaries.'
           }
         ]
+      },
+      {
+        heading: 'Security, MCP & Continuous Guard',
+        rows: [
+          { title: 'Architecture-Aware Security Upgrade Audit', href: '/guides/architecture-aware-security-upgrade/', desc: 'Turn OSV noise into a small verified queue with impactOf blast radius and branch-level minimum safe versions.', category: 'Security', date: '2026-12-09' },
+          { title: 'Local & Remote MCP Setup', href: '/guides/local-remote-mcp-setup/', desc: 'Connect Claude Code, Cursor and Codex through Local Stdio MCP or the shared Remote HTTP hub.', category: 'MCP', date: '2026-12-09' },
+          { title: '5-Line CI SBOM Continuous Guard', href: '/guides/ci-sbom-continuous-guard/', desc: 'Ship a five-line GitHub Action that scans, sanitizes and refreshes a guarded project without source upload.', category: 'CI', date: '2026-12-09' },
+          { title: 'AI Dependency Upgrade Guardrails', href: '/guides/ai-dependency-upgrade-guardrails/', desc: 'Give coding agents an exact branch, safe version, blast radius and stop conditions instead of a vague upgrade prompt.', category: 'AI', date: '2026-12-09' }
+        ]
       }
     ],
     extraLinks: [
@@ -289,6 +302,15 @@ export const PAGES = [
             href: '/zh/changelog/',
             desc: '汇总 v0.4.0 至 v0.6.0 版本演进、Windows 中文乱码修复详情，以及 5 大 AI 宿主的真实验证状态。'
           }
+        ]
+      },
+      {
+        heading: '安全升级、MCP 与持续守护',
+        rows: [
+          { title: '架构感知的安全升级审计', href: '/zh/guides/architecture-aware-security-upgrade/', desc: '用 impactOf 爆炸半径与分支最小安全版本，把 OSV 噪音收敛成少量已验证决策。', category: '安全升级', date: '2026-12-09' },
+          { title: 'Local 与 Remote MCP 接入指南', href: '/zh/guides/local-remote-mcp-setup/', desc: 'Claude Code、Cursor、Codex 的 Local Stdio 与共享 Remote HTTP 接入方式。', category: 'MCP', date: '2026-12-09' },
+          { title: '5 行 CI SBOM 持续守护', href: '/zh/guides/ci-sbom-continuous-guard/', desc: '五行 GitHub Action 完成扫描、脱敏与项目刷新，零源码上传。', category: 'CI', date: '2026-12-09' },
+          { title: 'AI 依赖升级防越界护栏', href: '/zh/guides/ai-dependency-upgrade-guardrails/', desc: '给编码 Agent 精确分支、安全版本、爆炸半径与明确停止条件。', category: 'AI', date: '2026-12-09' }
         ]
       }
     ],
@@ -2088,4 +2110,819 @@ export const PAGES = [
     ],
     related: ['multi-host', 'audit', 'reference', 'codebase-diagram']
   }
+,
+{
+  "pairKey": "security-upgrade",
+  "lang": "en",
+  "kind": "article",
+  "section": "Security & MCP",
+  "keywords": "Architecture-Aware Security Upgrade Audit",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "title": "Architecture-Aware Security Upgrade Audit",
+  "description": "Use OSV, impactOf blast radius and branch-level minimum safe versions to turn noisy dependency alerts into a small, verified upgrade queue.",
+  "h1": "Architecture-Aware Security Upgrade Audit",
+  "lead": "Raw vulnerability feeds are noisy. ArchRay joins each finding to the module that imports it, then shows direct neighbours, upstream callers, contracts and flows before any upgrade starts.",
+  "tldr": "Run `archray scan` and `archray audit`; keep only findings with a reachable production path and a known fixed version. Use impactOf to decide the blast radius, then ask the local agent for a minimal patch and verification steps.",
+  "crumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Guides",
+      "href": "/guides/"
+    },
+    {
+      "label": "Security upgrade"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "noise",
+      "heading": "1. Measure the real signal, not the alert count",
+      "paragraphs": [
+        "A package can be present in a lockfile without being reachable from a production entrypoint. ArchRay records the importing module, attribution chain and exposure before assigning urgency."
+      ],
+      "table": {
+        "caption": "A practical audit funnel.",
+        "headers": [
+          "Stage",
+          "Question",
+          "Decision"
+        ],
+        "rows": [
+          [
+            "Raw OSV entries",
+            "Is the package installed?",
+            "Keep for inventory"
+          ],
+          [
+            "Production reachability",
+            "Is it imported by a prod entrypoint?",
+            "Drop dev-only noise"
+          ],
+          [
+            "Graph ownership",
+            "Which module owns the import?",
+            "Assign a layer and owner"
+          ],
+          [
+            "Fixed version",
+            "Is a safe branch known?",
+            "Create an actionable finding"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "blast",
+      "heading": "2. Read the blast radius before editing",
+      "paragraphs": [
+        "impactOf returns the module, direct neighbours, upstream callers, must-keep contracts and affected business flows. A major upgrade that touches a gateway contract is a different decision from a patch in a leaf library."
+      ],
+      "bullets": [
+        "Use `mustKeep` as the review checklist for API shape and protocol contracts.",
+        "Upgrade the narrowest branch first; keep lockfile duplicates visible.",
+        "For strict environments, print the local command instead of uploading project metadata."
+      ]
+    },
+    {
+      "id": "run",
+      "heading": "3. Produce a minimal, reviewable package",
+      "paragraphs": [
+        "The local agent receives the installed version, minimum safe version, branch path and guardrails. It must not publish, push or touch production."
+      ],
+      "code": {
+        "label": "Local audit and prompt",
+        "body": "# 1) Scan and audit locally (no source upload)\narchray scan . --json\narchray audit . --offline --advisories docs/phase0/sample-advisories.json\n\n# 2) Ask for one card's copy-ready repair package\narchray audit . --advisory ARC-2026-0110 --prompt\n"
+      }
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Does ArchRay replace OSV or Dependabot?",
+      "a": "No. It uses OSV/KEV/EPSS as signals, then adds repository ownership, reachability and architecture impact so a human can prioritise."
+    },
+    {
+      "q": "What does 66% noise reduction mean?",
+      "a": "It is the measured P2 share in the Phase 0 benchmark after scope, attribution and reachability filters — not a guarantee for every repository."
+    }
+  ],
+  "related": [
+    "mcp-setup",
+    "ci-sbom-guard",
+    "ai-upgrade-guardrails"
+  ]
+},
+{
+  "pairKey": "security-upgrade",
+  "lang": "zh-CN",
+  "kind": "article",
+  "section": "Security & MCP",
+  "keywords": "架构感知的安全升级审计",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "title": "架构感知的安全升级审计",
+  "description": "用 OSV、impactOf 爆炸半径与分支最小安全版本，把嘈杂的依赖告警收敛成少量、可验证的升级决策。",
+  "h1": "架构感知的安全升级审计",
+  "lead": "原始漏洞源只回答“有没有”，不回答“是否真的能被打到”。ArchRay 把每条告警接到真实导入模块，再展示直连邻居、上游调用方、必须保持的契约与业务流。",
+  "tldr": "运行 `archray scan` 与 `archray audit`，只保留可达生产路径且已知修复版本的发现；用 impactOf 判断影响面，再让本地 Agent 给出最小补丁与验证步骤。",
+  "crumbs": [
+    {
+      "label": "首页",
+      "href": "/zh/"
+    },
+    {
+      "label": "指南",
+      "href": "/zh/guides/"
+    },
+    {
+      "label": "安全升级"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "noise",
+      "heading": "1. 先度量真实信号，而不是告警数量",
+      "paragraphs": [
+        "锁文件里存在并不等于生产可达。ArchRay 在定级前记录导入模块、归因链与暴露面。"
+      ],
+      "table": {
+        "caption": "实用的审计漏斗。",
+        "headers": [
+          "阶段",
+          "问题",
+          "决策"
+        ],
+        "rows": [
+          [
+            "原始 OSV 条目",
+            "包是否安装？",
+            "保留为清单"
+          ],
+          [
+            "生产可达性",
+            "是否被生产入口导入？",
+            "移除纯开发噪音"
+          ],
+          [
+            "图谱归属",
+            "哪个模块拥有该导入？",
+            "绑定层级与负责人"
+          ],
+          [
+            "修复版本",
+            "是否已知安全分支？",
+            "生成可行动项"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "blast",
+      "heading": "2. 修改前先读爆炸半径",
+      "paragraphs": [
+        "impactOf 会返回模块、直连邻居、上游调用方、必须保持的契约和受影响业务流。触碰网关契约的大版本升级，与叶子依赖的补丁完全不是同一种决策。"
+      ],
+      "bullets": [
+        "把 `mustKeep` 当作 API 形状与协议契约的复核清单。",
+        "优先升级最窄的分支，并保持锁文件重复实例可见。",
+        "极严环境直接输出本地命令，不上传项目元数据。"
+      ]
+    },
+    {
+      "id": "run",
+      "heading": "3. 生成最小可审阅任务包",
+      "paragraphs": [
+        "本地 Agent 会拿到已安装版本、最小安全版本、分支路径与防越界护栏，不得发布、推送或触碰生产。"
+      ],
+      "code": {
+        "label": "本地审计与提示词",
+        "body": "# 1) Scan and audit locally (no source upload)\narchray scan . --json\narchray audit . --offline --advisories docs/phase0/sample-advisories.json\n\n# 2) Ask for one card's copy-ready repair package\narchray audit . --advisory ARC-2026-0110 --prompt\n"
+      }
+    }
+  ],
+  "faqs": [
+    {
+      "q": "ArchRay 会替代 OSV 或 Dependabot 吗？",
+      "a": "不会。它把 OSV/KEV/EPSS 当作信号，再叠加仓库归属、可达性与架构影响，帮助人做优先级。"
+    },
+    {
+      "q": "66% 降噪是什么口径？",
+      "a": "这是 Phase 0 基准在 scope、归因与可达性过滤后测得的 P2 占比，不代表每个仓库都恰好相同。"
+    }
+  ],
+  "related": [
+    "mcp-setup",
+    "ci-sbom-guard",
+    "ai-upgrade-guardrails"
+  ]
+},
+{
+  "pairKey": "mcp-setup",
+  "lang": "en",
+  "kind": "article",
+  "section": "Security & MCP",
+  "keywords": "Local & Remote MCP Setup for ArchRay",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "title": "Local & Remote MCP Setup for ArchRay",
+  "description": "Connect ArchRay through Local Stdio MCP for private graph queries or Remote HTTP MCP for a shared, continuously updated advisory hub.",
+  "h1": "Local and Remote MCP Setup",
+  "lead": "Two transports, one vocabulary: inspect architecture and impact locally, or query the verified advisory hub remotely without uploading source.",
+  "tldr": "Add the Local Stdio MCP for private repository queries. Add Remote HTTP MCP when you want the shared hub and ready-made upgrade playbooks. Both use explicit project paths and sanitized payloads.",
+  "crumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Guides",
+      "href": "/guides/"
+    },
+    {
+      "label": "MCP setup"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "local",
+      "heading": "1. Local Stdio MCP",
+      "paragraphs": [
+        "The local server runs as a child process and reads the repository on your machine. It exposes five tools: architecture, impact, structure issues, dependency audit and diagram rendering."
+      ],
+      "code": {
+        "label": "Start the local server",
+        "body": "# Local stdio MCP (inside the repo)\nnpx -y @archray/mcp\n\n# Remote HTTP MCP\n# https://mcp.archray.dev\n"
+      }
+    },
+    {
+      "id": "remote",
+      "heading": "2. Remote HTTP MCP",
+      "paragraphs": [
+        "The remote endpoint serves the same decision vocabulary from the hub snapshot. It never needs source paths; public tier returns the decision layer, Pro keys unlock the playbook and agent prompt."
+      ],
+      "table": {
+        "caption": "Choose the transport by privacy and sharing needs.",
+        "headers": [
+          "Need",
+          "Local Stdio",
+          "Remote HTTP"
+        ],
+        "rows": [
+          [
+            "Private source graph",
+            "Yes",
+            "No source upload"
+          ],
+          [
+            "Shared verified advisories",
+            "Local card file",
+            "Yes"
+          ],
+          [
+            "AI client setup",
+            "Command + project path",
+            "URL + API key"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "hosts",
+      "heading": "3. Claude Code, Cursor and Codex",
+      "paragraphs": [
+        "Point the host at the MCP server once, then ask for an architecture summary or impact query in natural language. Keep project_path explicit so a session cannot inspect the wrong repository."
+      ],
+      "bullets": [
+        "Claude Code: add the stdio command to the project MCP configuration.",
+        "Cursor: register the same command in the MCP settings and restart the workspace.",
+        "Codex: use the stdio server through the project MCP block; keep keys in environment variables."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Does Remote MCP receive my source code?",
+      "a": "No. The remote call sends only sanitized package inventory; rendering and graph impact stay local."
+    },
+    {
+      "q": "Which transport should a team start with?",
+      "a": "Start Local Stdio for private graph work. Add Remote HTTP when the team needs a shared, continuously updated advisory feed."
+    }
+  ],
+  "related": [
+    "security-upgrade",
+    "ci-sbom-guard"
+  ]
+},
+{
+  "pairKey": "mcp-setup",
+  "lang": "zh-CN",
+  "kind": "article",
+  "section": "Security & MCP",
+  "keywords": "Local 与 Remote MCP 接入指南",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "title": "Local 与 Remote MCP 接入指南",
+  "description": "用 Local Stdio MCP 查询私有图谱，或用 Remote HTTP MCP 共享持续更新的情报中台；两种传输共用一套决策语言。",
+  "h1": "Local 与 Remote MCP 接入",
+  "lead": "两种传输，一套词汇：本地查架构与影响，远程查已核验情报；无论哪种都不上传源码。",
+  "tldr": "需要私有仓库图谱时接入 Local Stdio MCP；需要共享中台与现成升级 playbook 时接入 Remote HTTP MCP。两者都要求显式 project_path，并只发送脱敏载荷。",
+  "crumbs": [
+    {
+      "label": "首页",
+      "href": "/zh/"
+    },
+    {
+      "label": "指南",
+      "href": "/zh/guides/"
+    },
+    {
+      "label": "MCP 接入"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "local",
+      "heading": "1. Local Stdio MCP",
+      "paragraphs": [
+        "本地服务作为子进程运行，源码始终留在本机。它提供五个工具：架构、影响面、结构问题、依赖审计与图谱渲染。"
+      ],
+      "code": {
+        "label": "启动本地服务",
+        "body": "# Local stdio MCP (inside the repo)\nnpx -y @archray/mcp\n\n# Remote HTTP MCP\n# https://mcp.archray.dev\n"
+      }
+    },
+    {
+      "id": "remote",
+      "heading": "2. Remote HTTP MCP",
+      "paragraphs": [
+        "远程端点从中台快照返回同一套决策词汇。它不需要源码路径；公开层返回决策信息，Pro Key 解锁 playbook 与 Agent 提示词。"
+      ],
+      "table": {
+        "caption": "按隐私与共享需求选择传输。",
+        "headers": [
+          "需求",
+          "Local Stdio",
+          "Remote HTTP"
+        ],
+        "rows": [
+          [
+            "私有源码图谱",
+            "支持",
+            "不上传源码"
+          ],
+          [
+            "共享已核验情报",
+            "本地卡片文件",
+            "支持"
+          ],
+          [
+            "AI 客户端接入",
+            "命令 + 项目路径",
+            "URL + API Key"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "hosts",
+      "heading": "3. Claude Code、Cursor 与 Codex",
+      "paragraphs": [
+        "在宿主里注册一次 MCP 服务，然后用自然语言请求架构摘要或影响面。始终显式传 project_path，避免会话读错仓库。"
+      ],
+      "bullets": [
+        "Claude Code：把 stdio 命令加入项目 MCP 配置。",
+        "Cursor：在 MCP 设置里注册同一命令并重启工作区。",
+        "Codex：通过项目 MCP 块使用 stdio 服务，密钥放在环境变量。"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Remote MCP 会收到我的源码吗？",
+      "a": "不会。远程调用只发送脱敏包清单，渲染与图谱影响计算都留在本地。"
+    },
+    {
+      "q": "团队应该先接哪种？",
+      "a": "先用 Local Stdio 做私有图谱；需要共享持续更新的情报源时再接 Remote HTTP。"
+    }
+  ],
+  "related": [
+    "security-upgrade",
+    "ci-sbom-guard"
+  ]
+},
+{
+  "pairKey": "ci-sbom-guard",
+  "lang": "en",
+  "kind": "article",
+  "section": "Security & MCP",
+  "keywords": "5-Line CI SBOM Continuous Guard",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "title": "5-Line CI SBOM Continuous Guard",
+  "description": "Add a five-line GitHub Action that scans a lockfile, strips private metadata and refreshes the guarded project so P0 advisories arrive before an upgrade sprint.",
+  "h1": "5-Line CI SBOM Continuous Guard",
+  "lead": "Continuous guard should not require uploading source. The Action reuses the same scanner and sanitizer as the CLI, then refreshes one project record on every main-branch build or schedule.",
+  "tldr": "Add `loofare/archray/actions/sbom-sync@main` with a repository secret. Choose standard for layer/exposure context or strict for package names and versions only. P0 goes out immediately; P1 is collected into the weekly report.",
+  "crumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Guides",
+      "href": "/guides/"
+    },
+    {
+      "label": "CI SBOM guard"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "action",
+      "heading": "1. The five-line Action",
+      "paragraphs": [
+        "The Action delegates to the local CLI, so the scan and sanitization logic stays identical to a developer running `archray watch` by hand."
+      ],
+      "code": {
+        "label": "GitHub Actions",
+        "body": "- uses: loofare/archray/actions/sbom-sync@main\n  with:\n    hub-url: https://mcp.archray.dev\n    api-key: ${{ secrets.ARCHRAY_API_KEY }}\n    project-name: ${{ github.repository }}"
+      }
+    },
+    {
+      "id": "privacy",
+      "heading": "2. Standard versus strict",
+      "paragraphs": [
+        "Standard sends sanitized package name, version, scope, layer category and exposure booleans. Strict sends only ecosystem, name and version. Source paths, private packages and secrets never leave the runner."
+      ],
+      "table": {
+        "caption": "What leaves the CI runner.",
+        "headers": [
+          "Field",
+          "standard",
+          "strict"
+        ],
+        "rows": [
+          [
+            "package + version",
+            "Yes",
+            "Yes"
+          ],
+          [
+            "scope / layer / exposure",
+            "Yes",
+            "No"
+          ],
+          [
+            "source code / paths / secrets",
+            "Never",
+            "Never"
+          ],
+          [
+            "private packages",
+            "Never",
+            "Never"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tiers",
+      "heading": "3. P0 instant, P1 weekly, P2 silent",
+      "paragraphs": [
+        "The guard deduplicates alerts by card, package and version. A P1 that becomes P0 re-triggers. A clean project only receives the optional monthly health report."
+      ],
+      "bullets": [
+        "P0: email plus Slack/Feishu/DingTalk webhook within the patrol window.",
+        "P1: one weekly digest; no repeated daily noise.",
+        "P2: counted but never pushed."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Does the Action upload the lockfile?",
+      "a": "No. It uploads only the sanitized component list produced by the shared CLI sanitizer."
+    },
+    {
+      "q": "Can the job run on a schedule?",
+      "a": "Yes. Run it on main-branch pushes and a daily cron; the hub deduplicates repeated project updates."
+    }
+  ],
+  "related": [
+    "mcp-setup",
+    "security-upgrade"
+  ]
+},
+{
+  "pairKey": "ci-sbom-guard",
+  "lang": "zh-CN",
+  "kind": "article",
+  "section": "Security & MCP",
+  "keywords": "5 行 CI SBOM 持续守护",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "title": "5 行 CI SBOM 持续守护",
+  "description": "用五行 GitHub Action 扫描锁文件、剥离私有元数据并刷新受守护项目，让 P0 情报在升级冲刺前抵达。",
+  "h1": "5 行 CI SBOM 持续守护",
+  "lead": "持续守护不应以上传源码为代价。Action 复用与 CLI 相同的扫描与脱敏逻辑，在主干构建或定时任务中刷新一条项目记录。",
+  "tldr": "加入 `loofare/archray/actions/sbom-sync@main` 并配置仓库 Secret。standard 带层级/暴露面，strict 只发包名与版本；P0 即时发送，P1 汇总为周报。",
+  "crumbs": [
+    {
+      "label": "首页",
+      "href": "/zh/"
+    },
+    {
+      "label": "指南",
+      "href": "/zh/guides/"
+    },
+    {
+      "label": "CI 持续守护"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "action",
+      "heading": "1. 五行 Action",
+      "paragraphs": [
+        "Action 委托本地 CLI 执行，扫描与脱敏逻辑和开发者手跑 `archray watch` 完全一致。"
+      ],
+      "code": {
+        "label": "GitHub Actions",
+        "body": "- uses: loofare/archray/actions/sbom-sync@main\n  with:\n    hub-url: https://mcp.archray.dev\n    api-key: ${{ secrets.ARCHRAY_API_KEY }}\n    project-name: ${{ github.repository }}"
+      }
+    },
+    {
+      "id": "privacy",
+      "heading": "2. standard 与 strict",
+      "paragraphs": [
+        "standard 发送脱敏后的包名、版本、作用域、层级与暴露面布尔值；strict 只发送生态、包名、版本。源码路径、私有包与密钥永不离开 Runner。"
+      ],
+      "table": {
+        "caption": "离开 CI Runner 的字段。",
+        "headers": [
+          "字段",
+          "standard",
+          "strict"
+        ],
+        "rows": [
+          [
+            "包名 + 版本",
+            "是",
+            "是"
+          ],
+          [
+            "作用域/层级/暴露面",
+            "是",
+            "否"
+          ],
+          [
+            "源码/路径/密钥",
+            "永不",
+            "永不"
+          ],
+          [
+            "私有包",
+            "永不",
+            "永不"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tiers",
+      "heading": "3. P0 即时、P1 周报、P2 静默",
+      "paragraphs": [
+        "守护引擎按情报卡、包、版本去重。P1 升级为 P0 会重新触发；完全干净的项目只收可选的月度健康报。"
+      ],
+      "bullets": [
+        "P0：巡检窗口内即时邮件 + Slack/飞书/钉钉 Webhook。",
+        "P1：每周一次汇总，不产生每日噪音。",
+        "P2：只计数，不推送。"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Action 会上传锁文件吗？",
+      "a": "不会。只上传共享 CLI 脱敏器生成的组件清单。"
+    },
+    {
+      "q": "可以定时跑吗？",
+      "a": "可以。主干推送加每日 cron；中台会按项目幂等更新并去重。"
+    }
+  ],
+  "related": [
+    "mcp-setup",
+    "security-upgrade"
+  ]
+},
+{
+  "pairKey": "ai-upgrade-guardrails",
+  "lang": "en",
+  "kind": "article",
+  "section": "Security & MCP",
+  "keywords": "AI Dependency Upgrade Guardrails",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "title": "AI Dependency Upgrade Guardrails",
+  "description": "Give coding agents a deterministic package: exact branch, safe version, real blast radius and stop conditions instead of a vague upgrade prompt.",
+  "h1": "AI Dependency Upgrade Guardrails",
+  "lead": "An agent needs a bounded task, not a wish. ArchRay renders a package with the installed version, fixed version, architecture impact, breaking hints, verification steps and explicit stop conditions.",
+  "tldr": "Use the local prompt when you already have a card. Paste it into Claude Code, Cursor, Codex or any agent; require a plan first, then the smallest patch, then test and lockfile verification.",
+  "crumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Guides",
+      "href": "/guides/"
+    },
+    {
+      "label": "AI guardrails"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "anatomy",
+      "heading": "1. What a repair package contains",
+      "paragraphs": [
+        "The package is generated from the same verified card and graph that produced the finding. It names the exact installed version and exact safe version; there is no “upgrade to latest” shortcut."
+      ],
+      "table": {
+        "caption": "Repair package anatomy.",
+        "headers": [
+          "Section",
+          "Purpose"
+        ],
+        "rows": [
+          [
+            "Decision card",
+            "urgency, evidence, fixed version, branch EOL"
+          ],
+          [
+            "Architecture impact",
+            "direct, upstream, mustKeep, flows"
+          ],
+          [
+            "Upgrade path",
+            "affected range → minimum safe version"
+          ],
+          [
+            "Guardrails",
+            "no push, no publish, no production, no secrets"
+          ],
+          [
+            "Verification",
+            "tests, lockfile consistency, smoke checks"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "prompt",
+      "heading": "2. Run it locally",
+      "paragraphs": [
+        "The strict command needs only the advisory id and the local card file. It prints the package without sending project metadata anywhere."
+      ],
+      "code": {
+        "label": "Strict local prompt",
+        "body": "# 1) Scan and audit locally (no source upload)\narchray scan . --json\narchray audit . --offline --advisories docs/phase0/sample-advisories.json\n\n# 2) Ask for one card's copy-ready repair package\narchray audit . --advisory ARC-2026-0110 --prompt\n"
+      }
+    },
+    {
+      "id": "review",
+      "heading": "3. Review the agent, not just the diff",
+      "paragraphs": [
+        "Require the agent to restate the affected module, the contract it must preserve and the rollback path. A patch that changes unrelated files or hides a second lockfile copy is a failed repair."
+      ],
+      "bullets": [
+        "Reject upgrades that silently change major branches.",
+        "Require explicit lockfile consistency checks.",
+        "Keep the generated package with the pull request for auditability."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Can an agent run this without a hub account?",
+      "a": "Yes. Use `archray audit --offline --advisories <file> --advisory <id> --prompt` and the package is rendered entirely locally."
+    },
+    {
+      "q": "Does the prompt guarantee a safe upgrade?",
+      "a": "No. It bounds the task and exposes the evidence; tests and human review still decide whether the change is safe."
+    }
+  ],
+  "related": [
+    "security-upgrade",
+    "mcp-setup"
+  ]
+},
+{
+  "pairKey": "ai-upgrade-guardrails",
+  "lang": "zh-CN",
+  "kind": "article",
+  "section": "Security & MCP",
+  "keywords": "AI 依赖升级防越界护栏",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "title": "AI 依赖升级防越界护栏",
+  "description": "给编码 Agent 一个确定性的修复任务包：精确分支、最小安全版本、真实爆炸半径与明确边界，而不是一句模糊的“升级依赖”。",
+  "h1": "AI 依赖升级防越界护栏",
+  "lead": "Agent 需要的是有边界的任务，不是愿望。ArchRay 把已安装版本、修复版本、架构影响、避坑提示、验证步骤与停止条件渲染成任务包。",
+  "tldr": "已有情报卡时使用本地提示词；粘贴到 Claude Code、Cursor、Codex 或任意 Agent，要求先给计划、再做最小补丁、最后跑测试与锁文件核验。",
+  "crumbs": [
+    {
+      "label": "首页",
+      "href": "/zh/"
+    },
+    {
+      "label": "指南",
+      "href": "/zh/guides/"
+    },
+    {
+      "label": "AI 护栏"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "anatomy",
+      "heading": "1. 修复任务包包含什么",
+      "paragraphs": [
+        "任务包由生成发现所依据的同一张已核验情报卡与图谱生成，明确写清已安装版本与精确安全版本，不存在“升到最新”的捷径。"
+      ],
+      "table": {
+        "caption": "修复任务包结构。",
+        "headers": [
+          "区块",
+          "用途"
+        ],
+        "rows": [
+          [
+            "决策卡",
+            "紧急度、证据、修复版本、分支 EOL"
+          ],
+          [
+            "架构影响",
+            "direct、upstream、mustKeep、flows"
+          ],
+          [
+            "升级路径",
+            "受影响范围 → 最小安全版本"
+          ],
+          [
+            "护栏",
+            "禁止推送、发布、生产操作与密钥访问"
+          ],
+          [
+            "验证",
+            "测试、锁文件一致性、冒烟检查"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "prompt",
+      "heading": "2. 本地运行",
+      "paragraphs": [
+        "极严命令只需要情报 ID 与本地卡文件，直接打印任务包，不发送任何项目元数据。"
+      ],
+      "code": {
+        "label": "极严本地提示词",
+        "body": "# 1) Scan and audit locally (no source upload)\narchray scan . --json\narchray audit . --offline --advisories docs/phase0/sample-advisories.json\n\n# 2) Ask for one card's copy-ready repair package\narchray audit . --advisory ARC-2026-0110 --prompt\n"
+      }
+    },
+    {
+      "id": "review",
+      "heading": "3. 审 Agent，不只审 diff",
+      "paragraphs": [
+        "要求 Agent 复述受影响模块、必须保持的契约与回滚路径。改动无关文件或隐藏第二份锁文件副本的补丁，视为失败修复。"
+      ],
+      "bullets": [
+        "拒绝悄悄跨大版本的升级。",
+        "要求显式锁文件一致性核验。",
+        "把生成的任务包与 PR 放在一起，便于审计。"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "没有中台账号也能运行吗？",
+      "a": "可以。使用 `archray audit --offline --advisories <file> --advisory <id> --prompt`，任务包完全在本地渲染。"
+    },
+    {
+      "q": "这个提示词能保证升级安全吗？",
+      "a": "不能。它负责限定任务与暴露证据；是否安全仍由测试和人工复核决定。"
+    }
+  ],
+  "related": [
+    "security-upgrade",
+    "mcp-setup"
+  ]
+}
 ];

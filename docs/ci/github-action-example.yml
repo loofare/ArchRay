@@ -1,0 +1,16 @@
+# Copy into .github/workflows/archray-sbom.yml — five lines of ArchRay config.
+name: ArchRay SBOM
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 2 * * *'
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: loofare/archray/actions/sbom-sync@main
+        with:
+          api-key: ${{ secrets.ARCHRAY_API_KEY }}
+          project-name: ${{ github.repository }}

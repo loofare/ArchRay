@@ -281,11 +281,11 @@
 }</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Alumni+Sans:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Alumni+Sans:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="/styles/tokens.css?v=065" />
-  <link rel="stylesheet" href="/styles/site.css?v=065" />
-  <link rel="stylesheet" href="/styles/guides.css?v=065" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="/styles/tokens.css?v=072" />
+  <link rel="stylesheet" href="/styles/site.css?v=072" />
+  <link rel="stylesheet" href="/styles/guides.css?v=072" />
 </head>
 <body>
   <header class="site-header">
@@ -303,11 +303,10 @@
 
       <nav class="nav-links" id="primaryNav" aria-label="主导航">
         <a href="/zh/">首页</a>
-        <a href="/zh/guides/">指南合集</a>
-        <a href="/zh/compare/mermaid-structurizr-eraser/">工具对比</a>
-        <a href="/zh/changelog/">更新日志</a>
+        <a href="/zh/guides/" class="is-active" aria-current="page">指南</a>
+        <a href="/zh/advisories/">安全情报</a>
+        <a href="/zh/pro/">Pro 方案</a>
         <a href="/demo?locale=zh-CN">实机沙盒</a>
-        <a href="/zh/#install">一键安装</a>
       </nav>
 
       <div class="nav-tools">
@@ -322,12 +321,12 @@
           </svg>
           <span class="hide-xs" data-theme-label>深色</span>
         </button>
-        <button type="button" class="nav-toggle" id="navToggle" aria-label="打开导航" aria-expanded="false" aria-controls="primaryNav">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <line x1="4" y1="7" x2="20" y2="7" />
-            <line x1="4" y1="12" x2="20" y2="12" />
-            <line x1="4" y1="17" x2="20" y2="17" />
+        <button type="button" class="pill-ctl share-ctl" id="shareToggle" aria-label="分享" aria-haspopup="dialog" aria-controls="pageShareDialog" title="分享">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" />
+            <path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" />
           </svg>
+          <span class="hide-xs">分享</span>
         </button>
         <a class="pill-ctl nav-github" href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer" aria-label="ArchRay GitHub repository">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -336,6 +335,13 @@
           <span>GitHub</span>
           <span class="star-glyph" aria-hidden="true">★</span>
         </a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="打开导航" aria-expanded="false" aria-controls="primaryNav">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
       </div>
     </div>
     <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
@@ -471,9 +477,11 @@ curl -fsSL https://github.com/loofare/ArchRay/releases/latest/download/install.s
       </p>
       <div class="footer-links">
         <a href="/zh/">首页</a>
-        <a href="/zh/guides/">指南合集</a>
+        <a href="/zh/guides/">指南</a>
         <a href="/zh/compare/mermaid-structurizr-eraser/">工具对比</a>
         <a href="/zh/changelog/">更新日志</a>
+        <a href="/zh/advisories/">安全情报</a>
+        <a href="/zh/pro/">Pro 方案</a>
         <a href="/demo?locale=zh-CN">全屏沙盒</a>
         <a href="/llms-zh.txt">llms-zh.txt</a>
         <a href="/zh/feed.xml">Atom 订阅</a>
@@ -483,6 +491,6 @@ curl -fsSL https://github.com/loofare/ArchRay/releases/latest/download/install.s
     </div>
   </footer>
 
-  <script src="/guides.js?v=065" defer></script>
+  <script src="/guides.js?v=072" defer></script>
 </body>
 </html>

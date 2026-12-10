@@ -12,7 +12,7 @@ import { BRAND_ICON_COUNT, buildGuideGraph, FIRST_PUBLISHED, ORIGIN, plainText, 
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = path.join(ROOT, 'site');
-const ASSET_VER = '065';
+const ASSET_VER = '072';
 
 function esc(value) {
   return String(value)
@@ -114,14 +114,16 @@ function renderHtml(page) {
     : 'ArchRay share card: a 3D architecture X-ray of your codebase';
 
   const fontUrl = isZh
-    ? 'https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Alumni+Sans:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap'
-    : 'https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Alumni+Sans:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500;700&display=swap';
+    ? 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap'
+    : 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap';
 
   const homeHref = isZh ? '/zh/' : '/';
   const guidesHref = isZh ? '/zh/guides/' : '/guides/';
   const compareHref = isZh ? '/zh/compare/mermaid-structurizr-eraser/' : '/compare/mermaid-structurizr-eraser/';
   const changelogHref = isZh ? '/zh/changelog/' : '/changelog/';
   const installHref = isZh ? '/zh/#install' : '/#install';
+  const advisoriesHref = isZh ? '/zh/advisories/' : '/advisories/';
+  const proHref = isZh ? '/zh/pro/' : '/pro/';
   const demoHref = isZh ? '/demo?locale=zh-CN' : '/demo';
   const feedHref = isZh ? `${ORIGIN}/zh/feed.xml` : `${ORIGIN}/feed.xml`;
   const datePublished = page.datePublished || FIRST_PUBLISHED;
@@ -160,23 +162,33 @@ function renderHtml(page) {
     : '';
 
   if (page.kind === 'hub') {
+    const sectionFilter = (heading) => /安全|Security|MCP|守护|Guard/.test(heading) ? 'security' : /对比|Comparison/.test(heading) ? 'comparison' : /规范|Schema|Release|更新|日志/.test(heading) ? 'release' : 'core';
     const sectionsHtml = page.sections.map((sec) => {
-      const rows = sec.rows.map((r) => `<li class="hub-row">
+      const cat = sectionFilter(sec.heading);
+      const rows = sec.rows.map((r) => `<li class="hub-row" data-category="${cat}">
   <a class="hub-row-link" href="${esc(r.href)}">
     <div>
       <span class="hub-row-title">${esc(r.title)}</span>
       <span class="hub-row-desc">${inlineMarkup(r.desc)}</span>
+      <span class="hub-row-meta"><span>${esc(r.category || (cat === 'security' ? (isZh ? '安全升级' : 'Security') : cat === 'comparison' ? (isZh ? '工具对比' : 'Comparison') : cat === 'release' ? (isZh ? '规范与版本' : 'Specs & releases') : (isZh ? '核心架构' : 'Core architecture')))}</span><span>${esc(r.date || dateModified)}</span></span>
     </div>
     <span class="hub-row-arrow" aria-hidden="true">${isZh ? '阅读 →' : 'Read →'}</span>
   </a>
 </li>`).join('\n');
-      return `<section class="hub-section">
+      return `<section class="hub-section" data-category="${cat}">
   <h2>${esc(sec.heading)}</h2>
   <ul class="hub-list" style="list-style:none;margin:0;padding:0;">
     ${rows}
   </ul>
 </section>`;
     }).join('\n');
+    const filtersHtml = `<div class="hub-filters" role="group" aria-label="${isZh ? '筛选指南' : 'Filter guides'}">
+  <button type="button" class="hub-filter is-active" data-filter="all">${isZh ? '全部' : 'All'}</button>
+  <button type="button" class="hub-filter" data-filter="core">${isZh ? '核心架构与 AI 宿主' : 'Core & AI hosts'}</button>
+  <button type="button" class="hub-filter" data-filter="security">${isZh ? '安全升级与持续守护' : 'Security & guard'}</button>
+  <button type="button" class="hub-filter" data-filter="comparison">${isZh ? '工具对比' : 'Comparisons'}</button>
+  <button type="button" class="hub-filter" data-filter="release">${isZh ? '规范与版本' : 'Specs & releases'}</button>
+</div>`;
 
     bodyInner = `<div class="guide-shell is-hub">
   <article class="guide-article">
@@ -193,7 +205,11 @@ function renderHtml(page) {
       <p>${inlineMarkup(page.tldr)}</p>
     </section>
     ${extraLinksHtml}
+    ${filtersHtml}
     ${sectionsHtml}
+    <script>
+    (function(){var b=document.querySelectorAll('.hub-filter'),s=document.querySelectorAll('.hub-section');b.forEach(function(x){x.addEventListener('click',function(){var f=x.getAttribute('data-filter');b.forEach(function(y){y.classList.toggle('is-active',y===x)});s.forEach(function(sec){sec.hidden=f!=='all'&&sec.getAttribute('data-category')!==f});});});})();
+    </script>
   </article>
 </div>`;
   } else {
@@ -322,7 +338,7 @@ function renderHtml(page) {
   <script type="application/ld+json">${JSON.stringify(jsonLdObj, null, 2)}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="${fontUrl}" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link href="${fontUrl}" rel="stylesheet" />
   <noscript><link href="${fontUrl}" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="/styles/tokens.css?v=${ASSET_VER}" />
   <link rel="stylesheet" href="/styles/site.css?v=${ASSET_VER}" />
@@ -344,11 +360,10 @@ function renderHtml(page) {
 
       <nav class="nav-links" id="primaryNav" aria-label="${isZh ? '主导航' : 'Primary navigation'}">
         <a href="${homeHref}">${isZh ? '首页' : 'Home'}</a>
-        <a href="${guidesHref}"${page.pairKey === 'guides-hub' ? ' class="is-active"' : ''}>${isZh ? '指南合集' : 'Guides'}</a>
-        <a href="${compareHref}"${page.pairKey === 'compare' || page.pairKey === 'compare-plantuml-d2' ? ' class="is-active"' : ''}>${isZh ? '工具对比' : 'Compare'}</a>
-        <a href="${changelogHref}"${page.pairKey === 'changelog' ? ' class="is-active"' : ''}>${isZh ? '更新日志' : 'Changelog'}</a>
-        <a href="${demoHref}">${isZh ? '实机沙盒' : 'Live Demo'}</a>
-        <a href="${installHref}">${isZh ? '一键安装' : 'Install'}</a>
+        <a href="${guidesHref}" class="is-active" aria-current="page">${isZh ? '指南' : 'Guides'}</a>
+        <a href="${advisoriesHref}">${isZh ? '安全情报' : 'Advisories'}</a>
+        <a href="${proHref}">${isZh ? 'Pro 方案' : 'Pro'}</a>
+        <a href="${demoHref}">${isZh ? '实机沙盒' : 'Live Sandbox'}</a>
       </nav>
 
       <div class="nav-tools">
@@ -363,12 +378,12 @@ function renderHtml(page) {
           </svg>
           <span class="hide-xs" data-theme-label>${isZh ? '深色' : 'Dark'}</span>
         </button>
-        <button type="button" class="nav-toggle" id="navToggle" aria-label="${isZh ? '打开导航' : 'Open navigation'}" aria-expanded="false" aria-controls="primaryNav">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <line x1="4" y1="7" x2="20" y2="7" />
-            <line x1="4" y1="12" x2="20" y2="12" />
-            <line x1="4" y1="17" x2="20" y2="17" />
+        <button type="button" class="pill-ctl share-ctl" id="shareToggle" aria-label="${isZh ? '分享' : 'Share'}" aria-haspopup="dialog" aria-controls="pageShareDialog" title="${isZh ? '分享' : 'Share'}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" />
+            <path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" />
           </svg>
+          <span class="hide-xs">${isZh ? '分享' : 'Share'}</span>
         </button>
         <a class="pill-ctl nav-github" href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer" aria-label="ArchRay GitHub repository">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -377,6 +392,13 @@ function renderHtml(page) {
           <span>GitHub</span>
           <span class="star-glyph" aria-hidden="true">★</span>
         </a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="${isZh ? '打开导航' : 'Open navigation'}" aria-expanded="false" aria-controls="primaryNav">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
       </div>
     </div>
     <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
@@ -394,9 +416,11 @@ function renderHtml(page) {
       </p>
       <div class="footer-links">
         <a href="${homeHref}">${isZh ? '首页' : 'Home'}</a>
-        <a href="${guidesHref}">${isZh ? '指南合集' : 'Guides'}</a>
+        <a href="${guidesHref}">${isZh ? '指南' : 'Guides'}</a>
         <a href="${compareHref}">${isZh ? '工具对比' : 'Compare'}</a>
         <a href="${changelogHref}">${isZh ? '更新日志' : 'Changelog'}</a>
+        <a href="${advisoriesHref}">${isZh ? '安全情报' : 'Advisories'}</a>
+        <a href="${proHref}">${isZh ? 'Pro 方案' : 'Pro'}</a>
         <a href="${demoHref}">${isZh ? '全屏沙盒' : 'Live Demo'}</a>
         <a href="${isZh ? '/llms-zh.txt' : '/llms.txt'}">${isZh ? 'llms-zh.txt' : 'llms.txt'}</a>
         <a href="${isZh ? '/zh/feed.xml' : '/feed.xml'}">${isZh ? 'Atom 订阅' : 'Feed'}</a>

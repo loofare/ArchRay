@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>express ARC-2026-0104 安全升级情报 — 最小安全版本与影响面</title>
+  <meta name="description" content="Express 的重定向响应没有正确编码用户输入，攻击者可构造链接在受害者浏览器执行脚本。升级到 4.20.0 即可修复，同时对重定向目标做白名单校验。 紧急度 P1_IMPORTANT；查看分支最小安全版本、CVE/GHSA 信号与官方来源。 (ARC-2026-0104)" />
+  <meta name="author" content="David Yin" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+  <meta name="theme-color" content="#f9fafb" />
+  <meta property="og:title" content="express ARC-2026-0104 安全升级情报 — 最小安全版本与影响面" />
+  <meta property="og:description" content="Express 的重定向响应没有正确编码用户输入，攻击者可构造链接在受害者浏览器执行脚本。升级到 4.20.0 即可修复，同时对重定向目标做白名单校验。 紧急度 P1_IMPORTANT；查看分支最小安全版本、CVE/GHSA 信号与官方来源。 (ARC-2026-0104)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://archray.dev/zh/advisories/express/arc-2026-0104/" />
+  <meta property="og:site_name" content="ArchRay" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:image" content="https://archray.dev/share.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="ArchRay 安全升级与持续守护" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="express ARC-2026-0104 安全升级情报 — 最小安全版本与影响面" />
+  <meta name="twitter:description" content="Express 的重定向响应没有正确编码用户输入，攻击者可构造链接在受害者浏览器执行脚本。升级到 4.20.0 即可修复，同时对重定向目标做白名单校验。 紧急度 P1_IMPORTANT；查看分支最小安全版本、CVE/GHSA 信号与官方来源。 (ARC-2026-0104)" />
+  <meta name="twitter:image" content="https://archray.dev/share.png" />
+  <meta name="twitter:image:alt" content="ArchRay 安全升级与持续守护" />
+  <link rel="canonical" href="https://archray.dev/zh/advisories/express/arc-2026-0104/" />
+  <link rel="alternate" hreflang="en" href="https://archray.dev/advisories/express/arc-2026-0104/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/advisories/express/arc-2026-0104/" />
+  <link rel="alternate" hreflang="x-default" href="https://archray.dev/advisories/express/arc-2026-0104/" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" href="https://archray.dev/zh/feed.xml" title="ArchRay 中文指南与更新" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" title="ArchRay LLM Summary (EN)" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" title="ArchRay Full LLM Context (ZH)" />
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://archray.dev/#website",
+      "url": "https://archray.dev/",
+      "name": "ArchRay",
+      "inLanguage": [
+        "en",
+        "zh-CN"
+      ],
+      "publisher": {
+        "@id": "https://archray.dev/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://archray.dev/#person",
+      "name": "David Yin",
+      "url": "https://davidyin.dev",
+      "sameAs": [
+        "https://github.com/loofare"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://archray.dev/#software",
+      "name": "ArchRay",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "macOS, Linux, Windows",
+      "url": "https://archray.dev/",
+      "author": {
+        "@id": "https://archray.dev/#person"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://archray.dev/zh/advisories/express/arc-2026-0104/#webpage",
+      "url": "https://archray.dev/zh/advisories/express/arc-2026-0104/",
+      "name": "express ARC-2026-0104 安全升级情报 — 最小安全版本与影响面",
+      "description": "Express 的重定向响应没有正确编码用户输入，攻击者可构造链接在受害者浏览器执行脚本。升级到 4.20.0 即可修复，同时对重定向目标做白名单校验。 紧急度 P1_IMPORTANT；查看分支最小安全版本、CVE/GHSA 信号与官方来源。 (ARC-2026-0104)",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09T09:30:00Z",
+      "isPartOf": {
+        "@id": "https://archray.dev/#website"
+      },
+      "about": {
+        "@id": "https://archray.dev/#software"
+      },
+      "breadcrumb": {
+        "@id": "https://archray.dev/zh/advisories/express/arc-2026-0104/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://archray.dev/zh/advisories/express/arc-2026-0104/#article"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://archray.dev/zh/advisories/express/arc-2026-0104/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ArchRay",
+          "item": "https://archray.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "安全升级情报",
+          "item": "https://archray.dev/zh/advisories/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "express ARC-2026-0104"
+        }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://archray.dev/zh/advisories/express/arc-2026-0104/#article",
+      "headline": "express ARC-2026-0104 安全升级情报 — 最小安全版本与影响面",
+      "description": "Express 的重定向响应没有正确编码用户输入，攻击者可构造链接在受害者浏览器执行脚本。升级到 4.20.0 即可修复，同时对重定向目标做白名单校验。 紧急度 P1_IMPORTANT；查看分支最小安全版本、CVE/GHSA 信号与官方来源。 (ARC-2026-0104)",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "author": {
+        "@id": "https://archray.dev/#person"
+      },
+      "publisher": {
+        "@id": "https://archray.dev/#person"
+      },
+      "isPartOf": {
+        "@id": "https://archray.dev/#website"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://archray.dev/zh/advisories/express/arc-2026-0104/#webpage"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "@id": "https://archray.dev/#software",
+        "name": "express"
+      },
+      "keywords": "express, npm, CVE-2024-43796, GHSA-qw6h-vgh9-j6wx"
+    }
+  ]
+}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="/styles/tokens.css?v=072" />
+  <link rel="stylesheet" href="/styles/site.css?v=072" />
+  <link rel="stylesheet" href="/styles/guides.css?v=072" />
+  <link rel="stylesheet" href="/styles/advisories.css?v=072" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a class="brand-mark" href="/zh/" aria-label="ArchRay 首页">
+        <span class="brand-glyph" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
+            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7" />
+            <polyline points="3 7 12 12 21 7" />
+            <line x1="12" y1="12" x2="12" y2="22" />
+          </svg>
+        </span>
+        <span class="brand-name">ArchRay</span>
+      </a>
+      <nav class="nav-links" id="primaryNav" aria-label="主导航">
+        <a href="/zh/">首页</a>
+        <a href="/zh/guides/">指南</a>
+        <a href="/zh/advisories/" class="is-active" aria-current="page">安全情报</a>
+        <a href="/zh/pro/">Pro 方案</a>
+        <a href="/demo">实机沙盒</a>
+      </nav>
+      <div class="nav-tools">
+        <div class="lang-switch" role="group" aria-label="语言切换">
+          <a href="/advisories/express/arc-2026-0104/" class="lang-option" hreflang="en" lang="en">EN</a>
+          <a href="/zh/advisories/express/arc-2026-0104/" class="lang-option is-active" aria-current="page" hreflang="zh-CN" lang="zh-CN">中文</a>
+        </div>
+        <button type="button" class="pill-ctl" id="themeToggle" aria-label="切换深浅主题">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+          <span class="hide-xs" data-theme-label>深色</span>
+        </button>
+        <button type="button" class="pill-ctl share-ctl" id="shareToggle" aria-label="分享" aria-haspopup="dialog" aria-controls="pageShareDialog" title="分享">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" />
+            <path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" />
+          </svg>
+          <span class="hide-xs">分享</span>
+        </button>
+        <a class="pill-ctl nav-github" href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer" aria-label="ArchRay GitHub repository">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-1.93c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" /></svg>
+          <span>GitHub</span><span class="star-glyph" aria-hidden="true">★</span>
+        </a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="打开导航" aria-expanded="false" aria-controls="primaryNav">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" /></svg>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+  </header>
+  <main class="wrap guide-main">
+    <nav class="guide-crumb" aria-label="面包屑导航"><a href="/zh/">ArchRay</a><span class="guide-crumb-sep" aria-hidden="true">/</span><a href="/zh/advisories/">安全升级情报</a><span class="guide-crumb-sep" aria-hidden="true">/</span><span aria-current="page">express ARC-2026-0104</span></nav>
+    <div class="guide-shell">
+      <article class="guide-article">
+        <div class="adv-detail-head">
+          <span class="sev-badge is-p1">P1 · IMPORTANT</span>
+          <span class="eco-badge">npm</span>
+          <span class="ver-badge">→ 4.20.0</span>
+        </div>
+        <h1>express ARC-2026-0104 安全升级情报</h1>
+        <p class="guide-lead">Express 的重定向响应没有正确编码用户输入，攻击者可构造链接在受害者浏览器执行脚本。升级到 4.20.0 即可修复，同时对重定向目标做白名单校验。</p>
+        <div class="guide-meta">
+          <span>npm · express</span>
+          <time datetime="2026-12-09">核验于 2026-12-09</time>
+          <span>状态 · verified</span>
+        </div>
+        <section id="overview" class="answer-box">
+          <div class="answer-box-label">一句话速览</div>
+          <p>Express 的重定向响应没有正确编码用户输入，攻击者可构造链接在受害者浏览器执行脚本。升级到 4.20.0 即可修复，同时对重定向目标做白名单校验。</p>
+          <p><span class="ver-badge">→ 4.20.0</span> 是当前分支的最小安全版本；请按实际安装分支核对下表。</p>
+        </section>
+        <section id="versions">
+          <h2>分支最小安全版本</h2>
+          <p>下表来自 ArchRay 已核验情报卡；请以实际安装版本和官方发布说明为准。</p>
+          <div class="table-scroll">
+  <table class="spec-table">
+    <caption>分支级最小安全版本</caption>
+    <thead><tr><th>分支</th><th>受影响范围</th><th>最小安全版本</th><th>破坏性风险</th></tr></thead>
+    <tbody><tr>
+        <th scope="row"><code>4.x</code></th>
+        <td><code>&gt;=4.0.0 &lt;4.20.0</code></td>
+        <td class="is-strong"><code>4.20.0</code></td>
+        <td>low</td>
+      </tr>
+<tr>
+        <th scope="row"><code>5.x</code></th>
+        <td><code>&gt;=5.0.0-alpha.1 &lt;5.0.0</code></td>
+        <td class="is-strong"><code>5.0.0</code></td>
+        <td>high</td>
+      </tr></tbody>
+  </table>
+</div>
+        </section>
+        <section id="signals">
+          <h2>漏洞信号</h2>
+          <ul class="adv-detail-signals"><li>CVE-2024-43796</li><li>GHSA-qw6h-vgh9-j6wx</li><li>EPSS 0.49%</li></ul>
+        </section>
+        <section id="sources">
+          <h2>官方一手来源</h2>
+          <ul class="source-list"><li><a href="https://github.com/expressjs/express/security/advisories/GHSA-qw6h-vgh9-j6wx" rel="noopener noreferrer">https://github.com/expressjs/express/security/advisories/GHSA-qw6h-vgh9-j6wx</a></li>
+<li><a href="https://osv.dev/vulnerability/GHSA-qw6h-vgh9-j6wx" rel="noopener noreferrer">https://osv.dev/vulnerability/GHSA-qw6h-vgh9-j6wx</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-43796" rel="noopener noreferrer">https://nvd.nist.gov/vuln/detail/CVE-2024-43796</a></li></ul>
+        </section>
+        <section id="next" class="adv-cta-card">
+          <h2>把情报变成架构级修复</h2>
+          <p>在本地计算 direct / upstream / mustKeep / flows 爆炸半径，再让 Coding Agent 按最小范围升级；源码不上传。</p>
+          <div class="code-block">
+  <div class="code-head"><span>local-mcp</span><button type="button" class="code-copy-btn" data-copy-code>复制</button></div>
+  <pre><code>npx -y @archray/mcp</code></pre>
+</div>
+          <div class="adv-cta-actions">
+            <a class="btn-solid" href="/zh/pro/">查看 Pro 与企业方案</a>
+            <a class="btn-outline" href="/zh/guides/">本地安装指南</a>
+          </div>
+        </section>
+      </article>
+      <aside class="guide-toc" aria-label="本页目录">
+  <div class="guide-toc-title">本页目录</div>
+  <ul><li><a href="#overview">一句话速览</a></li><li><a href="#versions">最小安全版本</a></li><li><a href="#signals">漏洞信号</a></li><li><a href="#sources">官方来源</a></li><li><a href="#next">下一步</a></li></ul>
+  <p class="guide-toc-meta">ARC-2026-0104</p>
+</aside>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p style="font-size: 0.88rem;"><strong style="color: var(--ink-strong);">ArchRay</strong> · MIT 开源项目 · AI 优先的空间架构可视化工具</p>
+      <div class="footer-links">
+        <a href="/zh/">首页</a>
+        <a href="/zh/guides/">指南</a>
+        <a href="/zh/advisories/">安全情报</a>
+        <a href="/zh/pro/">Pro 方案</a>
+        <a href="/demo">全屏沙盒</a>
+        <a href="/llms-zh.txt">llms-zh.txt</a>
+        <a href="/zh/feed.xml">Atom 订阅</a>
+        <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:hello@archray.dev">hello@archray.dev</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/guides.js?v=072" defer></script>
+</body>
+</html>

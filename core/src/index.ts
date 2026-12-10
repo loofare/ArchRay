@@ -7,4 +7,5 @@ export * from './projection';
 export * from './migrate';
 export * from './layers';
 export * from './prompt';
+export * from './advisory';
 export * from './view';

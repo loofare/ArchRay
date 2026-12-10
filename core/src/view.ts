@@ -22,7 +22,7 @@ export function parseView(input: unknown, graph: ArchGraph): { view: ViewState; 
   }
   const warn = (code: string) => { if (!warnings.includes(code)) warnings.push(code); };
 
-  for (const key of ['locale', 'theme', 'projection', 'lens', 'focus', 'collapsed', 'layers', 'motion', 'scenario', 'camera'] as const) {
+  for (const key of ['locale', 'theme', 'projection', 'lens', 'focus', 'select', 'collapsed', 'layers', 'motion', 'scenario', 'camera'] as const) {
     const value = key === 'layers' ? rawLayers : source[key];
     if (value === undefined) continue;
     const test = { viewVersion: '1', [key]: value };
@@ -33,6 +33,7 @@ export function parseView(input: unknown, graph: ArchGraph): { view: ViewState; 
   const ids = new Set(graph.nodes.map((n) => n.id));
   if (view.locale && !graph.meta.locales.includes(view.locale)) { delete view.locale; warnings.push('stale:locale'); }
   if (view.focus && !ids.has(view.focus)) { delete view.focus; warnings.push('stale:focus'); }
+  if (view.select && !ids.has(view.select)) { delete view.select; warnings.push('stale:select'); }
   if (view.scenario && !graph.scenarios?.some((s) => s.id === view.scenario)) { delete view.scenario; warnings.push('stale:scenario'); }
   if (view.collapsed) {
     const kept = view.collapsed.filter((id) => ids.has(id));

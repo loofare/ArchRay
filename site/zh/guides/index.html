@@ -145,7 +145,7 @@
       "@type": "ItemList",
       "@id": "https://archray.dev/zh/guides/#itemlist",
       "name": "ArchRay 中文指南与技术参考",
-      "numberOfItems": 10,
+      "numberOfItems": 14,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -216,6 +216,34 @@
           "name": "ArchRay 更新日志（v0.6.0）与宿主兼容性矩阵",
           "description": "汇总 v0.4.0 至 v0.6.0 版本演进、Windows 中文乱码修复详情，以及 5 大 AI 宿主的真实验证状态。",
           "url": "https://archray.dev/zh/changelog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "架构感知的安全升级审计",
+          "description": "用 impactOf 爆炸半径与分支最小安全版本，把 OSV 噪音收敛成少量已验证决策。",
+          "url": "https://archray.dev/zh/guides/architecture-aware-security-upgrade/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "Local 与 Remote MCP 接入指南",
+          "description": "Claude Code、Cursor、Codex 的 Local Stdio 与共享 Remote HTTP 接入方式。",
+          "url": "https://archray.dev/zh/guides/local-remote-mcp-setup/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "5 行 CI SBOM 持续守护",
+          "description": "五行 GitHub Action 完成扫描、脱敏与项目刷新，零源码上传。",
+          "url": "https://archray.dev/zh/guides/ci-sbom-continuous-guard/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "AI 依赖升级防越界护栏",
+          "description": "给编码 Agent 精确分支、安全版本、爆炸半径与明确停止条件。",
+          "url": "https://archray.dev/zh/guides/ai-dependency-upgrade-guardrails/"
         }
       ]
     },
@@ -241,11 +269,11 @@
 }</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Alumni+Sans:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Alumni+Sans:wght@200;300;400;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="/styles/tokens.css?v=065" />
-  <link rel="stylesheet" href="/styles/site.css?v=065" />
-  <link rel="stylesheet" href="/styles/guides.css?v=065" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="/styles/tokens.css?v=072" />
+  <link rel="stylesheet" href="/styles/site.css?v=072" />
+  <link rel="stylesheet" href="/styles/guides.css?v=072" />
 </head>
 <body>
   <header class="site-header">
@@ -263,11 +291,10 @@
 
       <nav class="nav-links" id="primaryNav" aria-label="主导航">
         <a href="/zh/">首页</a>
-        <a href="/zh/guides/" class="is-active">指南合集</a>
-        <a href="/zh/compare/mermaid-structurizr-eraser/">工具对比</a>
-        <a href="/zh/changelog/">更新日志</a>
+        <a href="/zh/guides/" class="is-active" aria-current="page">指南</a>
+        <a href="/zh/advisories/">安全情报</a>
+        <a href="/zh/pro/">Pro 方案</a>
         <a href="/demo?locale=zh-CN">实机沙盒</a>
-        <a href="/zh/#install">一键安装</a>
       </nav>
 
       <div class="nav-tools">
@@ -282,12 +309,12 @@
           </svg>
           <span class="hide-xs" data-theme-label>深色</span>
         </button>
-        <button type="button" class="nav-toggle" id="navToggle" aria-label="打开导航" aria-expanded="false" aria-controls="primaryNav">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <line x1="4" y1="7" x2="20" y2="7" />
-            <line x1="4" y1="12" x2="20" y2="12" />
-            <line x1="4" y1="17" x2="20" y2="17" />
+        <button type="button" class="pill-ctl share-ctl" id="shareToggle" aria-label="分享" aria-haspopup="dialog" aria-controls="pageShareDialog" title="分享">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" />
+            <path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" />
           </svg>
+          <span class="hide-xs">分享</span>
         </button>
         <a class="pill-ctl nav-github" href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer" aria-label="ArchRay GitHub repository">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -296,6 +323,13 @@
           <span>GitHub</span>
           <span class="star-glyph" aria-hidden="true">★</span>
         </a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="打开导航" aria-expanded="false" aria-controls="primaryNav">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
       </div>
     </div>
     <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
@@ -318,116 +352,181 @@
       <p>本专栏汇总 ArchRay v0.6.0 已验证的真实安装命令、宿主配置文件路径、L0–L9 分层规范与大型 Monorepo 实测数据。你可以按需查阅源码出图指南、老项目接手与平替评估、Mermaid / Structurizr / PlantUML / D2 选型对比或完整更新日志。</p>
     </section>
     <p style="margin-top: 16px; font-size: 0.9rem; color: var(--ink-muted);">直达资源：<a href="/schema/v2/graph.json">Graph v2 JSON Schema</a> · <a href="/schema/v2/view.json">View v1 JSON Schema</a> · <a href="/demo?locale=zh-CN">在线 3D 沙盒（FreshMart）</a></p>
-    <section class="hub-section">
+    <div class="hub-filters" role="group" aria-label="筛选指南">
+  <button type="button" class="hub-filter is-active" data-filter="all">全部</button>
+  <button type="button" class="hub-filter" data-filter="core">核心架构与 AI 宿主</button>
+  <button type="button" class="hub-filter" data-filter="security">安全升级与持续守护</button>
+  <button type="button" class="hub-filter" data-filter="comparison">工具对比</button>
+  <button type="button" class="hub-filter" data-filter="release">规范与版本</button>
+</div>
+    <section class="hub-section" data-category="core">
   <h2>核心工作流与工程实践</h2>
   <ul class="hub-list" style="list-style:none;margin:0;padding:0;">
-    <li class="hub-row">
+    <li class="hub-row" data-category="core">
   <a class="hub-row-link" href="/zh/guides/generate-architecture-diagram-from-codebase/">
     <div>
       <span class="hub-row-title">如何从真实仓库源码自动生成 3D/2D 架构图</span>
       <span class="hub-row-desc">完整演示从代码库扫描、file:line 证据绑定、C4 分层聚合到离线单文件 HTML 构建的端到端流程。</span>
+      <span class="hub-row-meta"><span>核心架构</span><span>2026-11-30</span></span>
     </div>
     <span class="hub-row-arrow" aria-hidden="true">阅读 →</span>
   </a>
 </li>
-<li class="hub-row">
+<li class="hub-row" data-category="core">
   <a class="hub-row-link" href="/zh/guides/codebase-onboarding-health-migration/">
     <div>
       <span class="hub-row-title">接手陌生/遗留代码库：三透镜透视、健康度热点与平替规划</span>
       <span class="hub-row-desc">结合 FreshMart 6,200 行订单锁热点与 Passport → Clerk 迁移示例，讲解如何快速摸底遗留系统。</span>
+      <span class="hub-row-meta"><span>核心架构</span><span>2026-11-30</span></span>
     </div>
     <span class="hub-row-arrow" aria-hidden="true">阅读 →</span>
   </a>
 </li>
-<li class="hub-row">
+<li class="hub-row" data-category="core">
   <a class="hub-row-link" href="/zh/guides/offline-codebase-architecture-audit/">
     <div>
       <span class="hub-row-title">大型 Monorepo 离线架构审计与编码安全实践</span>
       <span class="hub-row-desc">实测 calcom/cal.com（7,712 文件 / 196ms ELK 布局）、实测值与 ≈ 估算边界，以及 v0.6.0 Windows 中文无乱码保障。</span>
+      <span class="hub-row-meta"><span>核心架构</span><span>2026-11-30</span></span>
     </div>
     <span class="hub-row-arrow" aria-hidden="true">阅读 →</span>
   </a>
 </li>
   </ul>
 </section>
-<section class="hub-section">
+<section class="hub-section" data-category="comparison">
   <h2>架构图工具横向对比</h2>
   <ul class="hub-list" style="list-style:none;margin:0;padding:0;">
-    <li class="hub-row">
+    <li class="hub-row" data-category="comparison">
   <a class="hub-row-link" href="/zh/compare/mermaid-structurizr-eraser/">
     <div>
       <span class="hub-row-title">ArchRay 对比 Mermaid、Structurizr、Eraser 与 Excalidraw</span>
       <span class="hub-row-desc">从源码真实性、确定性排版、3D/2D 视图、文件行号证据到零上传离线交付的 8 项全维度对比矩阵。</span>
+      <span class="hub-row-meta"><span>工具对比</span><span>2026-11-30</span></span>
     </div>
     <span class="hub-row-arrow" aria-hidden="true">阅读 →</span>
   </a>
 </li>
-<li class="hub-row">
+<li class="hub-row" data-category="comparison">
   <a class="hub-row-link" href="/zh/compare/plantuml-d2-icepanel/">
     <div>
       <span class="hub-row-title">ArchRay 对比 PlantUML、D2 与 IcePanel</span>
       <span class="hub-row-desc">深入对比文本 DSL 绘图工具（PlantUML / C4-PlantUML、D2）与云端 C4 平台（IcePanel）的定位差异与选型建议。</span>
+      <span class="hub-row-meta"><span>工具对比</span><span>2026-11-30</span></span>
     </div>
     <span class="hub-row-arrow" aria-hidden="true">阅读 →</span>
   </a>
 </li>
   </ul>
 </section>
-<section class="hub-section">
+<section class="hub-section" data-category="core">
   <h2>AI 编程助手集成教程</h2>
   <ul class="hub-list" style="list-style:none;margin:0;padding:0;">
-    <li class="hub-row">
+    <li class="hub-row" data-category="core">
   <a class="hub-row-link" href="/zh/guides/claude-code-architecture-diagram/">
     <div>
       <span class="hub-row-title">Claude Code 生成 3D 架构图实战（/archray）</span>
       <span class="hub-row-desc">一键安装到 .claude/skills 与 .claude/commands，使用分层切片与跨端组合深入理解陌生仓库。</span>
+      <span class="hub-row-meta"><span>核心架构</span><span>2026-11-30</span></span>
     </div>
     <span class="hub-row-arrow" aria-hidden="true">阅读 →</span>
   </a>
 </li>
-<li class="hub-row">
+<li class="hub-row" data-category="core">
   <a class="hub-row-link" href="/zh/guides/cursor-codebase-visualization/">
     <div>
       <span class="hub-row-title">Cursor 代码库空间可视化指南</span>
       <span class="hub-row-desc">配置 .cursor/rules/archray.mdc 与快捷指令，在本地秒级生成可旋转、可排查热点的交互式架构图。</span>
+      <span class="hub-row-meta"><span>核心架构</span><span>2026-11-30</span></span>
     </div>
     <span class="hub-row-arrow" aria-hidden="true">阅读 →</span>
   </a>
 </li>
-<li class="hub-row">
+<li class="hub-row" data-category="core">
   <a class="hub-row-link" href="/zh/guides/codex-pi-antigravity/">
     <div>
       <span class="hub-row-title">Codex、Pi 与 Antigravity 多宿主协同指南</span>
       <span class="hub-row-desc">适配 Codex 的 $archray 技能触发、Pi 提示模板及多助手 --agent all 团队统一部署方案。</span>
+      <span class="hub-row-meta"><span>核心架构</span><span>2026-11-30</span></span>
     </div>
     <span class="hub-row-arrow" aria-hidden="true">阅读 →</span>
   </a>
 </li>
   </ul>
 </section>
-<section class="hub-section">
+<section class="hub-section" data-category="release">
   <h2>规范、Schema 与更新日志</h2>
   <ul class="hub-list" style="list-style:none;margin:0;padding:0;">
-    <li class="hub-row">
+    <li class="hub-row" data-category="release">
   <a class="hub-row-link" href="/zh/guides/architecture-layers-reference/">
     <div>
       <span class="hub-row-title">L0–L9 十层架构、19 种节点类型与 Graph v2 参考</span>
       <span class="hub-row-desc">完整查阅 10 个规范架构层、中英文斜杠别名、14 种协议、167 枚徽标、212 条技术提示与全部 CLI 参数。</span>
+      <span class="hub-row-meta"><span>规范与版本</span><span>2026-11-30</span></span>
     </div>
     <span class="hub-row-arrow" aria-hidden="true">阅读 →</span>
   </a>
 </li>
-<li class="hub-row">
+<li class="hub-row" data-category="release">
   <a class="hub-row-link" href="/zh/changelog/">
     <div>
       <span class="hub-row-title">ArchRay 更新日志（v0.6.0）与宿主兼容性矩阵</span>
       <span class="hub-row-desc">汇总 v0.4.0 至 v0.6.0 版本演进、Windows 中文乱码修复详情，以及 5 大 AI 宿主的真实验证状态。</span>
+      <span class="hub-row-meta"><span>规范与版本</span><span>2026-11-30</span></span>
     </div>
     <span class="hub-row-arrow" aria-hidden="true">阅读 →</span>
   </a>
 </li>
   </ul>
 </section>
+<section class="hub-section" data-category="security">
+  <h2>安全升级、MCP 与持续守护</h2>
+  <ul class="hub-list" style="list-style:none;margin:0;padding:0;">
+    <li class="hub-row" data-category="security">
+  <a class="hub-row-link" href="/zh/guides/architecture-aware-security-upgrade/">
+    <div>
+      <span class="hub-row-title">架构感知的安全升级审计</span>
+      <span class="hub-row-desc">用 impactOf 爆炸半径与分支最小安全版本，把 OSV 噪音收敛成少量已验证决策。</span>
+      <span class="hub-row-meta"><span>安全升级</span><span>2026-12-09</span></span>
+    </div>
+    <span class="hub-row-arrow" aria-hidden="true">阅读 →</span>
+  </a>
+</li>
+<li class="hub-row" data-category="security">
+  <a class="hub-row-link" href="/zh/guides/local-remote-mcp-setup/">
+    <div>
+      <span class="hub-row-title">Local 与 Remote MCP 接入指南</span>
+      <span class="hub-row-desc">Claude Code、Cursor、Codex 的 Local Stdio 与共享 Remote HTTP 接入方式。</span>
+      <span class="hub-row-meta"><span>MCP</span><span>2026-12-09</span></span>
+    </div>
+    <span class="hub-row-arrow" aria-hidden="true">阅读 →</span>
+  </a>
+</li>
+<li class="hub-row" data-category="security">
+  <a class="hub-row-link" href="/zh/guides/ci-sbom-continuous-guard/">
+    <div>
+      <span class="hub-row-title">5 行 CI SBOM 持续守护</span>
+      <span class="hub-row-desc">五行 GitHub Action 完成扫描、脱敏与项目刷新，零源码上传。</span>
+      <span class="hub-row-meta"><span>CI</span><span>2026-12-09</span></span>
+    </div>
+    <span class="hub-row-arrow" aria-hidden="true">阅读 →</span>
+  </a>
+</li>
+<li class="hub-row" data-category="security">
+  <a class="hub-row-link" href="/zh/guides/ai-dependency-upgrade-guardrails/">
+    <div>
+      <span class="hub-row-title">AI 依赖升级防越界护栏</span>
+      <span class="hub-row-desc">给编码 Agent 精确分支、安全版本、爆炸半径与明确停止条件。</span>
+      <span class="hub-row-meta"><span>AI</span><span>2026-12-09</span></span>
+    </div>
+    <span class="hub-row-arrow" aria-hidden="true">阅读 →</span>
+  </a>
+</li>
+  </ul>
+</section>
+    <script>
+    (function(){var b=document.querySelectorAll('.hub-filter'),s=document.querySelectorAll('.hub-section');b.forEach(function(x){x.addEventListener('click',function(){var f=x.getAttribute('data-filter');b.forEach(function(y){y.classList.toggle('is-active',y===x)});s.forEach(function(sec){sec.hidden=f!=='all'&&sec.getAttribute('data-category')!==f});});});})();
+    </script>
   </article>
 </div>
   </main>
@@ -439,9 +538,11 @@
       </p>
       <div class="footer-links">
         <a href="/zh/">首页</a>
-        <a href="/zh/guides/">指南合集</a>
+        <a href="/zh/guides/">指南</a>
         <a href="/zh/compare/mermaid-structurizr-eraser/">工具对比</a>
         <a href="/zh/changelog/">更新日志</a>
+        <a href="/zh/advisories/">安全情报</a>
+        <a href="/zh/pro/">Pro 方案</a>
         <a href="/demo?locale=zh-CN">全屏沙盒</a>
         <a href="/llms-zh.txt">llms-zh.txt</a>
         <a href="/zh/feed.xml">Atom 订阅</a>
@@ -451,6 +552,6 @@
     </div>
   </footer>
 
-  <script src="/guides.js?v=065" defer></script>
+  <script src="/guides.js?v=072" defer></script>
 </body>
 </html>

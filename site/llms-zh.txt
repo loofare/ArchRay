@@ -125,4 +125,64 @@ curl -fsSL https://github.com/loofare/ArchRay/releases/latest/download/install.s
 - 大型 Monorepo 离线架构审计与实测基准：https://archray.dev/zh/guides/offline-codebase-architecture-audit/
 - L0–L9 十层架构、节点类型与 CLI 技术参考：https://archray.dev/zh/guides/architecture-layers-reference/
 - ArchRay 更新日志（v0.6.0）与宿主兼容性：https://archray.dev/zh/changelog/
+- 架构感知的安全升级审计：https://archray.dev/zh/guides/architecture-aware-security-upgrade/
+- Local 与 Remote MCP 接入：https://archray.dev/zh/guides/local-remote-mcp-setup/
+- 5 行 CI SBOM 持续守护：https://archray.dev/zh/guides/ci-sbom-continuous-guard/
+- AI 依赖升级防越界护栏：https://archray.dev/zh/guides/ai-dependency-upgrade-guardrails/
 - 英文完整 LLM 文档：https://archray.dev/llms-full.txt
+
+<!-- advisories:start -->
+## 安全升级情报
+
+已核验的 npm、PyPI 与 Docker 分支最小安全版本与漏洞信号。
+
+- https://archray.dev/advisories/
+- https://archray.dev/zh/advisories/
+- https://archray.dev/advisories/nextjs/arc-2026-0101/
+- https://archray.dev/zh/advisories/nextjs/arc-2026-0101/
+- https://archray.dev/advisories/nextjs/arc-2026-0102/
+- https://archray.dev/zh/advisories/nextjs/arc-2026-0102/
+- https://archray.dev/advisories/nextjs/arc-2026-0103/
+- https://archray.dev/zh/advisories/nextjs/arc-2026-0103/
+- https://archray.dev/advisories/express/arc-2026-0104/
+- https://archray.dev/zh/advisories/express/arc-2026-0104/
+- https://archray.dev/advisories/express/arc-2026-0105/
+- https://archray.dev/zh/advisories/express/arc-2026-0105/
+- https://archray.dev/advisories/axios/arc-2026-0106/
+- https://archray.dev/zh/advisories/axios/arc-2026-0106/
+- https://archray.dev/advisories/drizzle/arc-2026-0107/
+- https://archray.dev/zh/advisories/drizzle/arc-2026-0107/
+- https://archray.dev/advisories/vite/arc-2026-0108/
+- https://archray.dev/zh/advisories/vite/arc-2026-0108/
+- https://archray.dev/advisories/express/arc-2026-0109/
+- https://archray.dev/zh/advisories/express/arc-2026-0109/
+- https://archray.dev/advisories/jwt/arc-2026-0110/
+- https://archray.dev/zh/advisories/jwt/arc-2026-0110/
+- https://archray.dev/advisories/fastapi/arc-2026-0111/
+- https://archray.dev/zh/advisories/fastapi/arc-2026-0111/
+- https://archray.dev/advisories/django/arc-2026-0112/
+- https://archray.dev/zh/advisories/django/arc-2026-0112/
+- https://archray.dev/advisories/langchain/arc-2026-0113/
+- https://archray.dev/zh/advisories/langchain/arc-2026-0113/
+- https://archray.dev/advisories/pytorch/arc-2026-0114/
+- https://archray.dev/zh/advisories/pytorch/arc-2026-0114/
+- https://archray.dev/advisories/mcp-sdk/arc-2026-0115/
+- https://archray.dev/zh/advisories/mcp-sdk/arc-2026-0115/
+- https://archray.dev/advisories/redis/arc-2026-0116/
+- https://archray.dev/zh/advisories/redis/arc-2026-0116/
+- https://archray.dev/advisories/nginx/arc-2026-0117/
+- https://archray.dev/zh/advisories/nginx/arc-2026-0117/
+- https://archray.dev/advisories/postgresql/arc-2026-0118/
+- https://archray.dev/zh/advisories/postgresql/arc-2026-0118/
+- https://archray.dev/advisories/traefik/arc-2026-0119/
+- https://archray.dev/zh/advisories/traefik/arc-2026-0119/
+<!-- advisories:end -->
+
+<!-- pro:start -->
+## Pro 与企业方案
+
+私有升级情报中台、按项目持续守护、Remote MCP 与企业合作入口。
+
+- https://archray.dev/pro/
+- https://archray.dev/zh/pro/
+<!-- pro:end -->

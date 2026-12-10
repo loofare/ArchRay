@@ -8,6 +8,14 @@ import { validateGraph, validateView } from '../../core/src/validate';
 import { migrateV1 } from '../../core/src/migrate';
 import { graphLayers, parseGraphLayers } from '../../core/src/layers';
 import type { ArchGraph, ViewState } from '../../core/src/schema';
+import { indexGraph } from '../../core/src/graph';
+import { renderUpgradePrompt } from '../../core/src/advisory';
+import { scanDependencies } from './scan/lockfiles';
+import { scanMiddleware } from './scan/middleware';
+import { buildSkeletonGraph, loadProjectGraph, mapScan } from './scan/mapper';
+import { auditProject } from './scan/audit';
+import { watchProject, type WatchWebhook } from './scan/watch';
+import { startStdioServer } from './mcp/server';
 import {
   AGENTS, detectAgents, readInstallManifest, resolveAgents, runUpdate, uninstallProject,
   writeInstallManifest, writeWrappers, wrapperFiles, type Agent,
@@ -23,6 +31,10 @@ Usage: archray <command> [options]
 
   validate [graph]          check a v2 graph (default .archray/graph.json)
   build [graph] [options]   build a single-file HTML view
+  scan [dir] [options]       deterministic dependency/middleware scan
+  audit [dir] [options]      architecture-aware security upgrade audit
+  watch [dir] [options]      sanitized SBOM registration/refresh for the hub guard
+  mcp                        start the local stdio MCP server (5 architecture tools)
   migrate <v1.json>         convert a v1 graph to v2 (original kept)
   schema [graph|view]       print a JSON schema
   init [options]            write .archray templates for your AI agent
@@ -66,6 +78,36 @@ uninstall options:
   --purge                   remove ALL .archray data, including graph/view/index; cannot be combined with --agent
   --dry-run                 list files without deleting (recommended first)
   --agent <name>            remove only these hosts (default: installed manifest/detection)
+
+scan options:
+  --json                    machine-readable component/module summary
+  --write-skeleton <file>   write the generated v2 skeleton graph
+
+mcp:
+  Runs a local, read-only MCP server over stdio. Add it to your agent's MCP config;
+  stdout carries JSON-RPC only, diagnostics go to stderr.
+
+audit options:
+  --json                    full AuditReport with decision cards and AI prompts
+  --offline                 use the 24h OSV cache only (no network)
+  --include-dev             include development/build dependencies
+  --privacy <standard|strict>  hub payload whitelist (default standard)
+  --advisories <file>       local advisory-card JSON (offline friendly)
+  --hub <url>               optional Phase 2B matching hub (ARCHRAY_HUB_URL)
+  --advisory <ARC-id>       focus one advisory; with --prompt print the local AI repair package
+  --prompt                  print only the copy-ready AI repair package (strict-mode local command)
+
+watch options:
+  --hub <url>               hub URL (ARCHRAY_HUB_URL)
+  --api-key <key>           pro API key (ARCHRAY_API_KEY)
+  --name <project>          project name shown in guard emails
+  --project-id <id>         idempotent project id
+  --privacy <standard|strict>  hub payload whitelist (default standard)
+  --email <a,b>             notification recipients
+  --webhook <type=url>      slack|feishu|dingtalk|generic
+  --monthly                 enable monthly clean report
+  --dry-run                 print the exact sanitized payload, no network
+  --json                    machine-readable result
 
 migrate / schema options:
   --output <file>           write to a file instead of stdout / default path
@@ -527,6 +569,136 @@ function cmdUninstall(args: Args): void {
   });
 }
 
+async function cmdScan(args: Args): Promise<void> {
+  const dir = resolve(args.positional[0] ?? '.');
+  const scan = scanDependencies(dir);
+  scan.middleware = scanMiddleware(dir);
+  const loaded = loadProjectGraph(dir, scan);
+  const mapped = mapScan(loaded.graph, scan, dir);
+  const skeletonArg = has(args, 'write-skeleton') ? flag(args, 'write-skeleton', '') : undefined;
+  if (has(args, 'write-skeleton') && !skeletonArg) throw new Error('--write-skeleton needs a file path.');
+  const skeletonPath = skeletonArg ? resolve(skeletonArg) : undefined;
+  if (skeletonPath) {
+    const skeleton = buildSkeletonGraph(dir, scan, { writeCache: false });
+    mkdirSync(dirname(skeletonPath), { recursive: true });
+    writeFileSync(skeletonPath, json(skeleton));
+  }
+  if (has(args, 'json')) {
+    process.stdout.write(json({
+      project: dir,
+      scannedAt: mapped.scannedAt,
+      lockfiles: mapped.lockfiles,
+      manifests: mapped.manifests,
+      workspaces: mapped.workspaces.map((w) => w.path),
+      graph: { source: loaded.source, path: loaded.path, nodes: loaded.graph.nodes.length, edges: loaded.graph.edges.length },
+      components: mapped.components,
+      middleware: mapped.middleware,
+      modules: mapped.modules,
+      warnings: mapped.warnings,
+    }));
+    return;
+  }
+  const scope = (s: string) => mapped.components.filter((c) => c.scope === s).length;
+  const unpinned = mapped.middleware.filter((m) => m.unpinned_tag).length;
+  console.log(`ArchRay scan · ${dir}`);
+  console.log(`  packages: ${mapped.components.length} (production ${scope('production')}, development ${scope('development')}, unknown ${scope('unknown')})`);
+  console.log(`  lockfiles: ${mapped.lockfiles.join(', ') || 'none'} · manifests: ${mapped.manifests.length}`);
+  console.log(`  workspaces: ${mapped.workspaces.length} · middleware images: ${mapped.middleware.length} (${unpinned} unpinned)`);
+  console.log(`  modules mapped: ${mapped.modules.length} · graph: ${loaded.source}${loaded.path ? ` (${loaded.path})` : ''}`);
+  if (mapped.warnings.length) console.error(`  warnings: ${mapped.warnings.length} (run with --json for details)`);
+  if (skeletonPath) console.log(`  skeleton: ${skeletonPath}`);
+}
+
+async function cmdAudit(args: Args): Promise<void> {
+  const dir = resolve(args.positional[0] ?? '.');
+  const privacyRaw = flag(args, 'privacy', 'standard');
+  if (privacyRaw !== 'standard' && privacyRaw !== 'strict') throw new Error('--privacy must be standard or strict.');
+  const hub = typeof args.flags.hub === 'string' ? args.flags.hub : process.env.ARCHRAY_HUB_URL;
+  const run = await auditProject(dir, {
+    offline: has(args, 'offline'),
+    includeDev: has(args, 'include-dev'),
+    privacy: privacyRaw,
+    ...(typeof args.flags.advisories === 'string' ? { advisories: args.flags.advisories } : {}),
+    ...(hub ? { hubUrl: hub } : {}),
+  });
+  const locale = run.graph.meta.defaultLocale ?? run.graph.meta.locales[0] ?? 'en';
+  const idx = indexGraph(run.graph);
+  let enriched = run.report.findings.map((f) => ({
+    ...f,
+    decision_prompt: renderUpgradePrompt(f, idx, locale),
+  }));
+  const advisoryId = flag(args, 'advisory', '');
+  if (advisoryId) {
+    const target = enriched.find((f) => f.advisory?.advisory_id === advisoryId);
+    if (!target) throw new Error(`Advisory ${advisoryId} did not match any finding in this project.\nUse --advisories <file> or --hub <url> to supply the card.`);
+    if (has(args, 'prompt')) {
+      process.stdout.write(renderUpgradePrompt(target, idx, 'zh-CN') + '\n');
+      return;
+    }
+    enriched = [target];
+  }
+  if (has(args, 'json')) {
+    process.stdout.write(json({ ...run.report, graph_source: run.graphSource, findings: enriched }));
+    return;
+  }
+  const c = run.report.counts;
+  const top = enriched.slice(0, 8);
+  console.log(`ArchRay audit · ${dir}`);
+  console.log(`  graph: ${run.graphSource} · privacy: ${run.report.privacy_mode} · network: ${run.report.security_baseline.network ? 'yes' : 'offline'}`);
+  console.log(`  baseline: ${run.report.security_baseline.packages_scanned} packages · ${run.report.security_baseline.osv_entries} OSV entries · cache ${run.report.security_baseline.cache}`);
+  console.log(`  findings: P0 ${c.P0_URGENT} · P1 ${c.P1_IMPORTANT} · P2 ${c.P2_LOW} · total ${c.total}`);
+  for (const f of top) {
+    console.log(`  ${f.urgency.padEnd(11)} ${f.component.ecosystem}:${f.component.name}@${f.component.version} ${f.vuln_id}${f.minimal_safe_version ? ` -> ${f.minimal_safe_version}` : ''}${f.module_id ? ` @ ${f.module_id}` : ''}`);
+  }
+  if (run.report.warnings.length) console.error(`  warnings: ${run.report.warnings.length} (run with --json for details)`);
+}
+
+async function cmdWatch(args: Args): Promise<void> {
+  const dir = resolve(args.positional[0] ?? '.');
+  const privacyRaw = flag(args, 'privacy', 'standard');
+  if (privacyRaw !== 'standard' && privacyRaw !== 'strict') throw new Error('--privacy must be standard or strict.');
+  const webhookRaw = typeof args.flags.webhook === 'string' ? args.flags.webhook : '';
+  const webhooks: WatchWebhook[] = [];
+  if (webhookRaw) {
+    for (const part of webhookRaw.split(',')) {
+      const [type, ...rest] = part.split('=');
+      const url = rest.join('=');
+      if (!type || !url || !['slack', 'feishu', 'dingtalk', 'generic'].includes(type)) {
+        throw new Error('--webhook must be slack=https://..., feishu=https://..., dingtalk=... or generic=...');
+      }
+      webhooks.push({ type: type as WatchWebhook['type'], url });
+    }
+  }
+  const emailsRaw = flag(args, 'email', '');
+  const result = await watchProject(dir, {
+    ...(typeof args.flags.hub === 'string' ? { hubUrl: args.flags.hub } : {}),
+    ...(typeof args.flags['api-key'] === 'string' ? { apiKey: args.flags['api-key'] } : {}),
+    ...(typeof args.flags.name === 'string' ? { name: args.flags.name } : {}),
+    ...(typeof args.flags['project-id'] === 'string' ? { projectId: args.flags['project-id'] } : {}),
+    privacyMode: privacyRaw,
+    ...(emailsRaw ? { emails: emailsRaw.split(',').map((x) => x.trim()).filter(Boolean) } : {}),
+    ...(webhooks.length ? { webhooks } : {}),
+    p0Instant: true,
+    p1Weekly: true,
+    monthlyCleanReport: has(args, 'monthly'),
+    dryRun: has(args, 'dry-run'),
+  });
+  if (has(args, 'json')) {
+    process.stdout.write(json(result));
+    return;
+  }
+  if (result.dryRun) {
+    console.log(`ArchRay watch · ${dir} (dry-run, no network)`);
+    console.log(`  components: ${result.components} · middleware: ${result.middleware} · graph: ${result.graphSource}`);
+    console.log(JSON.stringify(result.payload, null, 2));
+    return;
+  }
+  console.log(`ArchRay watch · ${dir}`);
+  console.log(`  project: ${result.projectId ?? result.payload.name} · components: ${result.components} · middleware: ${result.middleware}`);
+  console.log(`  hub: ${result.hubUrl} · status: ${result.status}`);
+  if (result.warnings.length) console.error(`  warnings: ${result.warnings.length}`);
+}
+
 function cmdMigrate(args: Args): void {
   const path = args.positional[0];
   if (!path) {
@@ -659,6 +831,18 @@ async function main(argv: string[]): Promise<void> {
     case 'uninstall':
       cmdUninstall(args);
       break;
+    case 'scan':
+      await cmdScan(args);
+      break;
+    case 'audit':
+      await cmdAudit(args);
+      break;
+    case 'watch':
+      await cmdWatch(args);
+      break;
+    case 'mcp':
+      startStdioServer();
+      break;
     case 'migrate':
       cmdMigrate(args);
       break;
@@ -669,6 +853,10 @@ async function main(argv: string[]): Promise<void> {
       throw new Error(`Unknown command: ${args.command}.\nRun "archray help" to see available commands.`);
   }
 }
+
+process.stdout.on('error', (e: NodeJS.ErrnoException) => {
+  if (e.code === 'EPIPE') process.exit(0);
+});
 
 main(process.argv.slice(2)).catch((e: any) => {
   console.error(e.message);

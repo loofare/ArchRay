@@ -1,0 +1,1261 @@
+{
+  "schema_version": "1",
+  "updated_at": "2026-12-09T09:30:00Z",
+  "cadence": "daily 08:30 + P0 urgent fast lane",
+  "total": 19,
+  "p0_count": 5,
+  "p1_count": 13,
+  "ecosystems": [
+    "npm",
+    "PyPI",
+    "Docker"
+  ],
+  "items": [
+    {
+      "advisory_id": "ARC-2026-0101",
+      "component": {
+        "ecosystem": "npm",
+        "name": "next",
+        "tech_id": "nextjs",
+        "category": "frontend"
+      },
+      "urgency": "P0_URGENT",
+      "public_summary": {
+        "zh-CN": "Next.js 的 middleware 存在鉴权绕过：攻击者通过特制请求头可让 middleware 误以为请求来自内部，从而跳过登录检查。该漏洞利用简单且已有活跃利用，公网应用应尽快升级到对应分支的安全版本，并在网关层剥离相关请求头。",
+        "en": "A Next.js middleware authorization bypass lets crafted requests skip login and permission checks by impersonating internal subrequests. Exploitation is simple and observed in the wild; upgrade public deployments to the fixed release for your branch and strip the spoofed header at the edge."
+      },
+      "version_guidance": [
+        {
+          "branch": "15.x",
+          "affected_range": ">=15.0.0 <15.2.3",
+          "minimal_safe_version": "15.2.3",
+          "upgrade_type": "patch",
+          "breaking_change_risk": "low",
+          "branch_eol": false
+        },
+        {
+          "branch": "14.x",
+          "affected_range": ">=14.0.0 <14.2.25",
+          "minimal_safe_version": "14.2.25",
+          "upgrade_type": "patch",
+          "breaking_change_risk": "low",
+          "branch_eol": false,
+          "eol_note": "14.x 已进入维护尾期，建议同窗口评估升级 15.x。"
+        },
+        {
+          "branch": "13.x",
+          "affected_range": ">=13.0.0 <13.5.9",
+          "minimal_safe_version": "13.5.9",
+          "upgrade_type": "patch",
+          "breaking_change_risk": "medium",
+          "branch_eol": true,
+          "eol_note": "13.x 已 EOL，补丁仅为过渡，应升级到 15.x。"
+        },
+        {
+          "branch": "12.x",
+          "affected_range": ">=12.0.0 <12.3.5",
+          "minimal_safe_version": "12.3.5",
+          "upgrade_type": "patch",
+          "breaking_change_risk": "medium",
+          "branch_eol": true,
+          "eol_note": "12.x 已 EOL，必须规划跨大版本升级。"
+        }
+      ],
+      "signals": {
+        "cve_ids": [
+          "CVE-2025-29927"
+        ],
+        "ghsa_ids": [
+          "GHSA-f82v-jwr5-mffw"
+        ],
+        "in_cisa_kev": false,
+        "epss_score": 0.99225,
+        "public_exposure_sensitive": true
+      },
+      "sources": [
+        {
+          "url": "https://github.com/vercel/next.js/security/advisories/GHSA-f82v-jwr5-mffw",
+          "kind": "ghsa"
+        },
+        {
+          "url": "https://osv.dev/vulnerability/GHSA-f82v-jwr5-mffw",
+          "kind": "advisory"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-29927",
+          "kind": "cve"
+        }
+      ],
+      "verified_at": "2026-12-09T09:30:00Z",
+      "path_en": "https://archray.dev/advisories/nextjs/arc-2026-0101/",
+      "path_zh": "https://archray.dev/zh/advisories/nextjs/arc-2026-0101/",
+      "urgent_pinned": false,
+      "has_static_page": true
+    },
+    {
+      "advisory_id": "ARC-2026-0110",
+      "component": {
+        "ecosystem": "npm",
+        "name": "jws",
+        "tech_id": "jwt",
+        "category": "security"
+      },
+      "urgency": "P0_URGENT",
+      "public_summary": {
+        "zh-CN": "JWT 底层库 jws 的 HMAC 验签可被绕过，攻击者能伪造 token 冒充任意用户。该库被 jsonwebtoken 等常用认证库依赖，应优先升级到 3.2.3/4.0.1，并轮换签名密钥。",
+        "en": "The jws HMAC verification flaw lets attackers forge tokens that pass validation, impersonating users. Because jsonwebtoken and similar auth libraries depend on it, upgrade to 3.2.3/4.0.1 and rotate signing keys."
+      },
+      "version_guidance": [
+        {
+          "branch": "3.x",
+          "affected_range": ">=3.0.0 <3.2.3",
+          "minimal_safe_version": "3.2.3",
+          "upgrade_type": "patch",
+          "breaking_change_risk": "low",
+          "branch_eol": false
+        },
+        {
+          "branch": "4.x",
+          "affected_range": ">=4.0.0 <4.0.1",
+          "minimal_safe_version": "4.0.1",
+          "upgrade_type": "patch",
+          "breaking_change_risk": "low",
+          "branch_eol": false
+        }
+      ],
+      "signals": {
+        "cve_ids": [
+          "CVE-2025-65945"
+        ],
+        "ghsa_ids": [
+          "GHSA-869p-cjfg-cm3x"
+        ],
+        "in_cisa_kev": false,
+        "epss_score": 0.00231,
+        "public_exposure_sensitive": true
+      },
+      "sources": [
+        {
+          "url": "https://github.com/auth0/node-jws/security/advisories/GHSA-869p-cjfg-cm3x",
+          "kind": "ghsa"
+        },
+        {
+          "url": "https://osv.dev/vulnerability/GHSA-869p-cjfg-cm3x",
+          "kind": "advisory"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-65945",
+          "kind": "cve"
+        }
+      ],
+      "verified_at": "2026-12-09T09:30:00Z",
+      "path_en": "https://archray.dev/advisories/jwt/arc-2026-0110/",
+      "path_zh": "https://archray.dev/zh/advisories/jwt/arc-2026-0110/",
+      "urgent_pinned": false,
+      "has_static_page": true
+    },
+    {
+      "advisory_id": "ARC-2026-0114",
+      "component": {
+        "ecosystem": "PyPI",
+        "name": "torch",
+        "tech_id": "pytorch",
+        "category": "ai"
+      },
+      "urgency": "P0_URGENT",
+      "public_summary": {
+        "zh-CN": "PyTorch 加载模型时即使开启 weights_only 也可能被恶意 checkpoint 突破并执行代码。模型文件常来自外部，风险极高；升级到 2.10.0，并只加载可信来源或 safetensors 格式。",
+        "en": "Malicious PyTorch checkpoints could escape the weights_only unpickler and execute code. Because models are often downloaded or user-supplied, upgrade to 2.10.0 and load only trusted or safetensors-format weights."
+      },
+      "version_guidance": [
+        {
+          "branch": "2.x",
+          "affected_range": ">=2.0.0 <2.10.0",
+          "minimal_safe_version": "2.10.0",
+          "upgrade_type": "minor",
+          "breaking_change_risk": "medium",
+          "branch_eol": false
+        }
+      ],
+      "signals": {
+        "cve_ids": [
+          "CVE-2026-24747"
+        ],
+        "ghsa_ids": [
+          "GHSA-63cw-57p8-fm3p"
+        ],
+        "in_cisa_kev": false,
+        "epss_score": 0.00799,
+        "public_exposure_sensitive": false
+      },
+      "sources": [
+        {
+          "url": "https://github.com/pytorch/pytorch/security/advisories/GHSA-63cw-57p8-fm3p",
+          "kind": "ghsa"
+        },
+        {
+          "url": "https://osv.dev/vulnerability/GHSA-63cw-57p8-fm3p",
+          "kind": "advisory"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-24747",
+          "kind": "cve"
+        }
+      ],
+      "verified_at": "2026-12-09T09:30:00Z",
+      "path_en": "https://archray.dev/advisories/pytorch/arc-2026-0114/",
+      "path_zh": "https://archray.dev/zh/advisories/pytorch/arc-2026-0114/",
+      "urgent_pinned": false,
+      "has_static_page": true
+    },
+    {
+      "advisory_id": "ARC-2026-0115",
+      "component": {
+        "ecosystem": "PyPI",
+        "name": "mcp",
+        "tech_id": "mcp-sdk",
+        "category": "ai"
+      },
+      "urgency": "P0_URGENT",
+      "public_summary": {
+        "zh-CN": "MCP Python SDK 的会话校验存在缺陷，攻击者可能劫持会话并调用本无权使用的工具。MCP 服务通常连接高权限系统，应尽快升级到 1.27.2 并强制会话绑定身份。",
+        "en": "A session-validation flaw in the MCP Python SDK could let attackers hijack sessions and invoke tools they are not authorized to use. Upgrade to 1.27.2 and bind every session to an authenticated principal."
+      },
+      "version_guidance": [
+        {
+          "branch": "1.x",
+          "affected_range": ">=1.0.0 <1.27.2",
+          "minimal_safe_version": "1.27.2",
+          "upgrade_type": "patch",
+          "breaking_change_risk": "low",
+          "branch_eol": false
+        }
+      ],
+      "signals": {
+        "cve_ids": [
+          "CVE-2026-52869"
+        ],
+        "ghsa_ids": [
+          "GHSA-jpw9-pfvf-9f58"
+        ],
+        "in_cisa_kev": false,
+        "epss_score": 0.00319,
+        "public_exposure_sensitive": true
+      },
+      "sources": [
+        {
+          "url": "https://github.com/modelcontextprotocol/python-sdk/security/advisories/GHSA-jpw9-pfvf-9f58",
+          "kind": "ghsa"
+        },
+        {
+          "url": "https://osv.dev/vulnerability/GHSA-jpw9-pfvf-9f58",
+          "kind": "advisory"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52869",
+          "kind": "cve"
+        }
+      ],
+      "verified_at": "2026-12-09T09:30:00Z",
+      "path_en": "https://archray.dev/advisories/mcp-sdk/arc-2026-0115/",
+      "path_zh": "https://archray.dev/zh/advisories/mcp-sdk/arc-2026-0115/",
+      "urgent_pinned": false,
+      "has_static_page": true
+    },
+    {
+      "advisory_id": "ARC-2026-0116",
+      "component": {
+        "ecosystem": "Docker",
+        "name": "redis",
+        "tech_id": "redis",
+        "category": "data"
+      },
+      "urgency": "P0_URGENT",
+      "public_summary": {
+        "zh-CN": "Redis 的 Lua 引擎存在可导致远程代码执行的释放后使用漏洞，公开利用细节已出现。升级到 8.2.2/8.0.4/7.4.6/7.2.11/6.2.20，并禁用不必要的脚本权限。",
+        "en": "A use-after-free in Redis Lua scripting can lead to remote code execution, with public exploit details available. Upgrade to 8.2.2/8.0.4/7.4.6/7.2.11/6.2.20 and restrict scripting privileges."
+      },
+      "version_guidance": [
+        {
+          "branch": "8.2.x",
+          "affected_range": ">=8.2.0 <8.2.2",
+          "minimal_safe_version": "8.2.2",
+          "upgrade_type": "image-tag",
+          "breaking_change_risk": "low",
+          "branch_eol": false
+        },
+        {
+          "branch": "8.0.x",
+          "affected_range": ">=8.0.0 <8.0.4",
+          "minimal_safe_version": "8.0.4",
+          "upgrade_type": "image-tag",
+          "breaking_change_risk": "low",
+          "branch_eol": false
+        },
+        {
+          "branch": "7.4.x",
+          "affected_range": ">=7.4.0 <7.4.6",
+          "minimal_safe_version": "7.4.6",
+          "upgrade_type": "image-tag",
+          "breaking_change_risk": "low",
+          "branch_eol": false
+        },
+        {
+          "branch": "7.2.x",
+          "affected_range": ">=7.2.0 <7.2.11",
+          "minimal_safe_version": "7.2.11",
+          "upgrade_type": "image-tag",
+          "breaking_change_risk": "low",
+          "branch_eol": false
+        },
+        {
+          "branch": "6.2.x",
+          "affected_range": ">=6.2.0 <6.2.20",
+          "minimal_safe_version": "6.2.20",
+          "upgrade_type": "image-tag",
+          "breaking_change_risk": "medium",
+          "branch_eol": true,
+          "eol_note": "6.2 已 EOL，仅作过渡，建议升级 7.4/8.x。"
+        }
+      ],
+      "signals": {
+        "cve_ids": [
+          "CVE-2025-49844"
+        ],
+        "ghsa_ids": [],
+        "in_cisa_kev": false,
+        "epss_score": 0.80789,
+        "public_exposure_sensitive": true
+      },
+      "sources": [
+        {
+          "url": "https://redis.io/blog/security-advisory-cve-2025-49844/",
+          "kind": "vendor"
+        },
+        {
+          "url": "https://github.com/redis/redis/releases/tag/8.2.2",
+          "kind": "release"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-49844",
+          "kind": "cve"
+        }
+      ],
+      "verified_at": "2026-12-09T09:30:00Z",
+      "path_en": "https://archray.dev/advisories/redis/arc-2026-0116/",
+      "path_zh": "https://archray.dev/zh/advisories/redis/arc-2026-0116/",
+      "urgent_pinned": false,
+      "has_static_page": true
+    },
+    {
+      "advisory_id": "ARC-2026-0102",
+      "component": {
+        "ecosystem": "npm",
+        "name": "next",
+        "tech_id": "nextjs",
+        "category": "frontend"
+      },
+      "urgency": "P1_IMPORTANT",
+      "public_summary": {
+        "zh-CN": "Next.js 的 React Server Components 实现存在拒绝服务缺陷，特制请求可让服务端长时间占用资源。该问题不影响数据机密性，但可造成公网服务不可用，建议按分支升级到修复版本并限制 RSC 端点并发。",
+        "en": "A denial-of-service flaw in Next.js React Server Components handling lets crafted requests exhaust server resources. It does not expose data, but can take public sites down; upgrade to the fixed patch for your branch and cap RSC concurrency."
+      },
+      "version_guidance": [
+        {
+          "branch": "15.5.x",
+          "affected_range": ">=15.5.8 <15.5.9",
+          "minimal_safe_version": "15.5.9",
+          "upgrade_type": "patch",
+          "breaking_change_risk": "low",
+          "branch_eol": false
+        },
+        {
+          "branch": "15.6 canary",
+          "affected_range": ">=15.6.0-canary.59 <15.6.0-canary.60",
+          "minimal_safe_version": "15.6.0-canary.60",
+          "upgrade_type": "patch",
+          "breaking_change_risk": "medium",
+          "branch_eol": false,
+          "eol_note": "canary 版本仅用于过渡，生产应锁定稳定分支。"
+        },
+        {
+          "branch": "16.0.x",
+          "affected_range": ">=16.0.9 <16.0.10",
+          "minimal_safe_version": "16.0.10",
+          "upgrade_type": "patch",
+          "breaking_change_risk": "low",
+          "branch_eol": false
+        },
+        {
+          "branch": "14.2.x",
+          "affected_range": ">=14.2.0 <14.2.35",
+          "minimal_safe_version": "14.2.35",
+          "upgrade_type": "patch",
+          "breaking_change_risk": "medium",
+          "branch_eol": true,
+          "eol_note": "14.x 已 EOL，建议升级 15.5.9 或更高。"
+        }
+      ],
+      "signals": {
+        "cve_ids": [],
+        "ghsa_ids": [
+          "GHSA-5j59-xgg2-r9c4"
+        ],
+        "in_cisa_kev": false,
+        "epss_score": null,
+        "public_exposure_sensitive": true
+      },
+      "sources": [
+        {
+          "url": "https://github.com/vercel/next.js/security/advisories/GHSA-5j59-xgg2-r9c4",
+          "kind": "ghsa"
+        },
+        {
+          "url": "https://osv.dev/vulnerability/GHSA-5j59-xgg2-r9c4",
+          "kind": "advisory"
+        }
+      ],
+      "verified_at": "2026-12-09T09:30:00Z",
+      "path_en": "https://archray.dev/advisories/nextjs/arc-2026-0102/",
+      "path_zh": "https://archray.dev/zh/advisories/nextjs/arc-2026-0102/",
+      "urgent_pinned": false,
+      "has_static_page": true
+    },
+    {
+      "advisory_id": "ARC-2026-0103",
+      "component": {
+        "ecosystem": "npm",
+        "name": "next",
+        "tech_id": "nextjs",
+        "category": "frontend"
+      },
+      "urgency": "P1_IMPORTANT",
+      "public_summary": {
+        "zh-CN": "Next.js 的 RSC 请求处理存在拒绝服务漏洞，攻击者可让服务端处理畸形负载并耗尽资源。建议升级到对应分支的修复版本，并在边缘层限制 RSC 请求大小与速率。",
+        "en": "Malformed RSC requests can exhaust Next.js server resources, causing denial of service. Patch to the fixed release for your branch and enforce request-size and rate limits for RSC traffic at the edge."
+      },
+      "version_guidance": [
+        {
+          "branch": "15.5.x",
+          "affected_range": ">=15.5.1-canary.0 <15.5.10",
+          "minimal_safe_version": "15.5.10",
+          "upgrade_type": "patch",
+          "breaking_change_risk": "low",
+          "branch_eol": false
+        },
+        {
+          "branch": "15.6 canary",
+          "affected_range": ">=15.6.0-canary.0 <15.6.0-canary.61",
+          "minimal_safe_version": "15.6.0-canary.61",
+          "upgrade_type": "patch",
+          "breaking_change_risk": "medium",
+          "branch_eol": false
+        },
+        {
+          "branch": "16.0.x",
+          "affected_range": ">=16.0.0-beta.0 <16.0.11",
+          "minimal_safe_version": "16.0.11",
+          "upgrade_type": "patch",
+          "breaking_change_risk": "low",
+          "branch_eol": false
+        },
+        {
+          "branch": "16.1.x",
+          "affected_range": ">=16.1.0-canary.0 <16.1.5",
+          "minimal_safe_version": "16.1.5",
+          "upgrade_type": "patch",
+          "breaking_change_risk": "low",
+          "branch_eol": false
+        }
+      ],
+      "signals": {
+        "cve_ids": [
+          "CVE-2026-23864"
+        ],
+        "ghsa_ids": [
+          "GHSA-h25m-26qc-wcjf"
+        ],
+        "in_cisa_kev": false,
+        "epss_score": 0.02581,
+        "public_exposure_sensitive": true
+      },
+      "sources": [
+        {
+          "url": "https://github.com/vercel/next.js/security/advisories/GHSA-h25m-26qc-wcjf",
+          "kind": "ghsa"
+        },
+        {
+          "url": "https://osv.dev/vulnerability/GHSA-h25m-26qc-wcjf",
+          "kind": "advisory"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-23864",
+          "kind": "cve"
+        }
+      ],
+      "verified_at": "2026-12-09T09:30:00Z",
+      "path_en": "https://archray.dev/advisories/nextjs/arc-2026-0103/",
+      "path_zh": "https://archray.dev/zh/advisories/nextjs/arc-2026-0103/",
+      "urgent_pinned": false,
+      "has_static_page": true
+    },
+    {
+      "advisory_id": "ARC-2026-0104",
+      "component": {
+        "ecosystem": "npm",
+        "name": "express",
+        "tech_id": "express",
+        "category": "backend"
+      },
+      "urgency": "P1_IMPORTANT",
+      "public_summary": {
+        "zh-CN": "Express 的重定向响应没有正确编码用户输入，攻击者可构造链接在受害者浏览器执行脚本。升级到 4.20.0 即可修复，同时对重定向目标做白名单校验。",
+        "en": "Express failed to encode user input in redirect responses, enabling reflected XSS. Upgrade to 4.20.0 and validate redirect targets against an allowlist."
+      },
+      "version_guidance": [
+        {
+          "branch": "4.x",
+          "affected_range": ">=4.0.0 <4.20.0",
+          "minimal_safe_version": "4.20.0",
+          "upgrade_type": "minor",
+          "breaking_change_risk": "low",
+          "branch_eol": false
+        },
+        {
+          "branch": "5.x",
+          "affected_range": ">=5.0.0-alpha.1 <5.0.0",
+          "minimal_safe_version": "5.0.0",
+          "upgrade_type": "major",
+          "breaking_change_risk": "high",
+          "branch_eol": false,
+          "eol_note": "5.x 为新一代主版本，升级前需完整回归。"
+        }
+      ],
+      "signals": {
+        "cve_ids": [
+          "CVE-2024-43796"
+        ],
+        "ghsa_ids": [
+          "GHSA-qw6h-vgh9-j6wx"
+        ],
+        "in_cisa_kev": false,
+        "epss_score": 0.00486,
+        "public_exposure_sensitive": true
+      },
+      "sources": [
+        {
+          "url": "https://github.com/expressjs/express/security/advisories/GHSA-qw6h-vgh9-j6wx",
+          "kind": "ghsa"
+        },
+        {
+          "url": "https://osv.dev/vulnerability/GHSA-qw6h-vgh9-j6wx",
+          "kind": "advisory"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-43796",
+          "kind": "cve"
+        }
+      ],
+      "verified_at": "2026-12-09T09:30:00Z",
+      "path_en": "https://archray.dev/advisories/express/arc-2026-0104/",
+      "path_zh": "https://archray.dev/zh/advisories/express/arc-2026-0104/",
+      "urgent_pinned": false,
+      "has_static_page": true
+    },
+    {
+      "advisory_id": "ARC-2026-0105",
+      "component": {
+        "ecosystem": "npm",
+        "name": "express",
+        "tech_id": "express",
+        "category": "backend"
+      },
+      "urgency": "P1_IMPORTANT",
+      "public_summary": {
+        "zh-CN": "Express 在解析特制 URL 时可能把用户重定向到外部站点，攻击者可借此进行钓鱼或窃取 OAuth 授权码。升级到 4.19.2，并限制重定向目标为可信域名。",
+        "en": "Crafted URLs could make Express redirect users to attacker-controlled sites, enabling phishing and OAuth code theft. Upgrade to 4.19.2 and restrict redirect targets to trusted origins."
+      },
+      "version_guidance": [
+        {
+          "branch": "4.x",
+          "affected_range": ">=4.0.0 <4.19.2",
+          "minimal_safe_version": "4.19.2",
+          "upgrade_type": "patch",
+          "breaking_change_risk": "low",
+          "branch_eol": false
+        },
+        {
+          "branch": "5.0.0-beta",
+          "affected_range": ">=5.0.0-alpha.1 <5.0.0-beta.3",
+          "minimal_safe_version": "5.0.0-beta.3",
+          "upgrade_type": "major",
+          "breaking_change_risk": "high",
+          "branch_eol": false
+        }
+      ],
+      "signals": {
+        "cve_ids": [
+          "CVE-2024-29041"
+        ],
+        "ghsa_ids": [
+          "GHSA-rv95-896h-c2vc"
+        ],
+        "in_cisa_kev": false,
+        "epss_score": 0.00786,
+        "public_exposure_sensitive": true
+      },
+      "sources": [
+        {
+          "url": "https://github.com/expressjs/express/security/advisories/GHSA-rv95-896h-c2vc",
+          "kind": "ghsa"
+        },
+        {
+          "url": "https://osv.dev/vulnerability/GHSA-rv95-896h-c2vc",
+          "kind": "advisory"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-29041",
+          "kind": "cve"
+        }
+      ],
+      "verified_at": "2026-12-09T09:30:00Z",
+      "path_en": "https://archray.dev/advisories/express/arc-2026-0105/",
+      "path_zh": "https://archray.dev/zh/advisories/express/arc-2026-0105/",
+      "urgent_pinned": false,
+      "has_static_page": true
+    },
+    {
+      "advisory_id": "ARC-2026-0106",
+      "component": {
+        "ecosystem": "npm",
+        "name": "axios",
+        "tech_id": "axios",
+        "category": "backend"
+      },
+      "urgency": "P1_IMPORTANT",
+      "public_summary": {
+        "zh-CN": "Axios 的认证信息处理存在缺陷，特定网络位置下的攻击者可能绕过认证或篡改请求。升级到 1.15.1 可修复该问题，建议直接使用 1.16.0 以覆盖同期的中间人漏洞。",
+        "en": "Axios mishandles authentication data in some configurations, letting a network-positioned attacker bypass auth or tamper with requests. Upgrade to 1.15.1, or 1.16.0 to also cover the related MitM flaw."
+      },
+      "version_guidance": [
+        {
+          "branch": "1.x",
+          "affected_range": ">=1.0.0 <1.15.1",
+          "minimal_safe_version": "1.15.1",
+          "upgrade_type": "patch",
+          "breaking_change_risk": "low",
+          "branch_eol": false,
+          "eol_note": "同窗口建议直接升到 1.16.0，可一并修复 GHSA-35jp（完整 MitM，CVE-2026-44494）。"
+        },
+        {
+          "branch": "0.x",
+          "affected_range": ">=0.0.0 <0.31.1",
+          "minimal_safe_version": "0.31.1",
+          "upgrade_type": "minor",
+          "breaking_change_risk": "medium",
+          "branch_eol": true,
+          "eol_note": "0.x 已停止维护，应迁移到 1.16.x。"
+        }
+      ],
+      "signals": {
+        "cve_ids": [
+          "CVE-2026-42041"
+        ],
+        "ghsa_ids": [
+          "GHSA-w9j2-pvgh-6h63"
+        ],
+        "in_cisa_kev": false,
+        "epss_score": 0.00617,
+        "public_exposure_sensitive": false
+      },
+      "sources": [
+        {
+          "url": "https://github.com/axios/axios/security/advisories/GHSA-w9j2-pvgh-6h63",
+          "kind": "ghsa"
+        },
+        {
+          "url": "https://osv.dev/vulnerability/GHSA-w9j2-pvgh-6h63",
+          "kind": "advisory"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42041",
+          "kind": "cve"
+        }
+      ],
+      "verified_at": "2026-12-09T09:30:00Z",
+      "path_en": "https://archray.dev/advisories/axios/arc-2026-0106/",
+      "path_zh": "https://archray.dev/zh/advisories/axios/arc-2026-0106/",
+      "urgent_pinned": false,
+      "has_static_page": true
+    },
+    {
+      "advisory_id": "ARC-2026-0107",
+      "component": {
+        "ecosystem": "npm",
+        "name": "drizzle-orm",
+        "tech_id": "drizzle",
+        "category": "data"
+      },
+      "urgency": "P1_IMPORTANT",
+      "public_summary": {
+        "zh-CN": "Drizzle ORM 在拼接动态表名或列名时可能被注入 SQL。虽然利用前提是应用把用户输入当作标识符，但后果严重。升级到 0.45.2，并改用白名单映射动态标识符。",
+        "en": "Drizzle ORM could be tricked into SQL injection when dynamic table or column names contain user input. Upgrade to 0.45.2 and replace dynamic identifiers with allowlisted mappings."
+      },
+      "version_guidance": [
+        {
+          "branch": "0.x",
+          "affected_range": ">=0.0.0 <0.45.2",
+          "minimal_safe_version": "0.45.2",
+          "upgrade_type": "minor",
+          "breaking_change_risk": "medium",
+          "branch_eol": false
+        },
+        {
+          "branch": "1.0.0-beta",
+          "affected_range": ">=1.0.0-beta.2 <1.0.0-beta.20",
+          "minimal_safe_version": "1.0.0-beta.20",
+          "upgrade_type": "patch",
+          "breaking_change_risk": "high",
+          "branch_eol": false,
+          "eol_note": "beta 分支 API 不稳定，生产建议留在 0.45.x。"
+        }
+      ],
+      "signals": {
+        "cve_ids": [
+          "CVE-2026-39356"
+        ],
+        "ghsa_ids": [
+          "GHSA-gpj5-g38j-94v9"
+        ],
+        "in_cisa_kev": false,
+        "epss_score": 0.00436,
+        "public_exposure_sensitive": false
+      },
+      "sources": [
+        {
+          "url": "https://github.com/drizzle-team/drizzle-orm/security/advisories/GHSA-gpj5-g38j-94v9",
+          "kind": "ghsa"
+        },
+        {
+          "url": "https://osv.dev/vulnerability/GHSA-gpj5-g38j-94v9",
+          "kind": "advisory"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-39356",
+          "kind": "cve"
+        }
+      ],
+      "verified_at": "2026-12-09T09:30:00Z",
+      "path_en": "https://archray.dev/advisories/drizzle/arc-2026-0107/",
+      "path_zh": "https://archray.dev/zh/advisories/drizzle/arc-2026-0107/",
+      "urgent_pinned": false,
+      "has_static_page": true
+    },
+    {
+      "advisory_id": "ARC-2026-0109",
+      "component": {
+        "ecosystem": "npm",
+        "name": "body-parser",
+        "tech_id": "express",
+        "category": "backend"
+      },
+      "urgency": "P1_IMPORTANT",
+      "public_summary": {
+        "zh-CN": "body-parser 解析 URL 编码表单时可能被恶意参数拖垮。Express 应用通常自动受影响，升级到 1.20.3 并在网关限制请求体大小。",
+        "en": "body-parser could be exhausted by malicious URL-encoded form payloads, affecting Express apps by default. Upgrade to 1.20.3 and cap request sizes at the edge."
+      },
+      "version_guidance": [
+        {
+          "branch": "1.x",
+          "affected_range": ">=1.0.0 <1.20.3",
+          "minimal_safe_version": "1.20.3",
+          "upgrade_type": "patch",
+          "breaking_change_risk": "low",
+          "branch_eol": false
+        }
+      ],
+      "signals": {
+        "cve_ids": [
+          "CVE-2024-45590"
+        ],
+        "ghsa_ids": [
+          "GHSA-qwcr-r2fm-qrc7"
+        ],
+        "in_cisa_kev": false,
+        "epss_score": 0.00956,
+        "public_exposure_sensitive": true
+      },
+      "sources": [
+        {
+          "url": "https://github.com/expressjs/body-parser/security/advisories/GHSA-qwcr-r2fm-qrc7",
+          "kind": "ghsa"
+        },
+        {
+          "url": "https://osv.dev/vulnerability/GHSA-qwcr-r2fm-qrc7",
+          "kind": "advisory"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-45590",
+          "kind": "cve"
+        }
+      ],
+      "verified_at": "2026-12-09T09:30:00Z",
+      "path_en": "https://archray.dev/advisories/express/arc-2026-0109/",
+      "path_zh": "https://archray.dev/zh/advisories/express/arc-2026-0109/",
+      "urgent_pinned": false,
+      "has_static_page": true
+    },
+    {
+      "advisory_id": "ARC-2026-0111",
+      "component": {
+        "ecosystem": "PyPI",
+        "name": "python-multipart",
+        "tech_id": "fastapi",
+        "category": "backend"
+      },
+      "urgency": "P1_IMPORTANT",
+      "public_summary": {
+        "zh-CN": "FastAPI 处理表单上传时依赖的 python-multipart 存在正则拒绝服务，特制 Content-Type 头可让服务卡死。升级 python-multipart 到 0.0.7 与 FastAPI 到 0.109.1 以上即可修复。",
+        "en": "python-multipart, used by FastAPI for form uploads, had a ReDoS in Content-Type parsing that could stall the event loop. Upgrade python-multipart to 0.0.7 and FastAPI to 0.109.1 or later."
+      },
+      "version_guidance": [
+        {
+          "branch": "0.0.x",
+          "affected_range": ">=0.0.0 <0.0.7",
+          "minimal_safe_version": "0.0.7",
+          "upgrade_type": "patch",
+          "breaking_change_risk": "low",
+          "branch_eol": false
+        }
+      ],
+      "signals": {
+        "cve_ids": [
+          "CVE-2024-24762"
+        ],
+        "ghsa_ids": [
+          "GHSA-2jv5-9r88-3w3p"
+        ],
+        "in_cisa_kev": false,
+        "epss_score": 0.01523,
+        "public_exposure_sensitive": true
+      },
+      "sources": [
+        {
+          "url": "https://github.com/advisories/GHSA-2jv5-9r88-3w3p",
+          "kind": "ghsa"
+        },
+        {
+          "url": "https://osv.dev/vulnerability/GHSA-2jv5-9r88-3w3p",
+          "kind": "advisory"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-24762",
+          "kind": "cve"
+        }
+      ],
+      "verified_at": "2026-12-09T09:30:00Z",
+      "path_en": "https://archray.dev/advisories/fastapi/arc-2026-0111/",
+      "path_zh": "https://archray.dev/zh/advisories/fastapi/arc-2026-0111/",
+      "urgent_pinned": false,
+      "has_static_page": true
+    },
+    {
+      "advisory_id": "ARC-2026-0112",
+      "component": {
+        "ecosystem": "PyPI",
+        "name": "django",
+        "tech_id": "django",
+        "category": "backend"
+      },
+      "urgency": "P1_IMPORTANT",
+      "public_summary": {
+        "zh-CN": "Django 的 GeoDjango 组件在特定空间查询中可被利用写入文件或发起服务端请求，需已认证用户且启用 GIS。升级到 5.2.17/6.0.8，4.2 用户应尽快迁移。",
+        "en": "Django GeoDjango could write files and make server-side requests through crafted spatial queries, requiring an authenticated user and GIS features. Upgrade to 5.2.17/6.0.8; 4.2 is end-of-life."
+      },
+      "version_guidance": [
+        {
+          "branch": "5.2.x",
+          "affected_range": ">=5.2.0 <5.2.17",
+          "minimal_safe_version": "5.2.17",
+          "upgrade_type": "patch",
+          "breaking_change_risk": "low",
+          "branch_eol": false
+        },
+        {
+          "branch": "6.0.x",
+          "affected_range": ">=6.0a1 <6.0.8",
+          "minimal_safe_version": "6.0.8",
+          "upgrade_type": "patch",
+          "breaking_change_risk": "low",
+          "branch_eol": false
+        },
+        {
+          "branch": "4.2.x",
+          "affected_range": ">=4.2.0 <5.2.17",
+          "minimal_safe_version": "5.2.17",
+          "upgrade_type": "major",
+          "breaking_change_risk": "high",
+          "branch_eol": true,
+          "eol_note": "4.2 已 EOL 且无该漏洞补丁，必须升级到 5.2.17+。"
+        }
+      ],
+      "signals": {
+        "cve_ids": [
+          "CVE-2026-15307"
+        ],
+        "ghsa_ids": [
+          "GHSA-wvqv-fj8w-qmhm"
+        ],
+        "in_cisa_kev": false,
+        "epss_score": 0.01134,
+        "public_exposure_sensitive": false
+      },
+      "sources": [
+        {
+          "url": "https://github.com/advisories/GHSA-wvqv-fj8w-qmhm",
+          "kind": "ghsa"
+        },
+        {
+          "url": "https://osv.dev/vulnerability/GHSA-wvqv-fj8w-qmhm",
+          "kind": "advisory"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-15307",
+          "kind": "cve"
+        }
+      ],
+      "verified_at": "2026-12-09T09:30:00Z",
+      "path_en": "https://archray.dev/advisories/django/arc-2026-0112/",
+      "path_zh": "https://archray.dev/zh/advisories/django/arc-2026-0112/",
+      "urgent_pinned": false,
+      "has_static_page": true
+    },
+    {
+      "advisory_id": "ARC-2026-0113",
+      "component": {
+        "ecosystem": "PyPI",
+        "name": "langchain-core",
+        "tech_id": "langchain",
+        "category": "ai"
+      },
+      "urgency": "P1_IMPORTANT",
+      "public_summary": {
+        "zh-CN": "LangChain 的提示词模板可被恶意输入触发模板注入，进而读取密钥或执行非预期逻辑。升级 langchain-core 到 0.3.80/1.0.7，并避免把用户输入直接当模板。",
+        "en": "LangChain prompt templates could be exploited through crafted input to evaluate unexpected expressions and leak secrets. Upgrade langchain-core to 0.3.80/1.0.7 and never treat user input as a template."
+      },
+      "version_guidance": [
+        {
+          "branch": "0.3.x",
+          "affected_range": ">=0.3.0 <0.3.80",
+          "minimal_safe_version": "0.3.80",
+          "upgrade_type": "patch",
+          "breaking_change_risk": "low",
+          "branch_eol": false
+        },
+        {
+          "branch": "1.0.x",
+          "affected_range": ">=1.0.0 <1.0.7",
+          "minimal_safe_version": "1.0.7",
+          "upgrade_type": "patch",
+          "breaking_change_risk": "low",
+          "branch_eol": false
+        }
+      ],
+      "signals": {
+        "cve_ids": [
+          "CVE-2025-65106"
+        ],
+        "ghsa_ids": [
+          "GHSA-6qv9-48xg-fc7f"
+        ],
+        "in_cisa_kev": false,
+        "epss_score": 0.00528,
+        "public_exposure_sensitive": false
+      },
+      "sources": [
+        {
+          "url": "https://github.com/langchain-ai/langchain/security/advisories/GHSA-6qv9-48xg-fc7f",
+          "kind": "ghsa"
+        },
+        {
+          "url": "https://osv.dev/vulnerability/GHSA-6qv9-48xg-fc7f",
+          "kind": "advisory"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-65106",
+          "kind": "cve"
+        }
+      ],
+      "verified_at": "2026-12-09T09:30:00Z",
+      "path_en": "https://archray.dev/advisories/langchain/arc-2026-0113/",
+      "path_zh": "https://archray.dev/zh/advisories/langchain/arc-2026-0113/",
+      "urgent_pinned": false,
+      "has_static_page": true
+    },
+    {
+      "advisory_id": "ARC-2026-0117",
+      "component": {
+        "ecosystem": "Docker",
+        "name": "nginx",
+        "tech_id": "nginx",
+        "category": "infra"
+      },
+      "urgency": "P1_IMPORTANT",
+      "public_summary": {
+        "zh-CN": "NGINX 在特定 TLS 1.3 会话复用场景下可能跳过客户端证书校验，影响启用了 mTLS 的站点。升级到 1.26.3/1.27.4；无法立即升级时可临时关闭 TLS 1.3 会话复用。",
+        "en": "NGINX could skip client-certificate verification when reusing TLS 1.3 sessions, affecting mTLS-protected sites. Upgrade to 1.26.3/1.27.4, or temporarily disable TLS 1.3 session reuse."
+      },
+      "version_guidance": [
+        {
+          "branch": "1.26.x stable",
+          "affected_range": ">=1.26.0 <1.26.3",
+          "minimal_safe_version": "1.26.3",
+          "upgrade_type": "image-tag",
+          "breaking_change_risk": "low",
+          "branch_eol": false
+        },
+        {
+          "branch": "1.27.x mainline",
+          "affected_range": ">=1.27.0 <1.27.4",
+          "minimal_safe_version": "1.27.4",
+          "upgrade_type": "image-tag",
+          "breaking_change_risk": "low",
+          "branch_eol": false
+        },
+        {
+          "branch": "<=1.25.x",
+          "affected_range": ">=1.11.4 <1.26.3",
+          "minimal_safe_version": "1.26.3",
+          "upgrade_type": "major",
+          "breaking_change_risk": "medium",
+          "branch_eol": true,
+          "eol_note": "旧稳定分支不再单独修复，需升级到 1.26.3+。"
+        }
+      ],
+      "signals": {
+        "cve_ids": [
+          "CVE-2025-23419"
+        ],
+        "ghsa_ids": [],
+        "in_cisa_kev": false,
+        "epss_score": 0.02788,
+        "public_exposure_sensitive": true
+      },
+      "sources": [
+        {
+          "url": "https://nginx.org/en/security_advisories.html",
+          "kind": "vendor"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-23419",
+          "kind": "cve"
+        }
+      ],
+      "verified_at": "2026-12-09T09:30:00Z",
+      "path_en": "https://archray.dev/advisories/nginx/arc-2026-0117/",
+      "path_zh": "https://archray.dev/zh/advisories/nginx/arc-2026-0117/",
+      "urgent_pinned": false,
+      "has_static_page": true
+    },
+    {
+      "advisory_id": "ARC-2026-0118",
+      "component": {
+        "ecosystem": "Docker",
+        "name": "postgresql",
+        "tech_id": "postgresql",
+        "category": "data"
+      },
+      "urgency": "P1_IMPORTANT",
+      "public_summary": {
+        "zh-CN": "PostgreSQL 的客户端转义函数在非法编码输入下可能被注入 SQL，影响使用 psql/libpq 拼接查询的应用。升级到 17.3/16.7/15.11/14.16/13.19，并改用参数化查询。",
+        "en": "PostgreSQL client escaping functions could be exploited for SQL injection via invalid multibyte encodings. Upgrade to 17.3/16.7/15.11/14.16/13.19 and use parameterized queries."
+      },
+      "version_guidance": [
+        {
+          "branch": "17.x",
+          "affected_range": ">=17.0 <17.3",
+          "minimal_safe_version": "17.3",
+          "upgrade_type": "image-tag",
+          "breaking_change_risk": "low",
+          "branch_eol": false
+        },
+        {
+          "branch": "16.x",
+          "affected_range": ">=16.0 <16.7",
+          "minimal_safe_version": "16.7",
+          "upgrade_type": "image-tag",
+          "breaking_change_risk": "low",
+          "branch_eol": false
+        },
+        {
+          "branch": "15.x",
+          "affected_range": ">=15.0 <15.11",
+          "minimal_safe_version": "15.11",
+          "upgrade_type": "image-tag",
+          "breaking_change_risk": "low",
+          "branch_eol": false
+        },
+        {
+          "branch": "14.x",
+          "affected_range": ">=14.0 <14.16",
+          "minimal_safe_version": "14.16",
+          "upgrade_type": "image-tag",
+          "breaking_change_risk": "low",
+          "branch_eol": false
+        },
+        {
+          "branch": "13.x",
+          "affected_range": ">=13.0 <13.19",
+          "minimal_safe_version": "13.19",
+          "upgrade_type": "image-tag",
+          "breaking_change_risk": "medium",
+          "branch_eol": true,
+          "eol_note": "13.x 已 EOL，仅作过渡，应升级 16/17。"
+        }
+      ],
+      "signals": {
+        "cve_ids": [
+          "CVE-2025-1094"
+        ],
+        "ghsa_ids": [],
+        "in_cisa_kev": false,
+        "epss_score": 0.85361,
+        "public_exposure_sensitive": false
+      },
+      "sources": [
+        {
+          "url": "https://www.postgresql.org/support/security/CVE-2025-1094/",
+          "kind": "vendor"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-1094",
+          "kind": "cve"
+        }
+      ],
+      "verified_at": "2026-12-09T09:30:00Z",
+      "path_en": "https://archray.dev/advisories/postgresql/arc-2026-0118/",
+      "path_zh": "https://archray.dev/zh/advisories/postgresql/arc-2026-0118/",
+      "urgent_pinned": false,
+      "has_static_page": true
+    },
+    {
+      "advisory_id": "ARC-2026-0119",
+      "component": {
+        "ecosystem": "Docker",
+        "name": "traefik",
+        "tech_id": "traefik",
+        "category": "infra"
+      },
+      "urgency": "P1_IMPORTANT",
+      "public_summary": {
+        "zh-CN": "Traefik 的路径规范化缺陷可让特制 URL 绕过路由上配置的鉴权或限流中间件。升级到 3.6.3/2.11.32，并在边缘层拒绝编码路径穿越。",
+        "en": "Traefik path-normalization flaws let crafted URLs bypass middleware such as auth or rate limiting. Upgrade to 3.6.3/2.11.32 and reject encoded path traversal at the edge."
+      },
+      "version_guidance": [
+        {
+          "branch": "v3",
+          "affected_range": ">=3.0.0 <3.6.3",
+          "minimal_safe_version": "3.6.3",
+          "upgrade_type": "image-tag",
+          "breaking_change_risk": "low",
+          "branch_eol": false
+        },
+        {
+          "branch": "v2",
+          "affected_range": ">=2.0.0 <2.11.32",
+          "minimal_safe_version": "2.11.32",
+          "upgrade_type": "image-tag",
+          "breaking_change_risk": "low",
+          "branch_eol": false
+        },
+        {
+          "branch": "v1",
+          "affected_range": "<=1.7.34",
+          "minimal_safe_version": "2.11.32",
+          "upgrade_type": "major",
+          "breaking_change_risk": "high",
+          "branch_eol": true,
+          "eol_note": "v1 已停止维护，必须升级到 v2.11.32+ 或 v3.6.3+。"
+        }
+      ],
+      "signals": {
+        "cve_ids": [
+          "CVE-2025-66490"
+        ],
+        "ghsa_ids": [
+          "GHSA-gm3x-23wp-hc2c"
+        ],
+        "in_cisa_kev": false,
+        "epss_score": 0.00471,
+        "public_exposure_sensitive": true
+      },
+      "sources": [
+        {
+          "url": "https://github.com/traefik/traefik/security/advisories/GHSA-gm3x-23wp-hc2c",
+          "kind": "ghsa"
+        },
+        {
+          "url": "https://osv.dev/vulnerability/GHSA-gm3x-23wp-hc2c",
+          "kind": "advisory"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-66490",
+          "kind": "cve"
+        }
+      ],
+      "verified_at": "2026-12-09T09:30:00Z",
+      "path_en": "https://archray.dev/advisories/traefik/arc-2026-0119/",
+      "path_zh": "https://archray.dev/zh/advisories/traefik/arc-2026-0119/",
+      "urgent_pinned": false,
+      "has_static_page": true
+    },
+    {
+      "advisory_id": "ARC-2026-0108",
+      "component": {
+        "ecosystem": "npm",
+        "name": "esbuild",
+        "tech_id": "vite",
+        "category": "tooling"
+      },
+      "urgency": "P2_LOW",
+      "public_summary": {
+        "zh-CN": "esbuild 开发服务器允许任意网页跨域读取本地源码，风险主要落在开发者机器。升级到 0.25.0，并确保开发服务器不监听公网地址。",
+        "en": "esbuild dev servers allowed any website to read local project files cross-origin, exposing developer machines. Upgrade to 0.25.0 and never bind dev servers to public interfaces."
+      },
+      "version_guidance": [
+        {
+          "branch": "0.x",
+          "affected_range": ">=0.0.0 <0.25.0",
+          "minimal_safe_version": "0.25.0",
+          "upgrade_type": "minor",
+          "breaking_change_risk": "low",
+          "branch_eol": false
+        }
+      ],
+      "signals": {
+        "cve_ids": [],
+        "ghsa_ids": [
+          "GHSA-67mh-4wv8-2f99"
+        ],
+        "in_cisa_kev": false,
+        "epss_score": null,
+        "public_exposure_sensitive": false
+      },
+      "sources": [
+        {
+          "url": "https://github.com/evanw/esbuild/security/advisories/GHSA-67mh-4wv8-2f99",
+          "kind": "ghsa"
+        },
+        {
+          "url": "https://osv.dev/vulnerability/GHSA-67mh-4wv8-2f99",
+          "kind": "advisory"
+        }
+      ],
+      "verified_at": "2026-12-09T09:30:00Z",
+      "path_en": "https://archray.dev/advisories/vite/arc-2026-0108/",
+      "path_zh": "https://archray.dev/zh/advisories/vite/arc-2026-0108/",
+      "urgent_pinned": false,
+      "has_static_page": true
+    }
+  ]
+}

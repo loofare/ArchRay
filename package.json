@@ -9,7 +9,8 @@
     "viewer"
   ],
   "bin": {
-    "archray": "./cli/bin/archray.mjs"
+    "archray": "./cli/bin/archray.mjs",
+    "archray-mcp": "./cli/bin/archray-mcp.mjs"
   },
   "scripts": {
     "dev": "npm --workspace=viewer run dev",
@@ -27,14 +28,18 @@
     "test:hosts": "node scripts/check-pi.mjs",
     "test:brands": "node --import tsx scripts/check-brands.mjs",
     "test:update": "npm run package && node scripts/update-regression.mjs",
-    "build:site": "npm run build && node cli/bin/archray.mjs build examples/freshmart.graph.json --output site/demo.html --force --no-open && node scripts/seo-postprocess-demo.mjs && node scripts/gen-site-images.mjs && node scripts/gen-guides.mjs && node scripts/publish-schema.mjs",
+    "build:site": "npm run build && node cli/bin/archray.mjs build examples/freshmart.graph.json --output site/demo.html --force --no-open && node scripts/seo-postprocess-demo.mjs && node scripts/gen-site-images.mjs && node scripts/gen-guides.mjs && node scripts/publish-schema.mjs && node scripts/gen-advisories-site.mjs && node scripts/gen-pro-site.mjs",
     "deploy:site": "npm run build:site && npx --yes wrangler deploy",
+    "test:hub": "vitest run --dir hub/test",
     "gen:en-site": "node scripts/gen-en-site.cjs",
     "gen:site-images": "node scripts/gen-site-images.mjs",
     "gen:guides": "node scripts/gen-guides.mjs",
     "gen:site-schema": "node scripts/publish-schema.mjs",
     "check:seo": "node scripts/check-seo.mjs",
-    "submit:indexnow": "node scripts/submit-indexnow.mjs"
+    "submit:indexnow": "node scripts/submit-indexnow.mjs",
+    "hub": "node --import tsx hub/src/cli.ts",
+    "gen:advisories": "node scripts/gen-advisories-site.mjs",
+    "gen:pro": "node scripts/gen-pro-site.mjs"
   },
   "homepage": "https://archray.dev",
   "repository": {
