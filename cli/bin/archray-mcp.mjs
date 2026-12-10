@@ -12405,7 +12405,7 @@ function renderDiagram(input) {
 }
 
 // cli/src/mcp/server.ts
-var VERSION = true ? "0.7.0" : "dev";
+var VERSION = true ? "0.7.1" : "dev";
 var SUPPORTED_PROTOCOLS = ["2025-03-26", "2024-11-05"];
 var LATEST_PROTOCOL = "2025-03-26";
 var error = (id, code, message, data) => ({

@@ -3,7 +3,7 @@
   "name": "io.github.loofare/archray",
   "title": "ArchRay",
   "description": "3D/2D architecture maps, blast radius, and minimal-safe-version security upgrade triage (no upload)",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "repository": {
     "url": "https://github.com/loofare/ArchRay",
     "source": "github"
@@ -13,7 +13,7 @@
     {
       "registryType": "npm",
       "identifier": "@archray/mcp",
-      "version": "0.7.0",
+      "version": "0.7.1",
       "transport": {
         "type": "stdio"
       }
