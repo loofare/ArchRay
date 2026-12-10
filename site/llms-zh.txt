@@ -131,6 +131,10 @@ curl -fsSL https://github.com/loofare/ArchRay/releases/latest/download/install.s
 - AI 依赖升级防越界护栏：https://archray.dev/zh/guides/ai-dependency-upgrade-guardrails/
 - 英文完整 LLM 文档：https://archray.dev/llms-full.txt
 
+
+
+
+
 <!-- advisories:start -->
 ## 安全升级情报
 

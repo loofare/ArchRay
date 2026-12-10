@@ -40,7 +40,8 @@
     "submit:indexnow": "node scripts/submit-indexnow.mjs",
     "hub": "node --import tsx hub/src/cli.ts",
     "gen:advisories": "node scripts/gen-advisories-site.mjs",
-    "gen:pro": "node scripts/gen-pro-site.mjs"
+    "gen:pro": "node scripts/gen-pro-site.mjs",
+    "check-sensitive": "node scripts/check-sensitive.mjs"
   },
   "homepage": "https://archray.dev",
   "repository": {

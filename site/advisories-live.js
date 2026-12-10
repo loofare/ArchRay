@@ -130,19 +130,37 @@
       if (date && feed.updated_at) date.textContent = (isZh ? '最近更新 ' : 'Updated ') + String(feed.updated_at).slice(0, 10);
     }
 
-    var feedUrl = list.getAttribute('data-live-feed') || '/advisories/feed.json';
-    try { feedUrl = new URLSearchParams(location.search).get('feed') || feedUrl; } catch (e) { /* ignore */ }
-    if (feedUrl) {
-      fetch(feedUrl, { headers: { accept: 'application/json' } }).then(function (res) { return res.ok ? res.json() : null; }).then(function (feed) {
-        if (!feed || !feed.items) return;
-        refreshStats(feed);
-        var fresh = feed.items.filter(function (item) { return (item.urgency === 'P0_URGENT' || item.urgency === 'P1_IMPORTANT') && !staticIds.has(item.advisory_id); }).slice(0, 3);
-        fresh.reverse().forEach(function (item) { addRow(item, item.urgency === 'P0_URGENT' && item.urgent_pinned); });
-        var pinned = feed.items.filter(function (item) { return item.urgency === 'P0_URGENT' && (item.urgent_pinned || String(item.verified_at || '') > staticUpdated) && !staticIds.has(item.advisory_id); });
-        pinned.slice(0, 1).forEach(banner);
-        apply();
-      }).catch(function () { /* static list remains usable offline */ });
+    var primaryUrl = list.getAttribute('data-live-feed') || 'https://mcp.archray.dev/v1/feed.json';
+    var fallbackUrl = list.getAttribute('data-fallback-feed') || '/advisories/feed.json';
+    try {
+      var override = new URLSearchParams(location.search).get('feed');
+      if (override) { primaryUrl = override; fallbackUrl = override; }
+    } catch (e) { /* ignore */ }
+
+    function fetchWithTimeout(url, timeoutMs) {
+      if (!url) return Promise.reject(new Error('no feed'));
+      var controller = typeof AbortController === 'function' ? new AbortController() : null;
+      var timer = setTimeout(function () { if (controller) controller.abort(); }, timeoutMs || 4000);
+      return fetch(url, { headers: { accept: 'application/json' }, signal: controller ? controller.signal : undefined }).then(function (res) {
+        clearTimeout(timer);
+        if (!res.ok) throw new Error('feed status ' + res.status);
+        return res.json();
+      }).catch(function (err) { clearTimeout(timer); throw err; });
     }
+
+    function applyFeed(feed) {
+      if (!feed || !feed.items) return;
+      refreshStats(feed);
+      var fresh = feed.items.filter(function (item) { return (item.urgency === 'P0_URGENT' || item.urgency === 'P1_IMPORTANT') && !staticIds.has(item.advisory_id); }).slice(0, 3);
+      fresh.reverse().forEach(function (item) { addRow(item, item.urgency === 'P0_URGENT' && item.urgent_pinned); });
+      var pinned = feed.items.filter(function (item) { return item.urgency === 'P0_URGENT' && (item.urgent_pinned || String(item.verified_at || '') > staticUpdated) && !staticIds.has(item.advisory_id); });
+      pinned.slice(0, 1).forEach(banner);
+      apply();
+    }
+
+    fetchWithTimeout(primaryUrl, 4000).then(applyFeed).catch(function () {
+      fetchWithTimeout(fallbackUrl, 2500).then(applyFeed).catch(function () { /* static list remains usable offline */ });
+    });
     apply();
   }
 
