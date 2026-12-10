@@ -13,7 +13,7 @@
   <meta property="og:description" content="深度对比 ArchRay、Mermaid、Structurizr C4 DSL、Eraser DiagramGPT 与 Excalidraw：源码证据链、ELK 确定性排版、3D/2D 视图、大型仓库表现与离线零上传安全边界。" />
   <meta property="og:type" content="article" />
   <meta property="article:published_time" content="2026-11-17" />
-  <meta property="article:modified_time" content="2026-11-30" />
+  <meta property="article:modified_time" content="2026-12-10" />
   <meta property="article:author" content="David Yin" />
   <meta property="article:section" content="工具选型对比" />
   <meta property="og:url" content="https://archray.dev/zh/compare/mermaid-structurizr-eraser/" />
@@ -76,15 +76,15 @@
       "applicationCategory": "DeveloperApplication",
       "applicationSubCategory": "软件架构可视化与代码库分析",
       "operatingSystem": "macOS, Linux, Windows",
-      "softwareVersion": "0.6.0",
+      "softwareVersion": "0.7.0",
       "softwareRequirements": "Node.js 20+",
       "datePublished": "2026-11-17",
-      "dateModified": "2026-11-30",
+      "dateModified": "2026-12-10",
       "url": "https://archray.dev/",
       "image": "https://archray.dev/share.png",
       "screenshot": "https://archray.dev/share.png",
       "downloadUrl": "https://github.com/loofare/ArchRay/releases/latest",
-      "releaseNotes": "https://github.com/loofare/ArchRay/releases/tag/v0.6.0",
+      "releaseNotes": "https://github.com/loofare/ArchRay/releases/tag/v0.7.0",
       "codeRepository": "https://github.com/loofare/ArchRay",
       "license": "https://opensource.org/license/mit",
       "sameAs": [
@@ -118,7 +118,7 @@
       "description": "深度对比 ArchRay、Mermaid、Structurizr C4 DSL、Eraser DiagramGPT 与 Excalidraw：源码证据链、ELK 确定性排版、3D/2D 视图、大型仓库表现与离线零上传安全边界。",
       "inLanguage": "zh-CN",
       "datePublished": "2026-11-17",
-      "dateModified": "2026-11-30",
+      "dateModified": "2026-12-10",
       "isPartOf": {
         "@id": "https://archray.dev/#website"
       },
@@ -147,7 +147,7 @@
       "description": "深度对比 ArchRay、Mermaid、Structurizr C4 DSL、Eraser DiagramGPT 与 Excalidraw：源码证据链、ELK 确定性排版、3D/2D 视图、大型仓库表现与离线零上传安全边界。",
       "inLanguage": "zh-CN",
       "datePublished": "2026-11-17",
-      "dateModified": "2026-11-30",
+      "dateModified": "2026-12-10",
       "author": {
         "@id": "https://archray.dev/#person"
       },
@@ -335,9 +335,9 @@
     <h1>ArchRay 对比 Mermaid、Structurizr 与 Eraser</h1>
     <p class="guide-lead">架构图真正的价值在于“忠实映射真实代码、节点多了不乱线、且能在不泄密的前提下离线交付团队”。不同工具各擅胜场，以下是客观选型指南。</p>
     <div class="guide-meta">
-      <span>ArchRay v0.6.0</span>
+      <span>ArchRay v0.7.0</span>
       <span><a href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">作者：David Yin</a></span>
-      <span><time datetime="2026-11-30">更新于 2026-11-30</time></span>
+      <span><time datetime="2026-12-10">更新于 2026-12-10</time></span>
       <span>MIT Open Source</span>
     </div>
     <section class="answer-box" aria-label="核心结论">
@@ -356,7 +356,7 @@
   <div class="table-scroll">
   <table class="spec-table">
     <caption>ArchRay v0.6.0 与 Mermaid、Structurizr DSL、Eraser / DiagramGPT 及 Excalidraw / Draw.io 的核心能力对比。</caption>
-    <thead><tr><th scope="col">对比维度</th><th scope="col">ArchRay (v0.6.0)</th><th scope="col">Mermaid</th><th scope="col">Structurizr DSL</th><th scope="col">Eraser / DiagramGPT</th><th scope="col">Excalidraw / Draw.io</th></tr></thead>
+    <thead><tr><th scope="col">对比维度</th><th scope="col">ArchRay (v0.7.0)</th><th scope="col">Mermaid</th><th scope="col">Structurizr DSL</th><th scope="col">Eraser / DiagramGPT</th><th scope="col">Excalidraw / Draw.io</th></tr></thead>
     <tbody>
       <tr><th scope="row">源码证据链</th><td class="is-strong">强制记录 sourcePaths 与文件行号依据</td><td>手写文本，无代码绑定</td><td>手工维护 DSL 模型</td><td>部分依赖提示词或云端解析</td><td>纯手工连线</td></tr>
       <tr><th scope="row">AI 编程助手集成</th><td class="is-strong">原生适配 5 大宿主（/archray 与 $archray）</td><td>大模型通用输出文本</td><td>需人工编写 DSL</td><td>独立网页或 IDE 插件</td><td>手绘或零散插件</td></tr>

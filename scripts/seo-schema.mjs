@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 export const ORIGIN = 'https://archray.dev';
-export const TODAY = '2026-11-30';
+export const TODAY = '2026-12-10';
 export const FIRST_PUBLISHED = '2026-11-17';
 
 const pkg = JSON.parse(readFileSync(path.join(ROOT, 'package.json'), 'utf8'));

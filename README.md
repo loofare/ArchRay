@@ -8,12 +8,13 @@
 
 <h1>ArchRay</h1>
 
-<p><strong>Equip your AI coding agent to read real source code and build interactive, 100% offline 3D Spatial &amp; 2D Bento architecture maps.</strong></p>
+<p><strong>Equip your AI coding agent to map real repository architecture in 3D/2D and run architecture-aware security upgrade audits—100% locally with zero source upload.</strong></p>
 
 <p>
-  <a href="https://github.com/loofare/ArchRay/releases/latest"><img src="https://img.shields.io/badge/version-v0.6.0-E8BA55?style=flat-square&labelColor=12110E" alt="Version v0.6.0" /></a>
+  <a href="https://github.com/loofare/ArchRay/releases/latest"><img src="https://img.shields.io/badge/version-v0.7.0-E8BA55?style=flat-square&labelColor=12110E" alt="Version v0.7.0" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-10B981?style=flat-square&labelColor=12110E" alt="License MIT" /></a>
   <img src="https://img.shields.io/badge/node-20%2B-38BDF8?style=flat-square&labelColor=12110E" alt="Node.js 20+" />
+  <img src="https://img.shields.io/badge/MCP-stdio%20%2B%20remote-2563EB?style=flat-square&labelColor=12110E" alt="MCP Stdio & Remote" />
   <img src="https://img.shields.io/badge/delivery-100%25%20offline%20HTML-10B981?style=flat-square&labelColor=12110E" alt="100% Offline Single HTML" />
   <a href="https://archray.dev/"><img src="https://img.shields.io/badge/website-archray.dev-E8BA55?style=flat-square&labelColor=12110E" alt="archray.dev" /></a>
 </p>
@@ -24,6 +25,8 @@
   <a href="https://archray.dev/">Website</a> ·
   <a href="https://archray.dev/demo">Live 3D Sandbox</a> ·
   <a href="https://archray.dev/guides/">Guides</a> ·
+  <a href="https://archray.dev/advisories/">Security Advisories</a> ·
+  <a href="https://archray.dev/pro/">Pro</a> ·
   <a href="https://archray.dev/compare/mermaid-structurizr-eraser/">Compare Tools</a>
 </p>
 
@@ -203,7 +206,43 @@ Tested on real engineering repositories—confirming non-overlapping ELK layouts
 
 ---
 
-## 4. CLI & Maintenance (From Repo Root)
+## 4. Local MCP Server & Architecture-Aware Security Audit (New in v0.7.0)
+
+ArchRay v0.7.0 ships a zero-dependency **Local Stdio MCP Server** (`@archray/mcp` / `archray mcp`) and deterministic dependency/middleware scanner—giving coding agents real blast radius (`impactOf`) and exposure-aware security triage without uploading source code:
+
+```json
+{
+  "mcpServers": {
+    "archray": {
+      "command": "npx",
+      "args": ["-y", "@archray/mcp"]
+    }
+  }
+}
+```
+
+| MCP Tool | Purpose |
+|---|---|
+| `get_architecture` | Read `.archray/graph.json` or cold-start a deterministic `measured` skeleton graph |
+| `get_impact` | Compute deterministic blast radius (`direct`, `upstream`, `mustKeep`, `flows`) by module or file path |
+| `list_structure_issues` | Surface architecture health hotspots and lock-in risk with `file:line` evidence |
+| `audit_dependencies` | Scan npm / pnpm / yarn, PyPI, and Docker middleware; triage P0 / P1 / P2 by layer exposure |
+| `render_diagram` | Build an offline `.archray/index.html` and focus a module via `?select=<module_id>` |
+
+**Security & CI CLI Commands:**
+
+```sh
+./.archray/archray scan .                                      # Deterministic lockfile + Docker middleware scan
+./.archray/archray audit . --offline                           # Architecture-aware P0/P1/P2 triage
+./.archray/archray audit . --advisory ARC-2026-0110 --prompt   # Render local AI upgrade pack with real blast radius
+./.archray/archray mcp                                         # Start Local Stdio MCP server
+```
+
+For automated repositories, add the zero-dependency 5-line GitHub Action in [`actions/sbom-sync/`](actions/sbom-sync/action.yml) (or see [`docs/ci/`](docs/ci/github-action-example.yml)) to sync sanitized public package versions with strict `standard` / `strict` privacy allowlists—zero source code, file paths, `.env`, or private scoped package names ever leave your runner.
+
+---
+
+## 5. CLI & Maintenance (From Repo Root)
 
 Self-contained wrapper inside `.archray/` with zero global pollution (`.archray\archray.cmd` on Windows):
 
@@ -236,7 +275,7 @@ curl -fsSL https://github.com/loofare/ArchRay/releases/latest/download/install.s
 
 ---
 
-## 5. Privacy & Honest Boundaries
+## 6. Privacy & Honest Boundaries
 
 > [!NOTE]
 > **100% Local · Zero Source Upload · Verifiable Provenance**

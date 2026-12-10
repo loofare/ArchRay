@@ -80,6 +80,18 @@ node "__ARCHRAY_CLI__" build .archray/graph.json --force --no-open
 
 Obtain and build the tool separately. `build` refuses to overwrite by default. The slash-command templates use `--force` only for the derived `.archray/index.html`; never overwrite `.archray/graph.json`, `view.json` or a user-chosen output without explicit consent.
 
+## Security upgrade audit & Local MCP (v0.7.0+)
+
+When the user asks for dependency/middleware security triage, blast-radius analysis, or safe upgrade guidance, you may also run the deterministic local CLI commands (zero source upload):
+
+```sh
+node "__ARCHRAY_CLI__" scan .
+node "__ARCHRAY_CLI__" audit . --offline
+node "__ARCHRAY_CLI__" audit . --advisory <ARC-ID> --prompt
+```
+
+For MCP-enabled hosts, ArchRay also ships a Local Stdio MCP server (`node "__ARCHRAY_CLI__" mcp` or `npx -y @archray/mcp`) exposing `get_architecture`, `get_impact`, `list_structure_issues`, `audit_dependencies`, and `render_diagram` (`?select=<module_id>`). Never upload source code, `.env`, secrets, file paths, or private scoped package names.
+
 ## Migration requests
 
 When asked about migration, first review facts and propose migration, rollback and validation plans. Wait for separate authorization before implementing changes. Source paths in a graph are claims to verify, not proof that files were checked by ArchRay.

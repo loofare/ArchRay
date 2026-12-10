@@ -8,12 +8,13 @@
 
 <h1>ArchRay</h1>
 
-<p><strong>让 AI 编程助手通读仓库真实源码，画出可分层、可交互、100% 离线分享的 3D 与 2D 空间架构图。</strong></p>
+<p><strong>让 AI 编程助手通读仓库真实源码，画出可分层、可交互、100% 离线分享的 3D/2D 空间架构图，并提供零源码上传的架构感知安全升级体检与本地 MCP 底座。</strong></p>
 
 <p>
-  <a href="https://github.com/loofare/ArchRay/releases/latest"><img src="https://img.shields.io/badge/version-v0.6.0-E8BA55?style=flat-square&labelColor=12110E" alt="Version v0.6.0" /></a>
+  <a href="https://github.com/loofare/ArchRay/releases/latest"><img src="https://img.shields.io/badge/version-v0.7.0-E8BA55?style=flat-square&labelColor=12110E" alt="Version v0.7.0" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-10B981?style=flat-square&labelColor=12110E" alt="License MIT" /></a>
   <img src="https://img.shields.io/badge/node-20%2B-38BDF8?style=flat-square&labelColor=12110E" alt="Node.js 20+" />
+  <img src="https://img.shields.io/badge/MCP-stdio%20%2B%20remote-2563EB?style=flat-square&labelColor=12110E" alt="MCP Stdio & Remote" />
   <img src="https://img.shields.io/badge/delivery-100%25%20offline%20HTML-10B981?style=flat-square&labelColor=12110E" alt="100% Offline Single HTML" />
   <a href="https://archray.dev/zh/"><img src="https://img.shields.io/badge/website-archray.dev-E8BA55?style=flat-square&labelColor=12110E" alt="archray.dev" /></a>
 </p>
@@ -24,6 +25,8 @@
   <a href="https://archray.dev/zh/">官方网站</a> ·
   <a href="https://archray.dev/demo?locale=zh-CN">在线 3D 沙盒</a> ·
   <a href="https://archray.dev/zh/guides/">使用指南</a> ·
+  <a href="https://archray.dev/zh/advisories/">安全情报</a> ·
+  <a href="https://archray.dev/zh/pro/">Pro 方案</a> ·
   <a href="https://archray.dev/zh/compare/mermaid-structurizr-eraser/">工具对比</a>
 </p>
 
@@ -203,7 +206,43 @@ curl -fsSL https://github.com/loofare/ArchRay/releases/latest/download/install.s
 
 ---
 
-## 4. 命令行工具与维护（仓库根目录运行）
+## 4. 本地 MCP Server 与架构感知安全升级体检（v0.7.0 新增）
+
+ArchRay v0.7.0 内置零依赖 **Local Stdio MCP Server**（`@archray/mcp` / `archray mcp`）与确定性依赖/中间件扫描引擎，不上传一行源码即可让 AI 编程助手获得真实的爆炸半径（`impactOf`）与按架构暴露面降噪后的安全升级决策：
+
+```json
+{
+  "mcpServers": {
+    "archray": {
+      "command": "npx",
+      "args": ["-y", "@archray/mcp"]
+    }
+  }
+}
+```
+
+| MCP 工具 | 核心能力 |
+|---|---|
+| `get_architecture` | 读取 `.archray/graph.json` 或零 LLM 冷启动生成 `measured` 实测骨架图 |
+| `get_impact` | 按模块 ID 或源码路径计算确定性爆炸半径（`direct` / `upstream` / `mustKeep` / `flows`） |
+| `list_structure_issues` | 列出带 `file:line` 证据的架构健康热点与低可替代性锁定风险 |
+| `audit_dependencies` | 扫描 npm / pnpm / yarn、PyPI 与 Docker 中间件镜像，按架构层暴露面分级 P0 / P1 / P2 |
+| `render_diagram` | 按需构建离线 `.archray/index.html` 并支持 `?select=<module_id>` 打开即定位问题模块 |
+
+**安全体检与持续守护命令：**
+
+```sh
+./.archray/archray scan .                                      # 零 LLM 扫描锁文件与 Docker 中间件
+./.archray/archray audit . --offline                           # 架构感知 P0/P1/P2 分级体检
+./.archray/archray audit . --advisory ARC-2026-0110 --prompt   # 本地拼装含爆炸半径的 AI 修复任务包
+./.archray/archray mcp                                         # 启动本地 Stdio MCP 服务
+```
+
+团队仓库可直接接入 5 行零依赖 GitHub Action（[`actions/sbom-sync/`](actions/sbom-sync/action.yml)，模板见 [`docs/ci/`](docs/ci/github-action-example.yml)），支持 `standard` / `strict` 两档字段白名单脱敏，严禁上传源码、本地路径、`.env`、密钥或私有作用域包名。
+
+---
+
+## 5. 命令行工具与维护（仓库根目录运行）
 
 所有运行组件全部自包含封装于项目 `.archray/tool` 内，零全局依赖污染：
 
@@ -236,7 +275,7 @@ curl -fsSL https://github.com/loofare/ArchRay/releases/latest/download/install.s
 
 ---
 
-## 5. 隐私安全与边界声明
+## 6. 隐私安全与边界声明
 
 > [!NOTE]
 > **100% 本地构建 · 零源码上传 · 诚实边界**

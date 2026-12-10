@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.7.0（2026-12-10）
+
+- **架构感知安全升级底座（零 LLM 确定性扫描 + 爆炸半径降噪）**：新增 `archray scan`（解析 npm / pnpm / yarn、PyPI `requirements.txt` / `pyproject.toml` / `poetry.lock` / `uv.lock` 以及 `Dockerfile` / `docker-compose.yml` 中间件镜像，冷启动生成 `measured` 骨架图并将包与中间件归属至架构模块）与 `archray audit`（结合 `core/src/layers.ts` 暴露面定级与 `impactOf` 爆炸半径将 P0 紧急 / P1 重要 / P2 噪声分层，支持 `--advisory <ARC-ID> --prompt` 本地拼装架构级 AI 修复任务包）。
+- **Local Stdio MCP Server（5 个无状态工具）**：新增独立入口 `cli/bin/archray-mcp.mjs`、`archray mcp` 子命令与独立零依赖 npm 打包流水线 `@archray/mcp`，提供 `get_architecture`、`get_impact`、`list_structure_issues`、`audit_dependencies`、`render_diagram` 五个符合 MCP `2025-03-26` / `2024-11-05` 规范的无状态工具；Viewer 新增 `?select=<module_id>` 自动展开定位并打开详情侧栏。
+- **零源码上传 CI SBOM 同步与持续守护协议**：新增 `archray watch`（`standard` / `strict` 两档字段白名单脱敏）与 5 行零依赖 GitHub Action（`actions/sbom-sync`）及 GitLab CI 模板（`docs/ci/`），严格拦截源码、文件路径、`.env`、密钥与私有作用域包名。
+- **官网全面升级（v072 Refined Editorial Studio）与内容扩充**：统一全站 5 项零抖动顶栏导航与通用分享弹窗，切换为柔和克制的现代画廊视觉体系；新增 4 组 ArchRay v3 双语深度指南、安全情报公开决策页（含实时增量水合、P0 紧急插播横幅与站内检索）及 Pro / 企业方案页。
+
 ## v0.6.0（2026-11-19）
 
 - **Style B 3D 空间全景 + 2D Bento 视觉重塑**：新增默认 3D 空间全景视图（四象限分离核心纵轴、异步/AI 侧翼、外部服务轨与底座，修正透视俯仰方向与分层画家遮挡排序，同层连线采用立体拱起贝塞尔曲线并带方向箭头，智能避让楼层与节点标签），同时重做 2D Bento 版图（平滑贝塞尔圆弧连线、超宽单层自动多行 Bento 网格重排、右翼外部虚线边界区）。

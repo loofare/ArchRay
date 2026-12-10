@@ -12665,7 +12665,7 @@ function renderDiagram(input) {
 }
 
 // cli/src/mcp/server.ts
-var VERSION = true ? "0.6.0" : "dev";
+var VERSION = true ? "0.7.0" : "dev";
 var SUPPORTED_PROTOCOLS = ["2025-03-26", "2024-11-05"];
 var LATEST_PROTOCOL = "2025-03-26";
 var error = (id, code, message, data) => ({
@@ -13226,7 +13226,7 @@ function compareVersions2(a, b) {
 
 // cli/src/main.ts
 var root = resolve8(dirname6(fileURLToPath2(import.meta.url)), "../..");
-var VERSION2 = true ? "0.6.0" : "dev";
+var VERSION2 = true ? "0.7.0" : "dev";
 var HELP = `ArchRay v${VERSION2}
 
 Usage: archray <command> [options]

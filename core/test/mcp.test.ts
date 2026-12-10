@@ -11,7 +11,7 @@ import { TOOLS, callTool } from '../../cli/src/mcp/tools';
 const repoRoot = fileURLToPath(new URL('../..', import.meta.url));
 const realworld = join(repoRoot, 'dist/trial/backend-realworld');
 const cards = join(repoRoot, 'core/test/fixtures/sample-advisories.json');
-const hasRealworld = existsSync(join(realworld, '.archray/graph.json'));
+const hasRealworld = process.env.ARCHRAY_FORCE_FIXTURE !== '1' && existsSync(join(realworld, '.archray/graph.json'));
 
 function tempSemanticProject(): string {
   const dir = mkdtempSync(join(tmpdir(), 'archray-mcp-sem-'));
@@ -20,16 +20,15 @@ function tempSemanticProject(): string {
   writeFileSync(join(dir, 'package.json'), JSON.stringify({
     name: 'sem-demo',
     version: '1.0.0',
-    dependencies: { express: '^4.18.0', jws: '^3.2.2' },
-    devDependencies: { 'cross-spawn': '^7.0.3' },
+    dependencies: { express: '^4.18.0', jws: '^3.2.2', 'cross-spawn': '^7.0.3' },
   }));
   writeFileSync(join(dir, 'package-lock.json'), JSON.stringify({
     lockfileVersion: 3,
     packages: {
-      '': { name: 'sem-demo', version: '1.0.0', dependencies: { express: '^4.18.0', jws: '^3.2.2' }, devDependencies: { 'cross-spawn': '^7.0.3' } },
+      '': { name: 'sem-demo', version: '1.0.0', dependencies: { express: '^4.18.0', jws: '^3.2.2', 'cross-spawn': '^7.0.3' } },
       'node_modules/express': { name: 'express', version: '4.18.2' },
       'node_modules/jws': { name: 'jws', version: '3.2.2' },
-      'node_modules/cross-spawn': { name: 'cross-spawn', version: '7.0.3', dev: true },
+      'node_modules/cross-spawn': { name: 'cross-spawn', version: '7.0.3' },
     },
   }));
   writeFileSync(join(dir, 'src/app/routes/auth/auth.ts'), "import jws from 'jws';\nexport const verify = () => jws;\n");
@@ -44,7 +43,17 @@ function tempSemanticProject(): string {
     nodes: [
       { id: 'server', name: 'Server', kind: 'service', layer: 'service', sourcePaths: ['src/app/server.ts'] },
       { id: 'routes', name: 'Routes', kind: 'service', layer: 'service', sourcePaths: ['src/app/routes'] },
-      { id: 'auth', name: 'Auth', kind: 'service', layer: 'gateway', sourcePaths: ['src/app/routes/auth'], health: { level: 'critical', summary: 'Oversized auth module', issues: [{ severity: 'critical', title: 'High fan-in', evidence: ['src/app/routes/auth/auth.ts:1'] }] } },
+      {
+        id: 'auth',
+        name: 'Auth',
+        kind: 'service',
+        layer: 'gateway',
+        sourcePaths: ['src/app/routes/auth'],
+        health: {
+          level: 'critical',
+          findings: [{ type: 'coupling', severity: 'critical', text: 'High fan-in auth boundary', evidence: ['src/app/routes/auth/auth.ts:1'] }],
+        },
+      },
       { id: 'prisma', name: 'Prisma', kind: 'database', layer: 'data', sourcePaths: ['prisma'] },
     ],
     edges: [
@@ -196,6 +205,7 @@ describe('MCP stdio process', () => {
   it('keeps stdout as pure line-delimited JSON-RPC', async () => {
     const bundle = join(repoRoot, 'cli/bin/archray-mcp.mjs');
     expect(existsSync(bundle)).toBe(true);
+    const semDir = hasRealworld ? realworld : tempSemanticProject();
     const child = spawn(process.execPath, [bundle], { cwd: repoRoot, stdio: ['pipe', 'pipe', 'pipe'] });
     const lines: string[] = [];
     const rl = createInterface({ input: child.stdout });
@@ -209,7 +219,7 @@ describe('MCP stdio process', () => {
     });
     child.stdin.write(JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 'smoke', version: '1' } } }) + '\n');
     child.stdin.write(JSON.stringify({ jsonrpc: '2.0', id: 2, method: 'tools/list' }) + '\n');
-    child.stdin.write(JSON.stringify({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'get_impact', arguments: { project_path: realworld, module_id: 'auth' } } }) + '\n');
+    child.stdin.write(JSON.stringify({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'get_impact', arguments: { project_path: semDir, module_id: 'auth' } } }) + '\n');
     try {
       await done;
       const parsed = lines.map((line) => JSON.parse(line));
@@ -220,6 +230,7 @@ describe('MCP stdio process', () => {
       expect(parsed.every((m) => m.jsonrpc === '2.0')).toBe(true);
     } finally {
       child.kill();
+      if (!hasRealworld) rmSync(semDir, { recursive: true, force: true });
     }
   }, 45000);
 });

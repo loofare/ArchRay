@@ -5,14 +5,14 @@
   <link href="https://archray.dev/zh/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://archray.dev/zh/" rel="alternate" type="text/html"/>
   <id>https://archray.dev/zh/feed.xml</id>
-  <updated>2026-11-30T00:00:00Z</updated>
+  <updated>2026-12-10T00:00:00Z</updated>
   <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
   <entry>
     <title>ArchRay 对比 Mermaid、Structurizr 与 Eraser</title>
     <link href="https://archray.dev/zh/compare/mermaid-structurizr-eraser/" rel="alternate" type="text/html"/>
     <id>https://archray.dev/zh/compare/mermaid-structurizr-eraser/</id>
     <published>2026-11-17T00:00:00Z</published>
-    <updated>2026-11-30T00:00:00Z</updated>
+    <updated>2026-12-10T00:00:00Z</updated>
     <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
     <summary type="text">当你需要 AI 编程助手（Claude Code、Cursor、Codex、Pi 或 Antigravity）直接通读真实仓库，输出带文件行号证据、支持 L0–L9 按层切片且可离线双击打开的 3D/2D 单文件架构图时，选择 ArchRay。文档内嵌微型流程图可选 Mermaid，强规范手工 C4 建模可选 Structurizr，前期自由草图头脑风暴可选 Excalidraw。</summary>
   </entry>
@@ -20,8 +20,8 @@
     <title>ArchRay 对比 PlantUML、D2 与 IcePanel</title>
     <link href="https://archray.dev/zh/compare/plantuml-d2-icepanel/" rel="alternate" type="text/html"/>
     <id>https://archray.dev/zh/compare/plantuml-d2-icepanel/</id>
-    <published>2026-11-30T00:00:00Z</published>
-    <updated>2026-11-30T00:00:00Z</updated>
+    <published>2026-12-10T00:00:00Z</published>
+    <updated>2026-12-10T00:00:00Z</updated>
     <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
     <summary type="text">如果你习惯手写文本生成静态 UML/技术文档图，选 PlantUML 或 D2；如果企业需要多人在线协同维护长期 C4 模型资产，选 IcePanel；如果你想让 AI 编程助手直读现有项目源码并生成带 sourcePaths 证据、支持 L0–L9 切片与健康诊断的离线单文件 3D/2D HTML，选 ArchRay。</summary>
   </entry>
@@ -29,8 +29,8 @@
     <title>如何从真实仓库源码自动生成 3D/2D 架构图</title>
     <link href="https://archray.dev/zh/guides/generate-architecture-diagram-from-codebase/" rel="alternate" type="text/html"/>
     <id>https://archray.dev/zh/guides/generate-architecture-diagram-from-codebase/</id>
-    <published>2026-11-30T00:00:00Z</published>
-    <updated>2026-11-30T00:00:00Z</updated>
+    <published>2026-12-10T00:00:00Z</published>
+    <updated>2026-12-10T00:00:00Z</updated>
     <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
     <summary type="text">在项目根目录运行一次安装脚本（sh -s -- . all），重开 AI 编程会话执行 /archray，助手会提取经源码核验的模块、连线与主链路到 .archray/graph.json，随后本地 CLI 通过 TypeBox 校验与 ELK 确定性布局生成可离线双击打开的 .archray/index.html。</summary>
   </entry>
@@ -38,8 +38,8 @@
     <title>接手陌生代码库：健康度热点与平替规划指南</title>
     <link href="https://archray.dev/zh/guides/codebase-onboarding-health-migration/" rel="alternate" type="text/html"/>
     <id>https://archray.dev/zh/guides/codebase-onboarding-health-migration/</id>
-    <published>2026-11-30T00:00:00Z</published>
-    <updated>2026-11-30T00:00:00Z</updated>
+    <published>2026-12-10T00:00:00Z</published>
+    <updated>2026-12-10T00:00:00Z</updated>
     <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
     <summary type="text">ArchRay 基于同一份 .archray/graph.json 提供三种分析透镜：**拓扑视角**（L0–L9 分层与核心链路 Flow）、**健康度视角**（可拖拽总览面板，严格区分实测值与 ≈ 估算值）以及**可替代性视角**（工作量/风险评估、拓扑 diff 预览与一键复制 AI 迁移 Prompt）。</summary>
   </entry>
@@ -48,7 +48,7 @@
     <link href="https://archray.dev/zh/guides/claude-code-architecture-diagram/" rel="alternate" type="text/html"/>
     <id>https://archray.dev/zh/guides/claude-code-architecture-diagram/</id>
     <published>2026-11-17T00:00:00Z</published>
-    <updated>2026-11-30T00:00:00Z</updated>
+    <updated>2026-12-10T00:00:00Z</updated>
     <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
     <summary type="text">在项目根目录运行针对 claude 的 install.sh 安装脚本后，重开一次 Claude Code 会话输入 /archray，Claude 会核查仓库代码、写入带源码证据的 .archray/graph.json，再由确定性引擎构建零依赖的 .archray/index.html 单文件视图。后续可通过 /archray:frontend 或 /archray frontend,data 秒级按层切片。</summary>
   </entry>
@@ -57,7 +57,7 @@
     <link href="https://archray.dev/zh/guides/cursor-codebase-visualization/" rel="alternate" type="text/html"/>
     <id>https://archray.dev/zh/guides/cursor-codebase-visualization/</id>
     <published>2026-11-17T00:00:00Z</published>
-    <updated>2026-11-30T00:00:00Z</updated>
+    <updated>2026-12-10T00:00:00Z</updated>
     <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
     <summary type="text">在仓库根目录执行 sh -s -- . cursor，会自动写入 .cursor/rules/archray.mdc 与斜杠命令（/archray、/archray-frontend、/archray-backend、/archray-data）。新开 Cursor 会话触发后，即可生成带源码依据的 .archray/graph.json 与离线 3D/2D .archray/index.html。</summary>
   </entry>
@@ -66,7 +66,7 @@
     <link href="https://archray.dev/zh/guides/codex-pi-antigravity/" rel="alternate" type="text/html"/>
     <id>https://archray.dev/zh/guides/codex-pi-antigravity/</id>
     <published>2026-11-17T00:00:00Z</published>
-    <updated>2026-11-30T00:00:00Z</updated>
+    <updated>2026-12-10T00:00:00Z</updated>
     <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
     <summary type="text">运行 install.sh 时传入 codex、pi、antigravity 或 all，即可按各助手规范写入原生入口（Codex 用 $archray 或 /skills，Pi 用 /archray 或 /skill:archray，Antigravity 自动发现 .agent/skills/archray/），全员共享同一份 .archray/graph.json 规范。</summary>
   </entry>
@@ -75,7 +75,7 @@
     <link href="https://archray.dev/zh/guides/offline-codebase-architecture-audit/" rel="alternate" type="text/html"/>
     <id>https://archray.dev/zh/guides/offline-codebase-architecture-audit/</id>
     <published>2026-11-17T00:00:00Z</published>
-    <updated>2026-11-30T00:00:00Z</updated>
+    <updated>2026-12-10T00:00:00Z</updated>
     <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
     <summary type="text">ArchRay 在 .archray/tool 内完全本地离线完成图谱校验与单文件 HTML 构建，零遥测、零服务器外传。在真实开源大仓 calcom/cal.com（7,712 个跟踪文件）实测中，ArchRay 将架构收敛为 33 个核心模块、75 条边与 7 层，ELK 确定性布局仅耗时 196ms，同时清晰标出实测值与 ≈ 静态估算值并强制 UTF-8 无 BOM 校验。</summary>
   </entry>
@@ -84,18 +84,18 @@
     <link href="https://archray.dev/zh/guides/architecture-layers-reference/" rel="alternate" type="text/html"/>
     <id>https://archray.dev/zh/guides/architecture-layers-reference/</id>
     <published>2026-11-17T00:00:00Z</published>
-    <updated>2026-11-30T00:00:00Z</updated>
+    <updated>2026-12-10T00:00:00Z</updated>
     <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
     <summary type="text">ArchRay Graph v2 定义了 10 个规范架构层（client 至 observability）、19 种节点类型（kind）与 14 种已知连接协议，支持 tech/blueprint/glass/paper 四套皮肤，内置 212 条技术栈识别提示与 167 枚离线矢量品牌徽标。</summary>
   </entry>
   <entry>
-    <title>ArchRay 更新日志（v0.6.0）与宿主兼容性</title>
+    <title>ArchRay 更新日志（v0.7.0）与宿主兼容性</title>
     <link href="https://archray.dev/zh/changelog/" rel="alternate" type="text/html"/>
     <id>https://archray.dev/zh/changelog/</id>
     <published>2026-11-17T00:00:00Z</published>
-    <updated>2026-11-30T00:00:00Z</updated>
+    <updated>2026-12-10T00:00:00Z</updated>
     <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
-    <summary type="text">ArchRay v0.6.0（2026-11-19 发布）带来四象限 3D 空间全景默认视图、2D Bento 圆弧连线与自适应换行、无裁切整图 PNG 及离线二维码海报导出，并彻底修复 Windows 下中文变成 ??? 乱码问题。v0.5.x 用户直接运行 ./.archray/archray update 即可无损升级。</summary>
+    <summary type="text">ArchRay v0.7.0（2026-11-19 发布）带来四象限 3D 空间全景默认视图、2D Bento 圆弧连线与自适应换行、无裁切整图 PNG 及离线二维码海报导出，并彻底修复 Windows 下中文变成 ??? 乱码问题。v0.5.x 用户直接运行 ./.archray/archray update 即可无损升级。</summary>
   </entry>
   <entry>
     <title>架构感知的安全升级审计</title>

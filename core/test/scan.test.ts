@@ -1,4 +1,4 @@
-import { existsSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,7 +12,7 @@ import { buildSkeletonGraph, mapScan } from '../../cli/src/scan/mapper';
 const repoRoot = fileURLToPath(new URL('../..', import.meta.url));
 const realworld = join(repoRoot, 'dist/trial/backend-realworld');
 const cards = join(repoRoot, 'core/test/fixtures/sample-advisories.json');
-const hasRealworld = existsSync(join(realworld, '.archray/graph.json'));
+const hasRealworld = process.env.ARCHRAY_FORCE_FIXTURE !== '1' && existsSync(join(realworld, '.archray/graph.json'));
 
 function tempProject(): string {
   const dir = mkdtempSync(join(tmpdir(), 'archray-scan-'));
@@ -295,15 +295,28 @@ describe('end-to-end scan/audit', () => {
       return;
     }
     const dir = tempProject();
+    mkdirSync(join(dir, '.archray'), { recursive: true });
     writeFileSync(join(dir, 'package.json'), JSON.stringify({ name: 'audit-demo', version: '1.0.0', dependencies: { jws: '^3.2.2' } }));
     writeFileSync(join(dir, 'package-lock.json'), JSON.stringify({
       lockfileVersion: 3,
       packages: { '': { name: 'audit-demo', dependencies: { jws: '^3.2.2' } }, 'node_modules/jws': { name: 'jws', version: '3.2.2' } },
     }));
-    const run = await auditProject(dir, { offline: true, advisories: cards });
-    expect(run.report.findings.some((f) => f.component.name === 'jws')).toBe(true);
-    expect(run.report.findings.find((f) => f.component.name === 'jws')?.urgency).toBe('P0_URGENT');
-    expect(run.report.counts.total).toBeGreaterThan(0);
+    writeFileSync(join(dir, 'src/index.ts'), "import jws from 'jws';\nexport const verify = () => jws;\n");
+    writeFileSync(join(dir, '.archray/graph.json'), JSON.stringify({
+      schemaVersion: '2.0',
+      meta: { name: 'audit-demo', locales: ['en'], defaultLocale: 'en', generatedAt: '2026-12-09T00:00:00Z' },
+      layers: [{ id: 'gateway', name: 'Gateway', order: 0 }],
+      nodes: [{ id: 'auth', name: 'Auth', kind: 'service', layer: 'gateway', sourcePaths: ['src'] }],
+      edges: [],
+    }));
+    try {
+      const run = await auditProject(dir, { offline: true, advisories: cards });
+      expect(run.report.findings.some((f) => f.component.name === 'jws')).toBe(true);
+      expect(run.report.findings.find((f) => f.component.name === 'jws')?.urgency).toBe('P0_URGENT');
+      expect(run.report.counts.total).toBeGreaterThan(0);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   }, 60_000);
 
   it('cold-start scans the ArchRay repository itself', () => {
