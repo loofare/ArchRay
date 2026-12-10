@@ -5,7 +5,7 @@
  * invalidates every generated surface.
  */
 export const ORIGIN = 'https://archray.dev';
-export const ASSET_VER = '072';
+export const ASSET_VER = '073';
 
 export function esc(value) {
   return String(value ?? '')

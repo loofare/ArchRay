@@ -396,7 +396,7 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/changelog/"/>
     <image:image>
       <image:loc>https://archray.dev/share-en.png</image:loc>
-      <image:title>ArchRay Changelog (v0.7.0) &amp; Compatibility</image:title>
+      <image:title>ArchRay Changelog (v0.7.1) &amp; Compatibility</image:title>
     </image:image>
   </url>
   <url>
@@ -409,7 +409,7 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/changelog/"/>
     <image:image>
       <image:loc>https://archray.dev/share.png</image:loc>
-      <image:title>ArchRay 更新日志（v0.7.0）与宿主兼容性</image:title>
+      <image:title>ArchRay 更新日志（v0.7.1）与宿主兼容性</image:title>
     </image:image>
   </url>
   <url>

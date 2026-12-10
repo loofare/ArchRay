@@ -89,13 +89,13 @@
     <summary type="text">ArchRay Graph v2 organizes architecture into 10 canonical layers (client, edge, gateway, service, async, data, ai, external, platform, observability), 19 node kinds, and 14 edge protocols rendered across 4 visual themes (tech, blueprint, glass, paper) with 167 embedded vector logos and 212 technology classification hints.</summary>
   </entry>
   <entry>
-    <title>ArchRay Changelog (v0.7.0) &amp; Compatibility</title>
+    <title>ArchRay Changelog (v0.7.1) &amp; Compatibility</title>
     <link href="https://archray.dev/changelog/" rel="alternate" type="text/html"/>
     <id>https://archray.dev/changelog/</id>
     <published>2026-11-17T00:00:00Z</published>
     <updated>2026-12-10T00:00:00Z</updated>
     <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
-    <summary type="text">ArchRay v0.7.0 (released 2026-11-19) introduced the 4-quadrant 3D Spatial Atrium, smooth curved 2D Bento containment maps, unclipped full-bounds PNG and offline QR poster exports, and strict UTF-8 without BOM validation to eliminate Windows ??? label corruption. Upgrade from v0.5.x via ./.archray/archray update.</summary>
+    <summary type="text">ArchRay v0.7.1 (released 2026-11-19) introduced the 4-quadrant 3D Spatial Atrium, smooth curved 2D Bento containment maps, unclipped full-bounds PNG and offline QR poster exports, and strict UTF-8 without BOM validation to eliminate Windows ??? label corruption. Upgrade from v0.5.x via ./.archray/archray update.</summary>
   </entry>
   <entry>
     <title>Architecture-Aware Security Upgrade Audit</title>

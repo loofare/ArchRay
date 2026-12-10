@@ -20,7 +20,7 @@
 - [Codex, Pi & Antigravity Integration Guide (EN)](https://archray.dev/guides/codex-pi-antigravity/) | [Codex、Pi 与 Antigravity 集成指南 (ZH)](https://archray.dev/zh/guides/codex-pi-antigravity/)
 - [Offline Codebase Architecture Audit & Real Benchmarks (EN)](https://archray.dev/guides/offline-codebase-architecture-audit/) | [大型 Monorepo 离线架构审计与实测基准 (ZH)](https://archray.dev/zh/guides/offline-codebase-architecture-audit/)
 - [L0–L9 Layers, Node Kinds & Graph v2 Reference (EN)](https://archray.dev/guides/architecture-layers-reference/) | [L0–L9 十层架构、节点类型与 CLI 技术参考 (ZH)](https://archray.dev/zh/guides/architecture-layers-reference/)
-- [ArchRay Changelog (v0.7.0) & Compatibility (EN)](https://archray.dev/changelog/) | [ArchRay 更新日志（v0.7.0）与宿主兼容性 (ZH)](https://archray.dev/zh/changelog/)
+- [ArchRay Changelog (v0.7.1) & Compatibility (EN)](https://archray.dev/changelog/) | [ArchRay 更新日志（v0.7.1）与宿主兼容性 (ZH)](https://archray.dev/zh/changelog/)
 - [Architecture-Aware Security Upgrade Audit (EN)](https://archray.dev/guides/architecture-aware-security-upgrade/) | [架构感知的安全升级审计 (ZH)](https://archray.dev/zh/guides/architecture-aware-security-upgrade/)
 - [Local and Remote MCP Setup (EN)](https://archray.dev/guides/local-remote-mcp-setup/) | [Local 与 Remote MCP 接入 (ZH)](https://archray.dev/zh/guides/local-remote-mcp-setup/)
 - [5-Line CI SBOM Continuous Guard (EN)](https://archray.dev/guides/ci-sbom-continuous-guard/) | [5 行 CI SBOM 持续守护 (ZH)](https://archray.dev/zh/guides/ci-sbom-continuous-guard/)
@@ -32,7 +32,7 @@
 - [View v1 JSON Schema](https://archray.dev/schema/v2/view.json)
 - [English Atom Feed](https://archray.dev/feed.xml) | [中文 Atom 订阅](https://archray.dev/zh/feed.xml)
 
-## Key Facts (v0.7.0)
+## Key Facts (v0.7.1)
 
 - **Creator**: David Yin ([davidyin.dev](https://davidyin.dev))
 - **Repository**: [github.com/loofare/ArchRay](https://github.com/loofare/ArchRay)
@@ -54,18 +54,6 @@ Replace `all` with `claude`, `cursor`, `antigravity`, `pi`, `codex`, or a comma-
 
 - [Full English LLM Context](https://archray.dev/llms-full.txt)
 - [完整中文 LLM 文档](https://archray.dev/llms-zh.txt)
-
-
-
-
-
-
-
-
-
-
-
-
 
 <!-- advisories:start -->
 ## Security upgrade advisories

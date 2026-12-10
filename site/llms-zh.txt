@@ -4,10 +4,10 @@ ArchRay（[https://archray.dev/zh/](https://archray.dev/zh/)）是一款 MIT 开
 
 ---
 
-## 1. 核心身份与基础事实（v0.7.0）
+## 1. 核心身份与基础事实（v0.7.1）
 
 - **产品名称**：ArchRay
-- **当前最新版本**：v0.7.0
+- **当前最新版本**：v0.7.1
 - **开源协议**：MIT License（完全免费、零遥测、零 Cookie）
 - **作者**：David Yin（联系邮箱：`hello@archray.dev` / `loofare@gmail.com`）
 - **官方网站**：[https://archray.dev/zh/](https://archray.dev/zh/)（中文） · [https://archray.dev/](https://archray.dev/)（英文主站）
@@ -22,7 +22,7 @@ ArchRay（[https://archray.dev/zh/](https://archray.dev/zh/)）是一款 MIT 开
 
 传统 AI 画图工具让大模型“既懂代码又手工算坐标/写 Mermaid 文本”，项目稍微大一点就会穿线缠绕或出现凭目录名臆测的假框。ArchRay 严格遵循**语义事实与确定性排版解耦**：
 
-| 能力维度 | ArchRay (v0.7.0) | Mermaid | Structurizr DSL | PlantUML / D2 | Eraser / IcePanel |
+| 能力维度 | ArchRay (v0.7.1) | Mermaid | Structurizr DSL | PlantUML / D2 | Eraser / IcePanel |
 |---|---|---|---|---|---|
 | **源码证据绑定** | 强制记录 `sourcePaths` 与文件行号依据 | 无源码校验 | 需人工维护 DSL | 需人工写超链接 | 依赖云端推断 / 手动链接 |
 | **AI 助手集成** | 原生适配 5 大宿主（`/archray` 与 `$archray`） | 通用文本输出 | 需外写转换脚本 | CLI / 文档插件 | 网页 SaaS / 插件 |
@@ -88,7 +88,7 @@ curl -fsSL https://github.com/loofare/ArchRay/releases/latest/download/install.s
 
 ---
 
-## 6. CLI 维护命令与 v0.7.0 Windows 编码保障
+## 6. CLI 维护命令与 v0.7.1 Windows 编码保障
 
 ```sh
 ./.archray/archray doctor
@@ -101,7 +101,7 @@ curl -fsSL https://github.com/loofare/ArchRay/releases/latest/download/install.s
 ./.archray/archray uninstall --purge
 ```
 
-**v0.7.0 核心改进**：
+**v0.7.1 核心改进**：
 1. 彻底修复 Windows 环境下由于默认编码页写盘导致的中文变成 `???` 问题：`validate` 阶段自动拦截孤立问号占位与 `\uFFFD` 乱码，读入支持自动解码 GB18030 / UTF-16，Skill 严格约束 UTF-8 无 BOM 写盘。
 2. 全面对齐网页演示版流畅弧线连线风格，消除生硬折角。
 3. 修复 3D 远近遮挡排序错误及超宽分层在 2D Bento 下的自适应折行换行，导出高清整图 PNG 自动按完整包围盒重投影不裁边（最高 2x / 9000px 上限）。
@@ -124,24 +124,12 @@ curl -fsSL https://github.com/loofare/ArchRay/releases/latest/download/install.s
 - Codex、Pi 与 Antigravity 集成指南：https://archray.dev/zh/guides/codex-pi-antigravity/
 - 大型 Monorepo 离线架构审计与实测基准：https://archray.dev/zh/guides/offline-codebase-architecture-audit/
 - L0–L9 十层架构、节点类型与 CLI 技术参考：https://archray.dev/zh/guides/architecture-layers-reference/
-- ArchRay 更新日志（v0.7.0）与宿主兼容性：https://archray.dev/zh/changelog/
+- ArchRay 更新日志（v0.7.1）与宿主兼容性：https://archray.dev/zh/changelog/
 - 架构感知的安全升级审计：https://archray.dev/zh/guides/architecture-aware-security-upgrade/
 - Local 与 Remote MCP 接入：https://archray.dev/zh/guides/local-remote-mcp-setup/
 - 5 行 CI SBOM 持续守护：https://archray.dev/zh/guides/ci-sbom-continuous-guard/
 - AI 依赖升级防越界护栏：https://archray.dev/zh/guides/ai-dependency-upgrade-guardrails/
 - 英文完整 LLM 文档：https://archray.dev/llms-full.txt
-
-
-
-
-
-
-
-
-
-
-
-
 
 <!-- advisories:start -->
 ## 安全升级情报

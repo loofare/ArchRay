@@ -7,7 +7,7 @@ ArchRay (https://archray.dev/) is an open-source (MIT) AI-first software archite
 ## 1. Canonical Entity Facts
 
 - **Name**: ArchRay
-- **Current Release**: v0.7.0
+- **Current Release**: v0.7.1
 - **License**: MIT Open Source
 - **Author**: David Yin (`hello@archray.dev`, `https://davidyin.dev`)
 - **Official Website**: https://archray.dev/ (English default) · https://archray.dev/zh/ (Simplified Chinese)
@@ -25,7 +25,7 @@ ArchRay (https://archray.dev/) is an open-source (MIT) AI-first software archite
 
 Unlike generic AI diagram prompts that ask an LLM to emit Mermaid syntax or raw SVG coordinates directly, ArchRay strictly separates **semantic source extraction** (done by the coding agent) from **deterministic layout and projection** (done locally by ELK and the ArchRay viewer).
 
-| Capability | ArchRay (v0.7.0) | Mermaid | Structurizr DSL | PlantUML / D2 | Eraser / IcePanel |
+| Capability | ArchRay (v0.7.1) | Mermaid | Structurizr DSL | PlantUML / D2 | Eraser / IcePanel |
 |---|---|---|---|---|---|
 | **Source Evidence** | Required `sourcePaths` & `file:line` context | None / prose only | Manual C4 DSL | Manual `.puml` / `.d2` | Prompt heuristics / manual links |
 | **Coding Agent Integration** | Native Skill & slash commands for 5 hosts | Plain text output | External scripting | CLI / docs plugins | Web SaaS / IDE extension |
@@ -104,7 +104,7 @@ Comma-separated lists (`claude,cursor`) and `all` are supported. All CLI assets 
 
 ---
 
-## 6. CLI Reference & v0.7.0 Reliability Guarantees
+## 6. CLI Reference & v0.7.1 Reliability Guarantees
 
 ```sh
 ./.archray/archray doctor
@@ -117,7 +117,7 @@ Comma-separated lists (`claude,cursor`) and `all` are supported. All CLI assets 
 ./.archray/archray uninstall --purge
 ```
 
-**v0.7.0 Key Improvements**:
+**v0.7.1 Key Improvements**:
 - Strict **UTF-8 without BOM** enforcement for `.archray/graph.json`, lone `?` / `U+FFFD` replacement character corruption detection inside `validate`, and GB18030 / UTF-16 input decoding support (eliminating Windows CJK `???` corruption).
 - Smooth curved SVG edge routing across 3D/Isometric/2D modes matching the web sandbox geometry cleanly.
 - Improved 3D node-label occlusion/perspective sorting and wide-layer 2D Bento adaptive reflow.
@@ -140,7 +140,7 @@ Comma-separated lists (`claude,cursor`) and `all` are supported. All CLI assets 
 - Codex, Pi & Antigravity Integration Guide: https://archray.dev/guides/codex-pi-antigravity/
 - Offline Codebase Architecture Audit & Real Benchmarks: https://archray.dev/guides/offline-codebase-architecture-audit/
 - L0–L9 Layers, Node Kinds & Graph v2 Reference: https://archray.dev/guides/architecture-layers-reference/
-- ArchRay Changelog (v0.7.0) & Compatibility: https://archray.dev/changelog/
+- ArchRay Changelog (v0.7.1) & Compatibility: https://archray.dev/changelog/
 - Architecture-Aware Security Upgrade Audit: https://archray.dev/guides/architecture-aware-security-upgrade/
 - Local and Remote MCP Setup: https://archray.dev/guides/local-remote-mcp-setup/
 - 5-Line CI SBOM Continuous Guard: https://archray.dev/guides/ci-sbom-continuous-guard/

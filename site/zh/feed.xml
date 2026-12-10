@@ -89,13 +89,13 @@
     <summary type="text">ArchRay Graph v2 定义了 10 个规范架构层（client 至 observability）、19 种节点类型（kind）与 14 种已知连接协议，支持 tech/blueprint/glass/paper 四套皮肤，内置 212 条技术栈识别提示与 167 枚离线矢量品牌徽标。</summary>
   </entry>
   <entry>
-    <title>ArchRay 更新日志（v0.7.0）与宿主兼容性</title>
+    <title>ArchRay 更新日志（v0.7.1）与宿主兼容性</title>
     <link href="https://archray.dev/zh/changelog/" rel="alternate" type="text/html"/>
     <id>https://archray.dev/zh/changelog/</id>
     <published>2026-11-17T00:00:00Z</published>
     <updated>2026-12-10T00:00:00Z</updated>
     <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
-    <summary type="text">ArchRay v0.7.0（2026-11-19 发布）带来四象限 3D 空间全景默认视图、2D Bento 圆弧连线与自适应换行、无裁切整图 PNG 及离线二维码海报导出，并彻底修复 Windows 下中文变成 ??? 乱码问题。v0.5.x 用户直接运行 ./.archray/archray update 即可无损升级。</summary>
+    <summary type="text">ArchRay v0.7.1（2026-11-19 发布）带来四象限 3D 空间全景默认视图、2D Bento 圆弧连线与自适应换行、无裁切整图 PNG 及离线二维码海报导出，并彻底修复 Windows 下中文变成 ??? 乱码问题。v0.5.x 用户直接运行 ./.archray/archray update 即可无损升级。</summary>
   </entry>
   <entry>
     <title>架构感知的安全升级审计</title>

@@ -265,11 +265,15 @@ ${footer(isZh)}`;
 
 
 function updateHomeHighlights() {
+  const rank = { P0_URGENT: 0, P1_IMPORTANT: 1, P2_LOW: 2 };
+  // Keep the static home highlights in the same order as /advisories/feed.json:
+  // urgent_pinned first, then urgency, then newest verified_at.
   const picks = [...cards]
-    .filter((c) => c.urgency === 'P0_URGENT' || c.urgency === 'P1_IMPORTANT')
     .sort((a, b) => {
-      const rank = { P0_URGENT: 0, P1_IMPORTANT: 1, P2_LOW: 2 };
-      return rank[a.urgency] - rank[b.urgency] || String(b.verified_at).localeCompare(String(a.verified_at));
+      const ap = a.urgent_pinned ? 1 : 0;
+      const bp = b.urgent_pinned ? 1 : 0;
+      if (ap !== bp) return bp - ap;
+      return (rank[a.urgency] ?? 9) - (rank[b.urgency] ?? 9) || String(b.verified_at).localeCompare(String(a.verified_at));
     })
     .slice(0, 3);
   const guideLinks = [
@@ -300,7 +304,7 @@ function updateHomeHighlights() {
         <div class="home-highlight-grid">
           <div class="home-highlight-col">
             <div class="home-col-head"><span>${isZh ? '安全升级情报' : 'Security advisories'}</span><a href="${isZh ? '/zh/advisories/' : '/advisories/'}">${isZh ? '查看全部 →' : 'View all →'}</a></div>
-            <div class="home-adv-list" id="advList" data-live-feed="https://mcp.archray.dev/v1/feed.json" data-fallback-feed="/advisories/feed.json" data-locale="${isZh ? 'zh-CN' : 'en'}" data-static-updated="${esc(picks.map((c) => c.verified_at).sort().at(-1) || TODAY)}">${adv}</div>
+            <div class="home-adv-list" id="homeAdvList" data-live-feed="https://mcp.archray.dev/v1/feed.json" data-fallback-feed="/advisories/feed.json" data-locale="${isZh ? 'zh-CN' : 'en'}" data-static-updated="${esc(picks.map((c) => c.verified_at).sort().at(-1) || TODAY)}">${adv}</div>
           </div>
           <div class="home-highlight-col">
             <div class="home-col-head"><span>${isZh ? '精选工程指南' : 'Engineering guides'}</span><a href="${isZh ? '/zh/guides/' : '/guides/'}">${isZh ? '查看全部 →' : 'View all →'}</a></div>
