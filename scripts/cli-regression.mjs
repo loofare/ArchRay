@@ -202,13 +202,16 @@ const missingCustom = run(['build', 'custom.json', '--layers', 'platform', '--fo
 assert.match(missingCustom.stderr, /Unknown layer: platform[\s\S]*business\/core/);
 
 // An unwritable directory fails the atomic commit without leaving a partial or empty output.
-const readonly = join(workdir, 'readonly');
-mkdirSync(readonly);
-chmodSync(readonly, 0o500);
-const denied = run(['build', 'graph.json', '--output', 'readonly/index.html', '--force', '--no-open'], { ok: false });
-chmodSync(readonly, 0o700);
-assert.match(denied.stderr, /EACCES|permission denied/i);
-assert.deepEqual(readdirSync(readonly), [], 'failed mid-write leaves no partial file');
+// Windows NTFS ignores POSIX mode bits on directories, and root bypasses them on POSIX.
+if (process.platform !== 'win32' && (!process.getuid || process.getuid() !== 0)) {
+  const readonly = join(workdir, 'readonly');
+  mkdirSync(readonly);
+  chmodSync(readonly, 0o500);
+  const denied = run(['build', 'graph.json', '--output', 'readonly/index.html', '--force', '--no-open'], { ok: false });
+  chmodSync(readonly, 0o700);
+  assert.match(denied.stderr, /EACCES|permission denied/i);
+  assert.deepEqual(readdirSync(readonly), [], 'failed mid-write leaves no partial file');
+}
 
 /* ------------------------------------------------------- new-user errors */
 const missing = run(['validate', 'missing.json'], { ok: false });
