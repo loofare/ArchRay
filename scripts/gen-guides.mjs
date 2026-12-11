@@ -13,7 +13,7 @@ import { BRAND_ICON_COUNT, buildGuideGraph, FIRST_PUBLISHED, ORIGIN, plainText, 
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = path.join(ROOT, 'site');
-const ASSET_VER = '074';
+const ASSET_VER = '075';
 
 function esc(value) {
   return String(value)
@@ -365,8 +365,12 @@ ${chromeHeader({ lang: isZh ? 'zh' : 'en', active: 'guides', pair: { en: enUrl, 
         <a href="${demoHref}">${isZh ? '全屏沙盒' : 'Live Demo'}</a>
         <a href="${isZh ? '/llms-zh.txt' : '/llms.txt'}">${isZh ? 'llms-zh.txt' : 'llms.txt'}</a>
         <a href="${isZh ? '/zh/feed.xml' : '/feed.xml'}">${isZh ? 'Atom 订阅' : 'Feed'}</a>
+        <a href="${isZh ? '/zh/legal/terms/' : '/legal/terms/'}">${isZh ? '服务条款' : 'Terms'}</a>
+        <a href="${isZh ? '/zh/legal/privacy/' : '/legal/privacy/'}">${isZh ? '隐私政策' : 'Privacy'}</a>
+        <a href="${isZh ? '/zh/legal/refund/' : '/legal/refund/'}">${isZh ? '退款政策' : 'Refunds'}</a>
+        <a href="https://billing.stripe.com/p/login/14A4gAg8e1qR3Ur43Ib7y00" target="_blank" rel="noopener noreferrer">${isZh ? '管理订阅' : 'Manage Billing'}</a>
         <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="mailto:hello@archray.dev">hello@archray.dev</a>
+        <a href="mailto:pro@archray.dev">pro@archray.dev</a>
       </div>
     </div>
   </footer>

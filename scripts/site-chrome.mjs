@@ -5,7 +5,7 @@
  * invalidates every generated surface.
  */
 export const ORIGIN = 'https://archray.dev';
-export const ASSET_VER = '074';
+export const ASSET_VER = '075';
 
 export const LANGS = {
   en: {
@@ -264,8 +264,12 @@ export function footer(value = {}) {
         <a href="/demo">${meta.demoLabel}</a>
         <a href="${meta.key === 'zh' ? '/llms-zh.txt' : '/llms.txt'}">${meta.key === 'zh' ? 'llms-zh.txt' : 'llms.txt'}</a>
         <a href="${meta.key === 'zh' ? '/zh/feed.xml' : '/feed.xml'}">${meta.feed}</a>
+        <a href="${meta.key === 'zh' ? '/zh/legal/terms/' : '/legal/terms/'}">${meta.key === 'zh' ? '服务条款' : 'Terms'}</a>
+        <a href="${meta.key === 'zh' ? '/zh/legal/privacy/' : '/legal/privacy/'}">${meta.key === 'zh' ? '隐私政策' : 'Privacy'}</a>
+        <a href="${meta.key === 'zh' ? '/zh/legal/refund/' : '/legal/refund/'}">${meta.key === 'zh' ? '退款政策' : 'Refunds'}</a>
+        <a href="https://billing.stripe.com/p/login/14A4gAg8e1qR3Ur43Ib7y00" target="_blank" rel="noopener noreferrer">${meta.key === 'zh' ? '管理订阅' : 'Manage Billing'}</a>
         <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="mailto:hello@archray.dev">hello@archray.dev</a>
+        <a href="mailto:pro@archray.dev">pro@archray.dev</a>
       </div>
     </div>
   </footer>

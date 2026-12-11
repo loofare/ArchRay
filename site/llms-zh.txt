@@ -131,10 +131,6 @@ curl -fsSL https://github.com/loofare/ArchRay/releases/latest/download/install.s
 - AI 依赖升级防越界护栏：https://archray.dev/zh/guides/ai-dependency-upgrade-guardrails/
 - 英文完整 LLM 文档：https://archray.dev/llms-full.txt
 
-
-
-
-
 <!-- advisories:start -->
 ## 安全升级情报
 
@@ -195,9 +191,9 @@ curl -fsSL https://github.com/loofare/ArchRay/releases/latest/download/install.s
 <!-- advisories:end -->
 
 <!-- pro:start -->
-## Pro 与企业方案
+## Pro 与团队方案
 
-私有升级情报中台、按项目持续守护、Remote MCP 与企业合作入口。
+私有升级情报中台、按项目持续守护（Pro $49/年早鸟或 $9/月；Team $249/年或 $29/月）、Remote MCP 与企业合作入口。
 
 - https://archray.dev/pro/
 - https://archray.dev/zh/pro/

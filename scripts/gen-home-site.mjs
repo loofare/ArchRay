@@ -210,12 +210,12 @@ function page(lang) {
         <article class="tier is-pro">
           <p class="tier-meta">${t.t2Meta}</p><h3>${t.t2Title}</h3><p>${t.t2Desc}</p>
           <ul><li>${t.t2i1}</li><li>${t.t2i2}</li><li>${t.t2i3}</li><li>${t.t2i4}</li></ul>
-          <a class="tier-cta" href="mailto:pro@archray.dev?subject=ArchRay%20Pro%20Early%20Access%20API%20Key">${t.t2Cta}</a>
+          <a class="tier-cta" href="${LANGS[lang].prefix}/pro/#plans">${t.t2Cta}</a>
         </article>
         <article class="tier">
           <p class="tier-meta">${t.t3Meta}</p><h3>${t.t3Title}</h3><p>${t.t3Desc}</p>
           <ul><li>${t.t3i1}</li><li>${t.t3i2}</li><li>${t.t3i3}</li><li>${t.t3i4}</li></ul>
-          <a class="tier-cta" href="mailto:pro@archray.dev?subject=ArchRay%20Enterprise%20Inquiry">${t.t3Cta}</a>
+          <a class="tier-cta" href="${LANGS[lang].prefix}/pro/#plans">${t.t3Cta}</a>
         </article>
       </div>
       <p class="license-line">${t.licenseLine}</p>

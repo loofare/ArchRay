@@ -55,10 +55,6 @@ Replace `all` with `claude`, `cursor`, `antigravity`, `pi`, `codex`, or a comma-
 - [Full English LLM Context](https://archray.dev/llms-full.txt)
 - [完整中文 LLM 文档](https://archray.dev/llms-zh.txt)
 
-
-
-
-
 <!-- advisories:start -->
 ## Security upgrade advisories
 
@@ -119,9 +115,9 @@ Verified branch-level minimum safe versions and vulnerability signals for npm, P
 <!-- advisories:end -->
 
 <!-- pro:start -->
-## Pro and enterprise plans
+## Pro and Team plans
 
-Private upgrade intelligence hub, continuous per-project guard, Remote MCP and enterprise partnership.
+Private upgrade intelligence hub, continuous per-project guard (Pro $49/yr Early Bird or $9/mo; Team $249/yr or $29/mo), Remote MCP and enterprise partnership.
 
 - https://archray.dev/pro/
 - https://archray.dev/zh/pro/

@@ -261,12 +261,12 @@ for (const file of htmlFiles) {
     }
   }
 
-  if (rel === '404.html') {
+  if (rel === '404.html' || rel === 'pro/success/index.html') {
     if (!/<meta\s+name="robots"\s+content="noindex,\s*follow"/i.test(html)) {
-      fail('site/404.html must contain <meta name="robots" content="noindex, follow">');
+      fail(`site/${rel} must contain <meta name="robots" content="noindex, follow">`);
     }
     const h1Count = (html.match(/<h1\b/gi) || []).length;
-    if (h1Count !== 1) fail(`site/404.html expected 1 <h1>, got ${h1Count}`);
+    if (h1Count !== 1) fail(`site/${rel} expected 1 <h1>, got ${h1Count}`);
     continue;
   }
 
