@@ -138,7 +138,7 @@
   border-bottom: 1px solid var(--line);
   color: var(--ink-muted);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.01em;
 }
@@ -194,7 +194,7 @@
   background: var(--signal-soft);
   color: var(--signal);
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.03em;
 }
@@ -228,7 +228,7 @@
 .adv-stat span {
   display: block;
   margin-top: 8px;
-  font-size: 0.66rem;
+  font-size: 0.78rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--ink-muted);
@@ -256,7 +256,7 @@
   background: transparent;
   color: var(--ink-muted);
   font-family: var(--font-sans);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 500;
   cursor: pointer;
   transition: background-color 0.16s var(--ease-out), color 0.16s var(--ease-out), border-color 0.16s var(--ease-out), box-shadow 0.16s var(--ease-out);
@@ -315,8 +315,8 @@
   gap: 8px 14px;
   margin-top: 12px;
   font-family: var(--font-mono);
-  font-size: 0.65rem;
-  color: var(--ink-faint);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
 }
 
 .adv-row-arrow { margin-left: auto; color: var(--signal); font-size: 0.75rem; font-weight: 500; }
@@ -332,7 +332,7 @@
   padding: 3px 7px;
   border-radius: var(--r-xs);
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.03em;
   line-height: 1.1;
@@ -390,7 +390,7 @@
   background: var(--surface);
   color: var(--ink-muted);
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.72rem;
 }
 
 .guide-article .adv-detail-signals { flex-direction: row; flex-wrap: wrap; padding-left: 0; }
@@ -448,15 +448,15 @@
   border-radius: var(--r-sm);
   background: var(--surface);
   color: var(--ink-muted);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
 }
 
 .adv-live-dot { width: 6px; height: 6px; border-radius: 50%; background: #10B981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12); }
-.adv-freshness-date { margin-left: auto; font-family: var(--font-mono); font-size: 0.65rem; color: var(--ink-faint); }
+.adv-freshness-date { margin-left: auto; font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted); }
 
 .adv-search { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; }
-.adv-search span { font-size: 0.7rem; color: var(--ink-muted); }
+.adv-search span { font-size: 0.78rem; color: var(--ink-muted); }
 .adv-search input {
   flex: 1; max-width: 420px; height: 36px; padding: 0 12px;
   border: 1px solid var(--line); border-radius: var(--r-sm);
@@ -471,14 +471,14 @@
 .adv-urgent-banner {
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
   margin: 0 0 18px; padding: 11px 13px;
-  border: 1px solid var(--line-strong); border-left: 3px solid var(--signal);
+  border: 1px solid var(--signal);
   border-radius: var(--r-sm);
   background: var(--surface); color: var(--ink-strong);
-  font-size: 0.78rem; line-height: 1.5;
+  font-size: 0.8rem; line-height: 1.5;
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 .adv-spotlight-label {
-  color: var(--ink-muted); font-size: 0.66rem; font-weight: 600;
+  color: var(--ink-muted); font-size: 0.72rem; font-weight: 600;
   letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap;
 }
 .adv-spotlight-text { flex: 1 1 220px; min-width: 0; color: var(--ink-strong); }
@@ -532,7 +532,30 @@
 .adv-drawer h3 { margin: 24px 0 8px; font-size: 1rem; font-weight: 600; color: var(--ink-strong); }
 .adv-drawer .guide-lead { font-size: 0.92rem; }
 .adv-drawer .source-list { padding-left: 18px; font-size: 0.78rem; word-break: break-all; }
-.adv-drawer-note { margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--ink-faint); font-size: 0.72rem; }
+.adv-drawer-note { margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--ink-faint); font-size: 0.75rem; }
 .adv-drawer .code-block { margin-top: 8px; }
 .adv-drawer .code-block pre { padding: 13px 14px; }
 .adv-item[hidden] { display: none !important; }
+
+/* ==========================================================================
+   v074 — mineral paper advisory surfaces
+   ========================================================================== */
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+.adv-stat, .adv-cta-card, .adv-row, .plan-card, .pro-hero {
+  background: var(--surface);
+  border-color: var(--line);
+  box-shadow: none;
+  border-radius: 6px;
+}
+.adv-stat { border-color: var(--line-strong); }
+.adv-stat:first-child { border-color: var(--signal); }
+.adv-freshness { background: var(--bg-subtle); box-shadow: none; border-radius: 6px; }
+.adv-item .adv-row { border-radius: 0; border-width: 0 0 1px; }
+.adv-item:first-child .adv-row { border-top-width: 1px; }
+.filter-btn, .adv-search input { border-radius: 6px; box-shadow: none; }
+.sev-badge, .eco-badge, .ver-badge { border-radius: 2px; letter-spacing: 0.02em; font-size: 0.78rem; }
+.pill-strip li, .plan-badge { border-radius: 2px; font-size: 0.78rem; }
+.plan-card.is-pro { border-color: var(--signal); background: var(--bg-subtle); box-shadow: none; }
+.adv-cta-card { border-color: var(--signal); }
+.pro-hero { padding: 32px; }

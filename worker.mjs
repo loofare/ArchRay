@@ -53,6 +53,19 @@ function normalizePath(pathname, search) {
     nextSearch = qs ? `?${qs}` : '';
   }
 
+  // Localized sections are directories: /ja, /ko, /de, /es (and /zh) and
+  // their clean sub-paths must carry a trailing slash before asset lookup.
+  const languageRoots = ['/zh', '/ja', '/ko', '/de', '/es'];
+  if (languageRoots.includes(nextPath)) {
+    nextPath += '/';
+  } else if (
+    languageRoots.some((root) => nextPath.startsWith(`${root}/`))
+    && !nextPath.endsWith('/')
+    && !/\.[a-z0-9]+$/i.test(nextPath)
+  ) {
+    nextPath += '/';
+  }
+
   return { pathname: nextPath, search: nextSearch };
 }
 

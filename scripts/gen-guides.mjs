@@ -8,11 +8,12 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DEMO_LASTMOD, INSTALL_CMD_BASE, LASTMOD, PAIR_BY_KEY, PAIRS, PAGES } from './guides-data.mjs';
+import { header as chromeHeader, fontUrl as chromeFontUrl } from './site-chrome.mjs';
 import { BRAND_ICON_COUNT, buildGuideGraph, FIRST_PUBLISHED, ORIGIN, plainText, TECH_HINT_COUNT, VERSION } from './seo-schema.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = path.join(ROOT, 'site');
-const ASSET_VER = '073';
+const ASSET_VER = '074';
 
 function esc(value) {
   return String(value)
@@ -113,9 +114,7 @@ function renderHtml(page) {
     ? 'ArchRay 分享卡：给代码库拍张立体架构透视图'
     : 'ArchRay share card: a 3D architecture X-ray of your codebase';
 
-  const fontUrl = isZh
-    ? 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap'
-    : 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap';
+  const fontUrl = chromeFontUrl(isZh ? 'zh' : 'en');
 
   const homeHref = isZh ? '/zh/' : '/';
   const guidesHref = isZh ? '/zh/guides/' : '/guides/';
@@ -306,7 +305,7 @@ function renderHtml(page) {
   <meta name="keywords" content="${esc(page.keywords || '')}" />
   <meta name="author" content="David Yin" />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
-  <meta name="theme-color" content="#f9fafb" />
+  <meta name="theme-color" content="#EAEAE8" />
   <meta property="og:title" content="${esc(page.title)}" />
   <meta property="og:description" content="${esc(page.description)}" />
   <meta property="og:type" content="${page.kind === 'hub' ? 'website' : 'article'}" />${articleOgMeta}
@@ -344,65 +343,7 @@ function renderHtml(page) {
   <link rel="stylesheet" href="/styles/site.css?v=${ASSET_VER}" />
   <link rel="stylesheet" href="/styles/guides.css?v=${ASSET_VER}" />
 </head>
-<body>
-  <header class="site-header">
-    <div class="wrap nav-bar">
-      <a class="brand-mark" href="${homeHref}" aria-label="${isZh ? 'ArchRay 首页' : 'ArchRay home'}">
-        <span class="brand-glyph" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
-            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7" />
-            <polyline points="3 7 12 12 21 7" />
-            <line x1="12" y1="12" x2="12" y2="22" />
-          </svg>
-        </span>
-        <span class="brand-name">ArchRay</span>
-      </a>
-
-      <nav class="nav-links" id="primaryNav" aria-label="${isZh ? '主导航' : 'Primary navigation'}">
-        <a href="${homeHref}">${isZh ? '首页' : 'Home'}</a>
-        <a href="${guidesHref}" class="is-active" aria-current="page">${isZh ? '指南' : 'Guides'}</a>
-        <a href="${advisoriesHref}">${isZh ? '安全情报' : 'Advisories'}</a>
-        <a href="${proHref}">${isZh ? 'Pro 方案' : 'Pro'}</a>
-        <a href="${demoHref}">${isZh ? '实机沙盒' : 'Live Sandbox'}</a>
-      </nav>
-
-      <div class="nav-tools">
-        <div class="lang-switch" role="group" aria-label="${isZh ? '语言切换' : 'Language'}">
-          <a href="${pair.en}" class="lang-option${isZh ? '' : ' is-active'}"${isZh ? '' : ' aria-current="page"'} hreflang="en" lang="en">EN</a>
-          <a href="${pair.zh}" class="lang-option${isZh ? ' is-active' : ''}"${isZh ? ' aria-current="page"' : ''} hreflang="zh-CN" lang="zh-CN">中文</a>
-        </div>
-        <button type="button" class="pill-ctl" id="themeToggle" aria-label="${isZh ? '切换深浅主题' : 'Switch color theme'}">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
-          </svg>
-          <span class="hide-xs" data-theme-label>${isZh ? '深色' : 'Dark'}</span>
-        </button>
-        <button type="button" class="pill-ctl share-ctl" id="shareToggle" aria-label="${isZh ? '分享' : 'Share'}" aria-haspopup="dialog" aria-controls="pageShareDialog" title="${isZh ? '分享' : 'Share'}">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" />
-            <path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" />
-          </svg>
-          <span class="hide-xs">${isZh ? '分享' : 'Share'}</span>
-        </button>
-        <a class="pill-ctl nav-github" href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer" aria-label="ArchRay GitHub repository">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-1.93c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
-          </svg>
-          <span>GitHub</span>
-          <span class="star-glyph" aria-hidden="true">★</span>
-        </a>
-        <button type="button" class="nav-toggle" id="navToggle" aria-label="${isZh ? '打开导航' : 'Open navigation'}" aria-expanded="false" aria-controls="primaryNav">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <line x1="4" y1="7" x2="20" y2="7" />
-            <line x1="4" y1="12" x2="20" y2="12" />
-            <line x1="4" y1="17" x2="20" y2="17" />
-          </svg>
-        </button>
-      </div>
-    </div>
-    <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
-  </header>
+${chromeHeader({ lang: isZh ? 'zh' : 'en', active: 'guides', pair: { en: enUrl, zh: zhUrl } })}
 
   <main class="wrap guide-main">
     <nav class="guide-crumb" aria-label="${isZh ? '面包屑导航' : 'Breadcrumb'}">${crumbHtml}</nav>

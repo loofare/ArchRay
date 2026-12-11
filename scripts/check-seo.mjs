@@ -180,6 +180,10 @@ if (!workerSrc) {
     ['https://archray.dev/demo/', 'https://archray.dev/demo'],
     ['https://archray.dev/en/', 'https://archray.dev/'],
     ['https://archray.dev/compare', 'https://archray.dev/compare/mermaid-structurizr-eraser/'],
+    ['https://archray.dev/ja', 'https://archray.dev/ja/'],
+    ['https://archray.dev/ko/pro', 'https://archray.dev/ko/pro/'],
+    ['https://archray.dev/de/advisories', 'https://archray.dev/de/advisories/'],
+    ['https://archray.dev/es/', null],
     ['http://www.archray.dev/zh/demo', 'https://archray.dev/demo?locale=zh-CN'],
     ['https://archray.dev/', null],
     ['https://staging.archray.dev/demo', null],
@@ -222,7 +226,7 @@ const sitemapUrls = new Set([...sitemapXml.matchAll(/<loc>(.*?)<\/loc>/g)].map((
 const htmlFiles = walkHtml(SITE).sort();
 const seenTitles = new Map();
 const seenDescs = new Map();
-const bilingualPairs = new Map();
+const altGroups = new Map();
 const indexableUrls = new Set();
 
 for (const file of htmlFiles) {
@@ -298,7 +302,8 @@ for (const file of htmlFiles) {
 
   const descMatch = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i);
   const desc = unescapeAttr((descMatch?.[1] || '').trim());
-  const minDescLen = lang.startsWith('zh') ? 45 : 70;
+  const cjkLang = /^(?:zh|ja|ko)\b/i.test(lang);
+  const minDescLen = cjkLang ? 40 : 70;
   if (!desc) fail(`${rel}: missing meta description`);
   else if (desc.length < minDescLen || desc.length > 170) fail(`${rel}: meta description length ${desc.length} outside [${minDescLen}, 170]`);
   else if (seenDescs.has(desc)) fail(`${rel}: duplicate meta description with ${seenDescs.get(desc)}`);
@@ -389,10 +394,18 @@ for (const file of htmlFiles) {
     alts[attrs.hreflang] = attrs.href;
   }
   if (expectedUrl !== `${ORIGIN}/demo`) {
-    if (!alts.en || !alts['zh-CN'] || !alts['x-default']) {
-      fail(`${rel}: missing complete hreflang set (en, zh-CN, x-default)`);
+    const hasSix = ['ja', 'ko', 'de', 'es'].some((code) => Boolean(alts[code]));
+    const required = hasSix ? ['en', 'zh-CN', 'ja', 'ko', 'de', 'es'] : ['en', 'zh-CN'];
+    const missing = required.filter((code) => !alts[code]);
+    if (missing.length || !alts['x-default']) {
+      fail(`${rel}: missing hreflang codes (${missing.join(', ') || 'x-default'})`);
+    } else if (alts['x-default'] !== alts.en) {
+      fail(`${rel}: x-default "${alts['x-default']}" must equal the English URL "${alts.en}"`);
     } else {
-      bilingualPairs.set(expectedUrl, alts);
+      const key = [...required.map((code) => alts[code]), alts['x-default']].join('|');
+      const group = altGroups.get(key) || { requiredCount: required.length, urls: new Set() };
+      group.urls.add(expectedUrl);
+      altGroups.set(key, group);
     }
   }
 
@@ -426,7 +439,7 @@ for (const file of htmlFiles) {
     if (/\.html$/i.test(pathOnly)) {
       fail(`${rel}: non-canonical .html internal link "${href}"`);
     }
-    if (/^\/(?:zh|guides|compare|changelog)$/.test(pathOnly)) {
+    if (/^\/(?:zh|ja|ko|de|es|guides|compare|changelog|pro|advisories)$/.test(pathOnly)) {
       fail(`${rel}: unslashed directory link "${href}" (causes redirect)`);
     }
     if (!lang.startsWith('zh') && pathOnly === '/demo' && /(?:^|&)locale=en(?:&|$)/.test(queryOnly)) {
@@ -445,13 +458,13 @@ for (const u of sitemapUrls) {
   }
 }
 
-for (const [url, alts] of bilingualPairs) {
-  const counterUrl = alts.en === url ? alts['zh-CN'] : alts.en;
-  const counterAlts = bilingualPairs.get(counterUrl);
-  if (!counterAlts) {
-    fail(`hreflang target ${counterUrl} referenced by ${url} has no parsed alternates`);
-  } else if (counterAlts.en !== alts.en || counterAlts['zh-CN'] !== alts['zh-CN'] || counterAlts['x-default'] !== alts['x-default']) {
-    fail(`hreflang mismatch between ${url} and ${counterUrl}`);
+for (const [key, group] of altGroups) {
+  if (group.urls.size !== group.requiredCount) {
+    fail(`hreflang group is not symmetric: ${group.urls.size}/${group.requiredCount} pages for ${[...group.urls].join(', ')}`);
+  }
+  const urls = key.split('|');
+  for (const url of urls.slice(0, group.requiredCount)) {
+    if (!indexableUrls.has(url)) fail(`hreflang group references missing page ${url}`);
   }
 }
 
@@ -489,4 +502,4 @@ if (failures.length) {
   process.exit(1);
 }
 
-console.log(`check-seo: OK (${indexableUrls.size} indexable pages + 404.html, ${sitemapUrls.size} sitemap URLs, ${bilingualPairs.size / 2} symmetric bilingual pairs)`);
+console.log(`check-seo: OK (${indexableUrls.size} indexable pages + 404.html, ${sitemapUrls.size} sitemap URLs, ${altGroups.size} symmetric locale groups)`);

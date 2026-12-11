@@ -13,3 +13,9 @@
 # There is no Chinese demo page; the sandbox is language-agnostic via ?locale=zh-CN.
 /zh/demo /demo?locale=zh-CN 301
 /zh/demo/ /demo?locale=zh-CN 301
+# Localized section roots always use a trailing slash.
+/ja /ja/ 301
+/ko /ko/ 301
+/de /de/ 301
+/es /es/ 301
+/zh /zh/ 301

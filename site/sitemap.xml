@@ -3,40 +3,6 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://archray.dev/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/"/>
-    <image:image>
-      <image:loc>https://archray.dev/share-en.png</image:loc>
-      <image:title>ArchRay — 3D Architecture Maps from Real Source Code</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://archray.dev/images/demo-3d-en.webp</image:loc>
-      <image:title>ArchRay 3D Spatial Atrium Preview</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://archray.dev/zh/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/"/>
-    <image:image>
-      <image:loc>https://archray.dev/share.png</image:loc>
-      <image:title>ArchRay — 从真实仓库源码生成可交互的 3D 架构图</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://archray.dev/images/demo-3d-zh.webp</image:loc>
-      <image:title>ArchRay 3D 空间全景预览</image:title>
-    </image:image>
-  </url>
-  <url>
     <loc>https://archray.dev/demo</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
@@ -516,8 +482,18 @@
       <image:title>AI 依赖升级防越界护栏</image:title>
     </image:image>
   </url>
+  <url><loc>https://archray.dev/</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://archray.dev/zh/</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://archray.dev/ja/</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://archray.dev/ko/</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://archray.dev/de/</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://archray.dev/es/</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://archray.dev/advisories/</loc></url>
   <url><loc>https://archray.dev/zh/advisories/</loc></url>
+  <url><loc>https://archray.dev/ja/advisories/</loc></url>
+  <url><loc>https://archray.dev/ko/advisories/</loc></url>
+  <url><loc>https://archray.dev/de/advisories/</loc></url>
+  <url><loc>https://archray.dev/es/advisories/</loc></url>
   <url><loc>https://archray.dev/advisories/nextjs/arc-2026-0101/</loc></url>
   <url><loc>https://archray.dev/zh/advisories/nextjs/arc-2026-0101/</loc></url>
   <url><loc>https://archray.dev/advisories/nextjs/arc-2026-0102/</loc></url>
@@ -566,4 +542,8 @@
   <url><loc>https://archray.dev/zh/advisories/astro/arc-2026-0123/</loc></url>
   <url><loc>https://archray.dev/pro/</loc></url>
   <url><loc>https://archray.dev/zh/pro/</loc></url>
+  <url><loc>https://archray.dev/ja/pro/</loc></url>
+  <url><loc>https://archray.dev/ko/pro/</loc></url>
+  <url><loc>https://archray.dev/de/pro/</loc></url>
+  <url><loc>https://archray.dev/es/pro/</loc></url>
 </urlset>

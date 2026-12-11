@@ -8,7 +8,7 @@
   <meta name="keywords" content="ArchRay changelog, ArchRay v0.6.0, ArchRay release notes, Windows UTF-8 BOM fix, AI host compatibility" />
   <meta name="author" content="David Yin" />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
-  <meta name="theme-color" content="#f9fafb" />
+  <meta name="theme-color" content="#EAEAE8" />
   <meta property="og:title" content="ArchRay Changelog (v0.7.1) &amp; Host Compatibility" />
   <meta property="og:description" content="ArchRay release history from v0.4.0 to v0.7.1: 3D Spatial Atrium, 2D Bento curves, Windows UTF-8 BOM guard, and verified host support matrix." />
   <meta property="og:type" content="article" />
@@ -247,66 +247,48 @@
 }</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="/styles/tokens.css?v=073" />
-  <link rel="stylesheet" href="/styles/site.css?v=073" />
-  <link rel="stylesheet" href="/styles/guides.css?v=073" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="/styles/tokens.css?v=074" />
+  <link rel="stylesheet" href="/styles/site.css?v=074" />
+  <link rel="stylesheet" href="/styles/guides.css?v=074" />
 </head>
 <body>
   <header class="site-header">
     <div class="wrap nav-bar">
       <a class="brand-mark" href="/" aria-label="ArchRay home">
-        <span class="brand-glyph" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
-            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7" />
-            <polyline points="3 7 12 12 21 7" />
-            <line x1="12" y1="12" x2="12" y2="22" />
-          </svg>
-        </span>
-        <span class="brand-name">ArchRay</span>
+        <img class="brand-logo brand-logo-light" src="/images/logo-mark-light.svg" width="24" height="24" alt="ArchRay" />
+        <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="24" height="24" alt="ArchRay" />
+        <span class="brand-name">ARCHRAY</span>
       </a>
-
-      <nav class="nav-links" id="primaryNav" aria-label="Primary navigation">
+      <nav class="nav-links" id="primaryNav" aria-label="Open navigation">
         <a href="/">Home</a>
         <a href="/guides/" class="is-active" aria-current="page">Guides</a>
         <a href="/advisories/">Advisories</a>
         <a href="/pro/">Pro</a>
         <a href="/demo">Live Sandbox</a>
       </nav>
-
       <div class="nav-tools">
-        <div class="lang-switch" role="group" aria-label="Language">
-          <a href="/changelog/" class="lang-option is-active" aria-current="page" hreflang="en" lang="en">EN</a>
-          <a href="/zh/changelog/" class="lang-option" hreflang="zh-CN" lang="zh-CN">中文</a>
+        <div class="lang-menu" data-lang-menu>
+          <button type="button" class="pill-ctl lang-trigger" data-lang-trigger aria-label="Language" aria-haspopup="menu" aria-expanded="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21M12 3c-2.5 2.6-3.8 5.7-3.8 9S9.5 18.4 12 21"/></svg><span data-lang-label>EN</span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="lang-pop" data-lang-pop role="menu" hidden><a class="lang-item is-active" href="/changelog/" hreflang="en" lang="en" role="menuitem" aria-current="true">English</a><a class="lang-item" href="/zh/changelog/" hreflang="zh-CN" lang="zh-CN" role="menuitem">简体中文</a><a class="lang-item" href="/ja/" hreflang="ja" lang="ja" role="menuitem">日本語</a><a class="lang-item" href="/ko/" hreflang="ko" lang="ko" role="menuitem">한국어</a><a class="lang-item" href="/de/" hreflang="de" lang="de" role="menuitem">Deutsch</a><a class="lang-item" href="/es/" hreflang="es" lang="es" role="menuitem">Español</a></div>
         </div>
         <button type="button" class="pill-ctl" id="themeToggle" aria-label="Switch color theme">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
-          </svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
           <span class="hide-xs" data-theme-label>Dark</span>
         </button>
         <button type="button" class="pill-ctl share-ctl" id="shareToggle" aria-label="Share" aria-haspopup="dialog" aria-controls="pageShareDialog" title="Share">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" />
-            <path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" />
-          </svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" /></svg>
           <span class="hide-xs">Share</span>
         </button>
         <a class="pill-ctl nav-github" href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer" aria-label="ArchRay GitHub repository">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-1.93c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
-          </svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-1.93c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" /></svg>
           <span>GitHub</span>
-          <span class="star-glyph" aria-hidden="true">★</span>
         </a>
         <button type="button" class="nav-toggle" id="navToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primaryNav">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <line x1="4" y1="7" x2="20" y2="7" />
-            <line x1="4" y1="12" x2="20" y2="12" />
-            <line x1="4" y1="17" x2="20" y2="17" />
-          </svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" /></svg>
         </button>
       </div>
     </div>
@@ -463,6 +445,6 @@ curl -fsSL https://github.com/loofare/ArchRay/releases/latest/download/install.s
     </div>
   </footer>
 
-  <script src="/guides.js?v=073" defer></script>
+  <script src="/guides.js?v=074" defer></script>
 </body>
 </html>

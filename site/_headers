@@ -28,6 +28,10 @@
 /images/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
 
+# Silent HD product loops and the 28s launch film.
+/media/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
 # Published JSON Schema documents referenced by $id in schema/*.schema.json.
 /schema/*
   Content-Type: application/schema+json; charset=utf-8
@@ -40,6 +44,22 @@
 
 /zh/
   Link: <https://archray.dev/llms-zh.txt>; rel="alternate"; type="text/markdown"
+  Cache-Control: public, max-age=0, must-revalidate
+
+/ja/
+  Link: <https://archray.dev/llms.txt>; rel="alternate"; type="text/markdown"
+  Cache-Control: public, max-age=0, must-revalidate
+
+/ko/
+  Link: <https://archray.dev/llms.txt>; rel="alternate"; type="text/markdown"
+  Cache-Control: public, max-age=0, must-revalidate
+
+/de/
+  Link: <https://archray.dev/llms.txt>; rel="alternate"; type="text/markdown"
+  Cache-Control: public, max-age=0, must-revalidate
+
+/es/
+  Link: <https://archray.dev/llms.txt>; rel="alternate"; type="text/markdown"
   Cache-Control: public, max-age=0, must-revalidate
 
 /demo

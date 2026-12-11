@@ -7,7 +7,7 @@
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ASSET_VER, ORIGIN, breadcrumb, codeBlock, esc, footer, head, header, jsonLd } from './site-chrome.mjs';
+import { ASSET_VER, ORIGIN, breadcrumb, codeBlock, esc, footer, head, header, jsonLd, LANGS, LANG_ORDER, langMeta } from './site-chrome.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = path.join(ROOT, 'site');
@@ -192,75 +192,152 @@ ${header({ isZh, active: 'advisories', pair: { en: enUrl, zh: zhUrl } })}
 ${footer(isZh)}`;
 }
 
-function renderIndex(isZh) {
-  const url = isZh ? `${ORIGIN}/zh/advisories/` : `${ORIGIN}/advisories/`;
-  const enUrl = `${ORIGIN}/advisories/`;
-  const zhUrl = `${ORIGIN}/zh/advisories/`;
-  const title = isZh ? '安全升级情报 — 分支最小安全版本与漏洞信号' : 'Security upgrade advisories — minimum safe versions and signals';
-  const description = clip(isZh
-    ? 'ArchRay 已核验的 npm、PyPI 与 Docker 安全升级情报：P0/P1/P2 紧急度、分支最小安全版本、CVE/GHSA/KEV/EPSS 信号与官方来源。'
-    : 'Verified npm, PyPI and Docker security upgrade advisories from ArchRay: P0/P1/P2 urgency, branch safe versions, CVE/GHSA/KEV/EPSS signals and official sources.', isZh ? 45 : 70, 170);
+const ADV_I18N = {
+  en: {
+    title: 'Security upgrade advisories — minimum safe versions and signals',
+    description: 'Verified npm, PyPI and Docker security upgrade advisories from ArchRay: P0/P1/P2 urgency, branch safe versions, CVE/GHSA/KEV/EPSS signals and official sources.',
+    h1: 'Security upgrade advisories',
+    verified: 'verified', p0: 'P0 urgent', p1: 'P1 important', ecos: 'ecosystems',
+    fresh: '7 official sources sync daily at 08:30 · P0 urgent fast lane', updated: 'Updated',
+    search: 'Search', placeholder: 'package / CVE / GHSA / ARC-ID', all: 'All',
+    empty: 'No matching advisories. Clear the search or switch filters.',
+    ctaTitle: 'From advisory to architecture-aware fix',
+    ctaText: 'Public pages expose the decision layer only. Full upgrade playbooks and AI repair prompts are available through ArchRay Pro Remote MCP.',
+    ctaBtn: 'See Pro & enterprise plans', crumb: 'Security advisories',
+  },
+  zh: {
+    title: '安全升级情报 — 分支最小安全版本与漏洞信号',
+    description: 'ArchRay 已核验的 npm、PyPI 与 Docker 安全升级情报：P0/P1/P2 紧急度、分支最小安全版本、CVE/GHSA/KEV/EPSS 信号与官方来源。',
+    h1: '安全升级情报',
+    verified: '已核验情报', p0: 'P0 紧急', p1: 'P1 重要', ecos: '生态',
+    fresh: '7 大官方源每日 08:30 自动同步 · P0 紧急快车道实时插播', updated: '最近更新',
+    search: '搜索', placeholder: '包名 / CVE / GHSA / ARC-ID', all: '全部',
+    empty: '没有匹配的情报，试试清除搜索或切换筛选。',
+    ctaTitle: '从情报到架构级修复',
+    ctaText: '公开页只展示决策层信息。完整升级 playbook 与 AI 修复提示词通过 ArchRay Pro Remote MCP 提供。',
+    ctaBtn: '查看 Pro 与企业方案', crumb: '安全升级情报',
+  },
+  ja: {
+    title: 'セキュリティ更新アドバイザリ — 安全な最小バージョンとシグナル',
+    description: 'ArchRay が検証した npm、PyPI、Docker のセキュリティ更新情報。P0/P1/P2 の緊急度、ブランチ別の安全な最小バージョン、CVE/GHSA/KEV/EPSS シグナルと公式ソースを掲載。',
+    h1: 'セキュリティ更新アドバイザリ',
+    verified: '検証済み', p0: 'P0 緊急', p1: 'P1 重要', ecos: 'エコシステム',
+    fresh: '7つの公式ソースを毎日 08:30 に同期 · P0 緊急ファストレーン', updated: '更新',
+    search: '検索', placeholder: 'パッケージ / CVE / GHSA / ARC-ID', all: 'すべて',
+    empty: '一致するアドバイザリがありません。検索を消すかフィルターを切り替えてください。',
+    ctaTitle: 'アドバイザリからアーキテクチャ対応の修正へ',
+    ctaText: '公開ページは判断レイヤーのみを表示します。完全なアップグレードプレイブックと AI 修復プロンプトは ArchRay Pro Remote MCP で提供されます。',
+    ctaBtn: 'Pro とエンタープライズを見る', crumb: 'セキュリティアドバイザリ',
+  },
+  ko: {
+    title: '보안 업그레이드 공지 — 최소 안전 버전과 신호',
+    description: 'ArchRay가 검증한 npm, PyPI, Docker 보안 업그레이드 정보. P0/P1/P2 긴급도, 브랜치별 최소 안전 버전, CVE/GHSA/KEV/EPSS 신호와 공식 출처를 제공합니다.',
+    h1: '보안 업그레이드 공지',
+    verified: '검증됨', p0: 'P0 긴급', p1: 'P1 중요', ecos: '생태계',
+    fresh: '7개 공식 소스를 매일 08:30에 동기화 · P0 긴급 패스트레인', updated: '업데이트',
+    search: '검색', placeholder: '패키지 / CVE / GHSA / ARC-ID', all: '전체',
+    empty: '일치하는 공지가 없습니다. 검색을 지우거나 필터를 전환하세요.',
+    ctaTitle: '공지에서 아키텍처 기반 수정으로',
+    ctaText: '공개 페이지는 의사결정 계층만 보여줍니다. 전체 업그레이드 플레이북과 AI 수정 프롬프트는 ArchRay Pro Remote MCP에서 제공됩니다.',
+    ctaBtn: 'Pro 및 엔터프라이즈 보기', crumb: '보안 공지',
+  },
+  de: {
+    title: 'Sicherheits-Upgrade-Advisories — minimale sichere Versionen und Signale',
+    description: 'ArchRay-verifizierte Sicherheits-Updates für npm, PyPI und Docker: P0/P1/P2-Dringlichkeit, sichere Mindestversionen pro Branch sowie CVE/GHSA/KEV/EPSS-Signale.',
+    h1: 'Sicherheits-Upgrade-Advisories',
+    verified: 'verifiziert', p0: 'P0 dringend', p1: 'P1 wichtig', ecos: 'Ökosysteme',
+    fresh: '7 offizielle Quellen, täglich 08:30 synchronisiert · P0-Schnellspur', updated: 'Aktualisiert',
+    search: 'Suche', placeholder: 'Paket / CVE / GHSA / ARC-ID', all: 'Alle',
+    empty: 'Keine passenden Advisories. Suche löschen oder Filter wechseln.',
+    ctaTitle: 'Vom Advisory zur architekturbewussten Korrektur',
+    ctaText: 'Öffentliche Seiten zeigen nur die Entscheidungsebene. Vollständige Upgrade-Playbooks und KI-Reparaturprompts bietet ArchRay Pro Remote MCP.',
+    ctaBtn: 'Pro & Enterprise ansehen', crumb: 'Sicherheits-Advisories',
+  },
+  es: {
+    title: 'Avisos de actualización de seguridad — versiones mínimas seguras y señales',
+    description: 'Avisos de seguridad verificados por ArchRay para npm, PyPI y Docker: urgencia P0/P1/P2, versiones mínimas seguras por rama, señales CVE/GHSA/KEV/EPSS y fuentes oficiales.',
+    h1: 'Avisos de actualización de seguridad',
+    verified: 'verificados', p0: 'P0 urgente', p1: 'P1 importante', ecos: 'ecosistemas',
+    fresh: '7 fuentes oficiales sincronizadas a las 08:30 · vía rápida P0', updated: 'Actualizado',
+    search: 'Buscar', placeholder: 'paquete / CVE / GHSA / ARC-ID', all: 'Todos',
+    empty: 'No hay avisos coincidentes. Borra la búsqueda o cambia los filtros.',
+    ctaTitle: 'Del aviso a la corrección con contexto de arquitectura',
+    ctaText: 'Las páginas públicas solo muestran la capa de decisión. Los playbooks completos y prompts de reparación IA están en ArchRay Pro Remote MCP.',
+    ctaBtn: 'Ver Pro y empresa', crumb: 'Avisos de seguridad',
+  },
+};
+
+function indexPath(lang) {
+  return `${LANGS[lang].prefix || ''}/advisories/`;
+}
+
+function renderIndex(lang) {
+  const t = ADV_I18N[lang];
+  const meta = langMeta(lang);
+  const url = `${ORIGIN}${indexPath(lang)}`;
+  const pair = Object.fromEntries(LANG_ORDER.map((k) => [k, `${ORIGIN}${indexPath(k)}`]));
+  const detailLang = lang === 'zh' ? 'zh' : 'en';
   const itemList = {
     '@type': 'ItemList', '@id': `${url}#itemlist`, numberOfItems: cards.length,
-    itemListElement: cards.map((card, i) => ({ '@type': 'ListItem', position: i + 1, name: `${card.component.name} ${card.advisory_id}`, url: pageUrl(card, isZh) })),
+    itemListElement: cards.map((card, i) => ({ '@type': 'ListItem', position: i + 1, name: `${card.component.name} ${card.advisory_id}`, url: pageUrl(card, detailLang === 'zh') })),
   };
-  const g = graph({ isZh, url, title, description, dateModified: TODAY, crumbs: [{ name: 'ArchRay', url: `${ORIGIN}/` }, { name: isZh ? '安全升级情报' : 'Security advisories' }], itemList });
+  const g = graph({ isZh: lang === 'zh', url, title: t.title, description: t.description, dateModified: TODAY, crumbs: [{ name: 'ArchRay', url: `${ORIGIN}/` }, { name: t.crumb }], itemList });
   const p0 = cards.filter((c) => c.urgency === 'P0_URGENT').length;
   const p1 = cards.filter((c) => c.urgency === 'P1_IMPORTANT').length;
   const ecos = new Set(cards.map((c) => c.component.ecosystem.toLowerCase())).size;
   const rows = cards.map((card) => {
-    const summary = card.public_summary[isZh ? 'zh-CN' : 'en'];
+    const summary = card.public_summary[lang === 'zh' ? 'zh-CN' : 'en'];
     const firstSafe = card.version_guidance[0]?.minimal_safe_version ?? '—';
     const ids = [...(card.signals.cve_ids ?? []), ...(card.signals.ghsa_ids ?? [])].slice(0, 2).join(' · ');
     return `<li class="adv-item" data-advisory="${esc(card.advisory_id)}" data-urgency="${sevLabel(card.urgency).toLowerCase()}" data-eco="${esc(card.component.ecosystem.toLowerCase())}">
-        <a href="${esc(pagePath(card, isZh))}" class="adv-row" aria-label="${esc(card.component.name)} ${esc(card.advisory_id)}">
+        <a href="${esc(pagePath(card, detailLang === 'zh'))}" class="adv-row" aria-label="${esc(card.component.name)} ${esc(card.advisory_id)}">
           <div class="adv-row-head">
             <span class="sev-badge ${sevClass(card.urgency)}">${sevLabel(card.urgency)} · ${sevText(card.urgency)}</span>
             <span class="eco-badge">${esc(card.component.ecosystem)}</span>
             <span class="ver-badge">→ ${esc(firstSafe)}</span>
-            <span class="adv-row-arrow" aria-hidden="true">${isZh ? '查看 →' : 'View →'}</span>
+            <span class="adv-row-arrow" aria-hidden="true">${lang === 'zh' ? '查看' : 'View'} <span class="svg-arrow" aria-hidden="true"></span></span>
           </div>
           <h2 class="adv-row-title">${esc(card.component.name)} · ${esc(card.advisory_id)}</h2>
           <p class="adv-row-summary">${esc(summary)}</p>
-          <div class="adv-row-meta"><span>${esc(ids)}</span><span>${isZh ? '核验于' : 'Verified'} ${esc(String(card.verified_at).slice(0, 10))}</span></div>
+          <div class="adv-row-meta"><span>${esc(ids)}</span><span>${lang === 'zh' ? '核验于' : 'Verified'} ${esc(String(card.verified_at).slice(0, 10))}</span></div>
         </a>
       </li>`;
   }).join('\n');
   const latest = cards.map((c) => String(c.verified_at || '')).sort().at(-1)?.slice(0, 10) || TODAY;
-  const crumb = breadcrumb(isZh, [`<a href="${isZh ? '/zh/' : '/'}">ArchRay</a>`, `<span aria-current="page">${isZh ? '安全升级情报' : 'Security advisories'}</span>`]);
-  return `${head({ isZh, title: `${title} — ArchRay`, description, url, pair: { en: enUrl, zh: zhUrl }, graph: g })}
-${header({ isZh, active: 'advisories', pair: { en: enUrl, zh: zhUrl } })}
+  const crumb = breadcrumb(lang, [`<a href="${meta.prefix || ''}/">ArchRay</a>`, `<span aria-current="page">${t.crumb}</span>`]);
+  return `${head({ lang, title: `${t.title} — ArchRay`, description: t.description, url, pair, graph: g })}
+${header({ lang, active: 'advisories', pair })}
   <main class="wrap guide-main">
     ${crumb}
-    <h1>${isZh ? '安全升级情报' : 'Security upgrade advisories'}</h1>
-    <p class="guide-lead">${esc(description)}</p>
+    <h1>${t.h1}</h1>
+    <p class="guide-lead">${esc(t.description)}</p>
     <div class="adv-stats">
-      <div class="adv-stat"><strong>${cards.length}</strong><span>${isZh ? '已核验情报' : 'verified'}</span></div>
-      <div class="adv-stat"><strong>${p0}</strong><span>${isZh ? 'P0 紧急' : 'P0 urgent'}</span></div>
-      <div class="adv-stat"><strong>${p1}</strong><span>${isZh ? 'P1 重要' : 'P1 important'}</span></div>
-      <div class="adv-stat"><strong>${ecos}</strong><span>${isZh ? '生态' : 'ecosystems'}</span></div>
+      <div class="adv-stat"><strong>${cards.length}</strong><span>${t.verified}</span></div>
+      <div class="adv-stat"><strong>${p0}</strong><span>${t.p0}</span></div>
+      <div class="adv-stat"><strong>${p1}</strong><span>${t.p1}</span></div>
+      <div class="adv-stat"><strong>${ecos}</strong><span>${t.ecos}</span></div>
     </div>
-    <div class="adv-freshness"><span class="adv-live-dot" aria-hidden="true"></span>${isZh ? '7 大官方源每日 08:30 自动同步 · P0 紧急快车道实时插播' : '7 official sources sync daily at 08:30 · P0 urgent fast lane'}<span class="adv-freshness-date">${isZh ? '最近更新' : 'Updated'} ${esc(latest)}</span></div>
-    <label class="adv-search"><span>${isZh ? '搜索' : 'Search'}</span><input id="advSearch" type="search" autocomplete="off" placeholder="${isZh ? '包名 / CVE / GHSA / ARC-ID' : 'package / CVE / GHSA / ARC-ID'}" /></label>
-    <div class="adv-filters" role="group" aria-label="${isZh ? '筛选情报' : 'Filter advisories'}">
-      <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">${isZh ? '全部' : 'All'}</button>
+    <div class="adv-freshness"><span class="adv-live-dot" aria-hidden="true"></span>${t.fresh}<span class="adv-freshness-date">${t.updated} ${esc(latest)}</span></div>
+    <label class="adv-search"><span>${t.search}</span><input id="advSearch" type="search" autocomplete="off" placeholder="${t.placeholder}" /></label>
+    <div class="adv-filters" role="group" aria-label="${t.search}">
+      <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">${t.all}</button>
       <button type="button" class="filter-btn" data-filter="p0" aria-pressed="false">P0</button>
       <button type="button" class="filter-btn" data-filter="p1" aria-pressed="false">P1</button>
       <button type="button" class="filter-btn" data-filter="npm" aria-pressed="false">npm</button>
       <button type="button" class="filter-btn" data-filter="pypi" aria-pressed="false">PyPI</button>
       <button type="button" class="filter-btn" data-filter="docker" aria-pressed="false">Docker</button>
     </div>
-    <ul class="adv-list" id="advList" data-live-feed="https://mcp.archray.dev/v1/feed.json" data-fallback-feed="/advisories/feed.json" data-locale="${isZh ? 'zh-CN' : 'en'}" data-static-updated="${esc(latest)}">${rows}</ul>
-    <p class="adv-empty" id="advEmpty" hidden>${isZh ? '没有匹配的情报，试试清除搜索或切换筛选。' : 'No matching advisories. Clear the search or switch filters.'}</p>
+    <ul class="adv-list" id="advList" data-live-feed="https://mcp.archray.dev/v1/feed.json" data-fallback-feed="/advisories/feed.json" data-locale="${meta.code}" data-static-updated="${esc(latest)}">${rows}</ul>
+    <p class="adv-empty" id="advEmpty" hidden>${t.empty}</p>
     <section class="adv-cta-card">
-      <h2>${isZh ? '从情报到架构级修复' : 'From advisory to architecture-aware fix'}</h2>
-      <p>${isZh ? '公开页只展示决策层信息。完整升级 playbook 与 AI 修复提示词通过 ArchRay Pro Remote MCP 提供。' : 'Public pages expose the decision layer only. Full upgrade playbooks and AI repair prompts are available through ArchRay Pro Remote MCP.'}</p>
-      <div class="adv-cta-actions"><a class="btn-solid" href="${isZh ? '/zh/pro/' : '/pro/'}">${isZh ? '查看 Pro 与企业方案' : 'See Pro & enterprise plans'}</a></div>
+      <h2>${t.ctaTitle}</h2>
+      <p>${t.ctaText}</p>
+      <div class="adv-cta-actions"><a class="btn-solid" href="${meta.prefix}/pro/">${t.ctaBtn}</a></div>
     </section>
   </main>
   <script src="/advisories-live.js?v=${ASSET_VER}" defer></script>
 
-${footer(isZh)}`;
+${footer(lang)}`;
 }
 
 
@@ -327,14 +404,14 @@ function write(file, html) {
 function updateSitemap() {
   const file = path.join(SITE, 'sitemap.xml');
   let xml = readFileSync(file, 'utf8');
-  xml = xml.replace(/\s*<url>\s*<loc>https:\/\/archray\.dev\/(?:zh\/)?advisories\/[^<]*<\/loc>[\s\S]*?<\/url>/g, '');
-  const urls = [`${ORIGIN}/advisories/`, `${ORIGIN}/zh/advisories/`, ...cards.flatMap((card) => [pageUrl(card, false), pageUrl(card, true)])];
+  xml = xml.replace(/\s*<url>\s*<loc>https:\/\/archray\.dev\/(?:(?:zh|ja|ko|de|es)\/)?advisories\/[^<]*<\/loc>[\s\S]*?<\/url>/g, '');
+  const urls = [...LANG_ORDER.map((l) => `${ORIGIN}${indexPath(l)}`), ...cards.flatMap((card) => [pageUrl(card, false), pageUrl(card, true)])];
   const entries = urls.map((url) => `  <url><loc>${url}</loc></url>`).join('\n');
   writeFileSync(file, xml.replace('</urlset>', `${entries}\n</urlset>`));
 }
 
 function updateLlms() {
-  const urls = [`${ORIGIN}/advisories/`, `${ORIGIN}/zh/advisories/`, ...cards.flatMap((card) => [pageUrl(card, false), pageUrl(card, true)])];
+  const urls = [...LANG_ORDER.map((l) => `${ORIGIN}${indexPath(l)}`), ...cards.flatMap((card) => [pageUrl(card, false), pageUrl(card, true)])];
   for (const [name, isZh] of [['llms.txt', false], ['llms-zh.txt', true]]) {
     const file = path.join(SITE, name);
     let text = readFileSync(file, 'utf8');
@@ -412,11 +489,12 @@ for (const card of cards) {
   write(path.join(SITE, 'advisories', card.component.tech_id, card.advisory_id.toLowerCase(), 'index.html'), renderDetail(card, false));
   write(path.join(SITE, 'zh', 'advisories', card.component.tech_id, card.advisory_id.toLowerCase(), 'index.html'), renderDetail(card, true));
 }
-write(path.join(SITE, 'advisories', 'index.html'), renderIndex(false));
-write(path.join(SITE, 'zh', 'advisories', 'index.html'), renderIndex(true));
+for (const lang of LANG_ORDER) {
+  const prefix = LANGS[lang].prefix;
+  write(path.join(SITE, prefix, 'advisories', 'index.html'), renderIndex(lang));
+}
 updateSitemap();
 updateLlms();
 updateFeeds();
 const feed = writeFeed();
-updateHomeHighlights();
-console.log(`gen-advisories: ${cards.length} cards -> ${cards.length * 2} detail pages + 2 indexes + feed.json (${feed.total} items); sitemap/llms/feeds updated`);
+console.log(`gen-advisories: ${cards.length} cards -> ${cards.length * 2} detail pages + 6 indexes + feed.json (${feed.total} items); sitemap/llms/feeds updated`);

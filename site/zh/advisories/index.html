@@ -7,7 +7,7 @@
   <meta name="description" content="ArchRay 已核验的 npm、PyPI 与 Docker 安全升级情报：P0/P1/P2 紧急度、分支最小安全版本、CVE/GHSA/KEV/EPSS 信号与官方来源。" />
   <meta name="author" content="David Yin" />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
-  <meta name="theme-color" content="#f9fafb" />
+  <meta name="theme-color" content="#EAEAE8" />
   <meta property="og:title" content="安全升级情报 — 分支最小安全版本与漏洞信号 — ArchRay" />
   <meta property="og:description" content="ArchRay 已核验的 npm、PyPI 与 Docker 安全升级情报：P0/P1/P2 紧急度、分支最小安全版本、CVE/GHSA/KEV/EPSS 信号与官方来源。" />
   <meta property="og:type" content="website" />
@@ -15,6 +15,10 @@
   <meta property="og:site_name" content="ArchRay" />
   <meta property="og:locale" content="zh_CN" />
   <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="ja_JP" />
+  <meta property="og:locale:alternate" content="ko_KR" />
+  <meta property="og:locale:alternate" content="de_DE" />
+  <meta property="og:locale:alternate" content="es_ES" />
   <meta property="og:image" content="https://archray.dev/share.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -27,6 +31,10 @@
   <link rel="canonical" href="https://archray.dev/zh/advisories/" />
   <link rel="alternate" hreflang="en" href="https://archray.dev/advisories/" />
   <link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/advisories/" />
+  <link rel="alternate" hreflang="ja" href="https://archray.dev/ja/advisories/" />
+  <link rel="alternate" hreflang="ko" href="https://archray.dev/ko/advisories/" />
+  <link rel="alternate" hreflang="de" href="https://archray.dev/de/advisories/" />
+  <link rel="alternate" hreflang="es" href="https://archray.dev/es/advisories/" />
   <link rel="alternate" hreflang="x-default" href="https://archray.dev/advisories/" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -259,58 +267,50 @@
 }</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="/styles/tokens.css?v=073" />
-  <link rel="stylesheet" href="/styles/site.css?v=073" />
-  <link rel="stylesheet" href="/styles/guides.css?v=073" />
-  <link rel="stylesheet" href="/styles/advisories.css?v=073" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="/styles/tokens.css?v=074" />
+  <link rel="stylesheet" href="/styles/site.css?v=074" />
+  <link rel="stylesheet" href="/styles/guides.css?v=074" />
+  <link rel="stylesheet" href="/styles/advisories.css?v=074" />
+  
 </head>
 <body>
   <header class="site-header">
     <div class="wrap nav-bar">
       <a class="brand-mark" href="/zh/" aria-label="ArchRay 首页">
-        <span class="brand-glyph" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
-            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7" />
-            <polyline points="3 7 12 12 21 7" />
-            <line x1="12" y1="12" x2="12" y2="22" />
-          </svg>
-        </span>
-        <span class="brand-name">ArchRay</span>
+        <img class="brand-logo brand-logo-light" src="/images/logo-mark-light.svg" width="24" height="24" alt="ArchRay" />
+        <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="24" height="24" alt="ArchRay" />
+        <span class="brand-name">ARCHRAY</span>
       </a>
-      <nav class="nav-links" id="primaryNav" aria-label="主导航">
-        <a href="/zh/">首页</a>
-        <a href="/zh/guides/">指南</a>
-        <a href="/zh/advisories/" class="is-active" aria-current="page">安全情报</a>
-        <a href="/zh/pro/">Pro 方案</a>
+      <nav class="nav-links" id="primaryNav" aria-label="打开导航">
+        <a href="/">首页</a>
+        <a href="/guides/">指南</a>
+        <a href="/advisories/" class="is-active" aria-current="page">安全情报</a>
+        <a href="/pro/">商用方案</a>
         <a href="/demo">实机沙盒</a>
       </nav>
       <div class="nav-tools">
-        <div class="lang-switch" role="group" aria-label="语言切换">
-          <a href="/advisories/" class="lang-option" hreflang="en" lang="en">EN</a>
-          <a href="/zh/advisories/" class="lang-option is-active" aria-current="page" hreflang="zh-CN" lang="zh-CN">中文</a>
+        <div class="lang-menu" data-lang-menu>
+          <button type="button" class="pill-ctl lang-trigger" data-lang-trigger aria-label="语言切换" aria-haspopup="menu" aria-expanded="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21M12 3c-2.5 2.6-3.8 5.7-3.8 9S9.5 18.4 12 21"/></svg><span data-lang-label>中文</span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="lang-pop" data-lang-pop role="menu" hidden><a class="lang-item" href="/advisories/" hreflang="en" lang="en" role="menuitem">English</a><a class="lang-item is-active" href="/zh/advisories/" hreflang="zh-CN" lang="zh-CN" role="menuitem" aria-current="true">简体中文</a><a class="lang-item" href="/ja/advisories/" hreflang="ja" lang="ja" role="menuitem">日本語</a><a class="lang-item" href="/ko/advisories/" hreflang="ko" lang="ko" role="menuitem">한국어</a><a class="lang-item" href="/de/advisories/" hreflang="de" lang="de" role="menuitem">Deutsch</a><a class="lang-item" href="/es/advisories/" hreflang="es" lang="es" role="menuitem">Español</a></div>
         </div>
         <button type="button" class="pill-ctl" id="themeToggle" aria-label="切换深浅主题">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
-          </svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
           <span class="hide-xs" data-theme-label>深色</span>
         </button>
         <button type="button" class="pill-ctl share-ctl" id="shareToggle" aria-label="分享" aria-haspopup="dialog" aria-controls="pageShareDialog" title="分享">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" />
-            <path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" />
-          </svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" /></svg>
           <span class="hide-xs">分享</span>
         </button>
         <a class="pill-ctl nav-github" href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer" aria-label="ArchRay GitHub repository">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-1.93c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" /></svg>
-          <span>GitHub</span><span class="star-glyph" aria-hidden="true">★</span>
+          <span>GitHub</span>
         </a>
         <button type="button" class="nav-toggle" id="navToggle" aria-label="打开导航" aria-expanded="false" aria-controls="primaryNav">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" /></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" /></svg>
         </button>
       </div>
     </div>
@@ -328,7 +328,7 @@
     </div>
     <div class="adv-freshness"><span class="adv-live-dot" aria-hidden="true"></span>7 大官方源每日 08:30 自动同步 · P0 紧急快车道实时插播<span class="adv-freshness-date">最近更新 2026-12-10</span></div>
     <label class="adv-search"><span>搜索</span><input id="advSearch" type="search" autocomplete="off" placeholder="包名 / CVE / GHSA / ARC-ID" /></label>
-    <div class="adv-filters" role="group" aria-label="筛选情报">
+    <div class="adv-filters" role="group" aria-label="搜索">
       <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">全部</button>
       <button type="button" class="filter-btn" data-filter="p0" aria-pressed="false">P0</button>
       <button type="button" class="filter-btn" data-filter="p1" aria-pressed="false">P1</button>
@@ -342,7 +342,7 @@
             <span class="sev-badge is-p0">P0 · URGENT</span>
             <span class="eco-badge">npm</span>
             <span class="ver-badge">→ 15.2.3</span>
-            <span class="adv-row-arrow" aria-hidden="true">查看 →</span>
+            <span class="adv-row-arrow" aria-hidden="true">查看 <span class="svg-arrow" aria-hidden="true"></span></span>
           </div>
           <h2 class="adv-row-title">next · ARC-2026-0101</h2>
           <p class="adv-row-summary">Next.js 的 middleware 存在鉴权绕过：攻击者通过特制请求头可让 middleware 误以为请求来自内部，从而跳过登录检查。该漏洞利用简单且已有活跃利用，公网应用应尽快升级到对应分支的安全版本，并在网关层剥离相关请求头。</p>
@@ -355,7 +355,7 @@
             <span class="sev-badge is-p1">P1 · IMPORTANT</span>
             <span class="eco-badge">npm</span>
             <span class="ver-badge">→ 15.5.9</span>
-            <span class="adv-row-arrow" aria-hidden="true">查看 →</span>
+            <span class="adv-row-arrow" aria-hidden="true">查看 <span class="svg-arrow" aria-hidden="true"></span></span>
           </div>
           <h2 class="adv-row-title">next · ARC-2026-0102</h2>
           <p class="adv-row-summary">Next.js 的 React Server Components 实现存在拒绝服务缺陷，特制请求可让服务端长时间占用资源。该问题不影响数据机密性，但可造成公网服务不可用，建议按分支升级到修复版本并限制 RSC 端点并发。</p>
@@ -368,7 +368,7 @@
             <span class="sev-badge is-p1">P1 · IMPORTANT</span>
             <span class="eco-badge">npm</span>
             <span class="ver-badge">→ 15.5.10</span>
-            <span class="adv-row-arrow" aria-hidden="true">查看 →</span>
+            <span class="adv-row-arrow" aria-hidden="true">查看 <span class="svg-arrow" aria-hidden="true"></span></span>
           </div>
           <h2 class="adv-row-title">next · ARC-2026-0103</h2>
           <p class="adv-row-summary">Next.js 的 RSC 请求处理存在拒绝服务漏洞，攻击者可让服务端处理畸形负载并耗尽资源。建议升级到对应分支的修复版本，并在边缘层限制 RSC 请求大小与速率。</p>
@@ -381,7 +381,7 @@
             <span class="sev-badge is-p1">P1 · IMPORTANT</span>
             <span class="eco-badge">npm</span>
             <span class="ver-badge">→ 4.20.0</span>
-            <span class="adv-row-arrow" aria-hidden="true">查看 →</span>
+            <span class="adv-row-arrow" aria-hidden="true">查看 <span class="svg-arrow" aria-hidden="true"></span></span>
           </div>
           <h2 class="adv-row-title">express · ARC-2026-0104</h2>
           <p class="adv-row-summary">Express 的重定向响应没有正确编码用户输入，攻击者可构造链接在受害者浏览器执行脚本。升级到 4.20.0 即可修复，同时对重定向目标做白名单校验。</p>
@@ -394,7 +394,7 @@
             <span class="sev-badge is-p1">P1 · IMPORTANT</span>
             <span class="eco-badge">npm</span>
             <span class="ver-badge">→ 4.19.2</span>
-            <span class="adv-row-arrow" aria-hidden="true">查看 →</span>
+            <span class="adv-row-arrow" aria-hidden="true">查看 <span class="svg-arrow" aria-hidden="true"></span></span>
           </div>
           <h2 class="adv-row-title">express · ARC-2026-0105</h2>
           <p class="adv-row-summary">Express 在解析特制 URL 时可能把用户重定向到外部站点，攻击者可借此进行钓鱼或窃取 OAuth 授权码。升级到 4.19.2，并限制重定向目标为可信域名。</p>
@@ -407,7 +407,7 @@
             <span class="sev-badge is-p1">P1 · IMPORTANT</span>
             <span class="eco-badge">npm</span>
             <span class="ver-badge">→ 1.15.1</span>
-            <span class="adv-row-arrow" aria-hidden="true">查看 →</span>
+            <span class="adv-row-arrow" aria-hidden="true">查看 <span class="svg-arrow" aria-hidden="true"></span></span>
           </div>
           <h2 class="adv-row-title">axios · ARC-2026-0106</h2>
           <p class="adv-row-summary">Axios 的认证信息处理存在缺陷，特定网络位置下的攻击者可能绕过认证或篡改请求。升级到 1.15.1 可修复该问题，建议直接使用 1.16.0 以覆盖同期的中间人漏洞。</p>
@@ -420,7 +420,7 @@
             <span class="sev-badge is-p1">P1 · IMPORTANT</span>
             <span class="eco-badge">npm</span>
             <span class="ver-badge">→ 0.45.2</span>
-            <span class="adv-row-arrow" aria-hidden="true">查看 →</span>
+            <span class="adv-row-arrow" aria-hidden="true">查看 <span class="svg-arrow" aria-hidden="true"></span></span>
           </div>
           <h2 class="adv-row-title">drizzle-orm · ARC-2026-0107</h2>
           <p class="adv-row-summary">Drizzle ORM 在拼接动态表名或列名时可能被注入 SQL。虽然利用前提是应用把用户输入当作标识符，但后果严重。升级到 0.45.2，并改用白名单映射动态标识符。</p>
@@ -433,7 +433,7 @@
             <span class="sev-badge is-p2">P2 · LOW</span>
             <span class="eco-badge">npm</span>
             <span class="ver-badge">→ 0.25.0</span>
-            <span class="adv-row-arrow" aria-hidden="true">查看 →</span>
+            <span class="adv-row-arrow" aria-hidden="true">查看 <span class="svg-arrow" aria-hidden="true"></span></span>
           </div>
           <h2 class="adv-row-title">esbuild · ARC-2026-0108</h2>
           <p class="adv-row-summary">esbuild 开发服务器允许任意网页跨域读取本地源码，风险主要落在开发者机器。升级到 0.25.0，并确保开发服务器不监听公网地址。</p>
@@ -446,7 +446,7 @@
             <span class="sev-badge is-p1">P1 · IMPORTANT</span>
             <span class="eco-badge">npm</span>
             <span class="ver-badge">→ 1.20.3</span>
-            <span class="adv-row-arrow" aria-hidden="true">查看 →</span>
+            <span class="adv-row-arrow" aria-hidden="true">查看 <span class="svg-arrow" aria-hidden="true"></span></span>
           </div>
           <h2 class="adv-row-title">body-parser · ARC-2026-0109</h2>
           <p class="adv-row-summary">body-parser 解析 URL 编码表单时可能被恶意参数拖垮。Express 应用通常自动受影响，升级到 1.20.3 并在网关限制请求体大小。</p>
@@ -459,7 +459,7 @@
             <span class="sev-badge is-p0">P0 · URGENT</span>
             <span class="eco-badge">npm</span>
             <span class="ver-badge">→ 3.2.3</span>
-            <span class="adv-row-arrow" aria-hidden="true">查看 →</span>
+            <span class="adv-row-arrow" aria-hidden="true">查看 <span class="svg-arrow" aria-hidden="true"></span></span>
           </div>
           <h2 class="adv-row-title">jws · ARC-2026-0110</h2>
           <p class="adv-row-summary">JWT 底层库 jws 的 HMAC 验签可被绕过，攻击者能伪造 token 冒充任意用户。该库被 jsonwebtoken 等常用认证库依赖，应优先升级到 3.2.3/4.0.1，并轮换签名密钥。</p>
@@ -472,7 +472,7 @@
             <span class="sev-badge is-p1">P1 · IMPORTANT</span>
             <span class="eco-badge">PyPI</span>
             <span class="ver-badge">→ 0.0.7</span>
-            <span class="adv-row-arrow" aria-hidden="true">查看 →</span>
+            <span class="adv-row-arrow" aria-hidden="true">查看 <span class="svg-arrow" aria-hidden="true"></span></span>
           </div>
           <h2 class="adv-row-title">python-multipart · ARC-2026-0111</h2>
           <p class="adv-row-summary">FastAPI 处理表单上传时依赖的 python-multipart 存在正则拒绝服务，特制 Content-Type 头可让服务卡死。升级 python-multipart 到 0.0.7 与 FastAPI 到 0.109.1 以上即可修复。</p>
@@ -485,7 +485,7 @@
             <span class="sev-badge is-p1">P1 · IMPORTANT</span>
             <span class="eco-badge">PyPI</span>
             <span class="ver-badge">→ 5.2.17</span>
-            <span class="adv-row-arrow" aria-hidden="true">查看 →</span>
+            <span class="adv-row-arrow" aria-hidden="true">查看 <span class="svg-arrow" aria-hidden="true"></span></span>
           </div>
           <h2 class="adv-row-title">django · ARC-2026-0112</h2>
           <p class="adv-row-summary">Django 的 GeoDjango 组件在特定空间查询中可被利用写入文件或发起服务端请求，需已认证用户且启用 GIS。升级到 5.2.17/6.0.8，4.2 用户应尽快迁移。</p>
@@ -498,7 +498,7 @@
             <span class="sev-badge is-p1">P1 · IMPORTANT</span>
             <span class="eco-badge">PyPI</span>
             <span class="ver-badge">→ 0.3.80</span>
-            <span class="adv-row-arrow" aria-hidden="true">查看 →</span>
+            <span class="adv-row-arrow" aria-hidden="true">查看 <span class="svg-arrow" aria-hidden="true"></span></span>
           </div>
           <h2 class="adv-row-title">langchain-core · ARC-2026-0113</h2>
           <p class="adv-row-summary">LangChain 的提示词模板可被恶意输入触发模板注入，进而读取密钥或执行非预期逻辑。升级 langchain-core 到 0.3.80/1.0.7，并避免把用户输入直接当模板。</p>
@@ -511,7 +511,7 @@
             <span class="sev-badge is-p0">P0 · URGENT</span>
             <span class="eco-badge">PyPI</span>
             <span class="ver-badge">→ 2.10.0</span>
-            <span class="adv-row-arrow" aria-hidden="true">查看 →</span>
+            <span class="adv-row-arrow" aria-hidden="true">查看 <span class="svg-arrow" aria-hidden="true"></span></span>
           </div>
           <h2 class="adv-row-title">torch · ARC-2026-0114</h2>
           <p class="adv-row-summary">PyTorch 加载模型时即使开启 weights_only 也可能被恶意 checkpoint 突破并执行代码。模型文件常来自外部，风险极高；升级到 2.10.0，并只加载可信来源或 safetensors 格式。</p>
@@ -524,7 +524,7 @@
             <span class="sev-badge is-p0">P0 · URGENT</span>
             <span class="eco-badge">PyPI</span>
             <span class="ver-badge">→ 1.27.2</span>
-            <span class="adv-row-arrow" aria-hidden="true">查看 →</span>
+            <span class="adv-row-arrow" aria-hidden="true">查看 <span class="svg-arrow" aria-hidden="true"></span></span>
           </div>
           <h2 class="adv-row-title">mcp · ARC-2026-0115</h2>
           <p class="adv-row-summary">MCP Python SDK 的会话校验存在缺陷，攻击者可能劫持会话并调用本无权使用的工具。MCP 服务通常连接高权限系统，应尽快升级到 1.27.2 并强制会话绑定身份。</p>
@@ -537,7 +537,7 @@
             <span class="sev-badge is-p0">P0 · URGENT</span>
             <span class="eco-badge">Docker</span>
             <span class="ver-badge">→ 8.2.2</span>
-            <span class="adv-row-arrow" aria-hidden="true">查看 →</span>
+            <span class="adv-row-arrow" aria-hidden="true">查看 <span class="svg-arrow" aria-hidden="true"></span></span>
           </div>
           <h2 class="adv-row-title">redis · ARC-2026-0116</h2>
           <p class="adv-row-summary">Redis 的 Lua 引擎存在可导致远程代码执行的释放后使用漏洞，公开利用细节已出现。升级到 8.2.2/8.0.4/7.4.6/7.2.11/6.2.20，并禁用不必要的脚本权限。</p>
@@ -550,7 +550,7 @@
             <span class="sev-badge is-p1">P1 · IMPORTANT</span>
             <span class="eco-badge">Docker</span>
             <span class="ver-badge">→ 1.26.3</span>
-            <span class="adv-row-arrow" aria-hidden="true">查看 →</span>
+            <span class="adv-row-arrow" aria-hidden="true">查看 <span class="svg-arrow" aria-hidden="true"></span></span>
           </div>
           <h2 class="adv-row-title">nginx · ARC-2026-0117</h2>
           <p class="adv-row-summary">NGINX 在特定 TLS 1.3 会话复用场景下可能跳过客户端证书校验，影响启用了 mTLS 的站点。升级到 1.26.3/1.27.4；无法立即升级时可临时关闭 TLS 1.3 会话复用。</p>
@@ -563,7 +563,7 @@
             <span class="sev-badge is-p1">P1 · IMPORTANT</span>
             <span class="eco-badge">Docker</span>
             <span class="ver-badge">→ 17.3</span>
-            <span class="adv-row-arrow" aria-hidden="true">查看 →</span>
+            <span class="adv-row-arrow" aria-hidden="true">查看 <span class="svg-arrow" aria-hidden="true"></span></span>
           </div>
           <h2 class="adv-row-title">postgresql · ARC-2026-0118</h2>
           <p class="adv-row-summary">PostgreSQL 的客户端转义函数在非法编码输入下可能被注入 SQL，影响使用 psql/libpq 拼接查询的应用。升级到 17.3/16.7/15.11/14.16/13.19，并改用参数化查询。</p>
@@ -576,7 +576,7 @@
             <span class="sev-badge is-p1">P1 · IMPORTANT</span>
             <span class="eco-badge">Docker</span>
             <span class="ver-badge">→ 3.6.3</span>
-            <span class="adv-row-arrow" aria-hidden="true">查看 →</span>
+            <span class="adv-row-arrow" aria-hidden="true">查看 <span class="svg-arrow" aria-hidden="true"></span></span>
           </div>
           <h2 class="adv-row-title">traefik · ARC-2026-0119</h2>
           <p class="adv-row-summary">Traefik 的路径规范化缺陷可让特制 URL 绕过路由上配置的鉴权或限流中间件。升级到 3.6.3/2.11.32，并在边缘层拒绝编码路径穿越。</p>
@@ -589,7 +589,7 @@
             <span class="sev-badge is-p0">P0 · URGENT</span>
             <span class="eco-badge">npm</span>
             <span class="ver-badge">→ 7.8.0</span>
-            <span class="adv-row-arrow" aria-hidden="true">查看 →</span>
+            <span class="adv-row-arrow" aria-hidden="true">查看 <span class="svg-arrow" aria-hidden="true"></span></span>
           </div>
           <h2 class="adv-row-title">mongodb · ARC-2026-0120</h2>
           <p class="adv-row-summary">MongoDB Node 驱动使用 mongodb+srv:// 时，恶意 DNS SRV 记录可把数据库流量重定向到攻击者主机；驱动按重定向后主机校验证书，TLS 不能阻断。升级到 7.8.0，或临时改用显式 mongodb:// 主机列表。</p>
@@ -602,7 +602,7 @@
             <span class="sev-badge is-p0">P0 · URGENT</span>
             <span class="eco-badge">PyPI</span>
             <span class="ver-badge">→ 0.3.81</span>
-            <span class="adv-row-arrow" aria-hidden="true">查看 →</span>
+            <span class="adv-row-arrow" aria-hidden="true">查看 <span class="svg-arrow" aria-hidden="true"></span></span>
           </div>
           <h2 class="adv-row-title">langchain-core · ARC-2026-0121</h2>
           <p class="adv-row-summary">LangChain Core 的 dumps/dumpd 未转义用户可控字典中的内部 lc 键，经 load/loads 可注入任意对象并提取环境变量密钥。升级到 0.3.81 或 1.2.5，并禁止不可信输入直接进入序列化边界。</p>
@@ -615,7 +615,7 @@
             <span class="sev-badge is-p0">P0 · URGENT</span>
             <span class="eco-badge">npm</span>
             <span class="ver-badge">→ 15.5.28</span>
-            <span class="adv-row-arrow" aria-hidden="true">查看 →</span>
+            <span class="adv-row-arrow" aria-hidden="true">查看 <span class="svg-arrow" aria-hidden="true"></span></span>
           </div>
           <h2 class="adv-row-title">next · ARC-2026-0122</h2>
           <p class="adv-row-summary">Next.js Image Optimization 在 glibc Linux 上处理恶意 SVG 可触发上游图像库内存漏洞，导致未鉴权远程代码执行。升级到 15.5.28 或 16.4.1，并确保 sharp &gt;=0.35.5 或关闭 dangerouslyAllowSVG。</p>
@@ -628,7 +628,7 @@
             <span class="sev-badge is-p0">P0 · URGENT</span>
             <span class="eco-badge">npm</span>
             <span class="ver-badge">→ 7.2.8</span>
-            <span class="adv-row-arrow" aria-hidden="true">查看 →</span>
+            <span class="adv-row-arrow" aria-hidden="true">查看 <span class="svg-arrow" aria-hidden="true"></span></span>
           </div>
           <h2 class="adv-row-title">astro · ARC-2026-0123</h2>
           <p class="adv-row-summary">Astro 默认 Sharp 图像服务底层 libheif 优化恶意 AVIF 图片可触发远程代码执行，CVSS 9.8。升级到 7.2.8，并确保 sharp &gt;=0.35.4 或关闭不可信远程图片优化。</p>
@@ -642,16 +642,16 @@
       <div class="adv-cta-actions"><a class="btn-solid" href="/zh/pro/">查看 Pro 与企业方案</a></div>
     </section>
   </main>
-  <script src="/advisories-live.js?v=073" defer></script>
+  <script src="/advisories-live.js?v=074" defer></script>
 
   <footer class="site-footer">
     <div class="wrap footer-row">
       <p style="font-size: 0.88rem;"><strong style="color: var(--ink-strong);">ArchRay</strong> · MIT 开源项目 · AI 优先的空间架构可视化工具</p>
       <div class="footer-links">
         <a href="/zh/">首页</a>
-        <a href="/zh/guides/">指南</a>
-        <a href="/zh/advisories/">安全情报</a>
-        <a href="/zh/pro/">Pro 方案</a>
+        <a href="/guides/">指南</a>
+        <a href="/advisories/">安全情报</a>
+        <a href="/pro/">商用方案</a>
         <a href="/demo">全屏沙盒</a>
         <a href="/llms-zh.txt">llms-zh.txt</a>
         <a href="/zh/feed.xml">Atom 订阅</a>
@@ -660,6 +660,6 @@
       </div>
     </div>
   </footer>
-  <script src="/guides.js?v=073" defer></script>
+  <script src="/guides.js?v=074" defer></script>
 </body>
 </html>

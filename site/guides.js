@@ -20,10 +20,10 @@
       if (!btn) return;
       var lbl = btn.querySelector('[data-theme-label]');
       if (!lbl) return;
-      var isZh = root.lang === 'zh-CN';
-      lbl.textContent = theme === 'light'
-        ? (isZh ? '深色' : 'Dark')
-        : (isZh ? '浅色' : 'Light');
+      var lang = root.lang || 'en';
+      var labels = { zh: ['深色', '浅色'], ja: ['ダーク', 'ライト'], ko: ['다크', '라이트'], de: ['Dunkel', 'Hell'], es: ['Oscuro', 'Claro'] };
+      var pair = labels[lang.slice(0, 2)] || ['Dark', 'Light'];
+      lbl.textContent = theme === 'light' ? pair[0] : pair[1];
     }
 
     syncLabel();
@@ -123,16 +123,50 @@
     update();
   }
 
+  function initLangMenu() {
+    var root = document.querySelector('[data-lang-menu]');
+    if (!root) return;
+    var trigger = root.querySelector('[data-lang-trigger]');
+    var pop = root.querySelector('[data-lang-pop]');
+    if (!trigger || !pop) return;
+    function close() {
+      pop.hidden = true;
+      trigger.setAttribute('aria-expanded', 'false');
+    }
+    function open() {
+      pop.hidden = false;
+      trigger.setAttribute('aria-expanded', 'true');
+      var first = pop.querySelector('a');
+      if (first) first.focus();
+    }
+    trigger.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (pop.hidden) open(); else close();
+    });
+    pop.addEventListener('click', function (e) {
+      if (e.target.closest('a')) close();
+      e.stopPropagation();
+    });
+    document.addEventListener('click', function (e) {
+      if (!root.contains(e.target)) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') close();
+    });
+  }
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () {
       initTheme();
       initNav();
+      initLangMenu();
       initCopyButtons();
       initScrollBar();
     });
   } else {
     initTheme();
     initNav();
+    initLangMenu();
     initCopyButtons();
     initScrollBar();
   }
@@ -143,6 +177,7 @@
    ========================================================================== */
 (function () {
   'use strict';
+
 
   function initShare() {
     var trigger = document.getElementById('shareToggle');

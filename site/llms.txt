@@ -55,6 +55,10 @@ Replace `all` with `claude`, `cursor`, `antigravity`, `pi`, `codex`, or a comma-
 - [Full English LLM Context](https://archray.dev/llms-full.txt)
 - [完整中文 LLM 文档](https://archray.dev/llms-zh.txt)
 
+
+
+
+
 <!-- advisories:start -->
 ## Security upgrade advisories
 
@@ -62,6 +66,10 @@ Verified branch-level minimum safe versions and vulnerability signals for npm, P
 
 - https://archray.dev/advisories/
 - https://archray.dev/zh/advisories/
+- https://archray.dev/ja/advisories/
+- https://archray.dev/ko/advisories/
+- https://archray.dev/de/advisories/
+- https://archray.dev/es/advisories/
 - https://archray.dev/advisories/nextjs/arc-2026-0101/
 - https://archray.dev/zh/advisories/nextjs/arc-2026-0101/
 - https://archray.dev/advisories/nextjs/arc-2026-0102/
@@ -117,4 +125,8 @@ Private upgrade intelligence hub, continuous per-project guard, Remote MCP and e
 
 - https://archray.dev/pro/
 - https://archray.dev/zh/pro/
+- https://archray.dev/ja/pro/
+- https://archray.dev/ko/pro/
+- https://archray.dev/de/pro/
+- https://archray.dev/es/pro/
 <!-- pro:end -->

@@ -170,7 +170,7 @@ html[lang="zh-CN"] .guide-main h2 {
 
 .answer-box-label {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -596,6 +596,26 @@ html[lang="zh-CN"] .guide-main h2 {
 .hub-filter { border: 1px solid transparent; border-radius: var(--r-sm); background: transparent; color: var(--ink-muted); padding: 7px 10px; font: 500 0.72rem var(--font-sans); cursor: pointer; }
 .hub-filter:hover { color: var(--ink-strong); background: rgba(255,255,255,.6); }
 .hub-filter.is-active { background: var(--surface); color: var(--signal); border-color: var(--line); box-shadow: 0 1px 2px rgba(15,23,42,.06); }
-.hub-row-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 7px; font-family: var(--font-mono); font-size: 0.6rem; color: var(--ink-faint); }
+.hub-row-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 7px; font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-faint); }
 .hub-row-meta span + span::before { content: '·'; margin-right: 8px; color: var(--line-strong); }
 .hub-section[hidden] { display: none !important; }
+
+/* ==========================================================================
+   v074 — mineral paper editorial refinements
+   ========================================================================== */
+h1, h2, h3 { text-wrap: balance; letter-spacing: -0.012em; }
+p, li { text-wrap: pretty; }
+.guide-article h1 { font-weight: 600; }
+.guide-meta, .guide-crumb { color: var(--ink-muted); }
+.answer-box, .guide-cta-band, .related-link, .hub-row, .spec-table {
+  background: var(--surface);
+  border-color: var(--line);
+  box-shadow: none;
+  border-radius: 6px;
+}
+.answer-box { border-left: 3px solid var(--signal); }
+.guide-toc { border-color: var(--line); }
+.guide-toc-title { color: var(--ink-muted); letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.72rem; }
+.guide-figure figcaption { color: var(--ink-muted); }
+.code-block { border-radius: 6px; box-shadow: none; }
+.btn-ink, .btn-outline, .btn-solid { border-radius: 6px; box-shadow: none; }
