@@ -162,6 +162,8 @@ const priorStyle = original.match(/<link rel="stylesheet" href="(\/assets\/[^"]+
 
 let html = removeBlock(original, HEAD_START, HEAD_END);
 html = removeBlock(html, BODY_START, BODY_END);
+// Strip the offline standalone data-URI favicon so the published /demo page uses /favicon.{ico,svg} cleanly.
+html = html.replace(/\n?[ \t]*<link rel="icon" type="image\/svg\+xml" href="data:image\/svg\+xml,[^"]*"\s*\/?>/g, '');
 
 // 1. Extract the inline module bundle (and its `crossorigin` inliner attribute).
 //    If a previous run already externalised it, reuse that asset instead of failing,

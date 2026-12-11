@@ -137,34 +137,46 @@ export async function renderSharePosterCanvas(th: Theme, meta: SharePosterMeta):
   const ctx = out.getContext('2d')!;
   paintBackdrop(ctx, th, posterW, posterH);
 
-  // Header strip
+  // Header strip — unified ArchRay A1 vector mark (0..100 viewBox scaled to logoSz)
   const logoSz = 48;
-  const gradLogo = ctx.createLinearGradient(pad, pad + 8, pad + logoSz, pad + 8 + logoSz);
-  gradLogo.addColorStop(0, '#60A5FA');
-  gradLogo.addColorStop(1, '#C084FC');
-  ctx.fillStyle = gradLogo;
+  ctx.save();
+  ctx.translate(pad, pad + 8);
+  ctx.scale(logoSz / 100, logoSz / 100);
+  ctx.fillStyle = th.isDark ? '#1A1E27' : '#121417';
   ctx.beginPath();
-  ctx.roundRect(pad, pad + 8, logoSz, logoSz, 14);
+  ctx.roundRect(0, 0, 100, 100, 22);
   ctx.fill();
-
-  ctx.strokeStyle = '#FFFFFF';
-  ctx.lineWidth = 2.4;
-  ctx.lineJoin = 'round';
-  const lx = pad + 24, ly = pad + 32;
-  ctx.beginPath();
-  ctx.moveTo(lx, ly - 13);
-  ctx.lineTo(lx + 11, ly - 6.5);
-  ctx.lineTo(lx + 11, ly + 6.5);
-  ctx.lineTo(lx, ly + 13);
-  ctx.lineTo(lx - 11, ly + 6.5);
-  ctx.lineTo(lx - 11, ly - 6.5);
-  ctx.closePath();
-  ctx.moveTo(lx - 11, ly - 6.5);
-  ctx.lineTo(lx, ly);
-  ctx.lineTo(lx + 11, ly - 6.5);
-  ctx.moveTo(lx, ly);
-  ctx.lineTo(lx, ly + 13);
+  if (th.isDark) {
+    ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.roundRect(0.75, 0.75, 98.5, 98.5, 21.25);
+    ctx.stroke();
+  }
+  const drawDiamond = (pts: [number, number][]) => {
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+    ctx.closePath();
+  };
+  ctx.fillStyle = '#CBD5E1';
+  drawDiamond([[50, 84], [21, 70], [50, 56], [79, 70]]);
+  ctx.fill();
+  ctx.strokeStyle = th.isDark ? '#3B82F6' : '#2563EB';
+  ctx.lineWidth = 2.8;
+  ctx.lineJoin = 'miter';
+  drawDiamond([[50, 70], [11, 50], [50, 30], [89, 50]]);
   ctx.stroke();
+  ctx.fillStyle = '#2563EB';
+  drawDiamond([[50, 64.5], [21, 50], [50, 35.5], [79, 50]]);
+  ctx.fill();
+  ctx.fillStyle = '#FFFFFF';
+  drawDiamond([[50, 44.5], [21, 30], [50, 15.5], [79, 30]]);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(50, 50.5, 3.6, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
 
   ctx.fillStyle = th.accent;
   ctx.font = '800 12px "Inter", -apple-system, BlinkMacSystemFont, sans-serif';

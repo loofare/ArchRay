@@ -530,10 +530,16 @@ function Viewer({ graph: base }: { graph: ArchGraph }) {
       <header className="ar-topbar">
         <div className="ar-glass ar-brand-island">
           <div className="ar-logo" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-              <polygon points="12 2 21 7 21 17 12 22 3 17 3 7" />
-              <polyline points="3 7 12 12 21 7" />
-              <line x1="12" y1="12" x2="12" y2="22" />
+            <svg viewBox="0 0 100 100" fill="none">
+              <rect width="100" height="100" rx="22" fill={th.isDark ? '#1A1E27' : '#121417'} />
+              {th.isDark && (
+                <rect x="0.75" y="0.75" width="98.5" height="98.5" rx="21.25" stroke="#FFFFFF" strokeOpacity="0.16" strokeWidth="1.5" />
+              )}
+              <path d="M50 84L21 70L50 56L79 70L50 84Z" fill="#CBD5E1" />
+              <path d="M50 70L11 50L50 30L89 50L50 70Z" stroke={th.isDark ? '#3B82F6' : '#2563EB'} strokeWidth="2.8" strokeLinejoin="miter" />
+              <path d="M50 64.5L21 50L50 35.5L79 50L50 64.5Z" fill="#2563EB" />
+              <path d="M50 44.5L21 30L50 15.5L79 30L50 44.5Z" fill="#FFFFFF" />
+              <circle cx="50" cy="50.5" r="3.6" fill="#FFFFFF" />
             </svg>
           </div>
           <div className="ar-title">
