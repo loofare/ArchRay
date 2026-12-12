@@ -8,12 +8,13 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DEMO_LASTMOD, INSTALL_CMD_BASE, LASTMOD, PAIR_BY_KEY, PAIRS, PAGES } from './guides-data.mjs';
-import { header as chromeHeader, footer as chromeFooter, fontUrl as chromeFontUrl } from './site-chrome.mjs';
+import { header as chromeHeader, footer as chromeFooter, fontUrl as chromeFontUrl, GUIDES_HUB_PAIR, LANGS, LANG_ORDER } from './site-chrome.mjs';
+import { EXTRA_HUBS, HUB_UI } from './guides-hub-i18n.mjs';
 import { BRAND_ICON_COUNT, buildGuideGraph, FIRST_PUBLISHED, ORIGIN, plainText, TECH_HINT_COUNT, VERSION } from './seo-schema.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = path.join(ROOT, 'site');
-const ASSET_VER = '076';
+const ASSET_VER = '077';
 
 function esc(value) {
   return String(value)
@@ -103,18 +104,23 @@ function estimateWordCount(page) {
 const PAGE_INDEX = Object.fromEntries(PAGES.map((p) => [`${p.pairKey}:${p.lang}`, p]));
 
 function renderHtml(page) {
-  const pair = PAIR_BY_KEY[page.pairKey];
-  const isZh = page.lang === 'zh-CN';
-  const relPath = isZh ? pair.zh : pair.en;
+  const isExtraHub = Boolean(page.langKey && page.rel);
+  const pair = isExtraHub ? null : PAIR_BY_KEY[page.pairKey];
+  const langKey = page.langKey || (page.lang === 'zh-CN' ? 'zh' : 'en');
+  const isZh = langKey === 'zh';
+  const isHub = page.kind === 'hub';
+  const relPath = isExtraHub ? page.rel : (isZh ? pair.zh : pair.en);
   const canonicalUrl = `${ORIGIN}${relPath}`;
-  const enUrl = `${ORIGIN}${pair.en}`;
-  const zhUrl = `${ORIGIN}${pair.zh}`;
+  const enUrl = isHub ? GUIDES_HUB_PAIR.en : `${ORIGIN}${pair.en}`;
+  const zhUrl = isHub ? GUIDES_HUB_PAIR.zh : `${ORIGIN}${pair.zh}`;
+  const headerPair = isHub ? GUIDES_HUB_PAIR : { en: enUrl, zh: zhUrl };
+  const hubUi = HUB_UI[langKey] || HUB_UI.en;
   const ogImage = isZh ? `${ORIGIN}/share.png` : `${ORIGIN}/share-en.png`;
   const ogAlt = isZh
     ? 'ArchRay 分享卡：给代码库拍张立体架构透视图'
     : 'ArchRay share card: a 3D architecture X-ray of your codebase';
 
-  const fontUrl = chromeFontUrl(isZh ? 'zh' : 'en');
+  const fontUrl = chromeFontUrl(langKey);
 
   const homeHref = isZh ? '/zh/' : '/';
   const guidesHref = isZh ? '/zh/guides/' : '/guides/';
@@ -157,21 +163,22 @@ function renderHtml(page) {
   let tocHtml = '';
 
   const extraLinksHtml = (page.extraLinks && page.extraLinks.length)
-    ? `<p style="margin-top: 16px; font-size: 0.9rem; color: var(--ink-muted);">${isZh ? '直达资源：' : 'Direct resources: '}${page.extraLinks.map((l) => `<a href="${esc(l.href)}">${esc(l.label)}</a>`).join(' · ')}</p>`
+    ? `<p style="margin-top: 16px; font-size: 0.9rem; color: var(--ink-muted);">${esc(hubUi.direct)}${page.extraLinks.map((l) => `<a href="${esc(l.href)}">${esc(l.label)}</a>`).join(' · ')}</p>`
     : '';
 
-  if (page.kind === 'hub') {
-    const sectionFilter = (heading) => /安全|Security|MCP|守护|Guard/.test(heading) ? 'security' : /对比|Comparison/.test(heading) ? 'comparison' : /规范|Schema|Release|更新|日志/.test(heading) ? 'release' : 'core';
+  if (isHub) {
+    const sectionFilter = (sec) => sec.cat || (/安全|Security|MCP|守护|Guard|セキュリティ|보안|Seguridad/.test(sec.heading) ? 'security' : /对比|Comparison|比較|비교|Vergleich|Comparativa/.test(sec.heading) ? 'comparison' : /规范|Schema|Release|更新|日志|仕様|스펙|Spezifikation|Especificaciones/.test(sec.heading) ? 'release' : 'core');
+    const enBadge = isExtraHub ? '<span class="lang-tag-pill">EN</span>' : '';
     const sectionsHtml = page.sections.map((sec) => {
-      const cat = sectionFilter(sec.heading);
+      const cat = sectionFilter(sec);
       const rows = sec.rows.map((r) => `<li class="hub-row" data-category="${cat}">
   <a class="hub-row-link" href="${esc(r.href)}">
     <div>
-      <span class="hub-row-title">${esc(r.title)}</span>
+      <span class="hub-row-title">${esc(r.title)}${enBadge}</span>
       <span class="hub-row-desc">${inlineMarkup(r.desc)}</span>
-      <span class="hub-row-meta"><span>${esc(r.category || (cat === 'security' ? (isZh ? '安全升级' : 'Security') : cat === 'comparison' ? (isZh ? '工具对比' : 'Comparison') : cat === 'release' ? (isZh ? '规范与版本' : 'Specs & releases') : (isZh ? '核心架构' : 'Core architecture')))}</span><span>${esc(r.date || dateModified)}</span></span>
+      <span class="hub-row-meta"><span>${esc(r.category || hubUi.catLabels[cat] || hubUi.catLabels.core)}</span><span>${esc(r.date || dateModified)}</span></span>
     </div>
-    <span class="hub-row-arrow" aria-hidden="true">${isZh ? '阅读 →' : 'Read →'}</span>
+    <span class="hub-row-arrow" aria-hidden="true">${esc(hubUi.read)}</span>
   </a>
 </li>`).join('\n');
       return `<section class="hub-section" data-category="${cat}">
@@ -181,26 +188,27 @@ function renderHtml(page) {
   </ul>
 </section>`;
     }).join('\n');
-    const filtersHtml = `<div class="hub-filters" role="group" aria-label="${isZh ? '筛选指南' : 'Filter guides'}">
-  <button type="button" class="hub-filter is-active" data-filter="all">${isZh ? '全部' : 'All'}</button>
-  <button type="button" class="hub-filter" data-filter="core">${isZh ? '核心架构与 AI 宿主' : 'Core & AI hosts'}</button>
-  <button type="button" class="hub-filter" data-filter="security">${isZh ? '安全升级与持续守护' : 'Security & guard'}</button>
-  <button type="button" class="hub-filter" data-filter="comparison">${isZh ? '工具对比' : 'Comparisons'}</button>
-  <button type="button" class="hub-filter" data-filter="release">${isZh ? '规范与版本' : 'Specs & releases'}</button>
+    const filtersHtml = `<div class="hub-filters" role="group" aria-label="${esc(hubUi.all)}">
+  <button type="button" class="hub-filter is-active" data-filter="all">${esc(hubUi.all)}</button>
+  <button type="button" class="hub-filter" data-filter="core">${esc(hubUi.core)}</button>
+  <button type="button" class="hub-filter" data-filter="security">${esc(hubUi.security)}</button>
+  <button type="button" class="hub-filter" data-filter="comparison">${esc(hubUi.comparison)}</button>
+  <button type="button" class="hub-filter" data-filter="release">${esc(hubUi.release)}</button>
 </div>`;
 
     bodyInner = `<div class="guide-shell is-hub">
   <article class="guide-article">
+    <span class="eyebrow">${esc(hubUi.eyebrow)}</span>
     <h1>${esc(page.h1)}</h1>
     <p class="guide-lead">${inlineMarkup(page.lead)}</p>
     <div class="guide-meta">
       <span>ArchRay v${VERSION}</span>
-      <span><a href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">${isZh ? '作者：David Yin' : 'By David Yin'}</a></span>
-      <span><time datetime="${dateModified}">${isZh ? `更新于 ${dateModified}` : `Updated ${dateModified}`}</time></span>
-      <span><a href="${esc(demoHref)}">${isZh ? '打开 3D 沙盒 ↗' : 'Open 3D Sandbox ↗'}</a></span>
+      <span><a href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">${esc(hubUi.by)}</a></span>
+      <span><time datetime="${dateModified}">${esc(hubUi.updated)} ${dateModified}</time></span>
+      <span><a href="${esc(demoHref)}">${esc(hubUi.sandbox)}</a></span>
     </div>
-    <section class="answer-box" aria-label="${isZh ? '核心概要' : 'Summary'}">
-      <div class="answer-box-label">${isZh ? '核心概要 · 速览' : 'Direct Summary · Key Takeaway'}</div>
+    <section class="answer-box" aria-label="${esc(hubUi.summaryLabel)}">
+      <div class="answer-box-label">${esc(hubUi.summaryLabel)}</div>
       <p>${inlineMarkup(page.tldr)}</p>
     </section>
     ${extraLinksHtml}
@@ -311,8 +319,8 @@ function renderHtml(page) {
   <meta property="og:type" content="${page.kind === 'hub' ? 'website' : 'article'}" />${articleOgMeta}
   <meta property="og:url" content="${canonicalUrl}" />
   <meta property="og:site_name" content="ArchRay" />
-  <meta property="og:locale" content="${isZh ? 'zh_CN' : 'en_US'}" />
-  <meta property="og:locale:alternate" content="${isZh ? 'en_US' : 'zh_CN'}" />
+  <meta property="og:locale" content="${LANGS[langKey].og}" />
+${(isHub ? LANG_ORDER.filter((k) => k !== langKey) : [isZh ? 'en' : 'zh']).map((k) => `  <meta property="og:locale:alternate" content="${LANGS[k].og}" />`).join('\n')}
   <meta property="og:image" content="${ogImage}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -323,8 +331,8 @@ function renderHtml(page) {
   <meta name="twitter:image" content="${ogImage}" />
   <meta name="twitter:image:alt" content="${esc(ogAlt)}" />
   <link rel="canonical" href="${canonicalUrl}" />
-  <link rel="alternate" hreflang="en" href="${enUrl}" />
-  <link rel="alternate" hreflang="zh-CN" href="${zhUrl}" />
+  ${isHub ? LANG_ORDER.map((k) => `<link rel="alternate" hreflang="${LANGS[k].code}" href="${esc(GUIDES_HUB_PAIR[k])}" />`).join('\n  ') : `<link rel="alternate" hreflang="en" href="${enUrl}" />
+  <link rel="alternate" hreflang="zh-CN" href="${zhUrl}" />`}
   <link rel="alternate" hreflang="x-default" href="${enUrl}" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -343,14 +351,14 @@ function renderHtml(page) {
   <link rel="stylesheet" href="/styles/site.css?v=${ASSET_VER}" />
   <link rel="stylesheet" href="/styles/guides.css?v=${ASSET_VER}" />
 </head>
-${chromeHeader({ lang: isZh ? 'zh' : 'en', active: 'guides', pair: { en: enUrl, zh: zhUrl } })}
+${chromeHeader({ lang: langKey, active: 'guides', pair: headerPair })}
 
   <main id="main" class="wrap guide-main">
-    <nav class="guide-crumb" aria-label="${isZh ? '面包屑导航' : 'Breadcrumb'}">${crumbHtml}</nav>
+    <nav class="guide-crumb" aria-label="${esc(LANGS[langKey].crumbAria)}">${crumbHtml}</nav>
     ${bodyInner}
   </main>
 
-${chromeFooter({ lang: isZh ? 'zh' : 'en' })}
+${chromeFooter({ lang: langKey })}
 `;
 }
 
@@ -391,6 +399,23 @@ function buildSitemap() {
   ];
 
   for (const p of PAIRS) {
+    if (p.key === 'guides-hub') {
+      for (const langKey of LANG_ORDER) {
+        const prefix = LANGS[langKey].prefix || '';
+        entries.push({
+          loc: `${ORIGIN}${prefix}/guides/`,
+          priority: p.priority,
+          changefreq: 'weekly',
+          lastmod: p.lastmod || LASTMOD,
+          sixPair: GUIDES_HUB_PAIR,
+          images: [{
+            loc: langKey === 'zh' ? `${ORIGIN}/share.png` : `${ORIGIN}/share-en.png`,
+            title: 'ArchRay Guides'
+          }]
+        });
+      }
+      continue;
+    }
     for (const [langCode, relPath] of [['en', p.en], ['zh-CN', p.zh]]) {
       const page = PAGE_INDEX[`${p.key}:${langCode}`];
       const imgs = [
@@ -416,9 +441,11 @@ function buildSitemap() {
   }
 
   const urlsXml = entries.map((e) => {
-    const alts = e.pair
-      ? `\n    <xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}${e.pair.en}"/>\n    <xhtml:link rel="alternate" hreflang="zh-CN" href="${ORIGIN}${e.pair.zh}"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}${e.pair.en}"/>`
-      : '';
+    const alts = e.sixPair
+      ? `\n    ${LANG_ORDER.map((k) => `<xhtml:link rel="alternate" hreflang="${LANGS[k].code}" href="${esc(e.sixPair[k])}"/>`).join('\n    ')}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${esc(e.sixPair.en)}"/>`
+      : e.pair
+        ? `\n    <xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}${e.pair.en}"/>\n    <xhtml:link rel="alternate" hreflang="zh-CN" href="${ORIGIN}${e.pair.zh}"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}${e.pair.en}"/>`
+        : '';
     const imgs = (e.images || [])
       .map((img) => `\n    <image:image>\n      <image:loc>${esc(img.loc)}</image:loc>\n      <image:title>${esc(img.title)}</image:title>\n    </image:image>`)
       .join('');
@@ -794,6 +821,16 @@ for (const page of PAGES) {
   writeFileSync(outPath, renderHtml(page), 'utf8');
 }
 
+for (const hub of EXTRA_HUBS) {
+  const outPath = path.join(SITE, hub.rel.replace(/^\//, ''), 'index.html');
+  mkdirSync(path.dirname(outPath), { recursive: true });
+  writeFileSync(outPath, renderHtml({
+    kind: 'hub',
+    pairKey: 'guides-hub',
+    ...hub,
+  }), 'utf8');
+}
+
 const sitemapPath = path.join(SITE, 'sitemap.xml');
 writeFileSync(sitemapPath, buildSitemap(), 'utf8');
 
@@ -807,4 +844,4 @@ writeFileSync(path.join(SITE, 'llms.txt'), buildLlmsTxt(), 'utf8');
 writeFileSync(path.join(SITE, 'llms-full.txt'), buildLlmsFullTxt(), 'utf8');
 writeFileSync(path.join(SITE, 'llms-zh.txt'), buildLlmsZhTxt(), 'utf8');
 
-console.log(`gen-guides: generated ${PAGES.length} pages, sitemap.xml (${3 + PAIRS.length * 2} URLs), Atom feeds (EN/ZH), and llms*.txt.`);
+console.log(`gen-guides: generated ${PAGES.length + EXTRA_HUBS.length} pages, sitemap.xml (${3 + PAIRS.length * 2 + EXTRA_HUBS.length} URLs), Atom feeds (EN/ZH), and llms*.txt.`);

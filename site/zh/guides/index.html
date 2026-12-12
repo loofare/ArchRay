@@ -16,6 +16,10 @@
   <meta property="og:site_name" content="ArchRay" />
   <meta property="og:locale" content="zh_CN" />
   <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="ja_JP" />
+  <meta property="og:locale:alternate" content="ko_KR" />
+  <meta property="og:locale:alternate" content="de_DE" />
+  <meta property="og:locale:alternate" content="es_ES" />
   <meta property="og:image" content="https://archray.dev/share.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -28,6 +32,10 @@
   <link rel="canonical" href="https://archray.dev/zh/guides/" />
   <link rel="alternate" hreflang="en" href="https://archray.dev/guides/" />
   <link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/guides/" />
+  <link rel="alternate" hreflang="ja" href="https://archray.dev/ja/guides/" />
+  <link rel="alternate" hreflang="ko" href="https://archray.dev/ko/guides/" />
+  <link rel="alternate" hreflang="de" href="https://archray.dev/de/guides/" />
+  <link rel="alternate" hreflang="es" href="https://archray.dev/es/guides/" />
   <link rel="alternate" hreflang="x-default" href="https://archray.dev/guides/" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -271,9 +279,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="/styles/tokens.css?v=076" />
-  <link rel="stylesheet" href="/styles/site.css?v=076" />
-  <link rel="stylesheet" href="/styles/guides.css?v=076" />
+  <link rel="stylesheet" href="/styles/tokens.css?v=077" />
+  <link rel="stylesheet" href="/styles/site.css?v=077" />
+  <link rel="stylesheet" href="/styles/guides.css?v=077" />
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -288,18 +296,18 @@
         <span class="brand-tag">架构透视</span>
       </a>
       <nav class="nav-links" id="primaryNav" aria-label="打开导航">
-        <a href="/">首页</a>
-        <a href="/guides/" class="is-active" aria-current="page">指南</a>
-        <a href="/advisories/">安全情报</a>
-        <a href="/pro/">商用方案</a>
-        <a href="/demo">实机沙盒</a>
+        <a href="/zh/">首页</a>
+        <a href="/zh/guides/" class="is-active" aria-current="page">指南</a>
+        <a href="/zh/advisories/">安全情报</a>
+        <a href="/zh/pro/">商用方案</a>
+        <a href="/demo?locale=zh-CN">实机沙盒</a>
       </nav>
       <div class="nav-tools">
         <div class="lang-menu" data-lang-menu>
           <button type="button" class="pill-ctl lang-trigger" data-lang-trigger aria-label="语言切换" aria-haspopup="menu" aria-expanded="false">
             <span data-lang-label>简体中文</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
-          <div class="lang-pop" data-lang-pop role="menu" hidden><a class="lang-item" href="/guides/" hreflang="en" lang="en" role="menuitem"><span>English</span><span class="lang-code">EN</span></a><a class="lang-item is-active" href="/zh/guides/" hreflang="zh-CN" lang="zh-CN" role="menuitem" aria-current="true"><span>简体中文</span><span class="lang-code">ZH</span></a><a class="lang-item" href="/ja/" hreflang="ja" lang="ja" role="menuitem"><span>日本語</span><span class="lang-code">JA</span></a><a class="lang-item" href="/ko/" hreflang="ko" lang="ko" role="menuitem"><span>한국어</span><span class="lang-code">KO</span></a><a class="lang-item" href="/de/" hreflang="de" lang="de" role="menuitem"><span>Deutsch</span><span class="lang-code">DE</span></a><a class="lang-item" href="/es/" hreflang="es" lang="es" role="menuitem"><span>Español</span><span class="lang-code">ES</span></a></div>
+          <div class="lang-pop" data-lang-pop role="menu" hidden><a class="lang-item" href="/guides/" hreflang="en" lang="en" role="menuitem"><span>English</span><span class="lang-code">EN</span></a><a class="lang-item is-active" href="/zh/guides/" hreflang="zh-CN" lang="zh-CN" role="menuitem" aria-current="true"><span>简体中文</span><span class="lang-code">ZH</span></a><a class="lang-item" href="/ja/guides/" hreflang="ja" lang="ja" role="menuitem"><span>日本語</span><span class="lang-code">JA</span></a><a class="lang-item" href="/ko/guides/" hreflang="ko" lang="ko" role="menuitem"><span>한국어</span><span class="lang-code">KO</span></a><a class="lang-item" href="/de/guides/" hreflang="de" lang="de" role="menuitem"><span>Deutsch</span><span class="lang-code">DE</span></a><a class="lang-item" href="/es/guides/" hreflang="es" lang="es" role="menuitem"><span>Español</span><span class="lang-code">ES</span></a></div>
         </div>
         <button type="button" class="pill-ctl" id="themeToggle" aria-label="切换深浅主题">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
@@ -325,6 +333,7 @@
     <nav class="guide-crumb" aria-label="面包屑导航"><a href="/zh/">首页</a><span class="guide-crumb-sep" aria-hidden="true">/</span><span aria-current="page">指南</span></nav>
     <div class="guide-shell is-hub">
   <article class="guide-article">
+    <span class="eyebrow">指南与架构参考</span>
     <h1>ArchRay 中文指南与技术参考</h1>
     <p class="guide-lead">将真实仓库源码转化为可分层、可交互、100% 离线分享的 3D 与 2D 空间架构图——涵盖核心工作流、五大 AI 编程助手集成、工具对比与版本规范。</p>
     <div class="guide-meta">
@@ -333,12 +342,12 @@
       <span><time datetime="2026-12-10">更新于 2026-12-10</time></span>
       <span><a href="/demo?locale=zh-CN">打开 3D 沙盒 ↗</a></span>
     </div>
-    <section class="answer-box" aria-label="核心概要">
+    <section class="answer-box" aria-label="核心概要 · 速览">
       <div class="answer-box-label">核心概要 · 速览</div>
       <p>本专栏汇总 ArchRay v0.7.1 已验证的真实安装命令、宿主配置文件路径、L0–L9 分层规范与大型 Monorepo 实测数据。你可以按需查阅源码出图指南、老项目接手与平替评估、Mermaid / Structurizr / PlantUML / D2 选型对比或完整更新日志。</p>
     </section>
     <p style="margin-top: 16px; font-size: 0.9rem; color: var(--ink-muted);">直达资源：<a href="/schema/v2/graph.json">Graph v2 JSON Schema</a> · <a href="/schema/v2/view.json">View v1 JSON Schema</a> · <a href="/demo?locale=zh-CN">在线 3D 沙盒（FreshMart）</a></p>
-    <div class="hub-filters" role="group" aria-label="筛选指南">
+    <div class="hub-filters" role="group" aria-label="全部">
   <button type="button" class="hub-filter is-active" data-filter="all">全部</button>
   <button type="button" class="hub-filter" data-filter="core">核心架构与 AI 宿主</button>
   <button type="button" class="hub-filter" data-filter="security">安全升级与持续守护</button>
@@ -528,12 +537,12 @@
       </a>
       <nav class="footer-links" aria-label="页脚导航">
         <a href="/zh/">首页</a>
-        <a href="/guides/">指南</a>
-        <a href="/compare/mermaid-structurizr-eraser/">对比</a>
-        <a href="/changelog/">更新日志</a>
-        <a href="/advisories/">安全情报</a>
-        <a href="/pro/">商用方案</a>
-        <a href="/demo">全屏沙盒</a>
+        <a href="/zh/guides/">指南</a>
+        <a href="/zh/compare/mermaid-structurizr-eraser/">对比</a>
+        <a href="/zh/changelog/">更新日志</a>
+        <a href="/zh/advisories/">安全情报</a>
+        <a href="/zh/pro/">商用方案</a>
+        <a href="/demo?locale=zh-CN">全屏沙盒</a>
         <a href="/llms-zh.txt">llms-zh.txt</a>
         <a href="/zh/feed.xml">Atom 订阅</a>
         <a href="/zh/legal/terms/">服务条款</a>
@@ -547,6 +556,6 @@
       <span class="footer-fn">本地 CLI 与视图 100% 离线运行 · 云端持续巡检与修复包由 Pro 提供</span>
     </div>
   </footer>
-  <script src="/guides.js?v=076" defer></script>
+  <script src="/guides.js?v=077" defer></script>
 </body>
 </html>

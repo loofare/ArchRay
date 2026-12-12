@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArchRay 가이드 — 3D/2D 맵, AI 호스트 연동, 도구 비교 및 보안 감사</title>
+  <meta name="description" content="ArchRay 공식 가이드 허브: 실제 소스 기반 3D/2D 아키텍처 시각화, Claude Code·Cursor·Codex 설정, Mermaid/Structurizr 비교, 의존성 보안 감사 안내." />
+  <meta name="keywords" content="" />
+  <meta name="author" content="David Yin" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+  <meta name="theme-color" content="#FBF6EC" />
+  <meta property="og:title" content="ArchRay 가이드 — 3D/2D 맵, AI 호스트 연동, 도구 비교 및 보안 감사" />
+  <meta property="og:description" content="ArchRay 공식 가이드 허브: 실제 소스 기반 3D/2D 아키텍처 시각화, Claude Code·Cursor·Codex 설정, Mermaid/Structurizr 비교, 의존성 보안 감사 안내." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://archray.dev/ko/guides/" />
+  <meta property="og:site_name" content="ArchRay" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="og:locale:alternate" content="ja_JP" />
+  <meta property="og:locale:alternate" content="de_DE" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta property="og:image" content="https://archray.dev/share-en.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="ArchRay share card: a 3D architecture X-ray of your codebase" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ArchRay 가이드 — 3D/2D 맵, AI 호스트 연동, 도구 비교 및 보안 감사" />
+  <meta name="twitter:description" content="ArchRay 공식 가이드 허브: 실제 소스 기반 3D/2D 아키텍처 시각화, Claude Code·Cursor·Codex 설정, Mermaid/Structurizr 비교, 의존성 보안 감사 안내." />
+  <meta name="twitter:image" content="https://archray.dev/share-en.png" />
+  <meta name="twitter:image:alt" content="ArchRay share card: a 3D architecture X-ray of your codebase" />
+  <link rel="canonical" href="https://archray.dev/ko/guides/" />
+  <link rel="alternate" hreflang="en" href="https://archray.dev/guides/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/guides/" />
+  <link rel="alternate" hreflang="ja" href="https://archray.dev/ja/guides/" />
+  <link rel="alternate" hreflang="ko" href="https://archray.dev/ko/guides/" />
+  <link rel="alternate" hreflang="de" href="https://archray.dev/de/guides/" />
+  <link rel="alternate" hreflang="es" href="https://archray.dev/es/guides/" />
+  <link rel="alternate" hreflang="x-default" href="https://archray.dev/guides/" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" href="https://archray.dev/feed.xml" title="ArchRay Guides & Releases" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" title="ArchRay LLM Summary (EN)" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-full.txt" title="ArchRay Full LLM Context (EN)" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" title="ArchRay Full LLM Context (ZH)" />
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://archray.dev/#website",
+      "url": "https://archray.dev/",
+      "name": "ArchRay",
+      "description": "AI-first layered architecture visualiser that turns real repository source into offline 3D/2D single-file HTML maps with file-and-line evidence.",
+      "inLanguage": [
+        "en",
+        "zh-CN"
+      ],
+      "publisher": {
+        "@id": "https://archray.dev/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://archray.dev/#person",
+      "name": "David Yin",
+      "url": "https://davidyin.dev",
+      "email": "hello@archray.dev",
+      "sameAs": [
+        "https://github.com/loofare"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://archray.dev/#software",
+      "name": "ArchRay",
+      "description": "AI-first codebase architecture visualiser for Claude Code, Cursor, Antigravity, Pi, and Codex that builds offline single-file 3D/2D HTML architecture maps grounded in verified source paths.",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "Architecture visualization and codebase mapping",
+      "operatingSystem": "macOS, Linux, Windows",
+      "softwareVersion": "0.7.1",
+      "softwareRequirements": "Node.js 20+",
+      "datePublished": "2026-11-17",
+      "dateModified": "2026-12-10",
+      "url": "https://archray.dev/",
+      "image": "https://archray.dev/share-en.png",
+      "screenshot": "https://archray.dev/share-en.png",
+      "downloadUrl": "https://github.com/loofare/ArchRay/releases/latest",
+      "releaseNotes": "https://github.com/loofare/ArchRay/releases/tag/v0.7.1",
+      "codeRepository": "https://github.com/loofare/ArchRay",
+      "license": "https://opensource.org/license/mit",
+      "sameAs": [
+        "https://github.com/loofare/ArchRay"
+      ],
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@id": "https://archray.dev/#person"
+      },
+      "featureList": [
+        "L0-L9 layered 3D Spatial Atrium and 2D Bento architecture maps via deterministic ELK layout",
+        "Zero-upload offline single-file HTML (.archray/index.html)",
+        "Verified source paths and file:line evidence separating measured vs static estimates",
+        "Architecture health hotspots and replaceability migration prompts",
+        "Native integration for Claude Code, Cursor, Antigravity, Pi, and Codex",
+        "Offline embedded 167 vector brand logos and 212 tech classification hints",
+        "Unclipped full-bounds PNG export and offline QR share posters",
+        "Self-contained in-project SHA-256 update and clean uninstall"
+      ]
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://archray.dev/ko/guides/#webpage",
+      "url": "https://archray.dev/ko/guides/",
+      "name": "ArchRay 가이드 — 3D/2D 맵, AI 호스트 연동, 도구 비교 및 보안 감사",
+      "headline": "ArchRay 가이드 및 기술 레퍼런스",
+      "description": "ArchRay 공식 가이드 허브: 실제 소스 기반 3D/2D 아키텍처 시각화, Claude Code·Cursor·Codex 설정, Mermaid/Structurizr 비교, 의존성 보안 감사 안내.",
+      "inLanguage": "ko",
+      "datePublished": "2026-11-17",
+      "dateModified": "2026-12-10",
+      "isPartOf": {
+        "@id": "https://archray.dev/#website"
+      },
+      "about": {
+        "@id": "https://archray.dev/#software"
+      },
+      "breadcrumb": {
+        "@id": "https://archray.dev/ko/guides/#breadcrumb"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://archray.dev/share-en.png",
+        "width": 1200,
+        "height": 630
+      },
+      "mainEntity": {
+        "@id": "https://archray.dev/ko/guides/#itemlist"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          ".answer-box p"
+        ]
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://archray.dev/ko/guides/#itemlist",
+      "name": "ArchRay 가이드 및 기술 레퍼런스",
+      "numberOfItems": 14,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "코드베이스에서 3D/2D 아키텍처 다이어그램 생성",
+          "description": "sourcePaths 근거가 연결된 단일 오프라인 HTML 맵 빌드 가이드.",
+          "url": "https://archray.dev/guides/generate-architecture-diagram-from-codebase/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "코드베이스 온보딩, 헬스 핫스팟 및 마이그레이션",
+          "description": "0–100 점수와 Passport → Clerk 대체 프롬프트 활용법.",
+          "url": "https://archray.dev/guides/codebase-onboarding-health-migration/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "오프라인 아키텍처 감사 & 모노레포 벤치마크",
+          "description": "7,712개 파일 규모의 cal.com을 196ms 만에 로컬 분석한 실측 결과.",
+          "url": "https://archray.dev/guides/offline-codebase-architecture-audit/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "ArchRay vs Mermaid, Structurizr, Eraser & Draw.io",
+          "description": "소스 증거, 결정론적 ELK 레이아웃, 오프라인 프라이버시 비교.",
+          "url": "https://archray.dev/compare/mermaid-structurizr-eraser/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "ArchRay vs PlantUML, D2 & IcePanel",
+          "description": "텍스트 DSL 및 호스팅 C4 모델링 도구와의 적합성 비교.",
+          "url": "https://archray.dev/compare/plantuml-d2-icepanel/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Claude Code 아키텍처 다이어그램 가이드 (/archray)",
+          "description": "/archray 스킬 설치 및 L0–L9 계층 슬라이스 출력 방법.",
+          "url": "https://archray.dev/guides/claude-code-architecture-diagram/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "Cursor 코드베이스 시각화 가이드 (/archray)",
+          "description": "MDC 규칙과 슬래시 명령으로 대형 저장소를 빠르게 파악.",
+          "url": "https://archray.dev/guides/cursor-codebase-visualization/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "Codex, Pi & Antigravity 연동 가이드",
+          "description": "5대 호스트 간 동일 그래프 호환성 및 검증 방법.",
+          "url": "https://archray.dev/guides/codex-pi-antigravity/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "표준 10계층(L0–L9), 19종 노드 & Graph v2 레퍼런스",
+          "description": "계층 분류, 14종 프로토콜, 4가지 시각 스타일 공식 명세.",
+          "url": "https://archray.dev/guides/architecture-layers-reference/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "ArchRay 변경 내역 (v0.7.1) & 호스트 호환성",
+          "description": "Official MCP Registry 등록, UTF-8 무손실 검증 및 최신 개선 사항.",
+          "url": "https://archray.dev/changelog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "아키텍처 기반 보안 업그레이드 감사",
+          "description": "노출면 필터링으로 오탐 66%를 제거하고 최소 안전 버전을 도출.",
+          "url": "https://archray.dev/guides/architecture-aware-security-upgrade/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "Local Stdio & Remote HTTP MCP 설정",
+          "description": "@archray/mcp 및 mcp.archray.dev 연동과 API 키 구성.",
+          "url": "https://archray.dev/guides/local-remote-mcp-setup/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "5줄 GitHub Action SBOM 지속 가드",
+          "description": "소스 업로드 없이 일일 P0 즉시 알림과 주간 리포트 수신.",
+          "url": "https://archray.dev/guides/ci-sbom-continuous-guard/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "AI 의존성 업그레이드 가드레일",
+          "description": "git push 금지 및 시크릿 보호가 포함된 안전한 AI 수정 팩.",
+          "url": "https://archray.dev/guides/ai-dependency-upgrade-guardrails/"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://archray.dev/ko/guides/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ArchRay",
+          "item": "https://archray.dev/ko/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "가이드",
+          "item": "https://archray.dev/ko/guides/"
+        }
+      ]
+    }
+  ]
+}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="/styles/tokens.css?v=077" />
+  <link rel="stylesheet" href="/styles/site.css?v=077" />
+  <link rel="stylesheet" href="/styles/guides.css?v=077" />
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header" id="siteHeader">
+    <div class="wrap nav-bar">
+      <a class="brand-mark" href="/ko/" aria-label="ArchRay 홈">
+        <span class="brand-box">
+          <img class="brand-logo brand-logo-light" src="/images/logo-mark-light.svg" width="26" height="26" alt="ArchRay" />
+          <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="26" height="26" alt="ArchRay" />
+        </span>
+        <span class="brand-name">ArchRay</span>
+        <span class="brand-tag">v0.7.1</span>
+      </a>
+      <nav class="nav-links" id="primaryNav" aria-label="내비게이션 열기">
+        <a href="/ko/">홈</a>
+        <a href="/ko/guides/" class="is-active" aria-current="page">가이드</a>
+        <a href="/ko/advisories/">보안 인텔리전스</a>
+        <a href="/ko/pro/">상용 플랜</a>
+        <a href="/demo">라이브 샌드박스</a>
+      </nav>
+      <div class="nav-tools">
+        <div class="lang-menu" data-lang-menu>
+          <button type="button" class="pill-ctl lang-trigger" data-lang-trigger aria-label="언어" aria-haspopup="menu" aria-expanded="false">
+            <span data-lang-label>한국어</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="lang-pop" data-lang-pop role="menu" hidden><a class="lang-item" href="/guides/" hreflang="en" lang="en" role="menuitem"><span>English</span><span class="lang-code">EN</span></a><a class="lang-item" href="/zh/guides/" hreflang="zh-CN" lang="zh-CN" role="menuitem"><span>简体中文</span><span class="lang-code">ZH</span></a><a class="lang-item" href="/ja/guides/" hreflang="ja" lang="ja" role="menuitem"><span>日本語</span><span class="lang-code">JA</span></a><a class="lang-item is-active" href="/ko/guides/" hreflang="ko" lang="ko" role="menuitem" aria-current="true"><span>한국어</span><span class="lang-code">KO</span></a><a class="lang-item" href="/de/guides/" hreflang="de" lang="de" role="menuitem"><span>Deutsch</span><span class="lang-code">DE</span></a><a class="lang-item" href="/es/guides/" hreflang="es" lang="es" role="menuitem"><span>Español</span><span class="lang-code">ES</span></a></div>
+        </div>
+        <button type="button" class="pill-ctl" id="themeToggle" aria-label="색상 테마 전환">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
+          <span class="hide-xs" data-theme-label>다크</span>
+        </button>
+        <button type="button" class="pill-ctl share-ctl" id="shareToggle" aria-label="공유" aria-haspopup="dialog" aria-controls="pageShareDialog" title="공유">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" /></svg>
+          <span class="hide-xs">공유</span>
+        </button>
+        <a class="pill-ctl nav-github" href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer" aria-label="ArchRay GitHub repository">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-1.93c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" /></svg>
+          <span>GitHub</span>
+        </a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="내비게이션 열기" aria-expanded="false" aria-controls="primaryNav">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" /></svg>
+        </button>
+      </div>
+      <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap guide-main">
+    <nav class="guide-crumb" aria-label="이동 경로"><a href="/ko/">ArchRay</a><span class="guide-crumb-sep" aria-hidden="true">/</span><span aria-current="page">가이드</span></nav>
+    <div class="guide-shell is-hub">
+  <article class="guide-article">
+    <span class="eyebrow">문서 및 실전 플레이북</span>
+    <h1>ArchRay 가이드 및 기술 레퍼런스</h1>
+    <p class="guide-lead">실제 소스 코드 기반의 오프라인 3D/2D 아키텍처 맵 생성, 5대 AI 코딩 에이전트 연동, 다이어그램 도구 비교 및 의존성 보안 감사를 정리했습니다.</p>
+    <div class="guide-meta">
+      <span>ArchRay v0.7.1</span>
+      <span><a href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">작성자: David Yin</a></span>
+      <span><time datetime="2026-12-10">업데이트 2026-12-10</time></span>
+      <span><a href="/demo">3D 샌드박스 열기 ↗</a></span>
+    </div>
+    <section class="answer-box" aria-label="핵심 요약">
+      <div class="answer-box-label">핵심 요약</div>
+      <p>총 14개 실전 가이드(상세 문서는 영문 원문으로 연결되며 EN 배지로 표시됩니다). 먼저 /ko/의 3D 샌드박스나 로컬 CLI로 30초 만에 시작해 보세요.</p>
+    </section>
+    <p style="margin-top: 16px; font-size: 0.9rem; color: var(--ink-muted);">바로가기 리소스: <a href="/demo">라이브 3D 샌드박스</a> · <a href="/ko/advisories/">보안 인텔리전스</a> · <a href="/ko/pro/">상용 플랜</a> · <a href="/schema/v2/graph.json">Graph v2 Schema</a></p>
+    <div class="hub-filters" role="group" aria-label="전체">
+  <button type="button" class="hub-filter is-active" data-filter="all">전체</button>
+  <button type="button" class="hub-filter" data-filter="core">핵심 &amp; AI 호스트</button>
+  <button type="button" class="hub-filter" data-filter="security">보안 &amp; 지속 가드</button>
+  <button type="button" class="hub-filter" data-filter="comparison">도구 비교</button>
+  <button type="button" class="hub-filter" data-filter="release">스펙 &amp; 릴리스</button>
+</div>
+    <section class="hub-section" data-category="core">
+  <h2>핵심 워크플로우 &amp; 온보딩</h2>
+  <ul class="hub-list" style="list-style:none;margin:0;padding:0;">
+    <li class="hub-row" data-category="core">
+  <a class="hub-row-link" href="/guides/generate-architecture-diagram-from-codebase/">
+    <div>
+      <span class="hub-row-title">코드베이스에서 3D/2D 아키텍처 다이어그램 생성<span class="lang-tag-pill">EN</span></span>
+      <span class="hub-row-desc">sourcePaths 근거가 연결된 단일 오프라인 HTML 맵 빌드 가이드.</span>
+      <span class="hub-row-meta"><span>핵심 아키텍처</span><span>2026-12-10</span></span>
+    </div>
+    <span class="hub-row-arrow" aria-hidden="true">읽기 →</span>
+  </a>
+</li>
+<li class="hub-row" data-category="core">
+  <a class="hub-row-link" href="/guides/codebase-onboarding-health-migration/">
+    <div>
+      <span class="hub-row-title">코드베이스 온보딩, 헬스 핫스팟 및 마이그레이션<span class="lang-tag-pill">EN</span></span>
+      <span class="hub-row-desc">0–100 점수와 Passport → Clerk 대체 프롬프트 활용법.</span>
+      <span class="hub-row-meta"><span>핵심 아키텍처</span><span>2026-12-10</span></span>
+    </div>
+    <span class="hub-row-arrow" aria-hidden="true">읽기 →</span>
+  </a>
+</li>
+<li class="hub-row" data-category="core">
+  <a class="hub-row-link" href="/guides/offline-codebase-architecture-audit/">
+    <div>
+      <span class="hub-row-title">오프라인 아키텍처 감사 &amp; 모노레포 벤치마크<span class="lang-tag-pill">EN</span></span>
+      <span class="hub-row-desc">7,712개 파일 규모의 cal.com을 196ms 만에 로컬 분석한 실측 결과.</span>
+      <span class="hub-row-meta"><span>핵심 아키텍처</span><span>2026-12-10</span></span>
+    </div>
+    <span class="hub-row-arrow" aria-hidden="true">읽기 →</span>
+  </a>
+</li>
+  </ul>
+</section>
+<section class="hub-section" data-category="comparison">
+  <h2>아키텍처 다이어그램 도구 비교</h2>
+  <ul class="hub-list" style="list-style:none;margin:0;padding:0;">
+    <li class="hub-row" data-category="comparison">
+  <a class="hub-row-link" href="/compare/mermaid-structurizr-eraser/">
+    <div>
+      <span class="hub-row-title">ArchRay vs Mermaid, Structurizr, Eraser &amp; Draw.io<span class="lang-tag-pill">EN</span></span>
+      <span class="hub-row-desc">소스 증거, 결정론적 ELK 레이아웃, 오프라인 프라이버시 비교.</span>
+      <span class="hub-row-meta"><span>도구 비교</span><span>2026-12-10</span></span>
+    </div>
+    <span class="hub-row-arrow" aria-hidden="true">읽기 →</span>
+  </a>
+</li>
+<li class="hub-row" data-category="comparison">
+  <a class="hub-row-link" href="/compare/plantuml-d2-icepanel/">
+    <div>
+      <span class="hub-row-title">ArchRay vs PlantUML, D2 &amp; IcePanel<span class="lang-tag-pill">EN</span></span>
+      <span class="hub-row-desc">텍스트 DSL 및 호스팅 C4 모델링 도구와의 적합성 비교.</span>
+      <span class="hub-row-meta"><span>도구 비교</span><span>2026-12-10</span></span>
+    </div>
+    <span class="hub-row-arrow" aria-hidden="true">읽기 →</span>
+  </a>
+</li>
+  </ul>
+</section>
+<section class="hub-section" data-category="core">
+  <h2>AI 코딩 에이전트 플레이북</h2>
+  <ul class="hub-list" style="list-style:none;margin:0;padding:0;">
+    <li class="hub-row" data-category="core">
+  <a class="hub-row-link" href="/guides/claude-code-architecture-diagram/">
+    <div>
+      <span class="hub-row-title">Claude Code 아키텍처 다이어그램 가이드 (/archray)<span class="lang-tag-pill">EN</span></span>
+      <span class="hub-row-desc">/archray 스킬 설치 및 L0–L9 계층 슬라이스 출력 방법.</span>
+      <span class="hub-row-meta"><span>핵심 아키텍처</span><span>2026-12-10</span></span>
+    </div>
+    <span class="hub-row-arrow" aria-hidden="true">읽기 →</span>
+  </a>
+</li>
+<li class="hub-row" data-category="core">
+  <a class="hub-row-link" href="/guides/cursor-codebase-visualization/">
+    <div>
+      <span class="hub-row-title">Cursor 코드베이스 시각화 가이드 (/archray)<span class="lang-tag-pill">EN</span></span>
+      <span class="hub-row-desc">MDC 규칙과 슬래시 명령으로 대형 저장소를 빠르게 파악.</span>
+      <span class="hub-row-meta"><span>핵심 아키텍처</span><span>2026-12-10</span></span>
+    </div>
+    <span class="hub-row-arrow" aria-hidden="true">읽기 →</span>
+  </a>
+</li>
+<li class="hub-row" data-category="core">
+  <a class="hub-row-link" href="/guides/codex-pi-antigravity/">
+    <div>
+      <span class="hub-row-title">Codex, Pi &amp; Antigravity 연동 가이드<span class="lang-tag-pill">EN</span></span>
+      <span class="hub-row-desc">5대 호스트 간 동일 그래프 호환성 및 검증 방법.</span>
+      <span class="hub-row-meta"><span>핵심 아키텍처</span><span>2026-12-10</span></span>
+    </div>
+    <span class="hub-row-arrow" aria-hidden="true">읽기 →</span>
+  </a>
+</li>
+  </ul>
+</section>
+<section class="hub-section" data-category="release">
+  <h2>스펙, 스키마 &amp; 릴리스 내역</h2>
+  <ul class="hub-list" style="list-style:none;margin:0;padding:0;">
+    <li class="hub-row" data-category="release">
+  <a class="hub-row-link" href="/guides/architecture-layers-reference/">
+    <div>
+      <span class="hub-row-title">표준 10계층(L0–L9), 19종 노드 &amp; Graph v2 레퍼런스<span class="lang-tag-pill">EN</span></span>
+      <span class="hub-row-desc">계층 분류, 14종 프로토콜, 4가지 시각 스타일 공식 명세.</span>
+      <span class="hub-row-meta"><span>스펙 및 릴리스</span><span>2026-12-10</span></span>
+    </div>
+    <span class="hub-row-arrow" aria-hidden="true">읽기 →</span>
+  </a>
+</li>
+<li class="hub-row" data-category="release">
+  <a class="hub-row-link" href="/changelog/">
+    <div>
+      <span class="hub-row-title">ArchRay 변경 내역 (v0.7.1) &amp; 호스트 호환성<span class="lang-tag-pill">EN</span></span>
+      <span class="hub-row-desc">Official MCP Registry 등록, UTF-8 무손실 검증 및 최신 개선 사항.</span>
+      <span class="hub-row-meta"><span>스펙 및 릴리스</span><span>2026-12-10</span></span>
+    </div>
+    <span class="hub-row-arrow" aria-hidden="true">읽기 →</span>
+  </a>
+</li>
+  </ul>
+</section>
+<section class="hub-section" data-category="security">
+  <h2>보안, MCP &amp; 지속 가드</h2>
+  <ul class="hub-list" style="list-style:none;margin:0;padding:0;">
+    <li class="hub-row" data-category="security">
+  <a class="hub-row-link" href="/guides/architecture-aware-security-upgrade/">
+    <div>
+      <span class="hub-row-title">아키텍처 기반 보안 업그레이드 감사<span class="lang-tag-pill">EN</span></span>
+      <span class="hub-row-desc">노출면 필터링으로 오탐 66%를 제거하고 최소 안전 버전을 도출.</span>
+      <span class="hub-row-meta"><span>보안 업그레이드</span><span>2026-12-10</span></span>
+    </div>
+    <span class="hub-row-arrow" aria-hidden="true">읽기 →</span>
+  </a>
+</li>
+<li class="hub-row" data-category="security">
+  <a class="hub-row-link" href="/guides/local-remote-mcp-setup/">
+    <div>
+      <span class="hub-row-title">Local Stdio &amp; Remote HTTP MCP 설정<span class="lang-tag-pill">EN</span></span>
+      <span class="hub-row-desc">@archray/mcp 및 mcp.archray.dev 연동과 API 키 구성.</span>
+      <span class="hub-row-meta"><span>보안 업그레이드</span><span>2026-12-10</span></span>
+    </div>
+    <span class="hub-row-arrow" aria-hidden="true">읽기 →</span>
+  </a>
+</li>
+<li class="hub-row" data-category="security">
+  <a class="hub-row-link" href="/guides/ci-sbom-continuous-guard/">
+    <div>
+      <span class="hub-row-title">5줄 GitHub Action SBOM 지속 가드<span class="lang-tag-pill">EN</span></span>
+      <span class="hub-row-desc">소스 업로드 없이 일일 P0 즉시 알림과 주간 리포트 수신.</span>
+      <span class="hub-row-meta"><span>보안 업그레이드</span><span>2026-12-10</span></span>
+    </div>
+    <span class="hub-row-arrow" aria-hidden="true">읽기 →</span>
+  </a>
+</li>
+<li class="hub-row" data-category="security">
+  <a class="hub-row-link" href="/guides/ai-dependency-upgrade-guardrails/">
+    <div>
+      <span class="hub-row-title">AI 의존성 업그레이드 가드레일<span class="lang-tag-pill">EN</span></span>
+      <span class="hub-row-desc">git push 금지 및 시크릿 보호가 포함된 안전한 AI 수정 팩.</span>
+      <span class="hub-row-meta"><span>보안 업그레이드</span><span>2026-12-10</span></span>
+    </div>
+    <span class="hub-row-arrow" aria-hidden="true">읽기 →</span>
+  </a>
+</li>
+  </ul>
+</section>
+    <script>
+    (function(){var b=document.querySelectorAll('.hub-filter'),s=document.querySelectorAll('.hub-section');b.forEach(function(x){x.addEventListener('click',function(){var f=x.getAttribute('data-filter');b.forEach(function(y){y.classList.toggle('is-active',y===x)});s.forEach(function(sec){sec.hidden=f!=='all'&&sec.getAttribute('data-category')!==f});});});})();
+    </script>
+  </article>
+</div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand-mark footer-brand" href="/ko/" aria-label="ArchRay 홈">
+        <span class="brand-box is-sm">
+          <img class="brand-logo brand-logo-light" src="/images/logo-mark-light.svg" width="22" height="22" alt="ArchRay" />
+          <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="22" height="22" alt="ArchRay" />
+        </span>
+        <span class="brand-name">ArchRay</span>
+      </a>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="/ko/">홈</a>
+        <a href="/ko/guides/">가이드</a>
+        <a href="/compare/mermaid-structurizr-eraser/">비교</a>
+        <a href="/changelog/">변경 내역</a>
+        <a href="/ko/advisories/">보안 인텔리전스</a>
+        <a href="/ko/pro/">상용 플랜</a>
+        <a href="/demo">라이브 데모</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/feed.xml">피드</a>
+        <a href="/legal/terms/">이용약관</a>
+        <a href="/legal/privacy/">개인정보</a>
+        <a href="/legal/refund/">환불 정책</a>
+        <a href="https://billing.stripe.com/p/login/14A4gAg8e1qR3Ur43Ib7y00" target="_blank" rel="noopener noreferrer">구독 관리</a>
+        <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:pro@archray.dev">pro@archray.dev</a>
+      </nav>
+      <span class="footer-copy">제작 <a class="maker" href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">David Yin</a> · MIT 오픈 소스 · 3D/2D 아키텍처 맵, 헬스 점수 및 서드파티 보안 진단</span>
+      <span class="footer-fn">로컬 CLI는 100% 오프라인 실행 · 클라우드 지속 가드는 Pro 제공</span>
+    </div>
+  </footer>
+  <script src="/guides.js?v=077" defer></script>
+</body>
+</html>

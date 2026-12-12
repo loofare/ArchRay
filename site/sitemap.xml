@@ -19,10 +19,14 @@
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/guides/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://archray.dev/ja/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://archray.dev/ko/guides/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://archray.dev/de/guides/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://archray.dev/es/guides/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/guides/"/>
     <image:image>
       <image:loc>https://archray.dev/share-en.png</image:loc>
-      <image:title>ArchRay Guides &amp; Technical Reference</image:title>
+      <image:title>ArchRay Guides</image:title>
     </image:image>
   </url>
   <url>
@@ -32,10 +36,82 @@
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/guides/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://archray.dev/ja/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://archray.dev/ko/guides/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://archray.dev/de/guides/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://archray.dev/es/guides/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/guides/"/>
     <image:image>
       <image:loc>https://archray.dev/share.png</image:loc>
-      <image:title>ArchRay 中文指南与技术参考</image:title>
+      <image:title>ArchRay Guides</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://archray.dev/ja/guides/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/guides/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://archray.dev/ja/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://archray.dev/ko/guides/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://archray.dev/de/guides/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://archray.dev/es/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/guides/"/>
+    <image:image>
+      <image:loc>https://archray.dev/share-en.png</image:loc>
+      <image:title>ArchRay Guides</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://archray.dev/ko/guides/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/guides/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://archray.dev/ja/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://archray.dev/ko/guides/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://archray.dev/de/guides/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://archray.dev/es/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/guides/"/>
+    <image:image>
+      <image:loc>https://archray.dev/share-en.png</image:loc>
+      <image:title>ArchRay Guides</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://archray.dev/de/guides/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/guides/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://archray.dev/ja/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://archray.dev/ko/guides/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://archray.dev/de/guides/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://archray.dev/es/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/guides/"/>
+    <image:image>
+      <image:loc>https://archray.dev/share-en.png</image:loc>
+      <image:title>ArchRay Guides</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://archray.dev/es/guides/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/guides/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://archray.dev/ja/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://archray.dev/ko/guides/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://archray.dev/de/guides/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://archray.dev/es/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/guides/"/>
+    <image:image>
+      <image:loc>https://archray.dev/share-en.png</image:loc>
+      <image:title>ArchRay Guides</image:title>
     </image:image>
   </url>
   <url>

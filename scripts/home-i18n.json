@@ -114,12 +114,30 @@
       "title": "Always Free · MIT",
       "sub": "On your machine · zero source upload · commercial-friendly",
       "items": [
-        ["3D & 2D Architecture Maps", "Single offline HTML · file:line evidence"],
-        ["0–100 Health Score", "Coupling hotspots & lock-in signals"],
-        ["Replaceability Diffs", "Copyable AI migration prompts"],
-        ["Local Stdio MCP", "@archray/mcp across 5 coding hosts"],
-        ["Manual Lockfile Scan", "npm / pnpm / yarn / PyPI / Docker"],
-        ["1 Trial Guard Project", "Weekly public advisory digest"]
+        [
+          "3D & 2D Architecture Maps",
+          "Single offline HTML · file:line evidence"
+        ],
+        [
+          "0–100 Health Score",
+          "Coupling hotspots & lock-in signals"
+        ],
+        [
+          "Replaceability Diffs",
+          "Copyable AI migration prompts"
+        ],
+        [
+          "Local Stdio MCP",
+          "@archray/mcp across 5 coding hosts"
+        ],
+        [
+          "Manual Lockfile Scan",
+          "npm / pnpm / yarn / PyPI / Docker"
+        ],
+        [
+          "1 Trial Guard Project",
+          "Weekly public advisory digest"
+        ]
       ],
       "foot": "MIT-licensed and free for individual developers and internal commercial company use."
     },
@@ -127,10 +145,30 @@
       "title": "Security Guard Pro & Team",
       "sub": "Continuous vulnerability patrol & bounded AI patch packs",
       "items": [
-        { "chip": "Pro · $49/yr", "title": "Up to 5 Repos", "desc": "Daily 08:30 patrol + instant P0 alerts", "c": "var(--sun)" },
-        { "chip": "Channels", "title": "Email & Webhooks", "desc": "Slack, Feishu, DingTalk & Cloudflare Email", "c": "var(--tomato)" },
-        { "chip": "Playbooks", "title": "Min Safe Patches", "desc": "Breaking-change notes & workarounds", "c": "var(--sky)" },
-        { "chip": "Team · $249/yr", "title": "25–50+ Repos", "desc": "5-line CI SBOM sync & strict mode", "c": "var(--mint)" }
+        {
+          "chip": "Pro · $49/yr",
+          "title": "Up to 5 Repos",
+          "desc": "Daily 08:30 patrol + instant P0 alerts",
+          "c": "var(--sun)"
+        },
+        {
+          "chip": "Channels",
+          "title": "Email & Webhooks",
+          "desc": "Slack, Feishu, DingTalk & Cloudflare Email",
+          "c": "var(--tomato)"
+        },
+        {
+          "chip": "Playbooks",
+          "title": "Min Safe Patches",
+          "desc": "Breaking-change notes & workarounds",
+          "c": "var(--sky)"
+        },
+        {
+          "chip": "Team · $249/yr",
+          "title": "25–50+ Repos",
+          "desc": "5-line CI SBOM sync & strict mode",
+          "c": "var(--mint)"
+        }
       ],
       "foot": "Only sanitized package names and versions leave your CI when you opt in; strict mode assembles AI prompts 100% locally."
     },
@@ -147,9 +185,27 @@
     "receiptSub": "OPEN-CORE RECEIPT · STRIPE CHECKOUT",
     "receiptStamp": "14D\nREFUND",
     "receiptRows": [
-      { "name": "Local Core (MIT)", "sub": "3D/2D maps · Health · Stdio MCP", "qty": "Unlimited", "price": "$0", "cls": "free" },
-      { "name": "Security Guard Pro", "sub": "Up to 5 repos · P0 instant · AI packs", "qty": "Early Bird", "price": "$49/yr", "cls": "rec" },
-      { "name": "Team & Enterprise", "sub": "25+ repos · CI SBOM · Strict mode", "qty": "Multi-repo", "price": "$249/yr", "cls": "" }
+      {
+        "name": "Local Core (MIT)",
+        "sub": "3D/2D maps · Health · Stdio MCP",
+        "qty": "Unlimited",
+        "price": "$0",
+        "cls": "free"
+      },
+      {
+        "name": "Security Guard Pro",
+        "sub": "Up to 5 repos · P0 instant · AI packs",
+        "qty": "Early Bird",
+        "price": "$49/yr",
+        "cls": "rec"
+      },
+      {
+        "name": "Team & Enterprise",
+        "sub": "25+ repos · CI SBOM · Strict mode",
+        "qty": "Multi-repo",
+        "price": "$249/yr",
+        "cls": ""
+      }
     ],
     "receiptFoot": "Also available monthly ($9/mo Pro · $29/mo Team)<br />Secure Stripe billing · Manage or cancel anytime",
     "receiptThanks": "ZERO SOURCE UPLOAD",
@@ -310,12 +366,30 @@
       "title": "永久免费 · MIT 开源",
       "sub": "本地运行 · 零源码上传 · 允许商业公司内部使用",
       "items": [
-        ["3D & 2D 架构图", "离线单文件 HTML · 源码 file:line 证据"],
-        ["0–100 健康度评分", "高耦合热点与供应商锁定诊断"],
-        ["组件平替差异预览", "一键复制 AI 迁移提示词"],
-        ["本地 Stdio MCP", "@archray/mcp 适配五大编程宿主"],
-        ["本地锁文件扫描", "npm / pnpm / yarn / PyPI / Docker"],
-        ["1 个试用守护项目", "每周公开安全情报摘要"]
+        [
+          "3D & 2D 架构图",
+          "离线单文件 HTML · 源码 file:line 证据"
+        ],
+        [
+          "0–100 健康度评分",
+          "高耦合热点与供应商锁定诊断"
+        ],
+        [
+          "组件平替差异预览",
+          "一键复制 AI 迁移提示词"
+        ],
+        [
+          "本地 Stdio MCP",
+          "@archray/mcp 适配五大编程宿主"
+        ],
+        [
+          "本地锁文件扫描",
+          "npm / pnpm / yarn / PyPI / Docker"
+        ],
+        [
+          "1 个试用守护项目",
+          "每周公开安全情报摘要"
+        ]
       ],
       "foot": "遵循 MIT 开源协议，个人与商业公司内部使用永久免费。"
     },
@@ -323,10 +397,30 @@
       "title": "Security Guard Pro & Team",
       "sub": "7×24 依赖巡检、精准补丁手册与防越界 AI 修复包",
       "items": [
-        { "chip": "Pro · $49/年", "title": "最多 5 个仓库", "desc": "每日 08:30 巡检 + P0 漏洞秒推", "c": "var(--sun)" },
-        { "chip": "多渠道触达", "title": "邮件与 Webhook", "desc": "飞书、钉钉、Slack 与 Cloudflare 邮件", "c": "var(--tomato)" },
-        { "chip": "避坑指南", "title": "最小安全补丁", "desc": "破坏性变更提示与临时止血方案", "c": "var(--sky)" },
-        { "chip": "Team · $249/年", "title": "25–50+ 仓库", "desc": "5 行 CI 自动同步与极严零元数据模式", "c": "var(--mint)" }
+        {
+          "chip": "Pro · $49/年",
+          "title": "最多 5 个仓库",
+          "desc": "每日 08:30 巡检 + P0 漏洞秒推",
+          "c": "var(--sun)"
+        },
+        {
+          "chip": "多渠道触达",
+          "title": "邮件与 Webhook",
+          "desc": "飞书、钉钉、Slack 与 Cloudflare 邮件",
+          "c": "var(--tomato)"
+        },
+        {
+          "chip": "避坑指南",
+          "title": "最小安全补丁",
+          "desc": "破坏性变更提示与临时止血方案",
+          "c": "var(--sky)"
+        },
+        {
+          "chip": "Team · $249/年",
+          "title": "25–50+ 仓库",
+          "desc": "5 行 CI 自动同步与极严零元数据模式",
+          "c": "var(--mint)"
+        }
       ],
       "foot": "仅在主动开启守护时同步脱敏包名与版本；极严模式下连 AI 修复包也在纯本地拼装。"
     },
@@ -343,9 +437,27 @@
     "receiptSub": "OPEN-CORE 账单小票 · STRIPE 结算",
     "receiptStamp": "14天\n可退",
     "receiptRows": [
-      { "name": "开源本地版 (MIT)", "sub": "3D/2D 视图 · 健康分 · Stdio MCP", "qty": "不限项目", "price": "$0", "cls": "free" },
-      { "name": "Security Guard Pro", "sub": "最多 5 仓 · P0 秒推 · AI 修复包", "qty": "早鸟特惠", "price": "$49/年", "cls": "rec" },
-      { "name": "Team & Enterprise", "sub": "25+ 仓 · CI 自动同步 · 极严模式", "qty": "团队多仓", "price": "$249/年", "cls": "" }
+      {
+        "name": "开源本地版 (MIT)",
+        "sub": "3D/2D 视图 · 健康分 · Stdio MCP",
+        "qty": "不限项目",
+        "price": "$0",
+        "cls": "free"
+      },
+      {
+        "name": "Security Guard Pro",
+        "sub": "最多 5 仓 · P0 秒推 · AI 修复包",
+        "qty": "早鸟特惠",
+        "price": "$49/年",
+        "cls": "rec"
+      },
+      {
+        "name": "Team & Enterprise",
+        "sub": "25+ 仓 · CI 自动同步 · 极严模式",
+        "qty": "团队多仓",
+        "price": "$249/年",
+        "cls": ""
+      }
     ],
     "receiptFoot": "亦支持按月订阅（Pro $9/月 · Team $29/月）<br />Stripe 安全结算 · 随时自主取消",
     "receiptThanks": "ZERO SOURCE UPLOAD",
@@ -436,7 +548,7 @@
         "cost": false,
         "meta": "7,712 ファイル · 196ms ローカル解析",
         "guide": "ガイドを見る →",
-        "href": "/guides/generate-architecture-diagram-from-codebase/",
+        "href": "/ja/guides/",
         "media": "loop-1-arch",
         "alt": "3D および 2D アーキテクチャマップ生成のデモ"
       },
@@ -448,7 +560,7 @@
         "cost": false,
         "meta": "実測値と ≈ 推定値を厳密分離",
         "guide": "健全性と移行 →",
-        "href": "/guides/codebase-onboarding-health-migration/",
+        "href": "/ja/guides/",
         "media": "loop-2-health",
         "alt": "健全性スコアと置換可能性分析のデモ"
       },
@@ -460,7 +572,7 @@
         "cost": true,
         "meta": "5,025 パッケージ → 到達可能 P0 9件",
         "guide": "セキュリティ監査 →",
-        "href": "/guides/architecture-aware-security-upgrade/",
+        "href": "/ja/advisories/",
         "media": "loop-2-triage",
         "alt": "公開面に基づく脆弱性ノイズ削減のデモ"
       },
@@ -472,7 +584,7 @@
         "cost": true,
         "meta": "自動プッシュなし · 開発者が完全制御",
         "guide": "AI ガードレール →",
-        "href": "/guides/ai-dependency-upgrade-guardrails/",
+        "href": "/ja/pro/",
         "media": "loop-3-ai-fix",
         "alt": "ガードレール付き AI 修復コマンド生成のデモ"
       }
@@ -506,12 +618,30 @@
       "title": "永続無料 · MIT",
       "sub": "ローカル実行 · アップロードなし · 商用社内利用可",
       "items": [
-        ["3D & 2D マップ", "単一オフライン HTML · file:line 根拠"],
-        ["0–100 健全性スコア", "結合ホットスポットとロックイン検出"],
-        ["置換可能性差分", "コピー可能な AI 移行プロンプト"],
-        ["ローカル Stdio MCP", "@archray/mcp が 5 つの宿主に対応"],
-        ["手動依存スキャン", "npm / pnpm / yarn / PyPI / Docker"],
-        ["無料お試し 1 プロジェクト", "週次公開アドバイザリダイジェスト"]
+        [
+          "3D & 2D マップ",
+          "単一オフライン HTML · file:line 根拠"
+        ],
+        [
+          "0–100 健全性スコア",
+          "結合ホットスポットとロックイン検出"
+        ],
+        [
+          "置換可能性差分",
+          "コピー可能な AI 移行プロンプト"
+        ],
+        [
+          "ローカル Stdio MCP",
+          "@archray/mcp が 5 つの宿主に対応"
+        ],
+        [
+          "手動依存スキャン",
+          "npm / pnpm / yarn / PyPI / Docker"
+        ],
+        [
+          "無料お試し 1 プロジェクト",
+          "週次公開アドバイザリダイジェスト"
+        ]
       ],
       "foot": "MIT ライセンスに基づき、個人・企業内の商用利用が永続無料です。"
     },
@@ -519,10 +649,30 @@
       "title": "Security Guard Pro & Team",
       "sub": "継続的な脆弱性パトロールとガード付き AI パッチパック",
       "items": [
-        { "chip": "Pro · $49/年", "title": "最大 5 リポジトリ", "desc": "毎日 08:30 巡回 + P0 即時通知", "c": "var(--sun)" },
-        { "chip": "通知チャネル", "title": "メール & Webhook", "desc": "Slack / Feishu / DingTalk / CF Email", "c": "var(--tomato)" },
-        { "chip": "プレイブック", "title": "最小安全パッチ", "desc": "破壊的変更の注意点と一時緩和策", "c": "var(--sky)" },
-        { "chip": "Team · $249/年", "title": "25–50+ リポジトリ", "desc": "5行 CI SBOM 同期と strict モード", "c": "var(--mint)" }
+        {
+          "chip": "Pro · $49/年",
+          "title": "最大 5 リポジトリ",
+          "desc": "毎日 08:30 巡回 + P0 即時通知",
+          "c": "var(--sun)"
+        },
+        {
+          "chip": "通知チャネル",
+          "title": "メール & Webhook",
+          "desc": "Slack / Feishu / DingTalk / CF Email",
+          "c": "var(--tomato)"
+        },
+        {
+          "chip": "プレイブック",
+          "title": "最小安全パッチ",
+          "desc": "破壊的変更の注意点と一時緩和策",
+          "c": "var(--sky)"
+        },
+        {
+          "chip": "Team · $249/年",
+          "title": "25–50+ リポジトリ",
+          "desc": "5行 CI SBOM 同期と strict モード",
+          "c": "var(--mint)"
+        }
       ],
       "foot": "オプトイン時のみ匿名化されたパッケージ名とバージョンを同期します。strict モードはローカルのみでプロンプトを組み立てます。"
     },
@@ -539,9 +689,27 @@
     "receiptSub": "OPEN-CORE レシート · STRIPE 決済",
     "receiptStamp": "14日間\n返金可",
     "receiptRows": [
-      { "name": "Local Core (MIT)", "sub": "3D/2D マップ · 健全性 · Stdio MCP", "qty": "無制限", "price": "$0", "cls": "free" },
-      { "name": "Security Guard Pro", "sub": "最大 5 リポ · P0 即時 · AI パック", "qty": "Early Bird", "price": "$49/年", "cls": "rec" },
-      { "name": "Team & Enterprise", "sub": "25+ リポ · CI SBOM · Strict", "qty": "複数リポ", "price": "$249/年", "cls": "" }
+      {
+        "name": "Local Core (MIT)",
+        "sub": "3D/2D マップ · 健全性 · Stdio MCP",
+        "qty": "無制限",
+        "price": "$0",
+        "cls": "free"
+      },
+      {
+        "name": "Security Guard Pro",
+        "sub": "最大 5 リポ · P0 即時 · AI パック",
+        "qty": "Early Bird",
+        "price": "$49/年",
+        "cls": "rec"
+      },
+      {
+        "name": "Team & Enterprise",
+        "sub": "25+ リポ · CI SBOM · Strict",
+        "qty": "複数リポ",
+        "price": "$249/年",
+        "cls": ""
+      }
     ],
     "receiptFoot": "月額プランあり（Pro $9/月 · Team $29/月）<br />Stripe 安全決済 · いつでも解約可能",
     "receiptThanks": "ZERO SOURCE UPLOAD",
@@ -632,7 +800,7 @@
         "cost": false,
         "meta": "7,712 파일 · 196ms 로컬 스캔",
         "guide": "가이드 보기 →",
-        "href": "/guides/generate-architecture-diagram-from-codebase/",
+        "href": "/ko/guides/",
         "media": "loop-1-arch",
         "alt": "3D 및 2D 아키텍처 맵 생성 데모"
       },
@@ -644,7 +812,7 @@
         "cost": false,
         "meta": "실측과 ≈ 추정 출처 구분",
         "guide": "헬스 & 마이그레이션 →",
-        "href": "/guides/codebase-onboarding-health-migration/",
+        "href": "/ko/guides/",
         "media": "loop-2-health",
         "alt": "헬스 점수 핫스팟과 대체 가능성 분석 데모"
       },
@@ -656,7 +824,7 @@
         "cost": true,
         "meta": "5,025 패키지 → 도달 가능한 P0 9건",
         "guide": "보안 감사 가이드 →",
-        "href": "/guides/architecture-aware-security-upgrade/",
+        "href": "/ko/advisories/",
         "media": "loop-2-triage",
         "alt": "노출면 기반 오탐 제거 및 영향 반경 데모"
       },
@@ -668,7 +836,7 @@
         "cost": true,
         "meta": "자동 푸시 없음 · 개발자 통제",
         "guide": "AI 가드레일 →",
-        "href": "/guides/ai-dependency-upgrade-guardrails/",
+        "href": "/ko/pro/",
         "media": "loop-3-ai-fix",
         "alt": "가드레일이 적용된 AI 패치 명령 생성 데모"
       }
@@ -702,12 +870,30 @@
       "title": "영구 무료 · MIT",
       "sub": "내 컴퓨터에서 실행 · 업로드 없음 · 기업 내부 사용 무료",
       "items": [
-        ["3D & 2D 아키텍처 맵", "단일 오프라인 HTML · file:line 근거"],
-        ["0–100 헬스 점수", "결합도 핫스팟 및 종속성 신호"],
-        ["대체 가능성 비교", "복사 가능한 AI 마이그레이션 프롬프트"],
-        ["로컬 Stdio MCP", "5개 호스트용 @archray/mcp"],
-        ["수동 잠금파일 스캔", "npm / pnpm / yarn / PyPI / Docker"],
-        ["무료 체험 1 프로젝트", "주간 공개 보안 요약 리포트"]
+        [
+          "3D & 2D 아키텍처 맵",
+          "단일 오프라인 HTML · file:line 근거"
+        ],
+        [
+          "0–100 헬스 점수",
+          "결합도 핫스팟 및 종속성 신호"
+        ],
+        [
+          "대체 가능성 비교",
+          "복사 가능한 AI 마이그레이션 프롬프트"
+        ],
+        [
+          "로컬 Stdio MCP",
+          "5개 호스트용 @archray/mcp"
+        ],
+        [
+          "수동 잠금파일 스캔",
+          "npm / pnpm / yarn / PyPI / Docker"
+        ],
+        [
+          "무료 체험 1 프로젝트",
+          "주간 공개 보안 요약 리포트"
+        ]
       ],
       "foot": "MIT 라이선스로 개인 및 기업 내부 상업적 사용이 영구 무료입니다."
     },
@@ -715,10 +901,30 @@
       "title": "Security Guard Pro & Team",
       "sub": "지속적 취약점 순찰 및 가드레일 AI 패치 팩",
       "items": [
-        { "chip": "Pro · $49/년", "title": "최대 5개 저장소", "desc": "매일 08:30 점검 + P0 즉시 알림", "c": "var(--sun)" },
-        { "chip": "알림 채널", "title": "이메일 & 웹훅", "desc": "Slack, Feishu, DingTalk, CF Email", "c": "var(--tomato)" },
-        { "chip": "플레이북", "title": "최소 안전 패치", "desc": "호환성 주의사항 및 임시 완화책", "c": "var(--sky)" },
-        { "chip": "Team · $249/년", "title": "25–50+ 저장소", "desc": "5줄 CI SBOM 동기화 및 strict 모드", "c": "var(--mint)" }
+        {
+          "chip": "Pro · $49/년",
+          "title": "최대 5개 저장소",
+          "desc": "매일 08:30 점검 + P0 즉시 알림",
+          "c": "var(--sun)"
+        },
+        {
+          "chip": "알림 채널",
+          "title": "이메일 & 웹훅",
+          "desc": "Slack, Feishu, DingTalk, CF Email",
+          "c": "var(--tomato)"
+        },
+        {
+          "chip": "플레이북",
+          "title": "최소 안전 패치",
+          "desc": "호환성 주의사항 및 임시 완화책",
+          "c": "var(--sky)"
+        },
+        {
+          "chip": "Team · $249/년",
+          "title": "25–50+ 저장소",
+          "desc": "5줄 CI SBOM 동기화 및 strict 모드",
+          "c": "var(--mint)"
+        }
       ],
       "foot": "선택한 경우에만 익명화된 패키지 이름과 버전을 동기화하며, strict 모드는 로컬에서만 프롬프트를 생성합니다."
     },
@@ -735,9 +941,27 @@
     "receiptSub": "OPEN-CORE 영수증 · STRIPE 결제",
     "receiptStamp": "14일\n환불",
     "receiptRows": [
-      { "name": "Local Core (MIT)", "sub": "3D/2D 맵 · 헬스 · Stdio MCP", "qty": "무제한", "price": "$0", "cls": "free" },
-      { "name": "Security Guard Pro", "sub": "최대 5개 · P0 즉시 · AI 팩", "qty": "얼리버드", "price": "$49/년", "cls": "rec" },
-      { "name": "Team & Enterprise", "sub": "25+ 저장소 · CI SBOM · Strict", "qty": "멀티 레포", "price": "$249/년", "cls": "" }
+      {
+        "name": "Local Core (MIT)",
+        "sub": "3D/2D 맵 · 헬스 · Stdio MCP",
+        "qty": "무제한",
+        "price": "$0",
+        "cls": "free"
+      },
+      {
+        "name": "Security Guard Pro",
+        "sub": "최대 5개 · P0 즉시 · AI 팩",
+        "qty": "얼리버드",
+        "price": "$49/년",
+        "cls": "rec"
+      },
+      {
+        "name": "Team & Enterprise",
+        "sub": "25+ 저장소 · CI SBOM · Strict",
+        "qty": "멀티 레포",
+        "price": "$249/년",
+        "cls": ""
+      }
     ],
     "receiptFoot": "월간 구독 가능 (Pro $9/월 · Team $29/월)<br />Stripe 안전 결제 · 언제든 취소 가능",
     "receiptThanks": "ZERO SOURCE UPLOAD",
@@ -828,7 +1052,7 @@
         "cost": false,
         "meta": "7.712 Dateien · 196 ms lokal",
         "guide": "Leitfaden →",
-        "href": "/guides/generate-architecture-diagram-from-codebase/",
+        "href": "/de/guides/",
         "media": "loop-1-arch",
         "alt": "Demo der 3D- und 2D-Architekturkartenerstellung"
       },
@@ -840,7 +1064,7 @@
         "cost": false,
         "meta": "Gemessen vs. ≈ geschätzt",
         "guide": "Health & Migration →",
-        "href": "/guides/codebase-onboarding-health-migration/",
+        "href": "/de/guides/",
         "media": "loop-2-health",
         "alt": "Demo von Health-Score-Hotspots und Austauschbarkeit"
       },
@@ -852,7 +1076,7 @@
         "cost": true,
         "meta": "5.025 Pakete → 9 erreichbare P0",
         "guide": "Sicherheitsaudit →",
-        "href": "/guides/architecture-aware-security-upgrade/",
+        "href": "/de/advisories/",
         "media": "loop-2-triage",
         "alt": "Demo zur Rauschreduktion bei Schwachstellen"
       },
@@ -864,7 +1088,7 @@
         "cost": true,
         "meta": "Kein Auto-Push · Volle Kontrolle",
         "guide": "KI-Leitplanken →",
-        "href": "/guides/ai-dependency-upgrade-guardrails/",
+        "href": "/de/pro/",
         "media": "loop-3-ai-fix",
         "alt": "Demo der abgesicherten KI-Reparaturpakete"
       }
@@ -898,12 +1122,30 @@
       "title": "Dauerhaft kostenlos · MIT",
       "sub": "Lokal auf Ihrem Rechner · kein Upload · kommerziell nutzbar",
       "items": [
-        ["3D- & 2D-Architekturkarten", "Offline-HTML · file:line-Nachweise"],
-        ["0–100 Health Score", "Kopplungs-Hotspots & Lock-in"],
-        ["Austauschbarkeits-Diffs", "Fertige KI-Migrations-Prompts"],
-        ["Lokales Stdio-MCP", "@archray/mcp für 5 Coding-Hosts"],
-        ["Manueller Lockfile-Scan", "npm / pnpm / yarn / PyPI / Docker"],
-        ["1 Test-Guard-Projekt", "Wöchentlicher öffentlicher Digest"]
+        [
+          "3D- & 2D-Architekturkarten",
+          "Offline-HTML · file:line-Nachweise"
+        ],
+        [
+          "0–100 Health Score",
+          "Kopplungs-Hotspots & Lock-in"
+        ],
+        [
+          "Austauschbarkeits-Diffs",
+          "Fertige KI-Migrations-Prompts"
+        ],
+        [
+          "Lokales Stdio-MCP",
+          "@archray/mcp für 5 Coding-Hosts"
+        ],
+        [
+          "Manueller Lockfile-Scan",
+          "npm / pnpm / yarn / PyPI / Docker"
+        ],
+        [
+          "1 Test-Guard-Projekt",
+          "Wöchentlicher öffentlicher Digest"
+        ]
       ],
       "foot": "MIT-lizenziert und kostenlos für einzelne Entwickler sowie den internen Unternehmenseinsatz."
     },
@@ -911,10 +1153,30 @@
       "title": "Security Guard Pro & Team",
       "sub": "Kontinuierliche Überwachung & abgesicherte KI-Patch-Pakete",
       "items": [
-        { "chip": "Pro · $49/Jahr", "title": "Bis zu 5 Repos", "desc": "Täglich 08:30 Patrol + P0 sofort", "c": "var(--sun)" },
-        { "chip": "Kanäle", "title": "E-Mail & Webhooks", "desc": "Slack, Feishu, DingTalk & CF Email", "c": "var(--tomato)" },
-        { "chip": "Playbooks", "title": "Sichere Patches", "desc": "Breaking Changes & Workarounds", "c": "var(--sky)" },
-        { "chip": "Team · $249/Jahr", "title": "25–50+ Repos", "desc": "5-Zeilen-CI-Sync & Strict-Modus", "c": "var(--mint)" }
+        {
+          "chip": "Pro · $49/Jahr",
+          "title": "Bis zu 5 Repos",
+          "desc": "Täglich 08:30 Patrol + P0 sofort",
+          "c": "var(--sun)"
+        },
+        {
+          "chip": "Kanäle",
+          "title": "E-Mail & Webhooks",
+          "desc": "Slack, Feishu, DingTalk & CF Email",
+          "c": "var(--tomato)"
+        },
+        {
+          "chip": "Playbooks",
+          "title": "Sichere Patches",
+          "desc": "Breaking Changes & Workarounds",
+          "c": "var(--sky)"
+        },
+        {
+          "chip": "Team · $249/Jahr",
+          "title": "25–50+ Repos",
+          "desc": "5-Zeilen-CI-Sync & Strict-Modus",
+          "c": "var(--mint)"
+        }
       ],
       "foot": "Bei Opt-in werden nur bereinigte Paketnamen und Versionen synchronisiert; der Strict-Modus baut Prompts lokal."
     },
@@ -931,9 +1193,27 @@
     "receiptSub": "OPEN-CORE BELEG · STRIPE CHECKOUT",
     "receiptStamp": "14T\nERSTATT.",
     "receiptRows": [
-      { "name": "Local Core (MIT)", "sub": "3D/2D-Karten · Health · Stdio MCP", "qty": "Unbegrenzt", "price": "$0", "cls": "free" },
-      { "name": "Security Guard Pro", "sub": "Bis 5 Repos · P0 sofort · KI-Pakete", "qty": "Early Bird", "price": "$49/Jahr", "cls": "rec" },
-      { "name": "Team & Enterprise", "sub": "25+ Repos · CI SBOM · Strict", "qty": "Multi-Repo", "price": "$249/Jahr", "cls": "" }
+      {
+        "name": "Local Core (MIT)",
+        "sub": "3D/2D-Karten · Health · Stdio MCP",
+        "qty": "Unbegrenzt",
+        "price": "$0",
+        "cls": "free"
+      },
+      {
+        "name": "Security Guard Pro",
+        "sub": "Bis 5 Repos · P0 sofort · KI-Pakete",
+        "qty": "Early Bird",
+        "price": "$49/Jahr",
+        "cls": "rec"
+      },
+      {
+        "name": "Team & Enterprise",
+        "sub": "25+ Repos · CI SBOM · Strict",
+        "qty": "Multi-Repo",
+        "price": "$249/Jahr",
+        "cls": ""
+      }
     ],
     "receiptFoot": "Auch monatlich verfügbar ($9/Mo Pro · $29/Mo Team)<br />Sichere Stripe-Zahlung · Jederzeit kündbar",
     "receiptThanks": "ZERO SOURCE UPLOAD",
@@ -1024,7 +1304,7 @@
         "cost": false,
         "meta": "7.712 archivos · 196 ms en local",
         "guide": "Leer guía →",
-        "href": "/guides/generate-architecture-diagram-from-codebase/",
+        "href": "/es/guides/",
         "media": "loop-1-arch",
         "alt": "Demostración de generación de mapas 3D y 2D"
       },
@@ -1036,7 +1316,7 @@
         "cost": false,
         "meta": "Medido vs. ≈ estimado",
         "guide": "Salud y migración →",
-        "href": "/guides/codebase-onboarding-health-migration/",
+        "href": "/es/guides/",
         "media": "loop-2-health",
         "alt": "Demostración de Health Score y análisis de reemplazabilidad"
       },
@@ -1048,7 +1328,7 @@
         "cost": true,
         "meta": "5.025 paquetes → 9 P0 alcanzables",
         "guide": "Auditoría de seguridad →",
-        "href": "/guides/architecture-aware-security-upgrade/",
+        "href": "/es/advisories/",
         "media": "loop-2-triage",
         "alt": "Demostración de reducción de ruido por exposición"
       },
@@ -1060,7 +1340,7 @@
         "cost": true,
         "meta": "Cero auto-push · Control total",
         "guide": "Barreras IA →",
-        "href": "/guides/ai-dependency-upgrade-guardrails/",
+        "href": "/es/pro/",
         "media": "loop-3-ai-fix",
         "alt": "Demostración de generación de paquetes de reparación IA"
       }
@@ -1094,12 +1374,30 @@
       "title": "Siempre gratis · MIT",
       "sub": "En tu equipo · sin subidas · apto para empresas",
       "items": [
-        ["Mapas 3D y 2D", "HTML offline único · evidencia file:line"],
-        ["Health Score 0–100", "Puntos calientes y señales de lock-in"],
-        ["Comparativas de reemplazo", "Prompts de migración listos para IA"],
-        ["Stdio MCP local", "@archray/mcp para 5 asistentes IA"],
-        ["Escaneo manual local", "npm / pnpm / yarn / PyPI / Docker"],
-        ["1 proyecto de prueba", "Resumen semanal de avisos públicos"]
+        [
+          "Mapas 3D y 2D",
+          "HTML offline único · evidencia file:line"
+        ],
+        [
+          "Health Score 0–100",
+          "Puntos calientes y señales de lock-in"
+        ],
+        [
+          "Comparativas de reemplazo",
+          "Prompts de migración listos para IA"
+        ],
+        [
+          "Stdio MCP local",
+          "@archray/mcp para 5 asistentes IA"
+        ],
+        [
+          "Escaneo manual local",
+          "npm / pnpm / yarn / PyPI / Docker"
+        ],
+        [
+          "1 proyecto de prueba",
+          "Resumen semanal de avisos públicos"
+        ]
       ],
       "foot": "Bajo licencia MIT y gratuito para uso individual o interno en empresas comerciales."
     },
@@ -1107,10 +1405,30 @@
       "title": "Security Guard Pro y Team",
       "sub": "Vigilancia continua de vulnerabilidades y paquetes de parches IA",
       "items": [
-        { "chip": "Pro · $49/año", "title": "Hasta 5 repositorios", "desc": "Patrulla diaria 08:30 + P0 al instante", "c": "var(--sun)" },
-        { "chip": "Canales", "title": "Email y Webhooks", "desc": "Slack, Feishu, DingTalk y CF Email", "c": "var(--tomato)" },
-        { "chip": "Playbooks", "title": "Parches mínimos seguros", "desc": "Cambios incompatibles y mitigaciones", "c": "var(--sky)" },
-        { "chip": "Team · $249/año", "title": "25–50+ repositorios", "desc": "Sync CI en 5 líneas y modo estricto", "c": "var(--mint)" }
+        {
+          "chip": "Pro · $49/año",
+          "title": "Hasta 5 repositorios",
+          "desc": "Patrulla diaria 08:30 + P0 al instante",
+          "c": "var(--sun)"
+        },
+        {
+          "chip": "Canales",
+          "title": "Email y Webhooks",
+          "desc": "Slack, Feishu, DingTalk y CF Email",
+          "c": "var(--tomato)"
+        },
+        {
+          "chip": "Playbooks",
+          "title": "Parches mínimos seguros",
+          "desc": "Cambios incompatibles y mitigaciones",
+          "c": "var(--sky)"
+        },
+        {
+          "chip": "Team · $249/año",
+          "title": "25–50+ repositorios",
+          "desc": "Sync CI en 5 líneas y modo estricto",
+          "c": "var(--mint)"
+        }
       ],
       "foot": "Solo se sincronizan nombres de paquetes y versiones públicas si activas la guardia; el modo estricto ensambla prompts en local."
     },
@@ -1127,9 +1445,27 @@
     "receiptSub": "RECIBO OPEN-CORE · PAGO CON STRIPE",
     "receiptStamp": "14D\nREEMB.",
     "receiptRows": [
-      { "name": "Local Core (MIT)", "sub": "Mapas 3D/2D · Salud · Stdio MCP", "qty": "Ilimitado", "price": "$0", "cls": "free" },
-      { "name": "Security Guard Pro", "sub": "Hasta 5 repos · P0 ya · Packs IA", "qty": "Early Bird", "price": "$49/año", "cls": "rec" },
-      { "name": "Team & Enterprise", "sub": "25+ repos · CI SBOM · Estricto", "qty": "Multi-repo", "price": "$249/año", "cls": "" }
+      {
+        "name": "Local Core (MIT)",
+        "sub": "Mapas 3D/2D · Salud · Stdio MCP",
+        "qty": "Ilimitado",
+        "price": "$0",
+        "cls": "free"
+      },
+      {
+        "name": "Security Guard Pro",
+        "sub": "Hasta 5 repos · P0 ya · Packs IA",
+        "qty": "Early Bird",
+        "price": "$49/año",
+        "cls": "rec"
+      },
+      {
+        "name": "Team & Enterprise",
+        "sub": "25+ repos · CI SBOM · Estricto",
+        "qty": "Multi-repo",
+        "price": "$249/año",
+        "cls": ""
+      }
     ],
     "receiptFoot": "También disponible mensual ($9/mes Pro · $29/mes Team)<br />Facturación segura con Stripe · Cancela cuando quieras",
     "receiptThanks": "ZERO SOURCE UPLOAD",

@@ -16,6 +16,10 @@
   <meta property="og:site_name" content="ArchRay" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="og:locale:alternate" content="ja_JP" />
+  <meta property="og:locale:alternate" content="ko_KR" />
+  <meta property="og:locale:alternate" content="de_DE" />
+  <meta property="og:locale:alternate" content="es_ES" />
   <meta property="og:image" content="https://archray.dev/share-en.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -28,6 +32,10 @@
   <link rel="canonical" href="https://archray.dev/guides/" />
   <link rel="alternate" hreflang="en" href="https://archray.dev/guides/" />
   <link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/guides/" />
+  <link rel="alternate" hreflang="ja" href="https://archray.dev/ja/guides/" />
+  <link rel="alternate" hreflang="ko" href="https://archray.dev/ko/guides/" />
+  <link rel="alternate" hreflang="de" href="https://archray.dev/de/guides/" />
+  <link rel="alternate" hreflang="es" href="https://archray.dev/es/guides/" />
   <link rel="alternate" hreflang="x-default" href="https://archray.dev/guides/" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -271,9 +279,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="/styles/tokens.css?v=076" />
-  <link rel="stylesheet" href="/styles/site.css?v=076" />
-  <link rel="stylesheet" href="/styles/guides.css?v=076" />
+  <link rel="stylesheet" href="/styles/tokens.css?v=077" />
+  <link rel="stylesheet" href="/styles/site.css?v=077" />
+  <link rel="stylesheet" href="/styles/guides.css?v=077" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -299,7 +307,7 @@
           <button type="button" class="pill-ctl lang-trigger" data-lang-trigger aria-label="Language" aria-haspopup="menu" aria-expanded="false">
             <span data-lang-label>EN</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
-          <div class="lang-pop" data-lang-pop role="menu" hidden><a class="lang-item is-active" href="/guides/" hreflang="en" lang="en" role="menuitem" aria-current="true"><span>English</span><span class="lang-code">EN</span></a><a class="lang-item" href="/zh/guides/" hreflang="zh-CN" lang="zh-CN" role="menuitem"><span>简体中文</span><span class="lang-code">ZH</span></a><a class="lang-item" href="/ja/" hreflang="ja" lang="ja" role="menuitem"><span>日本語</span><span class="lang-code">JA</span></a><a class="lang-item" href="/ko/" hreflang="ko" lang="ko" role="menuitem"><span>한국어</span><span class="lang-code">KO</span></a><a class="lang-item" href="/de/" hreflang="de" lang="de" role="menuitem"><span>Deutsch</span><span class="lang-code">DE</span></a><a class="lang-item" href="/es/" hreflang="es" lang="es" role="menuitem"><span>Español</span><span class="lang-code">ES</span></a></div>
+          <div class="lang-pop" data-lang-pop role="menu" hidden><a class="lang-item is-active" href="/guides/" hreflang="en" lang="en" role="menuitem" aria-current="true"><span>English</span><span class="lang-code">EN</span></a><a class="lang-item" href="/zh/guides/" hreflang="zh-CN" lang="zh-CN" role="menuitem"><span>简体中文</span><span class="lang-code">ZH</span></a><a class="lang-item" href="/ja/guides/" hreflang="ja" lang="ja" role="menuitem"><span>日本語</span><span class="lang-code">JA</span></a><a class="lang-item" href="/ko/guides/" hreflang="ko" lang="ko" role="menuitem"><span>한국어</span><span class="lang-code">KO</span></a><a class="lang-item" href="/de/guides/" hreflang="de" lang="de" role="menuitem"><span>Deutsch</span><span class="lang-code">DE</span></a><a class="lang-item" href="/es/guides/" hreflang="es" lang="es" role="menuitem"><span>Español</span><span class="lang-code">ES</span></a></div>
         </div>
         <button type="button" class="pill-ctl" id="themeToggle" aria-label="Switch color theme">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
@@ -325,6 +333,7 @@
     <nav class="guide-crumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="guide-crumb-sep" aria-hidden="true">/</span><span aria-current="page">Guides</span></nav>
     <div class="guide-shell is-hub">
   <article class="guide-article">
+    <span class="eyebrow">Documentation &amp; Playbooks</span>
     <h1>ArchRay Guides &amp; Technical Reference</h1>
     <p class="guide-lead">Practical playbooks for turning real repository source code into deterministic, offline 3D and 2D architecture maps across five AI coding agents.</p>
     <div class="guide-meta">
@@ -333,17 +342,17 @@
       <span><time datetime="2026-12-10">Updated 2026-12-10</time></span>
       <span><a href="/demo">Open 3D Sandbox ↗</a></span>
     </div>
-    <section class="answer-box" aria-label="Summary">
+    <section class="answer-box" aria-label="Direct Summary · Key Takeaway">
       <div class="answer-box-label">Direct Summary · Key Takeaway</div>
       <p>Every guide here documents real commands, host file paths, and measured benchmarks from ArchRay v0.7.1. Use these playbooks to generate architecture diagrams from source code, onboard onto legacy repos, compare ArchRay against Mermaid, Structurizr, PlantUML, and D2, or inspect the Graph v2 schema.</p>
     </section>
     <p style="margin-top: 16px; font-size: 0.9rem; color: var(--ink-muted);">Direct resources: <a href="/schema/v2/graph.json">Graph v2 JSON Schema</a> · <a href="/schema/v2/view.json">View v1 JSON Schema</a> · <a href="/demo">Live 3D FreshMart Sandbox</a></p>
-    <div class="hub-filters" role="group" aria-label="Filter guides">
+    <div class="hub-filters" role="group" aria-label="All">
   <button type="button" class="hub-filter is-active" data-filter="all">All</button>
-  <button type="button" class="hub-filter" data-filter="core">Core & AI hosts</button>
-  <button type="button" class="hub-filter" data-filter="security">Security & guard</button>
+  <button type="button" class="hub-filter" data-filter="core">Core &amp; AI hosts</button>
+  <button type="button" class="hub-filter" data-filter="security">Security &amp; guard</button>
   <button type="button" class="hub-filter" data-filter="comparison">Comparisons</button>
-  <button type="button" class="hub-filter" data-filter="release">Specs & releases</button>
+  <button type="button" class="hub-filter" data-filter="release">Specs &amp; releases</button>
 </div>
     <section class="hub-section" data-category="core">
   <h2>Core Workflows &amp; Onboarding</h2>
@@ -547,6 +556,6 @@
       <span class="footer-fn">Local CLI & viewer run 100% offline · Cloud Guard & Playbooks via Pro</span>
     </div>
   </footer>
-  <script src="/guides.js?v=076" defer></script>
+  <script src="/guides.js?v=077" defer></script>
 </body>
 </html>

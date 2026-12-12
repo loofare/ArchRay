@@ -205,6 +205,7 @@ const ADV_I18N = {
     ctaTitle: 'From advisory to architecture-aware fix',
     ctaText: 'Public pages expose the decision layer only. Full upgrade playbooks and AI repair prompts are available through ArchRay Pro Remote MCP.',
     ctaBtn: 'See Pro & enterprise plans', crumb: 'Security advisories',
+    view: 'View →', verifiedAt: 'Verified', sev: { P0_URGENT: 'URGENT', P1_IMPORTANT: 'IMPORTANT', P2_LOW: 'LOW' },
   },
   zh: {
     title: '安全升级情报 — 分支最小安全版本与漏洞信号',
@@ -218,6 +219,7 @@ const ADV_I18N = {
     ctaTitle: '从情报到架构级修复',
     ctaText: '公开页只展示决策层信息。完整升级 playbook 与 AI 修复提示词通过 ArchRay Pro Remote MCP 提供。',
     ctaBtn: '查看 Pro 与企业方案', crumb: '安全升级情报',
+    view: '查看 →', verifiedAt: '核验于', sev: { P0_URGENT: '紧急', P1_IMPORTANT: '重要', P2_LOW: '低' },
   },
   ja: {
     title: 'セキュリティ更新アドバイザリ — 安全な最小バージョンとシグナル',
@@ -231,6 +233,7 @@ const ADV_I18N = {
     ctaTitle: 'アドバイザリからアーキテクチャ対応の修正へ',
     ctaText: '公開ページは判断レイヤーのみを表示します。完全なアップグレードプレイブックと AI 修復プロンプトは ArchRay Pro Remote MCP で提供されます。',
     ctaBtn: 'Pro とエンタープライズを見る', crumb: 'セキュリティアドバイザリ',
+    view: '詳細 →', verifiedAt: '検証日', sev: { P0_URGENT: '緊急', P1_IMPORTANT: '重要', P2_LOW: '低' },
   },
   ko: {
     title: '보안 업그레이드 공지 — 최소 안전 버전과 신호',
@@ -244,6 +247,7 @@ const ADV_I18N = {
     ctaTitle: '공지에서 아키텍처 기반 수정으로',
     ctaText: '공개 페이지는 의사결정 계층만 보여줍니다. 전체 업그레이드 플레이북과 AI 수정 프롬프트는 ArchRay Pro Remote MCP에서 제공됩니다.',
     ctaBtn: 'Pro 및 엔터프라이즈 보기', crumb: '보안 공지',
+    view: '보기 →', verifiedAt: '검증일', sev: { P0_URGENT: '긴급', P1_IMPORTANT: '중요', P2_LOW: '낮음' },
   },
   de: {
     title: 'Sicherheits-Upgrade-Advisories — minimale sichere Versionen und Signale',
@@ -257,6 +261,7 @@ const ADV_I18N = {
     ctaTitle: 'Vom Advisory zur architekturbewussten Korrektur',
     ctaText: 'Öffentliche Seiten zeigen nur die Entscheidungsebene. Vollständige Upgrade-Playbooks und KI-Reparaturprompts bietet ArchRay Pro Remote MCP.',
     ctaBtn: 'Pro & Enterprise ansehen', crumb: 'Sicherheits-Advisories',
+    view: 'Ansehen →', verifiedAt: 'Geprüft', sev: { P0_URGENT: 'DRINGEND', P1_IMPORTANT: 'WICHTIG', P2_LOW: 'NIEDRIG' },
   },
   es: {
     title: 'Avisos de actualización de seguridad — versiones mínimas seguras y señales',
@@ -270,6 +275,7 @@ const ADV_I18N = {
     ctaTitle: 'Del aviso a la corrección con contexto de arquitectura',
     ctaText: 'Las páginas públicas solo muestran la capa de decisión. Los playbooks completos y prompts de reparación IA están en ArchRay Pro Remote MCP.',
     ctaBtn: 'Ver Pro y empresa', crumb: 'Avisos de seguridad',
+    view: 'Ver →', verifiedAt: 'Verificado', sev: { P0_URGENT: 'URGENTE', P1_IMPORTANT: 'IMPORTANTE', P2_LOW: 'BAJA' },
   },
 };
 
@@ -298,14 +304,14 @@ function renderIndex(lang) {
     return `<li class="adv-item" data-advisory="${esc(card.advisory_id)}" data-urgency="${sevLabel(card.urgency).toLowerCase()}" data-eco="${esc(card.component.ecosystem.toLowerCase())}">
         <a href="${esc(pagePath(card, detailLang === 'zh'))}" class="adv-row" aria-label="${esc(card.component.name)} ${esc(card.advisory_id)}">
           <div class="adv-row-head">
-            <span class="sev-badge ${sevClass(card.urgency)}">${sevLabel(card.urgency)} · ${sevText(card.urgency)}</span>
+            <span class="sev-badge ${sevClass(card.urgency)}">${sevLabel(card.urgency)} · ${esc(t.sev[card.urgency] || sevText(card.urgency))}</span>
             <span class="eco-badge">${esc(card.component.ecosystem)}</span>
             <span class="ver-badge">→ ${esc(firstSafe)}</span>
-            <span class="adv-row-arrow" aria-hidden="true">${lang === 'zh' ? '查看 →' : 'View →'}</span>
+            <span class="adv-row-arrow" aria-hidden="true">${esc(t.view)}</span>
           </div>
           <h2 class="adv-row-title">${esc(card.component.name)} · ${esc(card.advisory_id)}</h2>
           <p class="adv-row-summary">${esc(summary)}</p>
-          <div class="adv-row-meta"><span>${esc(ids)}</span><span>${lang === 'zh' ? '核验于' : 'Verified'} ${esc(String(card.verified_at).slice(0, 10))}</span></div>
+          <div class="adv-row-meta"><span>${esc(ids)}</span><span>${esc(t.verifiedAt)} ${esc(String(card.verified_at).slice(0, 10))}</span></div>
         </a>
       </li>`;
   }).join('\n');

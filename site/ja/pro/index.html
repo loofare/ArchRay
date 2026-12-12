@@ -121,19 +121,19 @@
 }</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="/styles/tokens.css?v=076" />
-  <link rel="stylesheet" href="/styles/site.css?v=076" />
-  <link rel="stylesheet" href="/styles/guides.css?v=076" />
-  <link rel="stylesheet" href="/styles/advisories.css?v=076" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="/styles/tokens.css?v=077" />
+  <link rel="stylesheet" href="/styles/site.css?v=077" />
+  <link rel="stylesheet" href="/styles/guides.css?v=077" />
+  <link rel="stylesheet" href="/styles/advisories.css?v=077" />
   
 </head>
 <body>
   <a class="skip" href="#main">本文へ移動</a>
   <header class="site-header" id="siteHeader">
     <div class="wrap nav-bar">
-      <a class="brand-mark" href="/ja/" aria-label="ArchRay home">
+      <a class="brand-mark" href="/ja/" aria-label="ArchRay ホーム">
         <span class="brand-box">
           <img class="brand-logo brand-logo-light" src="/images/logo-mark-light.svg" width="26" height="26" alt="ArchRay" />
           <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="26" height="26" alt="ArchRay" />
@@ -142,10 +142,10 @@
         <span class="brand-tag">v0.7.1</span>
       </a>
       <nav class="nav-links" id="primaryNav" aria-label="ナビゲーションを開く">
-        <a href="/">ホーム</a>
-        <a href="/guides/">ガイド</a>
-        <a href="/advisories/">セキュリティ情報</a>
-        <a href="/pro/" class="is-active" aria-current="page">商用プラン</a>
+        <a href="/ja/">ホーム</a>
+        <a href="/ja/guides/">ガイド</a>
+        <a href="/ja/advisories/">セキュリティ情報</a>
+        <a href="/ja/pro/" class="is-active" aria-current="page">商用プラン</a>
         <a href="/demo">ライブサンドボックス</a>
       </nav>
       <div class="nav-tools">
@@ -155,7 +155,7 @@
           </button>
           <div class="lang-pop" data-lang-pop role="menu" hidden><a class="lang-item" href="/pro/" hreflang="en" lang="en" role="menuitem"><span>English</span><span class="lang-code">EN</span></a><a class="lang-item" href="/zh/pro/" hreflang="zh-CN" lang="zh-CN" role="menuitem"><span>简体中文</span><span class="lang-code">ZH</span></a><a class="lang-item is-active" href="/ja/pro/" hreflang="ja" lang="ja" role="menuitem" aria-current="true"><span>日本語</span><span class="lang-code">JA</span></a><a class="lang-item" href="/ko/pro/" hreflang="ko" lang="ko" role="menuitem"><span>한국어</span><span class="lang-code">KO</span></a><a class="lang-item" href="/de/pro/" hreflang="de" lang="de" role="menuitem"><span>Deutsch</span><span class="lang-code">DE</span></a><a class="lang-item" href="/es/pro/" hreflang="es" lang="es" role="menuitem"><span>Español</span><span class="lang-code">ES</span></a></div>
         </div>
-        <button type="button" class="pill-ctl" id="themeToggle" aria-label="Switch color theme">
+        <button type="button" class="pill-ctl" id="themeToggle" aria-label="カラーテーマを切り替え">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
           <span class="hide-xs" data-theme-label>ダーク</span>
         </button>
@@ -175,7 +175,7 @@
     </div>
   </header>
   <main id="main" class="wrap guide-main">
-    <nav class="guide-crumb" aria-label="Breadcrumb"><a href="/ja/">ArchRay</a><span class="guide-crumb-sep" aria-hidden="true">›</span><span aria-current="page">料金プラン</span></nav>
+    <nav class="guide-crumb" aria-label="パンくずリスト"><a href="/ja/">ArchRay</a><span class="guide-crumb-sep" aria-hidden="true">›</span><span aria-current="page">料金プラン</span></nav>
     <section class="pro-hero">
       <span class="eyebrow">ソースアップロードなし · 14日間返金保証</span>
       <h1>無料のローカル基盤に、継続的でプライベートな更新インテリジェンスを。</h1>
@@ -211,17 +211,17 @@
     <section id="connect">
       <h2>3つの接続方法</h2>
       <h3>ローカル Stdio MCP</h3><div class="code-block">
-  <div class="code-head"><span>npx</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div>
+  <div class="code-head"><span>npx</span><button type="button" class="code-copy-btn" data-copy-code>コピー</button></div>
   <pre><code>npx -y @archray/mcp</code></pre>
 </div>
       <h3>Remote HTTP MCP</h3><div class="code-block">
-  <div class="code-head"><span>endpoint</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div>
+  <div class="code-head"><span>endpoint</span><button type="button" class="code-copy-btn" data-copy-code>コピー</button></div>
   <pre><code>https://mcp.archray.dev/mcp</code></pre>
 </div>
       <p class="note"><a href="https://glama.ai/mcp/connectors/io.github.loofare/archray">Glama Connector</a> からも利用できます。Official MCP Registry に <code>io.github.loofare/archray</code> として登録済みです。</p>
       <h3>5行 GitHub Action SBOM 同期</h3>
       <div class="code-block">
-  <div class="code-head"><span>github-actions</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div>
+  <div class="code-head"><span>github-actions</span><button type="button" class="code-copy-btn" data-copy-code>コピー</button></div>
   <pre><code>- uses: loofare/ArchRay@v0.7.1
   with:
     hub-url: https://mcp.archray.dev
@@ -254,7 +254,7 @@
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <a class="brand-mark footer-brand" href="/" aria-label="ArchRay home">
+      <a class="brand-mark footer-brand" href="/ja/" aria-label="ArchRay ホーム">
         <span class="brand-box is-sm">
           <img class="brand-logo brand-logo-light" src="/images/logo-mark-light.svg" width="22" height="22" alt="ArchRay" />
           <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="22" height="22" alt="ArchRay" />
@@ -262,26 +262,26 @@
         <span class="brand-name">ArchRay</span>
       </a>
       <nav class="footer-links" aria-label="Footer navigation">
-        <a href="/">Home</a>
-        <a href="/guides/">Guides</a>
-        <a href="/compare/mermaid-structurizr-eraser/">Compare</a>
-        <a href="/changelog/">Changelog</a>
-        <a href="/advisories/">Advisories</a>
-        <a href="/pro/">Pro</a>
-        <a href="/demo">Live Demo</a>
+        <a href="/ja/">ホーム</a>
+        <a href="/ja/guides/">ガイド</a>
+        <a href="/compare/mermaid-structurizr-eraser/">比較</a>
+        <a href="/changelog/">変更履歴</a>
+        <a href="/ja/advisories/">セキュリティ情報</a>
+        <a href="/ja/pro/">商用プラン</a>
+        <a href="/demo">ライブデモ</a>
         <a href="/llms.txt">llms.txt</a>
-        <a href="/feed.xml">Feed</a>
-        <a href="/legal/terms/">Terms</a>
-        <a href="/legal/privacy/">Privacy</a>
-        <a href="/legal/refund/">Refunds</a>
-        <a href="https://billing.stripe.com/p/login/14A4gAg8e1qR3Ur43Ib7y00" target="_blank" rel="noopener noreferrer">Manage Billing</a>
+        <a href="/feed.xml">フィード</a>
+        <a href="/legal/terms/">利用規約</a>
+        <a href="/legal/privacy/">プライバシー</a>
+        <a href="/legal/refund/">返金ポリシー</a>
+        <a href="https://billing.stripe.com/p/login/14A4gAg8e1qR3Ur43Ib7y00" target="_blank" rel="noopener noreferrer">契約管理</a>
         <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:pro@archray.dev">pro@archray.dev</a>
       </nav>
-      <span class="footer-copy">Made by <a class="maker" href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">David Yin</a> · MIT Open-Source · 3D/2D Architecture Maps, Health Scores & Security Guard</span>
-      <span class="footer-fn">Local CLI & viewer run 100% offline · Cloud Guard & Playbooks via Pro</span>
+      <span class="footer-copy">作者 <a class="maker" href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">David Yin</a> · MIT オープンソース · 3D/2D アーキテクチャ可視化・健全性評価・依存脆弱性診断</span>
+      <span class="footer-fn">ローカル CLI は 100% オフライン · クラウド継続監視は Pro で提供</span>
     </div>
   </footer>
-  <script src="/guides.js?v=076" defer></script>
+  <script src="/guides.js?v=077" defer></script>
 </body>
 </html>

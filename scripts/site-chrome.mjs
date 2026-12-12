@@ -4,7 +4,7 @@
  * version invalidates every generated surface.
  */
 export const ORIGIN = 'https://archray.dev';
-export const ASSET_VER = '076';
+export const ASSET_VER = '077';
 
 export const STRIPE_PORTAL = 'https://billing.stripe.com/p/login/14A4gAg8e1qR3Ur43Ib7y00';
 
@@ -12,6 +12,7 @@ export const LANGS = {
   en: {
     key: 'en', code: 'en', prefix: '', label: 'English', short: 'EN', og: 'en_US',
     nav: { home: 'Home', guides: 'Guides', advisories: 'Advisories', pro: 'Pro', demo: 'Live Sandbox' },
+    homeAria: 'ArchRay home', themeAria: 'Switch color theme', crumbAria: 'Breadcrumb', copy: 'Copy',
     themeDark: 'Dark', themeLight: 'Light', share: 'Share', menu: 'Open navigation', language: 'Language',
     skip: 'Skip to content',
     footer: 'MIT Open-Source · 3D/2D Architecture Maps, Health Scores & Security Guard',
@@ -24,6 +25,7 @@ export const LANGS = {
   zh: {
     key: 'zh', code: 'zh-CN', prefix: '/zh', label: '简体中文', short: '简体中文', og: 'zh_CN',
     nav: { home: '首页', guides: '指南', advisories: '安全情报', pro: '商用方案', demo: '实机沙盒' },
+    homeAria: 'ArchRay 首页', themeAria: '切换深浅主题', crumbAria: '面包屑导航', copy: '复制',
     themeDark: '深色', themeLight: '浅色', share: '分享', menu: '打开导航', language: '语言切换',
     skip: '跳到正文',
     footer: 'MIT 开源项目 · 3D/2D 架构可视化、健康度评分与第三方漏洞诊断',
@@ -36,6 +38,7 @@ export const LANGS = {
   ja: {
     key: 'ja', code: 'ja', prefix: '/ja', label: '日本語', short: '日本語', og: 'ja_JP',
     nav: { home: 'ホーム', guides: 'ガイド', advisories: 'セキュリティ情報', pro: '商用プラン', demo: 'ライブサンドボックス' },
+    homeAria: 'ArchRay ホーム', themeAria: 'カラーテーマを切り替え', crumbAria: 'パンくずリスト', copy: 'コピー',
     themeDark: 'ダーク', themeLight: 'ライト', share: '共有', menu: 'ナビゲーションを開く', language: '言語',
     skip: '本文へ移動',
     footer: 'MIT オープンソース · 3D/2D アーキテクチャ可視化・健全性評価・依存脆弱性診断',
@@ -48,6 +51,7 @@ export const LANGS = {
   ko: {
     key: 'ko', code: 'ko', prefix: '/ko', label: '한국어', short: '한국어', og: 'ko_KR',
     nav: { home: '홈', guides: '가이드', advisories: '보안 인텔리전스', pro: '상용 플랜', demo: '라이브 샌드박스' },
+    homeAria: 'ArchRay 홈', themeAria: '색상 테마 전환', crumbAria: '이동 경로', copy: '복사',
     themeDark: '다크', themeLight: '라이트', share: '공유', menu: '내비게이션 열기', language: '언어',
     skip: '본문으로 건너뛰기',
     footer: 'MIT 오픈 소스 · 3D/2D 아키텍처 맵, 헬스 점수 및 서드파티 보안 진단',
@@ -60,6 +64,7 @@ export const LANGS = {
   de: {
     key: 'de', code: 'de', prefix: '/de', label: 'Deutsch', short: 'DE', og: 'de_DE',
     nav: { home: 'Start', guides: 'Leitfäden', advisories: 'Sicherheitslage', pro: 'Pro', demo: 'Live-Sandbox' },
+    homeAria: 'ArchRay Startseite', themeAria: 'Farbschema wechseln', crumbAria: 'Brotkrumen', copy: 'Kopieren',
     themeDark: 'Dunkel', themeLight: 'Hell', share: 'Teilen', menu: 'Navigation öffnen', language: 'Sprache',
     skip: 'Zum Inhalt springen',
     footer: 'MIT Open Source · 3D/2D Architekturkarten, Health Score & Dependency-Sicherheit',
@@ -72,6 +77,7 @@ export const LANGS = {
   es: {
     key: 'es', code: 'es', prefix: '/es', label: 'Español', short: 'ES', og: 'es_ES',
     nav: { home: 'Inicio', guides: 'Guías', advisories: 'Avisos', pro: 'Pro', demo: 'Sandbox en vivo' },
+    homeAria: 'Inicio de ArchRay', themeAria: 'Cambiar tema de color', crumbAria: 'Ruta de navegación', copy: 'Copiar',
     themeDark: 'Oscuro', themeLight: 'Claro', share: 'Compartir', menu: 'Abrir navegación', language: 'Idioma',
     skip: 'Ir al contenido',
     footer: 'MIT Código Abierto · Mapas 3D/2D, Health Score y Guardia de Dependencias',
@@ -85,9 +91,15 @@ export const LANGS = {
 
 export const LANG_ORDER = ['en', 'zh', 'ja', 'ko', 'de', 'es'];
 
+export const GUIDES_HUB_PAIR = Object.fromEntries(
+  LANG_ORDER.map((k) => [k, `${ORIGIN}${LANGS[k].prefix || ''}/guides/`]),
+);
+
 export function langMeta(value) {
   if (value && typeof value === 'object') {
+    if (value.key && LANGS[value.key]) return LANGS[value.key];
     if (value.lang && LANGS[value.lang]) return LANGS[value.lang];
+    if (value.lang === 'zh-CN') return LANGS.zh;
     return value.isZh ? LANGS.zh : LANGS.en;
   }
   return LANGS[value] || LANGS.en;
@@ -121,7 +133,7 @@ export function fontUrl(value) {
 export function navHref(value, key) {
   const meta = langMeta(value);
   if (key === 'home') return `${meta.prefix || ''}/`;
-  if (key === 'guides') return meta.key === 'zh' ? '/zh/guides/' : '/guides/';
+  if (key === 'guides') return `${meta.prefix || ''}/guides/`;
   if (key === 'compare') return meta.key === 'zh' ? '/zh/compare/mermaid-structurizr-eraser/' : '/compare/mermaid-structurizr-eraser/';
   if (key === 'changelog') return meta.key === 'zh' ? '/zh/changelog/' : '/changelog/';
   if (key === 'advisories') return `${meta.prefix || ''}/advisories/`;
@@ -230,7 +242,7 @@ export function header(value = {}) {
   <a class="skip" href="#main">${esc(meta.skip)}</a>
   <header class="site-header${isHome ? ' is-home' : ''}" id="siteHeader">
     <div class="wrap nav-bar">
-      <a class="brand-mark" href="${homeHref}" aria-label="${esc(meta.key === 'zh' ? 'ArchRay 首页' : 'ArchRay home')}">
+      <a class="brand-mark" href="${homeHref}" aria-label="${esc(meta.homeAria)}">
         <span class="brand-box">
           <img class="brand-logo brand-logo-light" src="/images/logo-mark-light.svg" width="26" height="26" alt="ArchRay" />
           <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="26" height="26" alt="ArchRay" />
@@ -252,7 +264,7 @@ export function header(value = {}) {
           </button>
           <div class="lang-pop" data-lang-pop role="menu" hidden>${langItems}</div>
         </div>
-        <button type="button" class="pill-ctl" id="themeToggle" aria-label="${esc(meta.key === 'zh' ? '切换深浅主题' : 'Switch color theme')}">
+        <button type="button" class="pill-ctl" id="themeToggle" aria-label="${esc(meta.themeAria)}">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
           <span class="hide-xs" data-theme-label>${meta.themeDark}</span>
         </button>
@@ -280,7 +292,7 @@ export function footer(value = {}) {
   const legalPrefix = isZh ? '/zh/legal' : '/legal';
   return `  <footer class="site-footer">
     <div class="wrap footer-inner">
-      <a class="brand-mark footer-brand" href="${p || ''}/" aria-label="${esc(isZh ? 'ArchRay 首页' : 'ArchRay home')}">
+      <a class="brand-mark footer-brand" href="${p || ''}/" aria-label="${esc(meta.homeAria)}">
         <span class="brand-box is-sm">
           <img class="brand-logo brand-logo-light" src="/images/logo-mark-light.svg" width="22" height="22" alt="ArchRay" />
           <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="22" height="22" alt="ArchRay" />
@@ -316,7 +328,7 @@ export function footer(value = {}) {
 export function codeBlock(label, code, value) {
   const meta = langMeta(value);
   return `<div class="code-block">
-  <div class="code-head"><span>${esc(label)}</span><button type="button" class="code-copy-btn" data-copy-code>${meta.key === 'zh' ? '复制' : 'Copy'}</button></div>
+  <div class="code-head"><span>${esc(label)}</span><button type="button" class="code-copy-btn" data-copy-code>${esc(meta.copy)}</button></div>
   <pre><code>${esc(code)}</code></pre>
 </div>`;
 }
@@ -324,5 +336,5 @@ export function codeBlock(label, code, value) {
 export function breadcrumb(value, items) {
   const meta = langMeta(value);
   const parts = items.map((item, i) => i === 0 ? item : `<span class="guide-crumb-sep" aria-hidden="true">›</span>${item}`);
-  return `<nav class="guide-crumb" aria-label="${meta.key === 'zh' ? '面包屑导航' : 'Breadcrumb'}">${parts.join('')}</nav>`;
+  return `<nav class="guide-crumb" aria-label="${esc(meta.crumbAria)}">${parts.join('')}</nav>`;
 }

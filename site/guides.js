@@ -87,8 +87,14 @@
 
   function initCopyButtons() {
     var code = langCode();
-    var copiedLabel = code === 'zh' ? '已复制 ✓' : 'Copied ✓';
-    var copyLabel = code === 'zh' ? '复制' : 'Copy';
+    var labels = {
+      zh: ['复制', '已复制 ✓'],
+      ja: ['コピー', 'コピー済み ✓'],
+      ko: ['복사', '복사됨 ✓'],
+      de: ['Kopieren', 'Kopiert ✓'],
+      es: ['Copiar', 'Copiado ✓']
+    };
+    var pair = labels[code] || ['Copy', 'Copied ✓'];
 
     document.querySelectorAll('[data-copy-code]').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -100,9 +106,9 @@
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(cleaned).catch(function () {});
         }
-        btn.textContent = copiedLabel;
+        btn.textContent = pair[1];
         setTimeout(function () {
-          btn.textContent = copyLabel;
+          btn.textContent = pair[0];
         }, 1500);
       });
     });
@@ -178,11 +184,15 @@
     var trigger = document.getElementById('shareToggle');
     if (!trigger) return;
     var code = langCode();
-    var isZh = code === 'zh';
-    var copyText = isZh ? '复制链接' : code === 'ja' ? 'リンクをコピー' : code === 'ko' ? '링크 복사' : code === 'de' ? 'Link kopieren' : code === 'es' ? 'Copiar enlace' : 'Copy link';
-    var copiedText = isZh ? '链接已复制' : 'Link copied';
-    var closeText = isZh ? '关闭弹窗' : 'Close dialog';
-    var hintText = isZh ? '分享的是干净链接，不包含本地路径、密钥或私有项目信息。' : 'Only the clean public URL is shared — never local paths, secrets or private repo data.';
+    var shareI18n = {
+      en: { copy: 'Copy link', copied: 'Link copied', sys: 'System share', close: 'Close dialog', hint: 'Only the clean public URL is shared — never local paths, secrets or private repo data.' },
+      zh: { copy: '复制链接', copied: '链接已复制', sys: '系统分享', close: '关闭弹窗', hint: '分享的是干净链接，不包含本地路径、密钥或私有项目信息。' },
+      ja: { copy: 'リンクをコピー', copied: 'コピーしました', sys: '共有する', close: '閉じる', hint: '公開URLのみを共有します。ローカルパスや秘密情報は含まれません。' },
+      ko: { copy: '링크 복사', copied: '링크 복사됨', sys: '시스템 공유', close: '닫기', hint: '공개 URL만 공유되며 로컬 경로나 비밀 정보는 포함되지 않습니다.' },
+      de: { copy: 'Link kopieren', copied: 'Link kopiert', sys: 'System-Teilen', close: 'Schließen', hint: 'Es wird nur die öffentliche URL geteilt — niemals lokale Pfade oder Secrets.' },
+      es: { copy: 'Copiar enlace', copied: 'Enlace copiado', sys: 'Compartir', close: 'Cerrar', hint: 'Solo se comparte la URL pública, nunca rutas locales ni secretos.' }
+    };
+    var t = shareI18n[code] || shareI18n.en;
 
     var dialog = document.getElementById('pageShareDialog');
     if (!dialog) {
@@ -194,16 +204,16 @@
         '<div class="page-share-dialog" role="dialog" aria-modal="true" aria-labelledby="pageShareTitle">',
         '  <div class="page-share-head">',
         '    <div><p class="page-share-kicker">ArchRay</p><h2 id="pageShareTitle">Share</h2></div>',
-        '    <button type="button" class="page-share-close" data-share-close aria-label="' + closeText + '">×</button>',
+        '    <button type="button" class="page-share-close" data-share-close aria-label="' + t.close + '">×</button>',
         '  </div>',
-        '  <div class="page-share-url"><input type="text" readonly data-share-url aria-label="URL" /><button type="button" data-share-copy>' + copyText + '</button></div>',
+        '  <div class="page-share-url"><input type="text" readonly data-share-url aria-label="URL" /><button type="button" data-share-copy>' + t.copy + '</button></div>',
         '  <div class="page-share-actions">',
-        '    <button type="button" data-share-native hidden>System share</button>',
+        '    <button type="button" data-share-native hidden>' + t.sys + '</button>',
         '    <a data-share-x href="#" target="_blank" rel="noopener noreferrer">X</a>',
         '    <a data-share-li href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>',
         '  </div>',
         '  <p class="page-share-status" data-share-status aria-live="polite"></p>',
-        '  <p class="page-share-hint">' + hintText + '</p>',
+        '  <p class="page-share-hint">' + t.hint + '</p>',
         '</div>'
       ].join('');
       document.body.appendChild(dialog);
@@ -240,7 +250,7 @@
     document.addEventListener('keydown', function (event) { if (event.key === 'Escape' && !dialog.hidden) close(); });
 
     dialog.querySelector('[data-share-copy]').addEventListener('click', function () {
-      var done = function () { say(copiedText); };
+      var done = function () { say(t.copied); };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(cleanUrl).then(done).catch(function () { input.select(); document.execCommand('copy'); done(); });
       } else {

@@ -387,6 +387,7 @@ html[lang="zh-CN"] .guide-main h1 {
 }
 
 .hub-row {
+  min-width: 0;
   background: var(--surface);
   border: 1.5px solid var(--line-strong);
   border-radius: 16px;
@@ -408,9 +409,24 @@ html[lang="zh-CN"] .guide-main h1 {
   padding: 18px 18px 20px;
   text-decoration: none;
   color: inherit;
+  min-width: 0;
 }
 
-.hub-row-title { display: block; font-size: 17px; font-weight: 800; line-height: 1.35; color: var(--ink-strong); }
+.hub-row-link > div { min-width: 0; }
+.hub-row-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 17px; font-weight: 800; line-height: 1.35; color: var(--ink-strong); overflow-wrap: anywhere; word-break: normal; }
+.lang-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  background: var(--paper-2);
+  color: var(--ink-strong);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.2;
+}
 .hub-row-desc { display: block; margin-top: 6px; font-size: 14px; line-height: 1.58; color: var(--ink-muted); }
 .hub-row-meta {
   display: flex;
