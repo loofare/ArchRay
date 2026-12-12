@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.7.1（2026-12-12）
+
+- **全站品牌与多语言重构（v077 Warm Paper Print Studio）**：启用全新 A1 矢量分层品牌图标（全站 favicon、页头与 3D/2D 视图 HUD、导出海报与离线单文件页签全部统一）；官网升级为暖米纸点阵印刷风格（支持浅色/深色双皮肤），全面支持 **6 种语言**（EN / 简体中文 / 日本語 / 한국어 / Deutsch / Español），覆盖首页、6 语种原生指南主页、6 语种安全情报总榜与 6 语种商用方案页（共 105 个可索引页、44 组对称 `hreflang`）。
+- **MCP 生态分发与 GitHub Marketplace**：`@archray/mcp@0.7.1` 上架 npm、Official MCP Registry（`io.github.loofare/archray`）与 Glama（含 `Dockerfile`、`glama.json` 质检与 Remote HTTP MCP `https://mcp.archray.dev/mcp`）；根目录新增 `action.yml` 上架 GitHub Marketplace（`uses: loofare/ArchRay@v0.7.1`）。
+- **安全情报扩充与 Open-Core 商用闭环**：公开核验安全情报扩充至 23 张（覆盖 npm / PyPI / Docker，7 路官方源每日同步）；明确 Open-Core 商用边界并上线 Stripe 订阅与自动发 Key 闭环（含 `/legal/terms/`、`/legal/privacy/`、`/legal/refund/` 14 天无理由退款政策）。
+
 ## v0.7.0（2026-12-10）
 
 - **架构感知安全升级底座（零 LLM 确定性扫描 + 爆炸半径降噪）**：新增 `archray scan`（解析 npm / pnpm / yarn、PyPI `requirements.txt` / `pyproject.toml` / `poetry.lock` / `uv.lock` 以及 `Dockerfile` / `docker-compose.yml` 中间件镜像，冷启动生成 `measured` 骨架图并将包与中间件归属至架构模块）与 `archray audit`（结合 `core/src/layers.ts` 暴露面定级与 `impactOf` 爆炸半径将 P0 紧急 / P1 重要 / P2 噪声分层，支持 `--advisory <ARC-ID> --prompt` 本地拼装架构级 AI 修复任务包）。
