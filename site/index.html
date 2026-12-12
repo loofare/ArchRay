@@ -8,7 +8,7 @@
   <meta name="msvalidate.01" content="FBCB6CBF6A95775EE745AB89B3ED4B77" />
   <meta name="author" content="David Yin" />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
-  <meta name="theme-color" content="#EAEAE8" />
+  <meta name="theme-color" content="#FBF6EC" />
   <meta property="og:title" content="ArchRay — Architecture Maps, Health Scores &amp; Third-Party Security" />
   <meta property="og:description" content="Free, zero-upload 3D/2D architecture maps, health scores and exposure-aware third-party vulnerability triage with guardrailed AI repair commands." />
   <meta property="og:type" content="website" />
@@ -92,32 +92,94 @@
       "name": "ArchRay — Architecture Maps, Health Scores & Third-Party Security",
       "description": "Free, zero-upload 3D/2D architecture maps, health scores and exposure-aware third-party vulnerability triage with guardrailed AI repair commands.",
       "inLanguage": "en",
-      "dateModified": "2026-12-11",
+      "dateModified": "2026-12-12",
       "isPartOf": {
         "@id": "https://archray.dev/#website"
       },
       "about": {
         "@id": "https://archray.dev/#software"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://archray.dev/#faq",
+      "inLanguage": "en",
+      "mainEntityOfPage": {
+        "@id": "https://archray.dev/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can commercial companies use the free MIT version at work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The local ArchRay CLI, 3D/2D offline viewer, health scoring and local Stdio MCP server are MIT-licensed and free for commercial internal use with no seat limits."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does ArchRay upload my source code or secrets to the cloud?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Architecture maps and health scores run 100% locally. When you opt into Guard monitoring, only public ecosystem, package name and version are synced, and strict mode keeps prompt assembly local."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does architecture-aware security triage cut 66% of noise?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ArchRay checks whether a vulnerable package sits on an internet-exposed ingress or core business flow versus an isolated dev or internal node, suppressing unreachable alerts while highlighting true P0 risk."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which AI coding assistants work with ArchRay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Claude Code, Cursor, Antigravity, Pi and Codex work out of the box via slash commands and @archray/mcp Stdio MCP, plus Remote HTTP MCP for Pro and Team subscribers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will ArchRay push commits or auto-upgrade dependencies?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Never. Every generated AI repair pack includes explicit guardrails forbidding git push, npm publish, reading .env secrets, or upgrading across breaking majors without a migration plan."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do Stripe subscriptions, API keys and refunds work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "After Stripe checkout, your API key arrives in seconds from alerts@archray.dev. You can cancel or manage invoices in the Stripe Customer Portal and request a full refund within 14 days."
+          }
+        }
+      ]
     }
   ]
 }</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="/styles/tokens.css?v=075" />
-  <link rel="stylesheet" href="/styles/site.css?v=075" />
-  <link rel="stylesheet" href="/styles/guides.css?v=075" />
-  <link rel="stylesheet" href="/styles/advisories.css?v=075" />
-  <link rel="stylesheet" href="/styles/home.css?v=075" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="/styles/tokens.css?v=076" />
+  <link rel="stylesheet" href="/styles/site.css?v=076" />
+  <link rel="stylesheet" href="/styles/guides.css?v=076" />
+  <link rel="stylesheet" href="/styles/advisories.css?v=076" />
+  <link rel="stylesheet" href="/styles/home.css?v=076" />
 </head><body>
-  <header class="site-header">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header is-home" id="siteHeader">
     <div class="wrap nav-bar">
       <a class="brand-mark" href="/" aria-label="ArchRay home">
-        <img class="brand-logo brand-logo-light" src="/images/logo-mark-light.svg" width="24" height="24" alt="ArchRay" />
-        <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="24" height="24" alt="ArchRay" />
-        <span class="brand-name">ARCHRAY</span>
+        <span class="brand-box">
+          <img class="brand-logo brand-logo-light" src="/images/logo-mark-light.svg" width="26" height="26" alt="ArchRay" />
+          <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="26" height="26" alt="ArchRay" />
+        </span>
+        <span class="brand-name">ArchRay</span>
+        <span class="brand-tag">v0.7.1</span>
       </a>
       <nav class="nav-links" id="primaryNav" aria-label="Open navigation">
         <a href="/" class="is-active" aria-current="page">Home</a>
@@ -129,16 +191,16 @@
       <div class="nav-tools">
         <div class="lang-menu" data-lang-menu>
           <button type="button" class="pill-ctl lang-trigger" data-lang-trigger aria-label="Language" aria-haspopup="menu" aria-expanded="false">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21M12 3c-2.5 2.6-3.8 5.7-3.8 9S9.5 18.4 12 21"/></svg><span data-lang-label>EN</span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            <span data-lang-label>EN</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
-          <div class="lang-pop" data-lang-pop role="menu" hidden><a class="lang-item is-active" href="/" hreflang="en" lang="en" role="menuitem" aria-current="true">English</a><a class="lang-item" href="/zh/" hreflang="zh-CN" lang="zh-CN" role="menuitem">简体中文</a><a class="lang-item" href="/ja/" hreflang="ja" lang="ja" role="menuitem">日本語</a><a class="lang-item" href="/ko/" hreflang="ko" lang="ko" role="menuitem">한국어</a><a class="lang-item" href="/de/" hreflang="de" lang="de" role="menuitem">Deutsch</a><a class="lang-item" href="/es/" hreflang="es" lang="es" role="menuitem">Español</a></div>
+          <div class="lang-pop" data-lang-pop role="menu" hidden><a class="lang-item is-active" href="/" hreflang="en" lang="en" role="menuitem" aria-current="true"><span>English</span><span class="lang-code">EN</span></a><a class="lang-item" href="/zh/" hreflang="zh-CN" lang="zh-CN" role="menuitem"><span>简体中文</span><span class="lang-code">ZH</span></a><a class="lang-item" href="/ja/" hreflang="ja" lang="ja" role="menuitem"><span>日本語</span><span class="lang-code">JA</span></a><a class="lang-item" href="/ko/" hreflang="ko" lang="ko" role="menuitem"><span>한국어</span><span class="lang-code">KO</span></a><a class="lang-item" href="/de/" hreflang="de" lang="de" role="menuitem"><span>Deutsch</span><span class="lang-code">DE</span></a><a class="lang-item" href="/es/" hreflang="es" lang="es" role="menuitem"><span>Español</span><span class="lang-code">ES</span></a></div>
         </div>
         <button type="button" class="pill-ctl" id="themeToggle" aria-label="Switch color theme">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
           <span class="hide-xs" data-theme-label>Dark</span>
         </button>
         <button type="button" class="pill-ctl share-ctl" id="shareToggle" aria-label="Share" aria-haspopup="dialog" aria-controls="pageShareDialog" title="Share">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" /></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" /></svg>
           <span class="hide-xs">Share</span>
         </button>
         <a class="pill-ctl nav-github" href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer" aria-label="ArchRay GitHub repository">
@@ -146,149 +208,315 @@
           <span>GitHub</span>
         </a>
         <button type="button" class="nav-toggle" id="navToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primaryNav">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" /></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" /></svg>
         </button>
       </div>
+      <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
     </div>
-    <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
   </header>
-  <main id="top">
-    <section class="hero home-hero">
+  <main id="main">
+    <section class="hero" id="top">
       <div class="wrap">
-        <h1>See your real architecture. Catch real dependency risks.</h1>
-        <p class="hero-lead">Free, zero-upload 3D/2D architecture maps and health scores—paired with exposure-aware third-party vulnerability diagnosis and guardrailed AI repair commands.</p>
-        <div class="hero-actions">
-          <a class="btn-primary" href="#pricing">Get started — free</a>
-          <a class="btn-ghost" href="/demo">Full-screen sandbox</a>
-          <button type="button" class="btn-link" data-open-film>28s overview</button>
+        <div class="hero-copy">
+          <span class="eyebrow">Free local CLI &amp; MCP · Zero source upload</span>
+          <h1>See your real <span class="stamp">architecture</span>.<br />Catch real risks.</h1>
+          <p class="lead">Free, zero-upload 3D/2D architecture maps and health scores — paired with exposure-aware third-party vulnerability diagnosis and guardrailed AI repair commands.</p>
+          <ul class="pts"><li style="--c:var(--sun)">Architecture Maps (MIT)</li><li style="--c:var(--mint)">0–100 Health Score</li><li style="--c:var(--sky)">3rd-Party Vulnerability Guard</li></ul>
+          <div class="ctas">
+            <a class="btn primary" href="#how">Get started — free</a>
+            <a class="btn" href="#liveSandbox">Try live 3D sandbox ↓</a>
+          </div>
+          <p class="hnote">
+            <span class="trust">MIT Open Source · Runs 100% locally · Claude Code, Cursor &amp; Codex MCP</span><br />
+            <button type="button" class="hero-film-link" data-open-film>Watch 28s product film →</button>
+          </p>
+        </div>
+        <div class="visual">
+          <a class="frame v-main" href="#liveSandbox" aria-label="ArchRay 3D Spatial Atrium interactive architecture map of FreshMart Commerce">
+            <img src="/images/demo-3d-en.webp" width="1400" height="840" alt="ArchRay 3D Spatial Atrium interactive architecture map of FreshMart Commerce" fetchpriority="high" decoding="async" />
+          </a>
+          <a class="frame v-health" href="#liveSandbox" aria-label="ArchRay Health Score hotspots lens showing measured vs estimated complexity">
+            <img src="/images/demo-health-en.webp" width="1400" height="840" alt="ArchRay Health Score hotspots lens showing measured vs estimated complexity" decoding="async" />
+          </a>
+          <a class="frame v-replace" href="#liveSandbox" aria-label="ArchRay Replaceability lens previewing Passport to Clerk migration diff">
+            <img src="/images/demo-replace-en.webp" width="1400" height="840" alt="ArchRay Replaceability lens previewing Passport to Clerk migration diff" decoding="async" />
+          </a>
         </div>
       </div>
-      <div class="wrap pillars">
-        <a class="pillar" href="#architecture"><strong>Architecture Maps</strong><span>Free · MIT</span><p>3D & 2D interactive views grounded in real <code class="code-face">file:line</code> source evidence.</p></a>
-        <a class="pillar" href="#architecture"><strong>Health Score</strong><span>Free · MIT</span><p>0–100 architecture score, coupling hotspots, and drop-in replacement prompts.</p></a>
-        <a class="pillar is-core" href="#security"><strong>3rd-Party Security</strong><span>Core · Pro Guard</span><p>Filter 66% of dependency noise and deliver guardrailed AI patch packs.</p></a>
-      </div>
     </section>
 
-    <section class="stage-wrap wrap" id="liveSandbox">
-      <div class="seg-tabs" role="tablist" aria-label="Live Sandbox">
-        <button type="button" class="is-active" data-lens="3d" role="tab" aria-selected="true">3D Spatial</button>
-        <button type="button" data-lens="2d" role="tab" aria-selected="false">2D Layout</button>
-        <button type="button" data-lens="health" role="tab" aria-selected="false">Health Score</button>
-        <button type="button" data-lens="replace" role="tab" aria-selected="false">Replaceability</button>
-      </div>
-      <p class="stage-note">Drag to orbit · Click any node for source evidence · Non-intrusive local scan</p>
-      <div class="stage-frame">
-        <iframe id="demoFrame" src="/demo?locale=en&amp;projection=3d&amp;lens=topology" title="Live Sandbox" loading="lazy" data-demo-base="/demo" data-locale="en"></iframe>
-      </div>
-    </section>
+    <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>3D Spatial Maps</span><span>2D Bento Layout</span><span>Health Score 0–100</span><span>Replaceability</span><span>Exposure Triage</span><span>Guardrailed AI Patches</span><span>Zero Source Upload</span><span>MIT Open Source</span><span>3D Spatial Maps</span><span>2D Bento Layout</span><span>Health Score 0–100</span><span>Replaceability</span><span>Exposure Triage</span><span>Guardrailed AI Patches</span><span>Zero Source Upload</span><span>MIT Open Source</span></div></div>
 
-    <section class="chapter wrap" id="architecture">
-      <div class="chapter-head">
-        <h2>Map your system and score its health in 30 seconds.</h2>
-        <p class="chapter-lead">Read-only, offline, and free for commercial teams. Generate verifiable architecture views and refactoring prompts before AI touches a single file.</p>
-      </div>
-      <div class="switch-bar" role="tablist">
-        <button type="button" class="is-active" data-c1="arch">3D / 2D Architecture Maps</button>
-        <button type="button" data-c1="health">Health Score & Optimization</button>
-      </div>
-      <figure class="media-frame">
-        <video id="c1Video" autoplay muted loop playsinline poster="/media/loop-1-arch-en.webp"><source id="c1Src" src="/media/loop-1-arch-en.mp4" type="video/mp4" /></video>
-        <figcaption><span data-c1-cap data-arch="Every module and edge maps to real file:line coordinates inside a single offline HTML file." data-health="Surface coupling hotspots and vendor lock-in with ready-to-paste AI migration prompts.">Every module and edge maps to real file:line coordinates inside a single offline HTML file.</span><span class="code-face">7,712 files · 196ms local scan</span></figcaption>
-      </figure>
-    </section>
-
-    <section class="chapter wrap" id="security">
-      <div class="chapter-head">
-        <h2>Cut 66% of dependency noise. Patch safely with AI.</h2>
-        <p class="chapter-lead">Every codebase relies on hundreds of third-party packages. ArchRay uses your real architecture to silence unreachable alerts, compute blast radius, and hand AI a bounded repair pack.</p>
-      </div>
-      <div class="switch-bar" role="tablist">
-        <button type="button" class="is-active" data-c2="triage">Exposure Triage & Blast Radius</button>
-        <button type="button" data-c2="fix">Guardrailed AI Repair Pack</button>
-      </div>
-      <figure class="media-frame">
-        <video id="c2Video" autoplay muted loop playsinline poster="/media/loop-2-triage-en.webp"><source id="c2Src" src="/media/loop-2-triage-en.mp4" type="video/mp4" /></video>
-        <figcaption><span data-c2-cap data-triage="Tested across 5,025 dependency instances: 710 raw findings reduced to 9 reachable P0 vulnerabilities." data-fix="Pins the minimal safe patch, enforces no-push / no-secrets guardrails, and includes verification tests.">Tested across 5,025 dependency instances: 710 raw findings reduced to 9 reachable P0 vulnerabilities.</span><span class="code-face">Zero auto-push · Developer stays in control</span></figcaption>
-      </figure>
-      <div class="ledger">
-        <div class="ledger-head"><span>Verified third-party advisories (7 official feeds, updated daily)</span><a href="/advisories/">Browse all 23 advisories</a></div>
-        <a class="ledger-row" href="https://archray.dev/advisories/jwt/arc-2026-0110/">
-      <span class="ledger-eco code-face">npm</span>
-      <span class="ledger-name code-face">jws</span>
-      <span class="ledger-desc">JWT signature verification bypass on public auth gateways</span>
-      <span class="ledger-safe code-face">Min safe 3.2.3</span>
-      <span class="ledger-id code-face">ARC-2026-0110</span>
-    </a><a class="ledger-row" href="https://archray.dev/advisories/nextjs/arc-2026-0101/">
-      <span class="ledger-eco code-face">npm</span>
-      <span class="ledger-name code-face">next</span>
-      <span class="ledger-desc">App Router server request and cache boundary flaws</span>
-      <span class="ledger-safe code-face">→ 15.2.3</span>
-      <span class="ledger-id code-face">ARC-2026-0101</span>
-    </a><a class="ledger-row" href="https://archray.dev/advisories/langchain/arc-2026-0113/">
-      <span class="ledger-eco code-face">PyPI</span>
-      <span class="ledger-name code-face">langchain-core</span>
-      <span class="ledger-desc">Deserialization and template boundary risk with upgrade notes</span>
-      <span class="ledger-safe code-face">Min safe 0.3.81</span>
-      <span class="ledger-id code-face">ARC-2026-0113</span>
-    </a>
-      </div>
-    </section>
-
-    <section class="chapter wrap" id="pricing">
-      <div class="chapter-head">
-        <h2>Free local core for teams. Pro for continuous security.</h2>
-        <p class="chapter-lead">Connect to Claude Code, Cursor, or CI in 30 seconds without touching production code or uploading source.</p>
-      </div>
-      <div class="cmd-box">
-        <div class="cmd-tabs" role="tablist">
-          <button type="button" class="is-active" data-cmd="mcp">MCP</button>
-          <button type="button" data-cmd="cli">CLI</button>
-          <button type="button" data-cmd="action">GitHub Action</button>
+    <section id="liveSandbox">
+      <div class="wrap">
+        <div class="head">
+          <div class="label" style="--c:var(--sky)">Live Sandbox</div>
+          <h2>Click around a real codebase before installing anything.</h2>
+          <p>FreshMart Commerce (5 layers, 16 modules, 19 directed edges). Switch projections and diagnostic lenses directly inside the viewer.</p>
         </div>
-        <pre><code id="cmdText">npx -y @archray/mcp</code></pre>
-        <button type="button" class="cmd-copy" data-copy-cmd data-label="Copy" data-copied="Copied">Copy</button>
+        <div class="sandbox-bar">
+          <div class="stage-tabs" role="tablist" aria-label="Live Sandbox">
+            <button type="button" class="is-active on" data-lens="3d" role="tab" aria-selected="true">3D Spatial</button>
+            <button type="button" data-lens="2d" role="tab" aria-selected="false">2D Layout</button>
+            <button type="button" data-lens="health" role="tab" aria-selected="false">Health Score</button>
+            <button type="button" data-lens="replace" role="tab" aria-selected="false">Replaceability</button>
+          </div>
+          <a class="btn sandbox-open" href="/demo">Full-screen sandbox ↗</a>
+        </div>
+        <div class="demo-stage-frame">
+          <iframe id="demoFrame" src="/demo?locale=en&amp;projection=3d&amp;lens=topology" title="Live Sandbox" loading="lazy" data-demo-base="/demo" data-locale="en"></iframe>
+        </div>
+        <p class="stage-note">Drag to orbit · Click any node for source file:line evidence · Non-intrusive local scan</p>
       </div>
-      <div class="tiers">
-        <article class="tier">
-          <p class="tier-meta">Free · MIT Commercial-Friendly</p><h3>Local Core</h3><p>For individual devs and internal commercial company use.</p>
-          <ul><li><strong>3D / 2D architecture maps</strong> &amp; offline HTML</li><li><strong>Health score</strong>, hotspots &amp; replacement prompts</li><li>Manual local dependency triage &amp; Stdio MCP</li><li>1 trial project on weekly public digest</li></ul>
-          <a class="tier-cta" href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">Use free on GitHub</a>
-        </article>
-        <article class="tier is-pro">
-          <p class="tier-meta">$49/yr Early Bird · or $9/mo</p><h3>Security Guard Pro</h3><p>Continuous third-party vulnerability monitoring &amp; AI patch packs.</p>
-          <ul><li><strong>Up to 5 production projects</strong> guarded 24/7</li><li><strong>Instant P0 alerts</strong> via Email, Slack, Feishu &amp; DingTalk</li><li><strong>Minimal safe patches</strong>, breaking-change playbooks &amp; mitigations</li><li><strong>Expert guardrailed AI repair packs</strong> via Remote MCP &amp; CLI</li></ul>
-          <a class="tier-cta" href="/pro/#plans">Get Pro — $49/yr</a>
-        </article>
-        <article class="tier">
-          <p class="tier-meta">$249/yr · or $29/mo</p><h3>Team &amp; Enterprise</h3><p>Multi-repo fleets, strict zero-metadata privacy &amp; self-hosted hub.</p>
-          <ul><li><strong>Up to 25 repositories</strong> (50+ Enterprise custom)</li><li><strong>Strict zero-metadata mode</strong> (local-only prompt assembly)</li><li>5-line CI SBOM sync &amp; shared team keys</li><li>Priority triage &amp; optional private hub deployment</li></ul>
-          <a class="tier-cta" href="/pro/#plans">View Team plans</a>
-        </article>
-      </div>
-      <p class="license-line"><strong>Open-Core boundary:</strong> The local ArchRay CLI, 3D/2D viewer, health scoring, and local MCP are MIT-licensed and free for commercial internal use. The cloud vulnerability intelligence hub, curated upgrade playbooks, and guardrailed AI repair packs are proprietary commercial services.</p>
     </section>
 
-    <section class="chapter wrap home-news" aria-labelledby="home-adv-title">
-      <div class="chapter-head"><h2 id="home-adv-title">Verified third-party advisories (7 official feeds, updated daily)</h2></div>
-      <div class="home-adv-list" id="homeAdvList" data-live-feed="https://mcp.archray.dev/v1/feed.json" data-fallback-feed="/advisories/feed.json" data-locale="en" data-static-updated="2026-12-10T06:12:22.826Z"><a class="home-adv-card" data-advisory="ARC-2026-0120" href="https://archray.dev/advisories/mongodb/arc-2026-0120/"><span class="sev-badge is-p0">P0</span><span class="eco-badge">npm</span><strong>mongodb · ARC-2026-0120</strong><span class="home-adv-copy">The MongoDB Node driver trusts malicious DNS SRV targets for mongodb+srv://, redirecting database traffic to an attacker host; TLS follows the redirected host and does not block it. Upgrade to 7.8.0, or temporarily use an explicit mongodb:// host list.</span><span class="ver-badge">→ 7.8.0</span></a><a class="home-adv-card" data-advisory="ARC-2026-0121" href="https://archray.dev/advisories/langchain/arc-2026-0121/"><span class="sev-badge is-p0">P0</span><span class="eco-badge">PyPI</span><strong>langchain-core · ARC-2026-0121</strong><span class="home-adv-copy">LangChain Core dumps/dumpd does not escape an internal lc key in user-controlled dictionaries, allowing arbitrary object injection through load/loads and environment secret extraction. Upgrade to 0.3.81 or 1.2.5 and keep untrusted input out of the serialization boundary.</span><span class="ver-badge">→ 0.3.81</span></a><a class="home-adv-card" data-advisory="ARC-2026-0122" href="https://archray.dev/advisories/nextjs/arc-2026-0122/"><span class="sev-badge is-p0">P0</span><span class="eco-badge">npm</span><strong>next · ARC-2026-0122</strong><span class="home-adv-copy">Next.js Image Optimization on glibc Linux can trigger an upstream image-library memory flaw when processing malicious SVG, leading to unauthenticated remote code execution. Upgrade to 15.5.28 or 16.4.1 and ensure sharp &gt;=0.35.5 or disable dangerouslyAllowSVG.</span><span class="ver-badge">→ 15.5.28</span></a></div>
+    <section id="features">
+    <div class="wrap">
+      <div class="head">
+        <div class="label" style="--c:var(--mint)">Outputs</div>
+        <h2>One repo in, four artifacts out.</h2>
+        <p>Run one local scan. ArchRay separates deterministic topology layout from third-party CVE noise and hands your AI coding agent bounded next steps.</p>
+      </div>
+      <div class="story">
+        <ol class="rail"><li class="st on" style="--c:var(--sky)">
+      <span class="n">01</span>
+      <div class="k">Artifact 01</div>
+      <h3>3D &amp; 2D Architecture Maps</h3>
+      <p>Interactive layered maps grounded in real sourcePaths and file:line coordinates inside a single offline HTML file.</p>
+      <div class="meta">
+        <span class="chip">Free · MIT</span>
+        <span>7,712 files · 196ms local scan</span>
+        <a class="glink" href="/guides/generate-architecture-diagram-from-codebase/">Read guide →</a>
+      </div>
+      <figure><video autoplay muted loop playsinline poster="/media/loop-1-arch-en.webp"><source src="/media/loop-1-arch-en.mp4" type="video/mp4" /></video></figure>
+    </li>
+<li class="st" style="--c:var(--mint)">
+      <span class="n">02</span>
+      <div class="k">Artifact 02</div>
+      <h3>Health Score &amp; Replaceability</h3>
+      <p>Surface 0–100 health scores, coupling hotspots and vendor lock-in with drop-in AI replacement prompts.</p>
+      <div class="meta">
+        <span class="chip">Free · MIT</span>
+        <span>Measured vs ≈ estimated provenance</span>
+        <a class="glink" href="/guides/codebase-onboarding-health-migration/">Health &amp; migration →</a>
+      </div>
+      <figure><video autoplay muted loop playsinline poster="/media/loop-2-health-en.webp"><source src="/media/loop-2-health-en.mp4" type="video/mp4" /></video></figure>
+    </li>
+<li class="st" style="--c:var(--sun)">
+      <span class="n">03</span>
+      <div class="k">Artifact 03</div>
+      <h3>Exposure Triage &amp; Blast Radius</h3>
+      <p>Use your real architecture to silence unreachable dependency alerts, rank P0/P1 risks, and compute upstream impact.</p>
+      <div class="meta">
+        <span class="chip cost">Core · Pro Guard</span>
+        <span>5,025 packages → 9 reachable P0</span>
+        <a class="glink" href="/guides/architecture-aware-security-upgrade/">Security audit →</a>
+      </div>
+      <figure><video autoplay muted loop playsinline poster="/media/loop-2-triage-en.webp"><source src="/media/loop-2-triage-en.mp4" type="video/mp4" /></video></figure>
+    </li>
+<li class="st" style="--c:var(--tomato)">
+      <span class="n">04</span>
+      <div class="k">Artifact 04</div>
+      <h3>Guardrailed AI Repair Pack</h3>
+      <p>Lock the minimal same-branch patch, enforce no-push / no-secrets guardrails, and include regression verification steps.</p>
+      <div class="meta">
+        <span class="chip cost">Pro Guard</span>
+        <span>Zero auto-push · Developer stays in control</span>
+        <a class="glink" href="/guides/ai-dependency-upgrade-guardrails/">AI guardrails →</a>
+      </div>
+      <figure><video autoplay muted loop playsinline poster="/media/loop-3-ai-fix-en.webp"><source src="/media/loop-3-ai-fix-en.mp4" type="video/mp4" /></video></figure>
+    </li></ol>
+        <div class="stage">
+          <div class="stage-box" aria-hidden="true"><figure class="sf on" style="--c:var(--sky)">
+      <video autoplay muted loop playsinline poster="/media/loop-1-arch-en.webp"><source src="/media/loop-1-arch-en.mp4" type="video/mp4" /></video>
+      <figcaption><i>01</i>3D &amp; 2D Architecture Maps</figcaption>
+    </figure>
+<figure class="sf" style="--c:var(--mint)">
+      <video autoplay muted loop playsinline poster="/media/loop-2-health-en.webp"><source src="/media/loop-2-health-en.mp4" type="video/mp4" /></video>
+      <figcaption><i>02</i>Health Score &amp; Replaceability</figcaption>
+    </figure>
+<figure class="sf" style="--c:var(--sun)">
+      <video autoplay muted loop playsinline poster="/media/loop-2-triage-en.webp"><source src="/media/loop-2-triage-en.mp4" type="video/mp4" /></video>
+      <figcaption><i>03</i>Exposure Triage &amp; Blast Radius</figcaption>
+    </figure>
+<figure class="sf" style="--c:var(--tomato)">
+      <video autoplay muted loop playsinline poster="/media/loop-3-ai-fix-en.webp"><source src="/media/loop-3-ai-fix-en.mp4" type="video/mp4" /></video>
+      <figcaption><i>04</i>Guardrailed AI Repair Pack</figcaption>
+    </figure></div>
+          <div class="stage-tabs" role="tablist" aria-label="Outputs"><button type="button" role="tab" aria-selected="true" class="on" data-i="0" aria-label="01 3D &amp; 2D Architecture Maps">01</button><button type="button" role="tab" aria-selected="false" class="" data-i="1" aria-label="02 Health Score &amp; Replaceability">02</button><button type="button" role="tab" aria-selected="false" class="" data-i="2" aria-label="03 Exposure Triage &amp; Blast Radius">03</button><button type="button" role="tab" aria-selected="false" class="" data-i="3" aria-label="04 Guardrailed AI Repair Pack">04</button></div>
+        </div>
+      </div>
+      <p class="story-foot">Also included: <b>Stdio &amp; Remote MCP</b> (<code>@archray/mcp</code>), <b>5-line GitHub Action SBOM sync</b>, and <b>strict zero-metadata mode</b>.</p>
+    </div>
+  </section>
+
+    <section class="shelf-sec" id="advisories">
+      <div class="wrap">
+        <div class="head">
+          <div class="label" style="--c:var(--tomato)">Advisories</div>
+          <h2>Verified third-party advisories — updated daily.</h2>
+          <p>Seven official security feeds cross-checked into branch-level minimum safe versions. Public pages expose decisions only; playbooks stay in Pro.</p>
+        </div>
+        <div class="home-adv-list" id="homeAdvList" data-live-feed="https://mcp.archray.dev/v1/feed.json" data-fallback-feed="/advisories/feed.json" data-locale="en" data-static-updated="2026-12-10T06:12:22.826Z"><a class="home-adv-card" data-advisory="ARC-2026-0120" href="https://archray.dev/advisories/mongodb/arc-2026-0120/"><span class="sev-badge is-p0">P0 · URGENT</span><span class="eco-badge">npm</span><strong>mongodb · ARC-2026-0120</strong><span class="home-adv-copy">The MongoDB Node driver trusts malicious DNS SRV targets for mongodb+srv://, redirecting database traffic to an attacker host; TLS follows the redirected host and does not block it. Upgrade to 7.8.0, or temporarily use an explicit mongodb:// host list.</span><span class="ver-badge">→ 7.8.0</span></a><a class="home-adv-card" data-advisory="ARC-2026-0121" href="https://archray.dev/advisories/langchain/arc-2026-0121/"><span class="sev-badge is-p0">P0 · URGENT</span><span class="eco-badge">PyPI</span><strong>langchain-core · ARC-2026-0121</strong><span class="home-adv-copy">LangChain Core dumps/dumpd does not escape an internal lc key in user-controlled dictionaries, allowing arbitrary object injection through load/loads and environment secret extraction. Upgrade to 0.3.81 or 1.2.5 and keep untrusted input out of the serialization boundary.</span><span class="ver-badge">→ 0.3.81</span></a><a class="home-adv-card" data-advisory="ARC-2026-0122" href="https://archray.dev/advisories/nextjs/arc-2026-0122/"><span class="sev-badge is-p0">P0 · URGENT</span><span class="eco-badge">npm</span><strong>next · ARC-2026-0122</strong><span class="home-adv-copy">Next.js Image Optimization on glibc Linux can trigger an upstream image-library memory flaw when processing malicious SVG, leading to unauthenticated remote code execution. Upgrade to 15.5.28 or 16.4.1 and ensure sharp &gt;=0.35.5 or disable dangerouslyAllowSVG.</span><span class="ver-badge">→ 15.5.28</span></a></div>
+        <div class="shelf-actions">
+          <a class="btn" href="/advisories/">Browse all 23 advisories →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <div class="head">
+          <div class="label" style="--c:var(--sky)">Quick Start</div>
+          <h2>Three steps. Thirty seconds.</h2>
+        </div>
+        <div class="steps"><div class="step" style="--c:var(--sun)"><h3>Attach MCP or CLI</h3><p>Run npx -y @archray/mcp in Claude Code, Cursor or Codex, or install the zero-dependency wrapper into .archray/.</p></div><div class="step" style="--c:var(--mint)"><h3>Generate local map &amp; score</h3><p>Inspect 3D/2D layers, coupling hotspots and lock-in risk offline in one HTML file with zero source upload.</p></div><div class="step" style="--c:var(--sky)"><h3>Triage &amp; guard dependencies</h3><p>Scan lockfiles and Docker middleware locally, or add Pro Guard for daily P0/P1 alerts and AI repair packs.</p></div></div>
+        <div class="cmd-box">
+          <div class="cmd-tabs" role="tablist">
+            <button type="button" class="is-active" data-cmd="mcp">MCP</button>
+            <button type="button" data-cmd="cli">CLI / Skill</button>
+            <button type="button" data-cmd="action">GitHub Action</button>
+          </div>
+          <pre><code id="cmdText">npx -y @archray/mcp</code></pre>
+          <button type="button" class="cmd-copy" data-copy-cmd data-label="Copy" data-copied="Copied">Copy</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" style="padding-top:24px;">
+      <div class="wrap">
+        <div class="head">
+          <div class="label" style="--c:var(--mint)">Free &amp; Pro</div>
+          <h2>Local core stays MIT free. Guard &amp; playbooks scale with Pro.</h2>
+        </div>
+        <div class="duo">
+          <div class="blk free">
+            <h3>Always Free · MIT</h3>
+            <p class="s">On your machine · zero source upload · commercial-friendly</p>
+            <ul><li>3D &amp; 2D Architecture Maps<span>Single offline HTML · file:line evidence</span></li><li>0–100 Health Score<span>Coupling hotspots &amp; lock-in signals</span></li><li>Replaceability Diffs<span>Copyable AI migration prompts</span></li><li>Local Stdio MCP<span>@archray/mcp across 5 coding hosts</span></li><li>Manual Lockfile Scan<span>npm / pnpm / yarn / PyPI / Docker</span></li><li>1 Trial Guard Project<span>Weekly public advisory digest</span></li></ul>
+            <p class="f">MIT-licensed and free for individual developers and internal commercial company use.</p>
+          </div>
+          <div class="blk ai">
+            <h3>Security Guard Pro &amp; Team</h3>
+            <p class="s">Continuous vulnerability patrol &amp; bounded AI patch packs</p>
+            <div class="ai-g"><div style="--c:var(--sun)"><i>Pro · $49/yr</i><b>Up to 5 Repos</b><span>Daily 08:30 patrol + instant P0 alerts</span></div><div style="--c:var(--tomato)"><i>Channels</i><b>Email &amp; Webhooks</b><span>Slack, Feishu, DingTalk &amp; Cloudflare Email</span></div><div style="--c:var(--sky)"><i>Playbooks</i><b>Min Safe Patches</b><span>Breaking-change notes &amp; workarounds</span></div><div style="--c:var(--mint)"><i>Team · $249/yr</i><b>25–50+ Repos</b><span>5-line CI SBOM sync &amp; strict mode</span></div></div>
+            <p class="f">Only sanitized package names and versions leave your CI when you opt in; strict mode assembles AI prompts 100% locally.</p>
+          </div>
+        </div>
+
+        <div class="pricing">
+          <div class="copy">
+            <div class="head" style="margin-bottom:24px">
+              <div class="label" style="--c:var(--sun)">Pricing</div>
+              <h2>Free local core. Predictable receipt for teams.</h2>
+            </div>
+            <p>The ArchRay CLI, 3D/2D viewer, health scoring and local MCP are <span class="hl">MIT open source and free for internal company use</span> — no account and no telemetry.</p>
+          <p>When you want <span class="hl">continuous 24/7 dependency monitoring</span>, instant P0 email/webhook alerts, curated upgrade playbooks and guardrailed AI patch packs, pick Pro or Team via Stripe.</p>
+          <p><span class="hl">14-day no-questions-asked refund</span> on every subscription, plus instant self-serve cancellation via the Stripe Customer Portal.</p>
+            <p class="pnote">Instant API key delivered via email right after checkout. Strict mode never sends paths or secrets. <a class="glink" href="https://billing.stripe.com/p/login/14A4gAg8e1qR3Ur43Ib7y00" target="_blank" rel="noopener noreferrer">Manage Billing</a></p>
+            <div class="ctas" style="margin-top:24px">
+              <a class="btn primary" href="/pro/#plans">Compare plans &amp; subscribe →</a>
+            </div>
+          </div>
+          <div>
+            <div class="receipt">
+              <span class="r-stamp">14D<br />REFUND</span>
+              <div class="r-h"><b>ARCHRAY GUARD</b><small>OPEN-CORE RECEIPT · STRIPE CHECKOUT</small></div>
+              <div class="r-rows"><div class="r-row free">
+          <span>Local Core (MIT)<small>3D/2D maps · Health · Stdio MCP</small></span>
+          <span class="c">Unlimited</span>
+          <span class="p">$0</span>
+        </div>
+<div class="r-row rec">
+          <span>Security Guard Pro<small>Up to 5 repos · P0 instant · AI packs</small></span>
+          <span class="c">Early Bird</span>
+          <span class="p">$49/yr</span>
+        </div>
+<div class="r-row">
+          <span>Team &amp; Enterprise<small>25+ repos · CI SBOM · Strict mode</small></span>
+          <span class="c">Multi-repo</span>
+          <span class="p">$249/yr</span>
+        </div></div>
+              <div class="r-f">Also available monthly ($9/mo Pro · $29/mo Team)<br />Secure Stripe billing · Manage or cancel anytime</div>
+              <div class="barcode"></div>
+              <div class="r-f">ZERO SOURCE UPLOAD</div>
+            </div>
+            <a class="btn primary receipt-cta" href="/pro/#plans">Choose a plan →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" style="padding-top:24px;">
+      <div class="wrap">
+        <div class="head">
+          <div class="label" style="--c:var(--sky)">FAQ</div>
+          <h2>Questions teams ask before installing.</h2>
+        </div>
+        <p class="def"><strong>ArchRay</strong> turns a local codebase into deterministic 3D/2D architecture maps and health scores under MIT, and optionally connects sanitized dependency manifests to the ArchRay Security Guard hub for exposure-aware P0/P1 alerts and guardrailed AI repair packs.</p>
+        <div class="faq"><details class="faq-item" style="--c:var(--tomato)" open>
+          <summary>Can commercial companies use the free MIT version at work?</summary>
+          <p>Yes. The local ArchRay CLI, 3D/2D offline viewer, health scoring and local Stdio MCP server are MIT-licensed and free for commercial internal use with no seat limits.</p>
+        </details>
+<details class="faq-item" style="--c:var(--sun)" open>
+          <summary>Does ArchRay upload my source code or secrets to the cloud?</summary>
+          <p>No. Architecture maps and health scores run 100% locally. When you opt into Guard monitoring, only public ecosystem, package name and version are synced, and strict mode keeps prompt assembly local.</p>
+        </details>
+<details class="faq-item" style="--c:var(--mint)">
+          <summary>How does architecture-aware security triage cut 66% of noise?</summary>
+          <p>ArchRay checks whether a vulnerable package sits on an internet-exposed ingress or core business flow versus an isolated dev or internal node, suppressing unreachable alerts while highlighting true P0 risk.</p>
+        </details>
+<details class="faq-item" style="--c:var(--sky)">
+          <summary>Which AI coding assistants work with ArchRay?</summary>
+          <p>Claude Code, Cursor, Antigravity, Pi and Codex work out of the box via slash commands and @archray/mcp Stdio MCP, plus Remote HTTP MCP for Pro and Team subscribers.</p>
+        </details>
+<details class="faq-item" style="--c:var(--pink)">
+          <summary>Will ArchRay push commits or auto-upgrade dependencies?</summary>
+          <p>Never. Every generated AI repair pack includes explicit guardrails forbidding git push, npm publish, reading .env secrets, or upgrading across breaking majors without a migration plan.</p>
+        </details>
+<details class="faq-item" style="--c:var(--ink)">
+          <summary>How do Stripe subscriptions, API keys and refunds work?</summary>
+          <p>After Stripe checkout, your API key arrives in seconds from alerts@archray.dev. You can cancel or manage invoices in the Stripe Customer Portal and request a full refund within 14 days.</p>
+        </details></div>
+      </div>
+    </section>
+
+    <section class="end">
+      <div class="wrap">
+        <h2>Map your <span class="stamp">system</span>.<br />Patch only what matters.</h2>
+        <p>Start free locally in 30 seconds — or turn on continuous P0/P1 guard for your production repos.</p>
+        <div class="end-ctas">
+          <a class="btn primary" href="#how">Get started — free</a>
+          <a class="btn" href="/pro/#plans">View Pro &amp; Team plans</a>
+        </div>
+      </div>
     </section>
   </main>
 
+  <aside class="lbar" id="lbar" hidden><p id="lbar-msg"></p><div class="lbar-btns"><button type="button" class="btn primary" id="lbar-go"></button><button type="button" class="lbar-stay" id="lbar-stay"></button></div></aside>
+
   <div class="film-modal" data-film-modal hidden>
-    <div class="film-dialog" role="dialog" aria-modal="true" aria-label="ArchRay — 28s Overview">
-      <div class="film-head"><span>ArchRay — 28s Overview</span><button type="button" data-close-film aria-label="Close">×</button></div>
+    <div class="film-dialog" role="dialog" aria-modal="true" aria-label="ArchRay — 28s Product Overview">
+      <div class="film-head"><span>ArchRay — 28s Product Overview</span><button type="button" data-close-film aria-label="Close">×</button></div>
       <video controls playsinline preload="none" poster="/media/poster-0s.webp"><source src="/media/archray-launch-web.mp4" type="video/mp4" /></video>
     </div>
   </div>
-  <script src="/home.js?v=075" defer></script>
-  <script src="/advisories-live.js?v=075" defer></script>
+  <script src="/home.js?v=076" defer></script>
+  <script src="/advisories-live.js?v=076" defer></script>
   <footer class="site-footer">
-    <div class="wrap footer-row">
-      <p style="font-size: 0.88rem;"><strong style="color: var(--ink-strong);">ArchRay</strong> · MIT Open-Source Project · AI-First Spatial Architecture Visualizer</p>
-      <div class="footer-links">
+    <div class="wrap footer-inner">
+      <a class="brand-mark footer-brand" href="/" aria-label="ArchRay home">
+        <span class="brand-box is-sm">
+          <img class="brand-logo brand-logo-light" src="/images/logo-mark-light.svg" width="22" height="22" alt="ArchRay" />
+          <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="22" height="22" alt="ArchRay" />
+        </span>
+        <span class="brand-name">ArchRay</span>
+      </a>
+      <nav class="footer-links" aria-label="Footer navigation">
         <a href="/">Home</a>
         <a href="/guides/">Guides</a>
+        <a href="/compare/mermaid-structurizr-eraser/">Compare</a>
+        <a href="/changelog/">Changelog</a>
         <a href="/advisories/">Advisories</a>
         <a href="/pro/">Pro</a>
         <a href="/demo">Live Demo</a>
@@ -300,9 +528,11 @@
         <a href="https://billing.stripe.com/p/login/14A4gAg8e1qR3Ur43Ib7y00" target="_blank" rel="noopener noreferrer">Manage Billing</a>
         <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:pro@archray.dev">pro@archray.dev</a>
-      </div>
+      </nav>
+      <span class="footer-copy">Made by <a class="maker" href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">David Yin</a> · MIT Open-Source · 3D/2D Architecture Maps, Health Scores & Security Guard</span>
+      <span class="footer-fn">Local CLI & viewer run 100% offline · Cloud Guard & Playbooks via Pro</span>
     </div>
   </footer>
-  <script src="/guides.js?v=075" defer></script>
+  <script src="/guides.js?v=076" defer></script>
 </body>
 </html>

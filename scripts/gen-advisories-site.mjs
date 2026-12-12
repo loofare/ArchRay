@@ -142,7 +142,7 @@ function renderDetail(card, isZh) {
   const crumb = breadcrumb(isZh, [`<a href="${isZh ? '/zh/' : '/'}">ArchRay</a>`, `<a href="${isZh ? '/zh/advisories/' : '/advisories/'}">${isZh ? '安全升级情报' : 'Security advisories'}</a>`, `<span aria-current="page">${esc(name)} ${esc(id)}</span>`]);
   return `${head({ isZh, title, description, url, pair: { en: enUrl, zh: zhUrl }, graph: g, type: 'article' })}
 ${header({ isZh, active: 'advisories', pair: { en: enUrl, zh: zhUrl } })}
-  <main class="wrap guide-main">
+  <main id="main" class="wrap guide-main">
     ${crumb}
     <div class="guide-shell">
       <article class="guide-article">
@@ -196,6 +196,7 @@ const ADV_I18N = {
   en: {
     title: 'Security upgrade advisories — minimum safe versions and signals',
     description: 'Verified npm, PyPI and Docker security upgrade advisories from ArchRay: P0/P1/P2 urgency, branch safe versions, CVE/GHSA/KEV/EPSS signals and official sources.',
+    eyebrow: 'Verified Vulnerability Feed · Daily Sync',
     h1: 'Security upgrade advisories',
     verified: 'verified', p0: 'P0 urgent', p1: 'P1 important', ecos: 'ecosystems',
     fresh: '7 official sources sync daily at 08:30 · P0 urgent fast lane', updated: 'Updated',
@@ -208,6 +209,7 @@ const ADV_I18N = {
   zh: {
     title: '安全升级情报 — 分支最小安全版本与漏洞信号',
     description: 'ArchRay 已核验的 npm、PyPI 与 Docker 安全升级情报：P0/P1/P2 紧急度、分支最小安全版本、CVE/GHSA/KEV/EPSS 信号与官方来源。',
+    eyebrow: '公开漏洞情报目录 · 每日同步',
     h1: '安全升级情报',
     verified: '已核验情报', p0: 'P0 紧急', p1: 'P1 重要', ecos: '生态',
     fresh: '7 大官方源每日 08:30 自动同步 · P0 紧急快车道实时插播', updated: '最近更新',
@@ -220,6 +222,7 @@ const ADV_I18N = {
   ja: {
     title: 'セキュリティ更新アドバイザリ — 安全な最小バージョンとシグナル',
     description: 'ArchRay が検証した npm、PyPI、Docker のセキュリティ更新情報。P0/P1/P2 の緊急度、ブランチ別の安全な最小バージョン、CVE/GHSA/KEV/EPSS シグナルと公式ソースを掲載。',
+    eyebrow: '公開脆弱性フィード · 毎日同期',
     h1: 'セキュリティ更新アドバイザリ',
     verified: '検証済み', p0: 'P0 緊急', p1: 'P1 重要', ecos: 'エコシステム',
     fresh: '7つの公式ソースを毎日 08:30 に同期 · P0 緊急ファストレーン', updated: '更新',
@@ -232,6 +235,7 @@ const ADV_I18N = {
   ko: {
     title: '보안 업그레이드 공지 — 최소 안전 버전과 신호',
     description: 'ArchRay가 검증한 npm, PyPI, Docker 보안 업그레이드 정보. P0/P1/P2 긴급도, 브랜치별 최소 안전 버전, CVE/GHSA/KEV/EPSS 신호와 공식 출처를 제공합니다.',
+    eyebrow: '공개 보안 피드 · 매일 동기화',
     h1: '보안 업그레이드 공지',
     verified: '검증됨', p0: 'P0 긴급', p1: 'P1 중요', ecos: '생태계',
     fresh: '7개 공식 소스를 매일 08:30에 동기화 · P0 긴급 패스트레인', updated: '업데이트',
@@ -244,6 +248,7 @@ const ADV_I18N = {
   de: {
     title: 'Sicherheits-Upgrade-Advisories — minimale sichere Versionen und Signale',
     description: 'ArchRay-verifizierte Sicherheits-Updates für npm, PyPI und Docker: P0/P1/P2-Dringlichkeit, sichere Mindestversionen pro Branch sowie CVE/GHSA/KEV/EPSS-Signale.',
+    eyebrow: 'Verifizierter Security-Feed · Täglich aktualisiert',
     h1: 'Sicherheits-Upgrade-Advisories',
     verified: 'verifiziert', p0: 'P0 dringend', p1: 'P1 wichtig', ecos: 'Ökosysteme',
     fresh: '7 offizielle Quellen, täglich 08:30 synchronisiert · P0-Schnellspur', updated: 'Aktualisiert',
@@ -256,6 +261,7 @@ const ADV_I18N = {
   es: {
     title: 'Avisos de actualización de seguridad — versiones mínimas seguras y señales',
     description: 'Avisos de seguridad verificados por ArchRay para npm, PyPI y Docker: urgencia P0/P1/P2, versiones mínimas seguras por rama, señales CVE/GHSA/KEV/EPSS y fuentes oficiales.',
+    eyebrow: 'Feed Verificado · Sincronización Diaria',
     h1: 'Avisos de actualización de seguridad',
     verified: 'verificados', p0: 'P0 urgente', p1: 'P1 importante', ecos: 'ecosistemas',
     fresh: '7 fuentes oficiales sincronizadas a las 08:30 · vía rápida P0', updated: 'Actualizado',
@@ -295,7 +301,7 @@ function renderIndex(lang) {
             <span class="sev-badge ${sevClass(card.urgency)}">${sevLabel(card.urgency)} · ${sevText(card.urgency)}</span>
             <span class="eco-badge">${esc(card.component.ecosystem)}</span>
             <span class="ver-badge">→ ${esc(firstSafe)}</span>
-            <span class="adv-row-arrow" aria-hidden="true">${lang === 'zh' ? '查看' : 'View'} <span class="svg-arrow" aria-hidden="true"></span></span>
+            <span class="adv-row-arrow" aria-hidden="true">${lang === 'zh' ? '查看 →' : 'View →'}</span>
           </div>
           <h2 class="adv-row-title">${esc(card.component.name)} · ${esc(card.advisory_id)}</h2>
           <p class="adv-row-summary">${esc(summary)}</p>
@@ -307,8 +313,9 @@ function renderIndex(lang) {
   const crumb = breadcrumb(lang, [`<a href="${meta.prefix || ''}/">ArchRay</a>`, `<span aria-current="page">${t.crumb}</span>`]);
   return `${head({ lang, title: `${t.title} — ArchRay`, description: t.description, url, pair, graph: g })}
 ${header({ lang, active: 'advisories', pair })}
-  <main class="wrap guide-main">
+  <main id="main" class="wrap guide-main">
     ${crumb}
+    <span class="eyebrow">${esc(t.eyebrow)}</span>
     <h1>${t.h1}</h1>
     <p class="guide-lead">${esc(t.description)}</p>
     <div class="adv-stats">

@@ -7,7 +7,7 @@
   <meta name="description" content="LangChain Core 的 dumps/dumpd 未转义用户可控字典中的内部 lc 键，经 load/loads 可注入任意对象并提取环境变量密钥。升级到 0.3.81 或 1.2.5，并禁止不可信输入直接进入序列化边界。 紧急度 P0_URGENT；查看分支最小安全版本、CVE/GHSA 信号与官方来源。 (ARC-2026-…" />
   <meta name="author" content="David Yin" />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
-  <meta name="theme-color" content="#EAEAE8" />
+  <meta name="theme-color" content="#FBF6EC" />
   <meta property="og:title" content="langchain-core ARC-2026-0121 安全升级情报 — 最小安全版本与影响面" />
   <meta property="og:description" content="LangChain Core 的 dumps/dumpd 未转义用户可控字典中的内部 lc 键，经 load/loads 可注入任意对象并提取环境变量密钥。升级到 0.3.81 或 1.2.5，并禁止不可信输入直接进入序列化边界。 紧急度 P0_URGENT；查看分支最小安全版本、CVE/GHSA 信号与官方来源。 (ARC-2026-…" />
   <meta property="og:type" content="article" />
@@ -147,21 +147,25 @@
 }</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="/styles/tokens.css?v=075" />
-  <link rel="stylesheet" href="/styles/site.css?v=075" />
-  <link rel="stylesheet" href="/styles/guides.css?v=075" />
-  <link rel="stylesheet" href="/styles/advisories.css?v=075" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="/styles/tokens.css?v=076" />
+  <link rel="stylesheet" href="/styles/site.css?v=076" />
+  <link rel="stylesheet" href="/styles/guides.css?v=076" />
+  <link rel="stylesheet" href="/styles/advisories.css?v=076" />
   
 </head>
 <body>
-  <header class="site-header">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header" id="siteHeader">
     <div class="wrap nav-bar">
       <a class="brand-mark" href="/zh/" aria-label="ArchRay 首页">
-        <img class="brand-logo brand-logo-light" src="/images/logo-mark-light.svg" width="24" height="24" alt="ArchRay" />
-        <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="24" height="24" alt="ArchRay" />
-        <span class="brand-name">ARCHRAY</span>
+        <span class="brand-box">
+          <img class="brand-logo brand-logo-light" src="/images/logo-mark-light.svg" width="26" height="26" alt="ArchRay" />
+          <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="26" height="26" alt="ArchRay" />
+        </span>
+        <span class="brand-name">ArchRay</span>
+        <span class="brand-tag">架构透视</span>
       </a>
       <nav class="nav-links" id="primaryNav" aria-label="打开导航">
         <a href="/">首页</a>
@@ -173,16 +177,16 @@
       <div class="nav-tools">
         <div class="lang-menu" data-lang-menu>
           <button type="button" class="pill-ctl lang-trigger" data-lang-trigger aria-label="语言切换" aria-haspopup="menu" aria-expanded="false">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21M12 3c-2.5 2.6-3.8 5.7-3.8 9S9.5 18.4 12 21"/></svg><span data-lang-label>中文</span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            <span data-lang-label>简体中文</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
-          <div class="lang-pop" data-lang-pop role="menu" hidden><a class="lang-item" href="/advisories/langchain/arc-2026-0121/" hreflang="en" lang="en" role="menuitem">English</a><a class="lang-item is-active" href="/zh/advisories/langchain/arc-2026-0121/" hreflang="zh-CN" lang="zh-CN" role="menuitem" aria-current="true">简体中文</a><a class="lang-item" href="/ja/" hreflang="ja" lang="ja" role="menuitem">日本語</a><a class="lang-item" href="/ko/" hreflang="ko" lang="ko" role="menuitem">한국어</a><a class="lang-item" href="/de/" hreflang="de" lang="de" role="menuitem">Deutsch</a><a class="lang-item" href="/es/" hreflang="es" lang="es" role="menuitem">Español</a></div>
+          <div class="lang-pop" data-lang-pop role="menu" hidden><a class="lang-item" href="/advisories/langchain/arc-2026-0121/" hreflang="en" lang="en" role="menuitem"><span>English</span><span class="lang-code">EN</span></a><a class="lang-item is-active" href="/zh/advisories/langchain/arc-2026-0121/" hreflang="zh-CN" lang="zh-CN" role="menuitem" aria-current="true"><span>简体中文</span><span class="lang-code">ZH</span></a><a class="lang-item" href="/ja/" hreflang="ja" lang="ja" role="menuitem"><span>日本語</span><span class="lang-code">JA</span></a><a class="lang-item" href="/ko/" hreflang="ko" lang="ko" role="menuitem"><span>한국어</span><span class="lang-code">KO</span></a><a class="lang-item" href="/de/" hreflang="de" lang="de" role="menuitem"><span>Deutsch</span><span class="lang-code">DE</span></a><a class="lang-item" href="/es/" hreflang="es" lang="es" role="menuitem"><span>Español</span><span class="lang-code">ES</span></a></div>
         </div>
         <button type="button" class="pill-ctl" id="themeToggle" aria-label="切换深浅主题">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
           <span class="hide-xs" data-theme-label>深色</span>
         </button>
         <button type="button" class="pill-ctl share-ctl" id="shareToggle" aria-label="分享" aria-haspopup="dialog" aria-controls="pageShareDialog" title="分享">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" /></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" /></svg>
           <span class="hide-xs">分享</span>
         </button>
         <a class="pill-ctl nav-github" href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer" aria-label="ArchRay GitHub repository">
@@ -190,14 +194,14 @@
           <span>GitHub</span>
         </a>
         <button type="button" class="nav-toggle" id="navToggle" aria-label="打开导航" aria-expanded="false" aria-controls="primaryNav">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" /></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" /></svg>
         </button>
       </div>
+      <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
     </div>
-    <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
   </header>
-  <main class="wrap guide-main">
-    <nav class="guide-crumb" aria-label="Breadcrumb"><a href="/zh/">ArchRay</a><span class="guide-crumb-sep" aria-hidden="true">/</span><a href="/zh/advisories/">安全升级情报</a><span class="guide-crumb-sep" aria-hidden="true">/</span><span aria-current="page">langchain-core ARC-2026-0121</span></nav>
+  <main id="main" class="wrap guide-main">
+    <nav class="guide-crumb" aria-label="Breadcrumb"><a href="/zh/">ArchRay</a><span class="guide-crumb-sep" aria-hidden="true">›</span><a href="/zh/advisories/">安全升级情报</a><span class="guide-crumb-sep" aria-hidden="true">›</span><span aria-current="page">langchain-core ARC-2026-0121</span></nav>
     <div class="guide-shell">
       <article class="guide-article">
         <div class="adv-detail-head">
@@ -269,11 +273,19 @@
     </div>
   </main>
   <footer class="site-footer">
-    <div class="wrap footer-row">
-      <p style="font-size: 0.88rem;"><strong style="color: var(--ink-strong);">ArchRay</strong> · MIT Open-Source Project · AI-First Spatial Architecture Visualizer</p>
-      <div class="footer-links">
+    <div class="wrap footer-inner">
+      <a class="brand-mark footer-brand" href="/" aria-label="ArchRay home">
+        <span class="brand-box is-sm">
+          <img class="brand-logo brand-logo-light" src="/images/logo-mark-light.svg" width="22" height="22" alt="ArchRay" />
+          <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="22" height="22" alt="ArchRay" />
+        </span>
+        <span class="brand-name">ArchRay</span>
+      </a>
+      <nav class="footer-links" aria-label="Footer navigation">
         <a href="/">Home</a>
         <a href="/guides/">Guides</a>
+        <a href="/compare/mermaid-structurizr-eraser/">Compare</a>
+        <a href="/changelog/">Changelog</a>
         <a href="/advisories/">Advisories</a>
         <a href="/pro/">Pro</a>
         <a href="/demo">Live Demo</a>
@@ -285,9 +297,11 @@
         <a href="https://billing.stripe.com/p/login/14A4gAg8e1qR3Ur43Ib7y00" target="_blank" rel="noopener noreferrer">Manage Billing</a>
         <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:pro@archray.dev">pro@archray.dev</a>
-      </div>
+      </nav>
+      <span class="footer-copy">Made by <a class="maker" href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">David Yin</a> · MIT Open-Source · 3D/2D Architecture Maps, Health Scores & Security Guard</span>
+      <span class="footer-fn">Local CLI & viewer run 100% offline · Cloud Guard & Playbooks via Pro</span>
     </div>
   </footer>
-  <script src="/guides.js?v=075" defer></script>
+  <script src="/guides.js?v=076" defer></script>
 </body>
 </html>

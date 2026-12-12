@@ -267,7 +267,7 @@ function page(lang) {
     const name = kind === 'free' ? t.freeName : kind === 'pro' ? t.proName : t.teamName;
     const price = kind === 'free' ? t.freePrice : kind === 'pro' ? t.proPrice : t.teamPrice;
     const desc = kind === 'free' ? t.freeDesc : kind === 'pro' ? t.proDesc : t.teamDesc;
-    return `<article class="plan-card${kind === 'pro' ? ' is-pro' : kind === 'team' ? ' is-enterprise' : ''}">
+    return `<article class="plan-card${kind === 'free' ? ' is-free' : kind === 'pro' ? ' is-pro' : ' is-enterprise'}">
       ${kind === 'pro' ? `<span class="plan-badge">${esc(t.early)}</span>` : ''}
       <h3>${esc(name)}</h3><p class="plan-price">${esc(price)}</p><p>${esc(desc)}</p>
       <ul class="plan-features">${t.features[kind].map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
@@ -277,16 +277,17 @@ function page(lang) {
   const crumb = breadcrumb(meta, [`<a href="${meta.prefix || ''}/">ArchRay</a>`, `<span aria-current="page">${esc(t.plans)}</span>`]);
   return `${head({ lang, title: t.title, description: t.description, url: proUrl(lang), pair, graph: graph(lang) })}
 ${header({ lang, active: 'pro', pair })}
-  <main class="wrap guide-main">
+  <main id="main" class="wrap guide-main">
     ${crumb}
     <section class="pro-hero">
+      <span class="eyebrow">${esc(t.pill1)} · ${esc(t.pill3)}</span>
       <h1>${t.hero}</h1>
       <p class="guide-lead">${esc(t.lead)}</p>
+      <ul class="pts"><li style="--c:var(--sun)">${esc(t.pill1)}</li><li style="--c:var(--mint)">${esc(t.pill2)}</li><li style="--c:var(--sky)">${esc(t.pill3)}</li></ul>
       <div class="pro-actions">
-        <a class="btn-solid" href="#plans">${esc(t.compare)}</a>
-        <a class="btn-outline" href="${navHrefSafe(lang, 'advisories')}">${esc(t.browse)}</a>
+        <a class="btn primary" href="#plans">${esc(t.compare)}</a>
+        <a class="btn" href="${navHrefSafe(lang, 'advisories')}">${esc(t.browse)}</a>
       </div>
-      <ul class="pill-strip"><li>${esc(t.pill1)}</li><li>${esc(t.pill2)}</li><li>${esc(t.pill3)}</li></ul>
     </section>
     <section id="plans">
       <h2>${esc(t.plans)}</h2>
@@ -433,7 +434,7 @@ function renderLegalPage(doc, lang) {
   const body = d.sections.map(([h, p]) => `<h2>${esc(h)}</h2><p>${esc(p)}</p>`).join('\n      ');
   return `${head({ lang, title: d.title, description: d.description, url, pair: legalPair, graph: schema })}
 ${header({ lang, active: 'pro', pair: legalPair })}
-  <main class="wrap guide-main">
+  <main id="main" class="wrap guide-main">
     ${crumb}
     <article class="legal-doc">
       <h1>${esc(d.h1)}</h1>
@@ -464,8 +465,12 @@ function renderSuccessPage() {
   );
   return `${html}
 ${header({ lang: 'en', active: 'pro', pair })}
-  <main class="wrap guide-main">
-    <section class="success-box">
+  <main id="main" class="wrap guide-main">
+    <section class="success-box paid">
+      <div class="paid-logo">
+        <img class="brand-logo brand-logo-light" src="/images/logo-mark-light.svg" width="64" height="64" alt="ArchRay" />
+        <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="64" height="64" alt="ArchRay" />
+      </div>
       <h1>Payment confirmed — your API key is on the way</h1>
       <p>Thank you for subscribing to <strong>ArchRay Security Guard</strong>. Your unique <code>ARCHRAY_HUB_KEY</code> has been emailed from <code>alerts@archray.dev</code> to the address you entered at checkout (usually arrives within 10 seconds — check spam if you do not see it).</p>
       <p><strong>中文提示：</strong>支付已确认，专属 <code>ARCHRAY_HUB_KEY</code> 已由 <code>alerts@archray.dev</code> 发送至你的下单邮箱（通常 10 秒内送达，如未收到请检查垃圾邮件箱或联系 <a href="mailto:pro@archray.dev">pro@archray.dev</a>）。</p>

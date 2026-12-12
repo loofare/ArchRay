@@ -8,12 +8,12 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DEMO_LASTMOD, INSTALL_CMD_BASE, LASTMOD, PAIR_BY_KEY, PAIRS, PAGES } from './guides-data.mjs';
-import { header as chromeHeader, fontUrl as chromeFontUrl } from './site-chrome.mjs';
+import { header as chromeHeader, footer as chromeFooter, fontUrl as chromeFontUrl } from './site-chrome.mjs';
 import { BRAND_ICON_COUNT, buildGuideGraph, FIRST_PUBLISHED, ORIGIN, plainText, TECH_HINT_COUNT, VERSION } from './seo-schema.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = path.join(ROOT, 'site');
-const ASSET_VER = '075';
+const ASSET_VER = '076';
 
 function esc(value) {
   return String(value)
@@ -305,7 +305,7 @@ function renderHtml(page) {
   <meta name="keywords" content="${esc(page.keywords || '')}" />
   <meta name="author" content="David Yin" />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
-  <meta name="theme-color" content="#EAEAE8" />
+  <meta name="theme-color" content="#FBF6EC" />
   <meta property="og:title" content="${esc(page.title)}" />
   <meta property="og:description" content="${esc(page.description)}" />
   <meta property="og:type" content="${page.kind === 'hub' ? 'website' : 'article'}" />${articleOgMeta}
@@ -345,39 +345,12 @@ function renderHtml(page) {
 </head>
 ${chromeHeader({ lang: isZh ? 'zh' : 'en', active: 'guides', pair: { en: enUrl, zh: zhUrl } })}
 
-  <main class="wrap guide-main">
+  <main id="main" class="wrap guide-main">
     <nav class="guide-crumb" aria-label="${isZh ? '面包屑导航' : 'Breadcrumb'}">${crumbHtml}</nav>
     ${bodyInner}
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-row">
-      <p style="font-size: 0.88rem;">
-        <strong style="color: var(--ink-strong);">ArchRay</strong> · ${isZh ? 'MIT 开源项目 · AI 优先的空间架构可视化工具' : 'MIT Open-Source Project · AI-First Spatial Architecture Visualizer'}
-      </p>
-      <div class="footer-links">
-        <a href="${homeHref}">${isZh ? '首页' : 'Home'}</a>
-        <a href="${guidesHref}">${isZh ? '指南' : 'Guides'}</a>
-        <a href="${compareHref}">${isZh ? '工具对比' : 'Compare'}</a>
-        <a href="${changelogHref}">${isZh ? '更新日志' : 'Changelog'}</a>
-        <a href="${advisoriesHref}">${isZh ? '安全情报' : 'Advisories'}</a>
-        <a href="${proHref}">${isZh ? 'Pro 方案' : 'Pro'}</a>
-        <a href="${demoHref}">${isZh ? '全屏沙盒' : 'Live Demo'}</a>
-        <a href="${isZh ? '/llms-zh.txt' : '/llms.txt'}">${isZh ? 'llms-zh.txt' : 'llms.txt'}</a>
-        <a href="${isZh ? '/zh/feed.xml' : '/feed.xml'}">${isZh ? 'Atom 订阅' : 'Feed'}</a>
-        <a href="${isZh ? '/zh/legal/terms/' : '/legal/terms/'}">${isZh ? '服务条款' : 'Terms'}</a>
-        <a href="${isZh ? '/zh/legal/privacy/' : '/legal/privacy/'}">${isZh ? '隐私政策' : 'Privacy'}</a>
-        <a href="${isZh ? '/zh/legal/refund/' : '/legal/refund/'}">${isZh ? '退款政策' : 'Refunds'}</a>
-        <a href="https://billing.stripe.com/p/login/14A4gAg8e1qR3Ur43Ib7y00" target="_blank" rel="noopener noreferrer">${isZh ? '管理订阅' : 'Manage Billing'}</a>
-        <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="mailto:pro@archray.dev">pro@archray.dev</a>
-      </div>
-    </div>
-  </footer>
-
-  <script src="/guides.js?v=${ASSET_VER}" defer></script>
-</body>
-</html>
+${chromeFooter({ lang: isZh ? 'zh' : 'en' })}
 `;
 }
 

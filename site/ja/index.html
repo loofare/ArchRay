@@ -7,7 +7,7 @@
   <meta name="description" content="無料・アップロード不要の3D/2Dアーキテクチャマップ、健全性スコア、依存関係脆弱性の診断とガードレール付きAI修復コマンド。" />
   <meta name="author" content="David Yin" />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
-  <meta name="theme-color" content="#EAEAE8" />
+  <meta name="theme-color" content="#FBF6EC" />
   <meta property="og:title" content="ArchRay — アーキテクチャ可視化・健全性スコア・依存脆弱性診断" />
   <meta property="og:description" content="無料・アップロード不要の3D/2Dアーキテクチャマップ、健全性スコア、依存関係脆弱性の診断とガードレール付きAI修復コマンド。" />
   <meta property="og:type" content="website" />
@@ -91,32 +91,94 @@
       "name": "ArchRay — アーキテクチャ可視化・健全性スコア・依存脆弱性診断",
       "description": "無料・アップロード不要の3D/2Dアーキテクチャマップ、健全性スコア、依存関係脆弱性の診断とガードレール付きAI修復コマンド。",
       "inLanguage": "ja",
-      "dateModified": "2026-12-11",
+      "dateModified": "2026-12-12",
       "isPartOf": {
         "@id": "https://archray.dev/#website"
       },
       "about": {
         "@id": "https://archray.dev/#software"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://archray.dev/ja/#faq",
+      "inLanguage": "ja",
+      "mainEntityOfPage": {
+        "@id": "https://archray.dev/ja/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "営利企業の社内業務で無料版（MIT）を利用できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "はい。ローカル CLI、オフライン 3D/2D ビューア、健全性スコア、Stdio MCP はすべて MIT ライセンスで社内商用利用が無料です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ソースコードや秘密鍵がクラウドに送信されることはありますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いいえ。マップ生成と評価は 100% ローカルで実行されます。Guard 監視でも公開パッケージ名とバージョンのみが送信されます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "なぜ依存アラートの 66% を削減できるのですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "実アーキテクチャ上で外部公開入口やコアフローに存在するかを確認し、到達不能な開発依存などの誤検知を抑制するためです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "どの AI コーディングエージェントに対応していますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Claude Code、Cursor、Antigravity、Pi、Codex に対応し、Pro/Team では Remote HTTP MCP も利用可能です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "自動で git push や破壊的アップグレードを行いませんか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "絶対に行いません。すべての AI 修復パックに git push・秘密情報読み取り・無断メジャー更新を禁止するガードレールが含まれます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Stripe 決済後の API キー発行と返金方法は？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "決済後数秒で alerts@archray.dev から API キーが届きます。14日以内であれば pro@archray.dev へのメールで全額返金いたします。"
+          }
+        }
+      ]
     }
   ]
 }</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="/styles/tokens.css?v=075" />
-  <link rel="stylesheet" href="/styles/site.css?v=075" />
-  <link rel="stylesheet" href="/styles/guides.css?v=075" />
-  <link rel="stylesheet" href="/styles/advisories.css?v=075" />
-  <link rel="stylesheet" href="/styles/home.css?v=075" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="/styles/tokens.css?v=076" />
+  <link rel="stylesheet" href="/styles/site.css?v=076" />
+  <link rel="stylesheet" href="/styles/guides.css?v=076" />
+  <link rel="stylesheet" href="/styles/advisories.css?v=076" />
+  <link rel="stylesheet" href="/styles/home.css?v=076" />
 </head><body>
-  <header class="site-header">
+  <a class="skip" href="#main">本文へ移動</a>
+  <header class="site-header is-home" id="siteHeader">
     <div class="wrap nav-bar">
       <a class="brand-mark" href="/ja/" aria-label="ArchRay home">
-        <img class="brand-logo brand-logo-light" src="/images/logo-mark-light.svg" width="24" height="24" alt="ArchRay" />
-        <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="24" height="24" alt="ArchRay" />
-        <span class="brand-name">ARCHRAY</span>
+        <span class="brand-box">
+          <img class="brand-logo brand-logo-light" src="/images/logo-mark-light.svg" width="26" height="26" alt="ArchRay" />
+          <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="26" height="26" alt="ArchRay" />
+        </span>
+        <span class="brand-name">ArchRay</span>
+        <span class="brand-tag">v0.7.1</span>
       </a>
       <nav class="nav-links" id="primaryNav" aria-label="ナビゲーションを開く">
         <a href="/" class="is-active" aria-current="page">ホーム</a>
@@ -128,16 +190,16 @@
       <div class="nav-tools">
         <div class="lang-menu" data-lang-menu>
           <button type="button" class="pill-ctl lang-trigger" data-lang-trigger aria-label="言語" aria-haspopup="menu" aria-expanded="false">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21M12 3c-2.5 2.6-3.8 5.7-3.8 9S9.5 18.4 12 21"/></svg><span data-lang-label>日本語</span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            <span data-lang-label>日本語</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
-          <div class="lang-pop" data-lang-pop role="menu" hidden><a class="lang-item" href="/" hreflang="en" lang="en" role="menuitem">English</a><a class="lang-item" href="/zh/" hreflang="zh-CN" lang="zh-CN" role="menuitem">简体中文</a><a class="lang-item is-active" href="/ja/" hreflang="ja" lang="ja" role="menuitem" aria-current="true">日本語</a><a class="lang-item" href="/ko/" hreflang="ko" lang="ko" role="menuitem">한국어</a><a class="lang-item" href="/de/" hreflang="de" lang="de" role="menuitem">Deutsch</a><a class="lang-item" href="/es/" hreflang="es" lang="es" role="menuitem">Español</a></div>
+          <div class="lang-pop" data-lang-pop role="menu" hidden><a class="lang-item" href="/" hreflang="en" lang="en" role="menuitem"><span>English</span><span class="lang-code">EN</span></a><a class="lang-item" href="/zh/" hreflang="zh-CN" lang="zh-CN" role="menuitem"><span>简体中文</span><span class="lang-code">ZH</span></a><a class="lang-item is-active" href="/ja/" hreflang="ja" lang="ja" role="menuitem" aria-current="true"><span>日本語</span><span class="lang-code">JA</span></a><a class="lang-item" href="/ko/" hreflang="ko" lang="ko" role="menuitem"><span>한국어</span><span class="lang-code">KO</span></a><a class="lang-item" href="/de/" hreflang="de" lang="de" role="menuitem"><span>Deutsch</span><span class="lang-code">DE</span></a><a class="lang-item" href="/es/" hreflang="es" lang="es" role="menuitem"><span>Español</span><span class="lang-code">ES</span></a></div>
         </div>
         <button type="button" class="pill-ctl" id="themeToggle" aria-label="Switch color theme">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
           <span class="hide-xs" data-theme-label>ダーク</span>
         </button>
         <button type="button" class="pill-ctl share-ctl" id="shareToggle" aria-label="共有" aria-haspopup="dialog" aria-controls="pageShareDialog" title="共有">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" /></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" /></svg>
           <span class="hide-xs">共有</span>
         </button>
         <a class="pill-ctl nav-github" href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer" aria-label="ArchRay GitHub repository">
@@ -145,163 +207,331 @@
           <span>GitHub</span>
         </a>
         <button type="button" class="nav-toggle" id="navToggle" aria-label="ナビゲーションを開く" aria-expanded="false" aria-controls="primaryNav">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" /></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" /></svg>
         </button>
       </div>
+      <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
     </div>
-    <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
   </header>
-  <main id="top">
-    <section class="hero home-hero">
+  <main id="main">
+    <section class="hero" id="top">
       <div class="wrap">
-        <h1>実アーキテクチャを可視化し、<br />真の依存脆弱性だけを安全に修正。</h1>
-        <p class="hero-lead">ソース送信ゼロ。3D/2D アーキテクチャ図と健全性スコアを無料生成し、サードパーティ依存の重大脆弱性を AI 向け安全パッチ指令に変換します。</p>
-        <div class="hero-actions">
-          <a class="btn-primary" href="#pricing">無料で始める（30秒）</a>
-          <a class="btn-ghost" href="/demo">全画面デモ</a>
-          <button type="button" class="btn-link" data-open-film>28秒概要</button>
+        <div class="hero-copy">
+          <span class="eyebrow">無料ローカル CLI &amp; MCP · ソース送信ゼロ</span>
+          <h1>実<span class="stamp">構造</span>を可視化し、<br />真の依存脆弱性だけを修正。</h1>
+          <p class="lead">アップロード不要で 3D/2D アーキテクチャ図と健全性スコアを無料生成。公開面を考慮したサードパーティ脆弱性診断とガードレール付き AI パッチ指令を提供します。</p>
+          <ul class="pts"><li style="--c:var(--sun)">アーキテクチャ可視化 (MIT)</li><li style="--c:var(--mint)">0–100 健全性スコア</li><li style="--c:var(--sky)">サードパーティ脆弱性ガード</li></ul>
+          <div class="ctas">
+            <a class="btn primary" href="#how">無料で始める（30秒）</a>
+            <a class="btn" href="#liveSandbox">ライブ 3D デモ ↓</a>
+          </div>
+          <p class="hnote">
+            <span class="trust">MIT オープンソース · 100% ローカル実行 · Claude Code / Cursor / Codex 対応</span><br />
+            <button type="button" class="hero-film-link" data-open-film>28秒の製品概要を見る →</button>
+          </p>
+        </div>
+        <div class="visual">
+          <a class="frame v-main" href="#liveSandbox" aria-label="FreshMart Commerce の ArchRay 3D 空間アーキテクチャマップ">
+            <img src="/images/demo-3d-en.webp" width="1400" height="840" alt="FreshMart Commerce の ArchRay 3D 空間アーキテクチャマップ" fetchpriority="high" decoding="async" />
+          </a>
+          <a class="frame v-health" href="#liveSandbox" aria-label="実測値と推定値を比較する ArchRay 健全性スコアビュー">
+            <img src="/images/demo-health-en.webp" width="1400" height="840" alt="実測値と推定値を比較する ArchRay 健全性スコアビュー" decoding="async" />
+          </a>
+          <a class="frame v-replace" href="#liveSandbox" aria-label="Passport から Clerk への移行差分を示す置換可能性レンズ">
+            <img src="/images/demo-replace-en.webp" width="1400" height="840" alt="Passport から Clerk への移行差分を示す置換可能性レンズ" decoding="async" />
+          </a>
         </div>
       </div>
-      <div class="wrap pillars">
-        <a class="pillar" href="#architecture"><strong>アーキテクチャ可視化</strong><span>無料 · MIT 商用可</span><p>3D/2D 構成図の各ノードが実際の <code class="code-face">file:line</code> へ直結。</p></a>
-        <a class="pillar" href="#architecture"><strong>健全性スコア診断</strong><span>無料 · MIT 商用可</span><p>0–100 評価で結合ホットスポットと代替移行プロンプトを提示。</p></a>
-        <a class="pillar is-core" href="#security"><strong>依存ライブラリの脆弱性</strong><span>中核 · Pro 常時監視</span><p>不要な誤検知を 66% 削減し、ガード付き AI 修正パックを生成。</p></a>
-      </div>
     </section>
 
-    <section class="stage-wrap wrap" id="liveSandbox">
-      <div class="seg-tabs" role="tablist" aria-label="ライブサンドボックス">
-        <button type="button" class="is-active" data-lens="3d" role="tab" aria-selected="true">3D 空間図</button>
-        <button type="button" data-lens="2d" role="tab" aria-selected="false">2D レイアウト</button>
-        <button type="button" data-lens="health" role="tab" aria-selected="false">健全性スコア</button>
-        <button type="button" data-lens="replace" role="tab" aria-selected="false">代替可能性</button>
-      </div>
-      <p class="stage-note">ドラッグで回転 · ノードクリックで実コード根拠を確認 · 非侵襲ローカル解析</p>
-      <div class="stage-frame">
-        <iframe id="demoFrame" src="/demo?locale=en&amp;projection=3d&amp;lens=topology" title="ライブサンドボックス" loading="lazy" data-demo-base="/demo" data-locale="en"></iframe>
-      </div>
-    </section>
+    <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>3D 空間マップ</span><span>2D Bento レイアウト</span><span>健全性スコア 0–100</span><span>代替可能性診断</span><span>公開面トリアージ</span><span>ガード付き AI パッチ</span><span>ソース送信ゼロ</span><span>MIT オープンソース</span><span>3D 空間マップ</span><span>2D Bento レイアウト</span><span>健全性スコア 0–100</span><span>代替可能性診断</span><span>公開面トリアージ</span><span>ガード付き AI パッチ</span><span>ソース送信ゼロ</span><span>MIT オープンソース</span></div></div>
 
-    <section class="chapter wrap" id="architecture">
-      <div class="chapter-head">
-        <h2>30秒で全体構成を把握し、健全性を数値化。</h2>
-        <p class="chapter-lead">読み取り専用・完全オフラインで企業の社内利用も無料。AI がコードに触れる前に正確な構成境界を渡せます。</p>
-      </div>
-      <div class="switch-bar" role="tablist">
-        <button type="button" class="is-active" data-c1="arch">3D / 2D 構成図</button>
-        <button type="button" data-c1="health">健全性スコアと最適化</button>
-      </div>
-      <figure class="media-frame">
-        <video id="c1Video" autoplay muted loop playsinline poster="/media/loop-1-arch-en.webp"><source id="c1Src" src="/media/loop-1-arch-en.mp4" type="video/mp4" /></video>
-        <figcaption><span data-c1-cap data-arch="すべてのモジュールと依存線が実コードの file:line に紐づく単一 HTML を出力。" data-health="高結合モジュールやベンダーロックインを検出し、AI 移行プロンプトを即座に生成。">すべてのモジュールと依存線が実コードの file:line に紐づく単一 HTML を出力。</span><span class="code-face">7,712 ファイル · 196ms ローカル解析</span></figcaption>
-      </figure>
-    </section>
-
-    <section class="chapter wrap" id="security">
-      <div class="chapter-head">
-        <h2>依存アラートの 66% を静音化し、AI で安全にパッチ。</h2>
-        <p class="chapter-lead">実アーキテクチャの公開面から到達不能な警告を除外し、影響範囲と最小安全パッチを AI に渡します。</p>
-      </div>
-      <div class="switch-bar" role="tablist">
-        <button type="button" class="is-active" data-c2="triage">公開面トリアージと影響範囲</button>
-        <button type="button" data-c2="fix">ガード付き AI 修復パック</button>
-      </div>
-      <figure class="media-frame">
-        <video id="c2Video" autoplay muted loop playsinline poster="/media/loop-2-triage-en.webp"><source id="c2Src" src="/media/loop-2-triage-en.mp4" type="video/mp4" /></video>
-        <figcaption><span data-c2-cap data-triage="5,025 依存インスタンス検証：710 件の警告から到達可能な真の P0 脆弱性 9 件へ絞り込み。" data-fix="最小安全版を固定し、git push 禁止・秘密鍵保護・回帰テストまで一括指定。">5,025 依存インスタンス検証：710 件の警告から到達可能な真の P0 脆弱性 9 件へ絞り込み。</span><span class="code-face">自動変更なし · 開発者が完全制御</span></figcaption>
-      </figure>
-      <div class="ledger">
-        <div class="ledger-head"><span>検証済みサードパーティ脆弱性インテリジェンス（7公式ソース毎日更新）</span><a href="/ja/advisories/">全 23 件のアドバイザリを見る</a></div>
-        <a class="ledger-row" href="https://archray.dev/advisories/jwt/arc-2026-0110/">
-      <span class="ledger-eco code-face">npm</span>
-      <span class="ledger-name code-face">jws</span>
-      <span class="ledger-desc">公開認証ゲートウェイにおける JWT 署名検証バイパス</span>
-      <span class="ledger-safe code-face">最小安全版 3.2.3</span>
-      <span class="ledger-id code-face">ARC-2026-0110</span>
-    </a><a class="ledger-row" href="https://archray.dev/advisories/nextjs/arc-2026-0101/">
-      <span class="ledger-eco code-face">npm</span>
-      <span class="ledger-name code-face">next</span>
-      <span class="ledger-desc">App Router サーバー要求およびキャッシュ境界の脆弱性</span>
-      <span class="ledger-safe code-face">→ 15.2.3</span>
-      <span class="ledger-id code-face">ARC-2026-0101</span>
-    </a><a class="ledger-row" href="https://archray.dev/advisories/langchain/arc-2026-0113/">
-      <span class="ledger-eco code-face">PyPI</span>
-      <span class="ledger-name code-face">langchain-core</span>
-      <span class="ledger-desc">デシリアライズおよびテンプレート境界リスク（移行注意点付き）</span>
-      <span class="ledger-safe code-face">最小安全版 0.3.81</span>
-      <span class="ledger-id code-face">ARC-2026-0113</span>
-    </a>
-      </div>
-    </section>
-
-    <section class="chapter wrap" id="pricing">
-      <div class="chapter-head">
-        <h2>ローカル基盤は永続無料。継続的な脆弱性監視は Pro で。</h2>
-        <p class="chapter-lead">Claude Code・Cursor・CI へ 30 秒で導入。ソースコードは一切クラウド送信しません。</p>
-      </div>
-      <div class="cmd-box">
-        <div class="cmd-tabs" role="tablist">
-          <button type="button" class="is-active" data-cmd="mcp">MCP</button>
-          <button type="button" data-cmd="cli">CLI</button>
-          <button type="button" data-cmd="action">GitHub Action</button>
+    <section id="liveSandbox">
+      <div class="wrap">
+        <div class="head">
+          <div class="label" style="--c:var(--sky)">ライブサンドボックス</div>
+          <h2>インストール前に実際のコードベースを操作できます。</h2>
+          <p>FreshMart Commerce（5層・16モジュール・19エッジ）。ビューア内で3D/2D投影や診断レンズを直接切り替えられます。</p>
         </div>
-        <pre><code id="cmdText">npx -y @archray/mcp</code></pre>
-        <button type="button" class="cmd-copy" data-copy-cmd data-label="コピー" data-copied="コピー済み">コピー</button>
+        <div class="sandbox-bar">
+          <div class="stage-tabs" role="tablist" aria-label="ライブサンドボックス">
+            <button type="button" class="is-active on" data-lens="3d" role="tab" aria-selected="true">3D 空間図</button>
+            <button type="button" data-lens="2d" role="tab" aria-selected="false">2D レイアウト</button>
+            <button type="button" data-lens="health" role="tab" aria-selected="false">健全性スコア</button>
+            <button type="button" data-lens="replace" role="tab" aria-selected="false">代替可能性</button>
+          </div>
+          <a class="btn sandbox-open" href="/demo">全画面サンドボックス ↗</a>
+        </div>
+        <div class="demo-stage-frame">
+          <iframe id="demoFrame" src="/demo?locale=en&amp;projection=3d&amp;lens=topology" title="ライブサンドボックス" loading="lazy" data-demo-base="/demo" data-locale="en"></iframe>
+        </div>
+        <p class="stage-note">ドラッグで回転 · ノードクリックで file:line 根拠を表示 · 非侵襲ローカル解析</p>
       </div>
-      <div class="tiers">
-        <article class="tier">
-          <p class="tier-meta">無料 · MIT 社内商用可</p><h3>Local Core</h3><p>個人開発および企業内ローカル利用に。</p>
-          <ul><li><strong>3D / 2D 構成図</strong>とオフライン単一 HTML</li><li><strong>健全性スコア</strong>・結合热点・代替移行プロンプト</li><li>ローカル手動依存チェック &amp; Stdio MCP</li><li>体験プロジェクト 1 件の公開週次ダイジェスト</li></ul>
-          <a class="tier-cta" href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub で無料入手</a>
-        </article>
-        <article class="tier is-pro">
-          <p class="tier-meta">$49/年 アーリーバード · または $9/月</p><h3>Security Guard Pro</h3><p>本番プロジェクトの 24/7 依存脆弱性監視と AI 修復パック。</p>
-          <ul><li>最大 <strong>5 本番プロジェクト</strong>を毎日自動巡回</li><li><strong>P0 即時通知</strong>（Email / Slack / 飛書 / DingTalk）</li><li><strong>最小安全パッチ</strong>・破壊的変更の注意点・一時緩和策</li><li><strong>専門家級 AI ガード付き修復パック</strong>（Remote MCP &amp; CLI）</li></ul>
-          <a class="tier-cta" href="/ja/pro/#plans">Pro を開始 — $49/年</a>
-        </article>
-        <article class="tier">
-          <p class="tier-meta">$249/年 · または $29/月</p><h3>Team &amp; Enterprise</h3><p>大規模リポジトリ群・厳格ゼロメタデータ・自社ホスト中台。</p>
-          <ul><li><strong>50+ リポジトリ</strong>の 5 行 CI SBOM 自動同期</li><li><strong>strict ゼロメタデータモード</strong>（ローカル完結プロンプト生成）</li><li>プライベート中台構築および社内独自ルール対応</li><li>アーキテクチャおよびサプライチェーン安全診断支援</li></ul>
-          <a class="tier-cta" href="/ja/pro/#plans">Team プランを見る</a>
-        </article>
-      </div>
-      <p class="license-line"><strong>Open-Core 境界：</strong>ローカル CLI・3D/2D ビューア・健全性評価・ローカル MCP は MIT ライセンスで社内商用無料です。クラウド脆弱性インテリジェンス・アップグレード手順書・AI 修復パックは商用クローズドサービスです。</p>
     </section>
 
-    <section class="chapter wrap home-news" aria-labelledby="home-adv-title">
-      <div class="chapter-head"><h2 id="home-adv-title">検証済みサードパーティ脆弱性インテリジェンス（7公式ソース毎日更新）</h2></div>
-      <div class="home-adv-list" id="homeAdvList" data-live-feed="https://mcp.archray.dev/v1/feed.json" data-fallback-feed="/advisories/feed.json" data-locale="ja" data-static-updated="2026-12-10T06:12:22.826Z"><a class="home-adv-card" data-advisory="ARC-2026-0120" href="https://archray.dev/advisories/mongodb/arc-2026-0120/"><span class="sev-badge is-p0">P0</span><span class="eco-badge">npm</span><strong>mongodb · ARC-2026-0120</strong><span class="home-adv-copy">The MongoDB Node driver trusts malicious DNS SRV targets for mongodb+srv://, redirecting database traffic to an attacker host; TLS follows the redirected host and does not block it. Upgrade to 7.8.0, or temporarily use an explicit mongodb:// host list.</span><span class="ver-badge">→ 7.8.0</span></a><a class="home-adv-card" data-advisory="ARC-2026-0121" href="https://archray.dev/advisories/langchain/arc-2026-0121/"><span class="sev-badge is-p0">P0</span><span class="eco-badge">PyPI</span><strong>langchain-core · ARC-2026-0121</strong><span class="home-adv-copy">LangChain Core dumps/dumpd does not escape an internal lc key in user-controlled dictionaries, allowing arbitrary object injection through load/loads and environment secret extraction. Upgrade to 0.3.81 or 1.2.5 and keep untrusted input out of the serialization boundary.</span><span class="ver-badge">→ 0.3.81</span></a><a class="home-adv-card" data-advisory="ARC-2026-0122" href="https://archray.dev/advisories/nextjs/arc-2026-0122/"><span class="sev-badge is-p0">P0</span><span class="eco-badge">npm</span><strong>next · ARC-2026-0122</strong><span class="home-adv-copy">Next.js Image Optimization on glibc Linux can trigger an upstream image-library memory flaw when processing malicious SVG, leading to unauthenticated remote code execution. Upgrade to 15.5.28 or 16.4.1 and ensure sharp &gt;=0.35.5 or disable dangerouslyAllowSVG.</span><span class="ver-badge">→ 15.5.28</span></a></div>
+    <section id="features">
+    <div class="wrap">
+      <div class="head">
+        <div class="label" style="--c:var(--mint)">4つの出力</div>
+        <h2>1つのリポジトリから、4つの明確な成果物を。</h2>
+        <p>1回のローカル解析で確定的なトポロジ配置と依存脆弱性ノイズを分離し、AI コーディングエージェントへ安全な境界を渡します。</p>
+      </div>
+      <div class="story">
+        <ol class="rail"><li class="st on" style="--c:var(--sky)">
+      <span class="n">01</span>
+      <div class="k">成果物 01</div>
+      <h3>3D &amp; 2D アーキテクチャマップ</h3>
+      <p>実ソースの sourcePaths と file:line 座標に結びついた階層図をオフライン単一 HTML として出力します。</p>
+      <div class="meta">
+        <span class="chip">無料 · MIT</span>
+        <span>7,712 ファイル · 196ms ローカル解析</span>
+        <a class="glink" href="/guides/generate-architecture-diagram-from-codebase/">ガイドを見る →</a>
+      </div>
+      <figure><video autoplay muted loop playsinline poster="/media/loop-1-arch-en.webp"><source src="/media/loop-1-arch-en.mp4" type="video/mp4" /></video></figure>
+    </li>
+<li class="st" style="--c:var(--mint)">
+      <span class="n">02</span>
+      <div class="k">成果物 02</div>
+      <h3>健全性スコアと代替可能性</h3>
+      <p>0–100 のスコアで結合ホットスポットやベンダーロックインを可視化し、移行用 AI プロンプトを提示します。</p>
+      <div class="meta">
+        <span class="chip">無料 · MIT</span>
+        <span>実測値と ≈ 推定値を厳密分離</span>
+        <a class="glink" href="/guides/codebase-onboarding-health-migration/">健全性と移行 →</a>
+      </div>
+      <figure><video autoplay muted loop playsinline poster="/media/loop-2-health-en.webp"><source src="/media/loop-2-health-en.mp4" type="video/mp4" /></video></figure>
+    </li>
+<li class="st" style="--c:var(--sun)">
+      <span class="n">03</span>
+      <div class="k">成果物 03</div>
+      <h3>公開面トリアージと影響範囲</h3>
+      <p>実アーキテクチャの公開面から到達不能な警告を除外し、真の P0 リスクと上流への影響範囲を特定します。</p>
+      <div class="meta">
+        <span class="chip cost">中核 · Pro 監視</span>
+        <span>5,025 パッケージ → 到達可能 P0 9件</span>
+        <a class="glink" href="/guides/architecture-aware-security-upgrade/">セキュリティ監査 →</a>
+      </div>
+      <figure><video autoplay muted loop playsinline poster="/media/loop-2-triage-en.webp"><source src="/media/loop-2-triage-en.mp4" type="video/mp4" /></video></figure>
+    </li>
+<li class="st" style="--c:var(--tomato)">
+      <span class="n">04</span>
+      <div class="k">成果物 04</div>
+      <h3>ガード付き AI 修復パック</h3>
+      <p>同一ブランチの最小安全パッチを固定し、git push 禁止・秘密鍵保護・検証テストまで一括生成します。</p>
+      <div class="meta">
+        <span class="chip cost">Pro 監視</span>
+        <span>自動プッシュなし · 開発者が完全制御</span>
+        <a class="glink" href="/guides/ai-dependency-upgrade-guardrails/">AI ガードレール →</a>
+      </div>
+      <figure><video autoplay muted loop playsinline poster="/media/loop-3-ai-fix-en.webp"><source src="/media/loop-3-ai-fix-en.mp4" type="video/mp4" /></video></figure>
+    </li></ol>
+        <div class="stage">
+          <div class="stage-box" aria-hidden="true"><figure class="sf on" style="--c:var(--sky)">
+      <video autoplay muted loop playsinline poster="/media/loop-1-arch-en.webp"><source src="/media/loop-1-arch-en.mp4" type="video/mp4" /></video>
+      <figcaption><i>01</i>3D &amp; 2D アーキテクチャマップ</figcaption>
+    </figure>
+<figure class="sf" style="--c:var(--mint)">
+      <video autoplay muted loop playsinline poster="/media/loop-2-health-en.webp"><source src="/media/loop-2-health-en.mp4" type="video/mp4" /></video>
+      <figcaption><i>02</i>健全性スコアと代替可能性</figcaption>
+    </figure>
+<figure class="sf" style="--c:var(--sun)">
+      <video autoplay muted loop playsinline poster="/media/loop-2-triage-en.webp"><source src="/media/loop-2-triage-en.mp4" type="video/mp4" /></video>
+      <figcaption><i>03</i>公開面トリアージと影響範囲</figcaption>
+    </figure>
+<figure class="sf" style="--c:var(--tomato)">
+      <video autoplay muted loop playsinline poster="/media/loop-3-ai-fix-en.webp"><source src="/media/loop-3-ai-fix-en.mp4" type="video/mp4" /></video>
+      <figcaption><i>04</i>ガード付き AI 修復パック</figcaption>
+    </figure></div>
+          <div class="stage-tabs" role="tablist" aria-label="4つの出力"><button type="button" role="tab" aria-selected="true" class="on" data-i="0" aria-label="01 3D &amp; 2D アーキテクチャマップ">01</button><button type="button" role="tab" aria-selected="false" class="" data-i="1" aria-label="02 健全性スコアと代替可能性">02</button><button type="button" role="tab" aria-selected="false" class="" data-i="2" aria-label="03 公開面トリアージと影響範囲">03</button><button type="button" role="tab" aria-selected="false" class="" data-i="3" aria-label="04 ガード付き AI 修復パック">04</button></div>
+        </div>
+      </div>
+      <p class="story-foot">さらに：<b>Stdio &amp; Remote MCP</b>（<code>@archray/mcp</code>）、<b>5行 GitHub Action SBOM 同期</b>、<b>strict ゼロメタデータモード</b>にも対応。</p>
+    </div>
+  </section>
+
+    <section class="shelf-sec" id="advisories">
+      <div class="wrap">
+        <div class="head">
+          <div class="label" style="--c:var(--tomato)">セキュリティ情報</div>
+          <h2>検証済みサードパーティ脆弱性アドバイザリ（毎日更新）</h2>
+          <p>7つの公式ソースを照合し、ブランチごとの最小安全バージョンを抽出。詳細手順書と AI パックは Pro で提供されます。</p>
+        </div>
+        <div class="home-adv-list" id="homeAdvList" data-live-feed="https://mcp.archray.dev/v1/feed.json" data-fallback-feed="/advisories/feed.json" data-locale="ja" data-static-updated="2026-12-10T06:12:22.826Z"><a class="home-adv-card" data-advisory="ARC-2026-0120" href="https://archray.dev/advisories/mongodb/arc-2026-0120/"><span class="sev-badge is-p0">P0 · URGENT</span><span class="eco-badge">npm</span><strong>mongodb · ARC-2026-0120</strong><span class="home-adv-copy">The MongoDB Node driver trusts malicious DNS SRV targets for mongodb+srv://, redirecting database traffic to an attacker host; TLS follows the redirected host and does not block it. Upgrade to 7.8.0, or temporarily use an explicit mongodb:// host list.</span><span class="ver-badge">→ 7.8.0</span></a><a class="home-adv-card" data-advisory="ARC-2026-0121" href="https://archray.dev/advisories/langchain/arc-2026-0121/"><span class="sev-badge is-p0">P0 · URGENT</span><span class="eco-badge">PyPI</span><strong>langchain-core · ARC-2026-0121</strong><span class="home-adv-copy">LangChain Core dumps/dumpd does not escape an internal lc key in user-controlled dictionaries, allowing arbitrary object injection through load/loads and environment secret extraction. Upgrade to 0.3.81 or 1.2.5 and keep untrusted input out of the serialization boundary.</span><span class="ver-badge">→ 0.3.81</span></a><a class="home-adv-card" data-advisory="ARC-2026-0122" href="https://archray.dev/advisories/nextjs/arc-2026-0122/"><span class="sev-badge is-p0">P0 · URGENT</span><span class="eco-badge">npm</span><strong>next · ARC-2026-0122</strong><span class="home-adv-copy">Next.js Image Optimization on glibc Linux can trigger an upstream image-library memory flaw when processing malicious SVG, leading to unauthenticated remote code execution. Upgrade to 15.5.28 or 16.4.1 and ensure sharp &gt;=0.35.5 or disable dangerouslyAllowSVG.</span><span class="ver-badge">→ 15.5.28</span></a></div>
+        <div class="shelf-actions">
+          <a class="btn" href="/ja/advisories/">全 23 件のアドバイザリを見る →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <div class="head">
+          <div class="label" style="--c:var(--sky)">導入手順</div>
+          <h2>3ステップ・30秒で導入。</h2>
+        </div>
+        <div class="steps"><div class="step" style="--c:var(--sun)"><h3>MCP または CLI を接続</h3><p>Claude Code / Cursor / Codex に npx -y @archray/mcp を追加するか、.archray/ にローカル導入します。</p></div><div class="step" style="--c:var(--mint)"><h3>ローカルで図とスコアを生成</h3><p>ソースをアップロードせず単一 HTML の 3D/2D マップを生成し、ホットスポットを把握します。</p></div><div class="step" style="--c:var(--sky)"><h3>依存脆弱性のトリアージ</h3><p>ローカルでロックファイルを検査するか、Pro Guard で日々の P0/P1 通知と AI 修復パックを受け取ります。</p></div></div>
+        <div class="cmd-box">
+          <div class="cmd-tabs" role="tablist">
+            <button type="button" class="is-active" data-cmd="mcp">MCP</button>
+            <button type="button" data-cmd="cli">CLI / Skill</button>
+            <button type="button" data-cmd="action">GitHub Action</button>
+          </div>
+          <pre><code id="cmdText">npx -y @archray/mcp</code></pre>
+          <button type="button" class="cmd-copy" data-copy-cmd data-label="コピー" data-copied="コピー済み">コピー</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" style="padding-top:24px;">
+      <div class="wrap">
+        <div class="head">
+          <div class="label" style="--c:var(--mint)">無料と有料の境界</div>
+          <h2>ローカル基盤は MIT で永続無料。監視と修復パックは Pro で。</h2>
+        </div>
+        <div class="duo">
+          <div class="blk free">
+            <h3>永続無料 · MIT</h3>
+            <p class="s">ローカル実行 · アップロードなし · 商用社内利用可</p>
+            <ul><li>3D &amp; 2D マップ<span>単一オフライン HTML · file:line 根拠</span></li><li>0–100 健全性スコア<span>結合ホットスポットとロックイン検出</span></li><li>置換可能性差分<span>コピー可能な AI 移行プロンプト</span></li><li>ローカル Stdio MCP<span>@archray/mcp が 5 つの宿主に対応</span></li><li>手動依存スキャン<span>npm / pnpm / yarn / PyPI / Docker</span></li><li>無料お試し 1 プロジェクト<span>週次公開アドバイザリダイジェスト</span></li></ul>
+            <p class="f">MIT ライセンスに基づき、個人・企業内の商用利用が永続無料です。</p>
+          </div>
+          <div class="blk ai">
+            <h3>Security Guard Pro &amp; Team</h3>
+            <p class="s">継続的な脆弱性パトロールとガード付き AI パッチパック</p>
+            <div class="ai-g"><div style="--c:var(--sun)"><i>Pro · $49/年</i><b>最大 5 リポジトリ</b><span>毎日 08:30 巡回 + P0 即時通知</span></div><div style="--c:var(--tomato)"><i>通知チャネル</i><b>メール &amp; Webhook</b><span>Slack / Feishu / DingTalk / CF Email</span></div><div style="--c:var(--sky)"><i>プレイブック</i><b>最小安全パッチ</b><span>破壊的変更の注意点と一時緩和策</span></div><div style="--c:var(--mint)"><i>Team · $249/年</i><b>25–50+ リポジトリ</b><span>5行 CI SBOM 同期と strict モード</span></div></div>
+            <p class="f">オプトイン時のみ匿名化されたパッケージ名とバージョンを同期します。strict モードはローカルのみでプロンプトを組み立てます。</p>
+          </div>
+        </div>
+
+        <div class="pricing">
+          <div class="copy">
+            <div class="head" style="margin-bottom:24px">
+              <div class="label" style="--c:var(--sun)">料金プラン</div>
+              <h2>ローカル基盤は無料。チーム向けは明朗なレシート。</h2>
+            </div>
+            <p>ArchRay CLI、3D/2D ビューア、健全性評価、ローカル MCP は <span class="hl">MIT オープンソースで企業内商用利用も無料</span> です。</p>
+          <p><span class="hl">24時間365日の継続的な依存監視</span>、P0 即時アラート、移行手順書、ガード付き AI パッチパックが必要な場合は Stripe から Pro または Team をご利用いただけます。</p>
+          <p>全プラン <span class="hl">14日間の全額返金保証</span> 付き。Stripe カスタマーポータルからいつでも解約できます。</p>
+            <p class="pnote">決済完了後すぐに専用 API キーをメール送信します。strict モードはパスや秘密情報を一切送信しません。 <a class="glink" href="https://billing.stripe.com/p/login/14A4gAg8e1qR3Ur43Ib7y00" target="_blank" rel="noopener noreferrer">契約管理</a></p>
+            <div class="ctas" style="margin-top:24px">
+              <a class="btn primary" href="/ja/pro/#plans">プラン詳細と契約へ →</a>
+            </div>
+          </div>
+          <div>
+            <div class="receipt">
+              <span class="r-stamp">14日間<br />返金可</span>
+              <div class="r-h"><b>ARCHRAY GUARD</b><small>OPEN-CORE レシート · STRIPE 決済</small></div>
+              <div class="r-rows"><div class="r-row free">
+          <span>Local Core (MIT)<small>3D/2D マップ · 健全性 · Stdio MCP</small></span>
+          <span class="c">無制限</span>
+          <span class="p">$0</span>
+        </div>
+<div class="r-row rec">
+          <span>Security Guard Pro<small>最大 5 リポ · P0 即時 · AI パック</small></span>
+          <span class="c">Early Bird</span>
+          <span class="p">$49/年</span>
+        </div>
+<div class="r-row">
+          <span>Team &amp; Enterprise<small>25+ リポ · CI SBOM · Strict</small></span>
+          <span class="c">複数リポ</span>
+          <span class="p">$249/年</span>
+        </div></div>
+              <div class="r-f">月額プランあり（Pro $9/月 · Team $29/月）<br />Stripe 安全決済 · いつでも解約可能</div>
+              <div class="barcode"></div>
+              <div class="r-f">ZERO SOURCE UPLOAD</div>
+            </div>
+            <a class="btn primary receipt-cta" href="/ja/pro/#plans">プランを選ぶ →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" style="padding-top:24px;">
+      <div class="wrap">
+        <div class="head">
+          <div class="label" style="--c:var(--sky)">よくある質問</div>
+          <h2>導入前によくあるご質問。</h2>
+        </div>
+        <p class="def"><strong>ArchRay</strong> は MIT ライセンス下でローカルコードベースから 3D/2D アーキテクチャ図と健全性スコアを生成し、必要に応じて匿名化された依存リストを ArchRay Security Guard に連携して P0/P1 通知と AI 修復パックを提供します。</p>
+        <div class="faq"><details class="faq-item" style="--c:var(--tomato)" open>
+          <summary>営利企業の社内業務で無料版（MIT）を利用できますか？</summary>
+          <p>はい。ローカル CLI、オフライン 3D/2D ビューア、健全性スコア、Stdio MCP はすべて MIT ライセンスで社内商用利用が無料です。</p>
+        </details>
+<details class="faq-item" style="--c:var(--sun)" open>
+          <summary>ソースコードや秘密鍵がクラウドに送信されることはありますか？</summary>
+          <p>いいえ。マップ生成と評価は 100% ローカルで実行されます。Guard 監視でも公開パッケージ名とバージョンのみが送信されます。</p>
+        </details>
+<details class="faq-item" style="--c:var(--mint)">
+          <summary>なぜ依存アラートの 66% を削減できるのですか？</summary>
+          <p>実アーキテクチャ上で外部公開入口やコアフローに存在するかを確認し、到達不能な開発依存などの誤検知を抑制するためです。</p>
+        </details>
+<details class="faq-item" style="--c:var(--sky)">
+          <summary>どの AI コーディングエージェントに対応していますか？</summary>
+          <p>Claude Code、Cursor、Antigravity、Pi、Codex に対応し、Pro/Team では Remote HTTP MCP も利用可能です。</p>
+        </details>
+<details class="faq-item" style="--c:var(--pink)">
+          <summary>自動で git push や破壊的アップグレードを行いませんか？</summary>
+          <p>絶対に行いません。すべての AI 修復パックに git push・秘密情報読み取り・無断メジャー更新を禁止するガードレールが含まれます。</p>
+        </details>
+<details class="faq-item" style="--c:var(--ink)">
+          <summary>Stripe 決済後の API キー発行と返金方法は？</summary>
+          <p>決済後数秒で alerts@archray.dev から API キーが届きます。14日以内であれば pro@archray.dev へのメールで全額返金いたします。</p>
+        </details></div>
+      </div>
+    </section>
+
+    <section class="end">
+      <div class="wrap">
+        <h2>実<span class="stamp">構造</span>を把握し、<br />重要なリスクだけを安全に修正。</h2>
+        <p>30秒でローカル体験を開始、または本番リポジトリの継続的セキュリティ監視を有効化しましょう。</p>
+        <div class="end-ctas">
+          <a class="btn primary" href="#how">無料で始める</a>
+          <a class="btn" href="/ja/pro/#plans">Pro &amp; Team プランを見る</a>
+        </div>
+      </div>
     </section>
   </main>
 
+  
+
   <div class="film-modal" data-film-modal hidden>
-    <div class="film-dialog" role="dialog" aria-modal="true" aria-label="ArchRay — 28秒概要">
-      <div class="film-head"><span>ArchRay — 28秒概要</span><button type="button" data-close-film aria-label="Close">×</button></div>
+    <div class="film-dialog" role="dialog" aria-modal="true" aria-label="ArchRay — 28秒製品概要">
+      <div class="film-head"><span>ArchRay — 28秒製品概要</span><button type="button" data-close-film aria-label="Close">×</button></div>
       <video controls playsinline preload="none" poster="/media/poster-0s.webp"><source src="/media/archray-launch-web.mp4" type="video/mp4" /></video>
     </div>
   </div>
-  <script src="/home.js?v=075" defer></script>
-  <script src="/advisories-live.js?v=075" defer></script>
+  <script src="/home.js?v=076" defer></script>
+  <script src="/advisories-live.js?v=076" defer></script>
   <footer class="site-footer">
-    <div class="wrap footer-row">
-      <p style="font-size: 0.88rem;"><strong style="color: var(--ink-strong);">ArchRay</strong> · MIT オープンソース · AI ファーストの空間アーキテクチャ可視化</p>
-      <div class="footer-links">
+    <div class="wrap footer-inner">
+      <a class="brand-mark footer-brand" href="/ja/" aria-label="ArchRay home">
+        <span class="brand-box is-sm">
+          <img class="brand-logo brand-logo-light" src="/images/logo-mark-light.svg" width="22" height="22" alt="ArchRay" />
+          <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="22" height="22" alt="ArchRay" />
+        </span>
+        <span class="brand-name">ArchRay</span>
+      </a>
+      <nav class="footer-links" aria-label="Footer navigation">
         <a href="/ja/">ホーム</a>
         <a href="/guides/">ガイド</a>
+        <a href="/compare/mermaid-structurizr-eraser/">比較</a>
+        <a href="/changelog/">変更履歴</a>
         <a href="/advisories/">セキュリティ情報</a>
         <a href="/pro/">商用プラン</a>
         <a href="/demo">ライブデモ</a>
         <a href="/llms.txt">llms.txt</a>
         <a href="/feed.xml">フィード</a>
-        <a href="/legal/terms/">Terms</a>
-        <a href="/legal/privacy/">Privacy</a>
-        <a href="/legal/refund/">Refunds</a>
-        <a href="https://billing.stripe.com/p/login/14A4gAg8e1qR3Ur43Ib7y00" target="_blank" rel="noopener noreferrer">Manage Billing</a>
+        <a href="/legal/terms/">利用規約</a>
+        <a href="/legal/privacy/">プライバシー</a>
+        <a href="/legal/refund/">返金ポリシー</a>
+        <a href="https://billing.stripe.com/p/login/14A4gAg8e1qR3Ur43Ib7y00" target="_blank" rel="noopener noreferrer">契約管理</a>
         <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:pro@archray.dev">pro@archray.dev</a>
-      </div>
+      </nav>
+      <span class="footer-copy">作者 <a class="maker" href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">David Yin</a> · MIT オープンソース · 3D/2D アーキテクチャ可視化・健全性評価・依存脆弱性診断</span>
+      <span class="footer-fn">ローカル CLI は 100% オフライン · クラウド継続監視は Pro で提供</span>
     </div>
   </footer>
-  <script src="/guides.js?v=075" defer></script>
+  <script src="/guides.js?v=076" defer></script>
 </body>
 </html>

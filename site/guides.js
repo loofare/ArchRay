@@ -1,8 +1,12 @@
 /* ==========================================================================
-   ArchRay Guides Controller — Theme Toggle, Mobile Nav, Copy Code & Scroll Bar
+   ArchRay Shared Controller — Floating Pill Header, Theme, Nav, Lang, Share
    ========================================================================== */
 (function () {
   'use strict';
+
+  function langCode() {
+    return (document.documentElement.lang || 'en').slice(0, 2);
+  }
 
   function initTheme() {
     var root = document.documentElement;
@@ -20,9 +24,14 @@
       if (!btn) return;
       var lbl = btn.querySelector('[data-theme-label]');
       if (!lbl) return;
-      var lang = root.lang || 'en';
-      var labels = { zh: ['深色', '浅色'], ja: ['ダーク', 'ライト'], ko: ['다크', '라이트'], de: ['Dunkel', 'Hell'], es: ['Oscuro', 'Claro'] };
-      var pair = labels[lang.slice(0, 2)] || ['Dark', 'Light'];
+      var labels = {
+        zh: ['深色', '浅色'],
+        ja: ['ダーク', 'ライト'],
+        ko: ['다크', '라이트'],
+        de: ['Dunkel', 'Hell'],
+        es: ['Oscuro', 'Claro']
+      };
+      var pair = labels[langCode()] || ['Dark', 'Light'];
       lbl.textContent = theme === 'light' ? pair[0] : pair[1];
     }
 
@@ -72,14 +81,14 @@
     });
 
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 1240) close();
+      if (window.innerWidth > 960) close();
     });
   }
 
   function initCopyButtons() {
-    var isZh = document.documentElement.lang === 'zh-CN';
-    var copiedLabel = isZh ? '已复制 ✓' : 'Copied ✓';
-    var copyLabel = isZh ? '复制' : 'Copy';
+    var code = langCode();
+    var copiedLabel = code === 'zh' ? '已复制 ✓' : 'Copied ✓';
+    var copyLabel = code === 'zh' ? '复制' : 'Copy';
 
     document.querySelectorAll('[data-copy-code]').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -99,9 +108,11 @@
     });
   }
 
-  function initScrollBar() {
+  function initScrollHeader() {
+    var header = document.getElementById('siteHeader') || document.querySelector('.site-header');
     var bar = document.getElementById('scrollProgressBar');
-    if (!bar) return;
+    var navBar = header ? header.querySelector('.nav-bar') : null;
+    if (!header && !bar) return;
     var pending = false;
 
     function update() {
@@ -109,7 +120,12 @@
       var doc = document.documentElement;
       var max = Math.max(1, doc.scrollHeight - window.innerHeight);
       var p = Math.max(0, Math.min(1, scrollY / max));
-      bar.style.setProperty('--scroll-progress', p.toFixed(4));
+      if (header) header.classList.toggle('is-scrolled', scrollY > 24);
+      if (navBar) navBar.style.setProperty('--p', p.toFixed(4));
+      if (bar) {
+        bar.style.setProperty('--p', p.toFixed(4));
+        bar.style.setProperty('--scroll-progress', p.toFixed(4));
+      }
     }
 
     window.addEventListener('scroll', function () {
@@ -120,6 +136,7 @@
         update();
       });
     }, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
     update();
   }
 
@@ -129,6 +146,7 @@
     var trigger = root.querySelector('[data-lang-trigger]');
     var pop = root.querySelector('[data-lang-pop]');
     if (!trigger || !pop) return;
+
     function close() {
       pop.hidden = true;
       trigger.setAttribute('aria-expanded', 'false');
@@ -139,6 +157,7 @@
       var first = pop.querySelector('a');
       if (first) first.focus();
     }
+
     trigger.addEventListener('click', function (e) {
       e.stopPropagation();
       if (pop.hidden) open(); else close();
@@ -155,33 +174,15 @@
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () {
-      initTheme();
-      initNav();
-      initLangMenu();
-      initCopyButtons();
-      initScrollBar();
-    });
-  } else {
-    initTheme();
-    initNav();
-    initLangMenu();
-    initCopyButtons();
-    initScrollBar();
-  }
-})();
-
-/* ==========================================================================
-   v072 — universal page share dialog for generated content pages
-   ========================================================================== */
-(function () {
-  'use strict';
-
-
   function initShare() {
     var trigger = document.getElementById('shareToggle');
     if (!trigger) return;
+    var code = langCode();
+    var isZh = code === 'zh';
+    var copyText = isZh ? '复制链接' : code === 'ja' ? 'リンクをコピー' : code === 'ko' ? '링크 복사' : code === 'de' ? 'Link kopieren' : code === 'es' ? 'Copiar enlace' : 'Copy link';
+    var copiedText = isZh ? '链接已复制' : 'Link copied';
+    var closeText = isZh ? '关闭弹窗' : 'Close dialog';
+    var hintText = isZh ? '分享的是干净链接，不包含本地路径、密钥或私有项目信息。' : 'Only the clean public URL is shared — never local paths, secrets or private repo data.';
 
     var dialog = document.getElementById('pageShareDialog');
     if (!dialog) {
@@ -192,24 +193,22 @@
       dialog.innerHTML = [
         '<div class="page-share-dialog" role="dialog" aria-modal="true" aria-labelledby="pageShareTitle">',
         '  <div class="page-share-head">',
-        '    <div><p class="page-share-kicker">ArchRay</p><h2 id="pageShareTitle">分享此页</h2></div>',
-        '    <button type="button" class="page-share-close" data-share-close aria-label="关闭共享弹窗">×</button>',
+        '    <div><p class="page-share-kicker">ArchRay</p><h2 id="pageShareTitle">Share</h2></div>',
+        '    <button type="button" class="page-share-close" data-share-close aria-label="' + closeText + '">×</button>',
         '  </div>',
-        '  <div class="page-share-url"><input type="text" readonly data-share-url aria-label="当前页面链接" /><button type="button" data-share-copy>复制链接</button></div>',
+        '  <div class="page-share-url"><input type="text" readonly data-share-url aria-label="URL" /><button type="button" data-share-copy>' + copyText + '</button></div>',
         '  <div class="page-share-actions">',
-        '    <button type="button" data-share-native hidden>系统分享</button>',
+        '    <button type="button" data-share-native hidden>System share</button>',
         '    <a data-share-x href="#" target="_blank" rel="noopener noreferrer">X</a>',
         '    <a data-share-li href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>',
-        '    <a href="/#top">首页二维码海报</a>',
         '  </div>',
         '  <p class="page-share-status" data-share-status aria-live="polite"></p>',
-        '  <p class="page-share-hint">分享的是干净链接，不包含本地路径、密钥或私有项目信息。</p>',
+        '  <p class="page-share-hint">' + hintText + '</p>',
         '</div>'
       ].join('');
       document.body.appendChild(dialog);
     }
 
-    var isZh = document.documentElement.lang === 'zh-CN';
     var input = dialog.querySelector('[data-share-url]');
     var status = dialog.querySelector('[data-share-status]');
     var nativeBtn = dialog.querySelector('[data-share-native]');
@@ -241,7 +240,7 @@
     document.addEventListener('keydown', function (event) { if (event.key === 'Escape' && !dialog.hidden) close(); });
 
     dialog.querySelector('[data-share-copy]').addEventListener('click', function () {
-      var done = function () { say(isZh ? '链接已复制' : 'Link copied'); };
+      var done = function () { say(copiedText); };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(cleanUrl).then(done).catch(function () { input.select(); document.execCommand('copy'); done(); });
       } else {
@@ -257,6 +256,15 @@
     });
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initShare);
-  else initShare();
+  function boot() {
+    initTheme();
+    initNav();
+    initLangMenu();
+    initCopyButtons();
+    initScrollHeader();
+    initShare();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();

@@ -8,7 +8,7 @@
   <meta name="msvalidate.01" content="FBCB6CBF6A95775EE745AB89B3ED4B77" />
   <meta name="author" content="David Yin" />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
-  <meta name="theme-color" content="#EAEAE8" />
+  <meta name="theme-color" content="#FBF6EC" />
   <meta property="og:title" content="ArchRay — 架构图、健康度评分与第三方依赖安全" />
   <meta property="og:description" content="免费、零上传的 3D/2D 架构图、健康度评分与第三方依赖漏洞降噪，并生成带防越界护栏的 AI 修复命令。" />
   <meta property="og:type" content="website" />
@@ -92,32 +92,94 @@
       "name": "ArchRay — 架构图、健康度评分与第三方依赖安全",
       "description": "免费、零上传的 3D/2D 架构图、健康度评分与第三方依赖漏洞降噪，并生成带防越界护栏的 AI 修复命令。",
       "inLanguage": "zh-CN",
-      "dateModified": "2026-12-11",
+      "dateModified": "2026-12-12",
       "isPartOf": {
         "@id": "https://archray.dev/#website"
       },
       "about": {
         "@id": "https://archray.dev/#software"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://archray.dev/zh/#faq",
+      "inLanguage": "zh-CN",
+      "mainEntityOfPage": {
+        "@id": "https://archray.dev/zh/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "商业公司可以在内部免费使用开源版吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "完全可以。本地 ArchRay CLI、离线 3D/2D 视图、健康度评分与本地 Stdio MCP 均遵循 MIT 协议，个人与商业公司内部均可无限制免费商用。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ArchRay 会上传我的源代码或密钥吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不会。架构扫描与出图 100% 在本地执行。即使开启云端 Guard 巡检，也只同步公开包名与版本号，接口层严格拦截源码、本地路径、.env 与密钥。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "架构感知漏洞分诊是如何过滤 66% 误报的？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ArchRay 会结合真实架构拓扑区分组件是否位于公网入口或核心业务流，从而压低隔离模块或仅开发态依赖的噪音，让真正可达的 P0 漏洞一目了然。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "支持哪些 AI 编程助手？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "开箱支持 Claude Code、Cursor、Antigravity、Pi 与 Codex 的斜杠命令及 @archray/mcp 本地 MCP，Pro 与 Team 另可接入云端 Remote HTTP MCP。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ArchRay 会自动改我的仓库或执行 git push 吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "绝对不会。每份 AI 修复任务包都内置强硬的防越界护栏，明确禁止 git push、npm publish、读取 .env 密钥或未经确认跨大版本升级。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Stripe 订阅、API Key 发放和退款怎么处理？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "通过 Stripe 完成结算后，系统会在数秒内由 alerts@archray.dev 发送专属 API Key 到你的邮箱。随时可在 Stripe 客户门户取消，14 天内可邮件申请全额退款。"
+          }
+        }
+      ]
     }
   ]
 }</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="/styles/tokens.css?v=075" />
-  <link rel="stylesheet" href="/styles/site.css?v=075" />
-  <link rel="stylesheet" href="/styles/guides.css?v=075" />
-  <link rel="stylesheet" href="/styles/advisories.css?v=075" />
-  <link rel="stylesheet" href="/styles/home.css?v=075" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="/styles/tokens.css?v=076" />
+  <link rel="stylesheet" href="/styles/site.css?v=076" />
+  <link rel="stylesheet" href="/styles/guides.css?v=076" />
+  <link rel="stylesheet" href="/styles/advisories.css?v=076" />
+  <link rel="stylesheet" href="/styles/home.css?v=076" />
 </head><body>
-  <header class="site-header">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header is-home" id="siteHeader">
     <div class="wrap nav-bar">
       <a class="brand-mark" href="/zh/" aria-label="ArchRay 首页">
-        <img class="brand-logo brand-logo-light" src="/images/logo-mark-light.svg" width="24" height="24" alt="ArchRay" />
-        <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="24" height="24" alt="ArchRay" />
-        <span class="brand-name">ARCHRAY</span>
+        <span class="brand-box">
+          <img class="brand-logo brand-logo-light" src="/images/logo-mark-light.svg" width="26" height="26" alt="ArchRay" />
+          <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="26" height="26" alt="ArchRay" />
+        </span>
+        <span class="brand-name">ArchRay</span>
+        <span class="brand-tag">架构透视</span>
       </a>
       <nav class="nav-links" id="primaryNav" aria-label="打开导航">
         <a href="/" class="is-active" aria-current="page">首页</a>
@@ -129,16 +191,16 @@
       <div class="nav-tools">
         <div class="lang-menu" data-lang-menu>
           <button type="button" class="pill-ctl lang-trigger" data-lang-trigger aria-label="语言切换" aria-haspopup="menu" aria-expanded="false">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21M12 3c-2.5 2.6-3.8 5.7-3.8 9S9.5 18.4 12 21"/></svg><span data-lang-label>中文</span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            <span data-lang-label>简体中文</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
-          <div class="lang-pop" data-lang-pop role="menu" hidden><a class="lang-item" href="/" hreflang="en" lang="en" role="menuitem">English</a><a class="lang-item is-active" href="/zh/" hreflang="zh-CN" lang="zh-CN" role="menuitem" aria-current="true">简体中文</a><a class="lang-item" href="/ja/" hreflang="ja" lang="ja" role="menuitem">日本語</a><a class="lang-item" href="/ko/" hreflang="ko" lang="ko" role="menuitem">한국어</a><a class="lang-item" href="/de/" hreflang="de" lang="de" role="menuitem">Deutsch</a><a class="lang-item" href="/es/" hreflang="es" lang="es" role="menuitem">Español</a></div>
+          <div class="lang-pop" data-lang-pop role="menu" hidden><a class="lang-item" href="/" hreflang="en" lang="en" role="menuitem"><span>English</span><span class="lang-code">EN</span></a><a class="lang-item is-active" href="/zh/" hreflang="zh-CN" lang="zh-CN" role="menuitem" aria-current="true"><span>简体中文</span><span class="lang-code">ZH</span></a><a class="lang-item" href="/ja/" hreflang="ja" lang="ja" role="menuitem"><span>日本語</span><span class="lang-code">JA</span></a><a class="lang-item" href="/ko/" hreflang="ko" lang="ko" role="menuitem"><span>한국어</span><span class="lang-code">KO</span></a><a class="lang-item" href="/de/" hreflang="de" lang="de" role="menuitem"><span>Deutsch</span><span class="lang-code">DE</span></a><a class="lang-item" href="/es/" hreflang="es" lang="es" role="menuitem"><span>Español</span><span class="lang-code">ES</span></a></div>
         </div>
         <button type="button" class="pill-ctl" id="themeToggle" aria-label="切换深浅主题">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
           <span class="hide-xs" data-theme-label>深色</span>
         </button>
         <button type="button" class="pill-ctl share-ctl" id="shareToggle" aria-label="分享" aria-haspopup="dialog" aria-controls="pageShareDialog" title="分享">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" /></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" /></svg>
           <span class="hide-xs">分享</span>
         </button>
         <a class="pill-ctl nav-github" href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer" aria-label="ArchRay GitHub repository">
@@ -146,149 +208,315 @@
           <span>GitHub</span>
         </a>
         <button type="button" class="nav-toggle" id="navToggle" aria-label="打开导航" aria-expanded="false" aria-controls="primaryNav">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" /></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" /></svg>
         </button>
       </div>
+      <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
     </div>
-    <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
   </header>
-  <main id="top">
-    <section class="hero home-hero">
+  <main id="main">
+    <section class="hero" id="top">
       <div class="wrap">
-        <h1>看清真实架构，<br />精准修复第三方漏洞。</h1>
-        <p class="hero-lead">本地零侵入生成 3D/2D 架构图与健康度评分，精准揪出第三方依赖高危漏洞，并输出对 AI 友好的防越界修复指令。</p>
-        <div class="hero-actions">
-          <a class="btn-primary" href="#pricing">30 秒免费接入</a>
-          <a class="btn-ghost" href="/demo?locale=zh-CN">全屏实机沙盒</a>
-          <button type="button" class="btn-link" data-open-film>28 秒演示</button>
+        <div class="hero-copy">
+          <span class="eyebrow">本地免费开源 · 零源码上传</span>
+          <h1>看清真实<span class="stamp">架构</span>，<br />精准修复第三方漏洞。</h1>
+          <p class="lead">本地零侵入生成 3D/2D 架构图与健康度评分，精准揪出第三方依赖高危漏洞，并输出对 AI 友好的防越界修复指令。</p>
+          <ul class="pts"><li style="--c:var(--sun)">3D/2D 架构可视化（MIT）</li><li style="--c:var(--mint)">0–100 架构健康度评分</li><li style="--c:var(--sky)">第三方漏洞降噪守卫</li></ul>
+          <div class="ctas">
+            <a class="btn primary" href="#how">30 秒免费接入</a>
+            <a class="btn" href="#liveSandbox">体验 3D 实机沙盒 ↓</a>
+          </div>
+          <p class="hnote">
+            <span class="trust">MIT 开源协议 · 100% 本地运行 · 适配 Claude Code、Cursor 与 Codex MCP</span><br />
+            <button type="button" class="hero-film-link" data-open-film>看 28 秒完整演示 →</button>
+          </p>
+        </div>
+        <div class="visual">
+          <a class="frame v-main" href="#liveSandbox" aria-label="ArchRay 鲜集电商平台 3D 空间全景架构图实机视图">
+            <img src="/images/demo-3d-zh.webp" width="1400" height="840" alt="ArchRay 鲜集电商平台 3D 空间全景架构图实机视图" fetchpriority="high" decoding="async" />
+          </a>
+          <a class="frame v-health" href="#liveSandbox" aria-label="ArchRay 架构健康度热点视图：实测与静态估算指标对照">
+            <img src="/images/demo-health-zh.webp" width="1400" height="840" alt="ArchRay 架构健康度热点视图：实测与静态估算指标对照" decoding="async" />
+          </a>
+          <a class="frame v-replace" href="#liveSandbox" aria-label="ArchRay 组件可替代性视图：Passport 迁移至 Clerk 的影响面预览">
+            <img src="/images/demo-replace-zh.webp" width="1400" height="840" alt="ArchRay 组件可替代性视图：Passport 迁移至 Clerk 的影响面预览" decoding="async" />
+          </a>
         </div>
       </div>
-      <div class="wrap pillars">
-        <a class="pillar" href="#architecture"><strong>架构秒级可视化</strong><span>免费 · MIT 可商用</span><p>3D / 2D 交互拓扑，节点直达 <code class="code-face">file:line</code> 源码。</p></a>
-        <a class="pillar" href="#architecture"><strong>架构健康度评分</strong><span>免费 · MIT 可商用</span><p>0–100 架构健康分，揪出耦合热点与平替方案。</p></a>
-        <a class="pillar is-core" href="#security"><strong>第三方漏洞诊断</strong><span>核心 · Pro 持续巡检</span><p>过滤 66% 依赖误报，交付 AI 防越界修复包。</p></a>
-      </div>
     </section>
 
-    <section class="stage-wrap wrap" id="liveSandbox">
-      <div class="seg-tabs" role="tablist" aria-label="实机沙盒">
-        <button type="button" class="is-active" data-lens="3d" role="tab" aria-selected="true">3D 空间全景</button>
-        <button type="button" data-lens="2d" role="tab" aria-selected="false">2D Bento 版图</button>
-        <button type="button" data-lens="health" role="tab" aria-selected="false">健康度评分</button>
-        <button type="button" data-lens="replace" role="tab" aria-selected="false">组件可替代性</button>
-      </div>
-      <p class="stage-note">直接拖拽旋转 · 点击模块查看源码证据与 AI 提示词 · 零侵入本地只读</p>
-      <div class="stage-frame">
-        <iframe id="demoFrame" src="/demo?locale=zh-CN&amp;projection=3d&amp;lens=topology" title="实机沙盒" loading="lazy" data-demo-base="/demo" data-locale="zh-CN"></iframe>
-      </div>
-    </section>
+    <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>3D 空间架构图</span><span>2D Bento 布局</span><span>0–100 健康度评分</span><span>组件可替代性</span><span>暴露面降噪分诊</span><span>AI 防越界修复包</span><span>零源码上传</span><span>MIT 免费开源</span><span>3D 空间架构图</span><span>2D Bento 布局</span><span>0–100 健康度评分</span><span>组件可替代性</span><span>暴露面降噪分诊</span><span>AI 防越界修复包</span><span>零源码上传</span><span>MIT 免费开源</span></div></div>
 
-    <section class="chapter wrap" id="architecture">
-      <div class="chapter-head">
-        <h2>30 秒看清全局架构，给系统健康度打分。</h2>
-        <p class="chapter-lead">零源码上传，商业公司内部永久免费使用。在 AI 动第一行代码前，先给足真实拓扑坐标与重构边界。</p>
-      </div>
-      <div class="switch-bar" role="tablist">
-        <button type="button" class="is-active" data-c1="arch">3D / 2D 架构图</button>
-        <button type="button" data-c1="health">健康度评分与优化点</button>
-      </div>
-      <figure class="media-frame">
-        <video id="c1Video" autoplay muted loop playsinline poster="/media/loop-1-arch.webp"><source id="c1Src" src="/media/loop-1-arch.mp4" type="video/mp4" /></video>
-        <figcaption><span data-c1-cap data-arch="每个模块与调用边均绑定真实 file:line 坐标，离线单文件 HTML 打开即审。" data-health="自动标出高耦合核心与供应商锁定，一键复制 Passport → Clerk 等迁移提示词。">每个模块与调用边均绑定真实 file:line 坐标，离线单文件 HTML 打开即审。</span><span class="code-face">7,712 文件 · 196ms 本地解析</span></figcaption>
-      </figure>
-    </section>
-
-    <section class="chapter wrap" id="security">
-      <div class="chapter-head">
-        <h2>过滤 66% 依赖误报，让 AI 安全打补丁。</h2>
-        <p class="chapter-lead">现代项目依赖数百个三方库。ArchRay 结合真实架构暴露面屏蔽不可达告警，算清爆炸半径，交付带护栏的 AI 修复包。</p>
-      </div>
-      <div class="switch-bar" role="tablist">
-        <button type="button" class="is-active" data-c2="triage">暴露面降噪与爆炸半径</button>
-        <button type="button" data-c2="fix">AI 防越界修复任务包</button>
-      </div>
-      <figure class="media-frame">
-        <video id="c2Video" autoplay muted loop playsinline poster="/media/loop-2-triage.webp"><source id="c2Src" src="/media/loop-2-triage.mp4" type="video/mp4" /></video>
-        <figcaption><span data-c2-cap data-triage="5,025 个三方依赖实例实测：710 条原始告警收敛为 9 条公网可达真 P0 漏洞。" data-fix="锁死同分支最小安全补丁，明确禁止 git push 与读取密钥，附带验收单测。">5,025 个三方依赖实例实测：710 条原始告警收敛为 9 条公网可达真 P0 漏洞。</span><span class="code-face">绝不自动改仓 · 开发者全程掌控</span></figcaption>
-      </figure>
-      <div class="ledger">
-        <div class="ledger-head"><span>已核验第三方高危漏洞情报（7 路官方安全源每日同步）</span><a href="/zh/advisories/">浏览全部 23 条情报</a></div>
-        <a class="ledger-row" href="https://archray.dev/zh/advisories/jwt/arc-2026-0110/">
-      <span class="ledger-eco code-face">npm</span>
-      <span class="ledger-name code-face">jws</span>
-      <span class="ledger-desc">JWT 签名校验绕过 · 影响公网鉴权网关层</span>
-      <span class="ledger-safe code-face">最小安全版 3.2.3</span>
-      <span class="ledger-id code-face">ARC-2026-0110</span>
-    </a><a class="ledger-row" href="https://archray.dev/zh/advisories/nextjs/arc-2026-0101/">
-      <span class="ledger-eco code-face">npm</span>
-      <span class="ledger-name code-face">next</span>
-      <span class="ledger-desc">App Router 服务端请求与缓存边界风险 · 按分支最小补丁</span>
-      <span class="ledger-safe code-face">→ 15.2.3</span>
-      <span class="ledger-id code-face">ARC-2026-0101</span>
-    </a><a class="ledger-row" href="https://archray.dev/zh/advisories/langchain/arc-2026-0113/">
-      <span class="ledger-eco code-face">PyPI</span>
-      <span class="ledger-name code-face">langchain-core</span>
-      <span class="ledger-desc">反序列化与模板注入边界风险 · 附升级避坑处方</span>
-      <span class="ledger-safe code-face">最小安全版 0.3.81</span>
-      <span class="ledger-id code-face">ARC-2026-0113</span>
-    </a>
-      </div>
-    </section>
-
-    <section class="chapter wrap" id="pricing">
-      <div class="chapter-head">
-        <h2>本地底座永久免费商用，按需开启持续漏洞守卫。</h2>
-        <p class="chapter-lead">30 秒装进 Claude Code、Cursor 或 CI，不注入运行时探针、不上传一行源码。</p>
-      </div>
-      <div class="cmd-box">
-        <div class="cmd-tabs" role="tablist">
-          <button type="button" class="is-active" data-cmd="mcp">MCP</button>
-          <button type="button" data-cmd="cli">CLI</button>
-          <button type="button" data-cmd="action">GitHub Action</button>
+    <section id="liveSandbox">
+      <div class="wrap">
+        <div class="head">
+          <div class="label" style="--c:var(--sky)">实机沙盒</div>
+          <h2>不用装任何东西，先点开一个真实仓库。</h2>
+          <p>鲜集电商平台（5 层架构、16 个模块、19 条有向调用边）。直接在窗口内切换 3D/2D 投影与诊断透镜。</p>
         </div>
-        <pre><code id="cmdText">npx -y @archray/mcp</code></pre>
-        <button type="button" class="cmd-copy" data-copy-cmd data-label="复制" data-copied="已复制">复制</button>
+        <div class="sandbox-bar">
+          <div class="stage-tabs" role="tablist" aria-label="实机沙盒">
+            <button type="button" class="is-active on" data-lens="3d" role="tab" aria-selected="true">3D 空间全景</button>
+            <button type="button" data-lens="2d" role="tab" aria-selected="false">2D Bento 版图</button>
+            <button type="button" data-lens="health" role="tab" aria-selected="false">健康度评分</button>
+            <button type="button" data-lens="replace" role="tab" aria-selected="false">组件可替代性</button>
+          </div>
+          <a class="btn sandbox-open" href="/demo?locale=zh-CN">全屏实机沙盒 ↗</a>
+        </div>
+        <div class="demo-stage-frame">
+          <iframe id="demoFrame" src="/demo?locale=zh-CN&amp;projection=3d&amp;lens=topology" title="实机沙盒" loading="lazy" data-demo-base="/demo" data-locale="zh-CN"></iframe>
+        </div>
+        <p class="stage-note">直接拖拽旋转 · 点击模块查看源码 file:line 证据 · 零侵入本地只读</p>
       </div>
-      <div class="tiers">
-        <article class="tier">
-          <p class="tier-meta">免费 · MIT 允许企业内部商用</p><h3>开源本地版</h3><p>适合个人开发与商业公司内部免费使用。</p>
-          <ul><li>完整 <strong>3D / 2D 架构可视化</strong>与离线单文件 HTML</li><li>完整 <strong>架构健康度评分</strong>、热点与平替 AI 指令</li><li>第三方漏洞本地手动初筛与 Stdio MCP</li><li>可绑 1 个体验项目接收公开摘要周报</li></ul>
-          <a class="tier-cta" href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">前往 GitHub 免费获取</a>
-        </article>
-        <article class="tier is-pro">
-          <p class="tier-meta">$49/年 早鸟价 · 或 $9/月</p><h3>Security Guard Pro</h3><p>为线上商业项目提供 7×24 三方漏洞巡检与精修修复包。</p>
-          <ul><li>最多守护 <strong>5 个生产项目</strong>，每日自动比对官方新洞</li><li><strong>P0 紧急漏洞即时推送</strong>（邮箱 / 飞书 / 钉钉 / Slack）</li><li>解锁 <strong>最小补丁避坑处方</strong>（破坏性变更与临时止血）</li><li>完整解锁 <strong>专家级 AI 防越界修复任务包</strong></li></ul>
-          <a class="tier-cta" href="/zh/pro/#plans">开通 Pro — $49/年</a>
-        </article>
-        <article class="tier">
-          <p class="tier-meta">$249/年 · 或 $29/月</p><h3>Team & Enterprise</h3><p>面向多仓库微服务矩阵、高合规团队与私有化中台。</p>
-          <ul><li>单账号 <strong>最多 25 个仓库</strong>（50+ 仓企业版可定制）</li><li><strong>strict 极严零元数据模式</strong>（纯本地拼装 AI 指令）</li><li>5 行 CI 自动同步与团队共享密钥</li><li>优先新栈情报响应及可选私有化中台部署</li></ul>
-          <a class="tier-cta" href="/zh/pro/#plans">查看 Team 方案</a>
-        </article>
-      </div>
-      <p class="license-line"><strong>Open-Core 商用边界：</strong>本地 CLI、3D/2D 架构可视化、健康度评分与本地 MCP 遵循 MIT 开源协议，允许个人及商业公司内部免费商用；云端安全情报中台、精修升级避坑处方与专家级 AI 修复任务包属闭源商业订阅服务。</p>
     </section>
 
-    <section class="chapter wrap home-news" aria-labelledby="home-adv-title">
-      <div class="chapter-head"><h2 id="home-adv-title">已核验第三方高危漏洞情报（7 路官方安全源每日同步）</h2></div>
-      <div class="home-adv-list" id="homeAdvList" data-live-feed="https://mcp.archray.dev/v1/feed.json" data-fallback-feed="/advisories/feed.json" data-locale="zh-CN" data-static-updated="2026-12-10T06:12:22.826Z"><a class="home-adv-card" data-advisory="ARC-2026-0120" href="https://archray.dev/zh/advisories/mongodb/arc-2026-0120/"><span class="sev-badge is-p0">P0</span><span class="eco-badge">npm</span><strong>mongodb · ARC-2026-0120</strong><span class="home-adv-copy">MongoDB Node 驱动使用 mongodb+srv:// 时，恶意 DNS SRV 记录可把数据库流量重定向到攻击者主机；驱动按重定向后主机校验证书，TLS 不能阻断。升级到 7.8.0，或临时改用显式 mongodb:// 主机列表。</span><span class="ver-badge">→ 7.8.0</span></a><a class="home-adv-card" data-advisory="ARC-2026-0121" href="https://archray.dev/zh/advisories/langchain/arc-2026-0121/"><span class="sev-badge is-p0">P0</span><span class="eco-badge">PyPI</span><strong>langchain-core · ARC-2026-0121</strong><span class="home-adv-copy">LangChain Core 的 dumps/dumpd 未转义用户可控字典中的内部 lc 键，经 load/loads 可注入任意对象并提取环境变量密钥。升级到 0.3.81 或 1.2.5，并禁止不可信输入直接进入序列化边界。</span><span class="ver-badge">→ 0.3.81</span></a><a class="home-adv-card" data-advisory="ARC-2026-0122" href="https://archray.dev/zh/advisories/nextjs/arc-2026-0122/"><span class="sev-badge is-p0">P0</span><span class="eco-badge">npm</span><strong>next · ARC-2026-0122</strong><span class="home-adv-copy">Next.js Image Optimization 在 glibc Linux 上处理恶意 SVG 可触发上游图像库内存漏洞，导致未鉴权远程代码执行。升级到 15.5.28 或 16.4.1，并确保 sharp &gt;=0.35.5 或关闭 dangerouslyAllowSVG。</span><span class="ver-badge">→ 15.5.28</span></a></div>
+    <section id="features">
+    <div class="wrap">
+      <div class="head">
+        <div class="label" style="--c:var(--mint)">四份核心产物</div>
+        <h2>一个仓库进去，四份高信噪比产物出来。</h2>
+        <p>一次本地扫描，把确定的拓扑排版与第三方漏洞降噪解耦，给足 AI 编程助手真实的架构坐标与修补边界。</p>
+      </div>
+      <div class="story">
+        <ol class="rail"><li class="st on" style="--c:var(--sky)">
+      <span class="n">01</span>
+      <div class="k">产物 01</div>
+      <h3>3D &amp; 2D 交互架构图</h3>
+      <p>所有模块与调用边都绑定真实 sourcePaths 与 file:line 源码坐标，输出可离线分享的单文件 HTML。</p>
+      <div class="meta">
+        <span class="chip">免费 · MIT</span>
+        <span>7,712 文件 · 196ms 本地解析</span>
+        <a class="glink" href="/zh/guides/generate-architecture-diagram-from-codebase/">查看教程 →</a>
+      </div>
+      <figure><video autoplay muted loop playsinline poster="/media/loop-1-arch.webp"><source src="/media/loop-1-arch.mp4" type="video/mp4" /></video></figure>
+    </li>
+<li class="st" style="--c:var(--mint)">
+      <span class="n">02</span>
+      <div class="k">产物 02</div>
+      <h3>架构健康度与可替代性</h3>
+      <p>量化 0–100 架构健康分，揪出耦合热点与供应商锁定风险，附带可直接复制的迁移提示词。</p>
+      <div class="meta">
+        <span class="chip">免费 · MIT</span>
+        <span>严格区分实测与 ≈ 估算</span>
+        <a class="glink" href="/zh/guides/codebase-onboarding-health-migration/">健康与迁移 →</a>
+      </div>
+      <figure><video autoplay muted loop playsinline poster="/media/loop-2-health.webp"><source src="/media/loop-2-health.mp4" type="video/mp4" /></video></figure>
+    </li>
+<li class="st" style="--c:var(--sun)">
+      <span class="n">03</span>
+      <div class="k">产物 03</div>
+      <h3>暴露面降噪与爆炸半径</h3>
+      <p>结合真实架构暴露面屏蔽不可达依赖误报，计算上游调用爆炸半径，将真 P0 漏洞一眼推到台前。</p>
+      <div class="meta">
+        <span class="chip cost">核心 · Pro 守护</span>
+        <span>5,025 依赖 → 9 条公网可达 P0</span>
+        <a class="glink" href="/zh/guides/architecture-aware-security-upgrade/">安全升级审计 →</a>
+      </div>
+      <figure><video autoplay muted loop playsinline poster="/media/loop-2-triage.webp"><source src="/media/loop-2-triage.mp4" type="video/mp4" /></video></figure>
+    </li>
+<li class="st" style="--c:var(--tomato)">
+      <span class="n">04</span>
+      <div class="k">产物 04</div>
+      <h3>AI 防越界修复任务包</h3>
+      <p>锁死同分支最小安全补丁，明确禁止 git push 与读取密钥，并附带可执行的回归验收单测。</p>
+      <div class="meta">
+        <span class="chip cost">Pro 守护</span>
+        <span>绝不自动改仓 · 开发者掌控</span>
+        <a class="glink" href="/zh/guides/ai-dependency-upgrade-guardrails/">AI 防越界护栏 →</a>
+      </div>
+      <figure><video autoplay muted loop playsinline poster="/media/loop-3-ai-fix.webp"><source src="/media/loop-3-ai-fix.mp4" type="video/mp4" /></video></figure>
+    </li></ol>
+        <div class="stage">
+          <div class="stage-box" aria-hidden="true"><figure class="sf on" style="--c:var(--sky)">
+      <video autoplay muted loop playsinline poster="/media/loop-1-arch.webp"><source src="/media/loop-1-arch.mp4" type="video/mp4" /></video>
+      <figcaption><i>01</i>3D &amp; 2D 交互架构图</figcaption>
+    </figure>
+<figure class="sf" style="--c:var(--mint)">
+      <video autoplay muted loop playsinline poster="/media/loop-2-health.webp"><source src="/media/loop-2-health.mp4" type="video/mp4" /></video>
+      <figcaption><i>02</i>架构健康度与可替代性</figcaption>
+    </figure>
+<figure class="sf" style="--c:var(--sun)">
+      <video autoplay muted loop playsinline poster="/media/loop-2-triage.webp"><source src="/media/loop-2-triage.mp4" type="video/mp4" /></video>
+      <figcaption><i>03</i>暴露面降噪与爆炸半径</figcaption>
+    </figure>
+<figure class="sf" style="--c:var(--tomato)">
+      <video autoplay muted loop playsinline poster="/media/loop-3-ai-fix.webp"><source src="/media/loop-3-ai-fix.mp4" type="video/mp4" /></video>
+      <figcaption><i>04</i>AI 防越界修复任务包</figcaption>
+    </figure></div>
+          <div class="stage-tabs" role="tablist" aria-label="四份核心产物"><button type="button" role="tab" aria-selected="true" class="on" data-i="0" aria-label="01 3D &amp; 2D 交互架构图">01</button><button type="button" role="tab" aria-selected="false" class="" data-i="1" aria-label="02 架构健康度与可替代性">02</button><button type="button" role="tab" aria-selected="false" class="" data-i="2" aria-label="03 暴露面降噪与爆炸半径">03</button><button type="button" role="tab" aria-selected="false" class="" data-i="3" aria-label="04 AI 防越界修复任务包">04</button></div>
+        </div>
+      </div>
+      <p class="story-foot">同时包含：<b>Stdio 与 Remote MCP</b>（<code>@archray/mcp</code>）、<b>5 行 GitHub Action SBOM 同步</b>，以及 <b>strict 极严零元数据模式</b>。</p>
+    </div>
+  </section>
+
+    <section class="shelf-sec" id="advisories">
+      <div class="wrap">
+        <div class="head">
+          <div class="label" style="--c:var(--tomato)">安全情报</div>
+          <h2>已核验第三方高危漏洞情报——每日自动同步。</h2>
+          <p>7 路官方安全源交叉核验，提炼到每个分支的最小安全版本。公开页仅展示决策层；完整避坑手册与修复包归属 Pro。</p>
+        </div>
+        <div class="home-adv-list" id="homeAdvList" data-live-feed="https://mcp.archray.dev/v1/feed.json" data-fallback-feed="/advisories/feed.json" data-locale="zh-CN" data-static-updated="2026-12-10T06:12:22.826Z"><a class="home-adv-card" data-advisory="ARC-2026-0120" href="https://archray.dev/zh/advisories/mongodb/arc-2026-0120/"><span class="sev-badge is-p0">P0 · URGENT</span><span class="eco-badge">npm</span><strong>mongodb · ARC-2026-0120</strong><span class="home-adv-copy">MongoDB Node 驱动使用 mongodb+srv:// 时，恶意 DNS SRV 记录可把数据库流量重定向到攻击者主机；驱动按重定向后主机校验证书，TLS 不能阻断。升级到 7.8.0，或临时改用显式 mongodb:// 主机列表。</span><span class="ver-badge">→ 7.8.0</span></a><a class="home-adv-card" data-advisory="ARC-2026-0121" href="https://archray.dev/zh/advisories/langchain/arc-2026-0121/"><span class="sev-badge is-p0">P0 · URGENT</span><span class="eco-badge">PyPI</span><strong>langchain-core · ARC-2026-0121</strong><span class="home-adv-copy">LangChain Core 的 dumps/dumpd 未转义用户可控字典中的内部 lc 键，经 load/loads 可注入任意对象并提取环境变量密钥。升级到 0.3.81 或 1.2.5，并禁止不可信输入直接进入序列化边界。</span><span class="ver-badge">→ 0.3.81</span></a><a class="home-adv-card" data-advisory="ARC-2026-0122" href="https://archray.dev/zh/advisories/nextjs/arc-2026-0122/"><span class="sev-badge is-p0">P0 · URGENT</span><span class="eco-badge">npm</span><strong>next · ARC-2026-0122</strong><span class="home-adv-copy">Next.js Image Optimization 在 glibc Linux 上处理恶意 SVG 可触发上游图像库内存漏洞，导致未鉴权远程代码执行。升级到 15.5.28 或 16.4.1，并确保 sharp &gt;=0.35.5 或关闭 dangerouslyAllowSVG。</span><span class="ver-badge">→ 15.5.28</span></a></div>
+        <div class="shelf-actions">
+          <a class="btn" href="/zh/advisories/">浏览全部 23 条情报 →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <div class="head">
+          <div class="label" style="--c:var(--sky)">快速上手</div>
+          <h2>三步接入，三十秒出图。</h2>
+        </div>
+        <div class="steps"><div class="step" style="--c:var(--sun)"><h3>挂载 MCP 或 CLI</h3><p>在 Claude Code、Cursor 或 Codex 配入 npx -y @archray/mcp，或一行脚本装入仓库 .archray/ 目录。</p></div><div class="step" style="--c:var(--mint)"><h3>本地出图与健康体检</h3><p>纯本地零上传生成离线单文件 3D/2D 架构图，查看热点模块与组件平替难度。</p></div><div class="step" style="--c:var(--sky)"><h3>依赖分诊与持续守护</h3><p>本地扫描锁文件与 Docker 中间件，或开通 Pro 每日巡检 P0/P1 新洞并获取 AI 修复包。</p></div></div>
+        <div class="cmd-box">
+          <div class="cmd-tabs" role="tablist">
+            <button type="button" class="is-active" data-cmd="mcp">MCP</button>
+            <button type="button" data-cmd="cli">CLI / Skill</button>
+            <button type="button" data-cmd="action">GitHub Action</button>
+          </div>
+          <pre><code id="cmdText">npx -y @archray/mcp</code></pre>
+          <button type="button" class="cmd-copy" data-copy-cmd data-label="复制" data-copied="已复制">复制</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" style="padding-top:24px;">
+      <div class="wrap">
+        <div class="head">
+          <div class="label" style="--c:var(--mint)">开源与商用边界</div>
+          <h2>本地底座永久免费商用，云端持续守卫按需开通。</h2>
+        </div>
+        <div class="duo">
+          <div class="blk free">
+            <h3>永久免费 · MIT 开源</h3>
+            <p class="s">本地运行 · 零源码上传 · 允许商业公司内部使用</p>
+            <ul><li>3D &amp; 2D 架构图<span>离线单文件 HTML · 源码 file:line 证据</span></li><li>0–100 健康度评分<span>高耦合热点与供应商锁定诊断</span></li><li>组件平替差异预览<span>一键复制 AI 迁移提示词</span></li><li>本地 Stdio MCP<span>@archray/mcp 适配五大编程宿主</span></li><li>本地锁文件扫描<span>npm / pnpm / yarn / PyPI / Docker</span></li><li>1 个试用守护项目<span>每周公开安全情报摘要</span></li></ul>
+            <p class="f">遵循 MIT 开源协议，个人与商业公司内部使用永久免费。</p>
+          </div>
+          <div class="blk ai">
+            <h3>Security Guard Pro &amp; Team</h3>
+            <p class="s">7×24 依赖巡检、精准补丁手册与防越界 AI 修复包</p>
+            <div class="ai-g"><div style="--c:var(--sun)"><i>Pro · $49/年</i><b>最多 5 个仓库</b><span>每日 08:30 巡检 + P0 漏洞秒推</span></div><div style="--c:var(--tomato)"><i>多渠道触达</i><b>邮件与 Webhook</b><span>飞书、钉钉、Slack 与 Cloudflare 邮件</span></div><div style="--c:var(--sky)"><i>避坑指南</i><b>最小安全补丁</b><span>破坏性变更提示与临时止血方案</span></div><div style="--c:var(--mint)"><i>Team · $249/年</i><b>25–50+ 仓库</b><span>5 行 CI 自动同步与极严零元数据模式</span></div></div>
+            <p class="f">仅在主动开启守护时同步脱敏包名与版本；极严模式下连 AI 修复包也在纯本地拼装。</p>
+          </div>
+        </div>
+
+        <div class="pricing">
+          <div class="copy">
+            <div class="head" style="margin-bottom:24px">
+              <div class="label" style="--c:var(--sun)">方案与价格</div>
+              <h2>本地免费开源，团队订阅清晰透明。</h2>
+            </div>
+            <p>ArchRay 本地 CLI、3D/2D 视图、健康度评分与本地 MCP <span class="hl">采用 MIT 开源协议，商业公司内部永久免费使用</span>，无需注册、零遥测。</p>
+          <p>当你需要 <span class="hl">7×24 云端依赖巡检</span>、P0 高危漏洞即时推送、精修升级避坑手册与专家级 AI 修复任务包时，可通过 Stripe 开通 Pro 或 Team。</p>
+          <p>全部付费订阅享 <span class="hl">14 天无理由全额退款保障</span>，并可随时通过 Stripe 客户门户自助取消或下载发票。</p>
+            <p class="pnote">Stripe 支付成功后秒级发送 API Key 至你的邮箱；极严模式绝不上传路径或密钥。 <a class="glink" href="https://billing.stripe.com/p/login/14A4gAg8e1qR3Ur43Ib7y00" target="_blank" rel="noopener noreferrer">管理订阅</a></p>
+            <div class="ctas" style="margin-top:24px">
+              <a class="btn primary" href="/zh/pro/#plans">查看详细套餐与订阅 →</a>
+            </div>
+          </div>
+          <div>
+            <div class="receipt">
+              <span class="r-stamp">14天<br />可退</span>
+              <div class="r-h"><b>ARCHRAY GUARD</b><small>OPEN-CORE 账单小票 · STRIPE 结算</small></div>
+              <div class="r-rows"><div class="r-row free">
+          <span>开源本地版 (MIT)<small>3D/2D 视图 · 健康分 · Stdio MCP</small></span>
+          <span class="c">不限项目</span>
+          <span class="p">$0</span>
+        </div>
+<div class="r-row rec">
+          <span>Security Guard Pro<small>最多 5 仓 · P0 秒推 · AI 修复包</small></span>
+          <span class="c">早鸟特惠</span>
+          <span class="p">$49/年</span>
+        </div>
+<div class="r-row">
+          <span>Team &amp; Enterprise<small>25+ 仓 · CI 自动同步 · 极严模式</small></span>
+          <span class="c">团队多仓</span>
+          <span class="p">$249/年</span>
+        </div></div>
+              <div class="r-f">亦支持按月订阅（Pro $9/月 · Team $29/月）<br />Stripe 安全结算 · 随时自主取消</div>
+              <div class="barcode"></div>
+              <div class="r-f">ZERO SOURCE UPLOAD</div>
+            </div>
+            <a class="btn primary receipt-cta" href="/zh/pro/#plans">立即选择套餐 →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" style="padding-top:24px;">
+      <div class="wrap">
+        <div class="head">
+          <div class="label" style="--c:var(--sky)">常见问题</div>
+          <h2>接入前最常被问到的几个问题。</h2>
+        </div>
+        <p class="def"><strong>ArchRay</strong> 基于 MIT 协议在本地将真实仓库转换为可交互 3D/2D 架构图与健康度评分，并可按需将脱敏后的依赖清单接入 ArchRay Security Guard 云端中台，获取暴露面降噪后的 P0/P1 告警与防越界 AI 修复包。</p>
+        <div class="faq"><details class="faq-item" style="--c:var(--tomato)" open>
+          <summary>商业公司可以在内部免费使用开源版吗？</summary>
+          <p>完全可以。本地 ArchRay CLI、离线 3D/2D 视图、健康度评分与本地 Stdio MCP 均遵循 MIT 协议，个人与商业公司内部均可无限制免费商用。</p>
+        </details>
+<details class="faq-item" style="--c:var(--sun)" open>
+          <summary>ArchRay 会上传我的源代码或密钥吗？</summary>
+          <p>不会。架构扫描与出图 100% 在本地执行。即使开启云端 Guard 巡检，也只同步公开包名与版本号，接口层严格拦截源码、本地路径、.env 与密钥。</p>
+        </details>
+<details class="faq-item" style="--c:var(--mint)">
+          <summary>架构感知漏洞分诊是如何过滤 66% 误报的？</summary>
+          <p>ArchRay 会结合真实架构拓扑区分组件是否位于公网入口或核心业务流，从而压低隔离模块或仅开发态依赖的噪音，让真正可达的 P0 漏洞一目了然。</p>
+        </details>
+<details class="faq-item" style="--c:var(--sky)">
+          <summary>支持哪些 AI 编程助手？</summary>
+          <p>开箱支持 Claude Code、Cursor、Antigravity、Pi 与 Codex 的斜杠命令及 @archray/mcp 本地 MCP，Pro 与 Team 另可接入云端 Remote HTTP MCP。</p>
+        </details>
+<details class="faq-item" style="--c:var(--pink)">
+          <summary>ArchRay 会自动改我的仓库或执行 git push 吗？</summary>
+          <p>绝对不会。每份 AI 修复任务包都内置强硬的防越界护栏，明确禁止 git push、npm publish、读取 .env 密钥或未经确认跨大版本升级。</p>
+        </details>
+<details class="faq-item" style="--c:var(--ink)">
+          <summary>Stripe 订阅、API Key 发放和退款怎么处理？</summary>
+          <p>通过 Stripe 完成结算后，系统会在数秒内由 alerts@archray.dev 发送专属 API Key 到你的邮箱。随时可在 Stripe 客户门户取消，14 天内可邮件申请全额退款。</p>
+        </details></div>
+      </div>
+    </section>
+
+    <section class="end">
+      <div class="wrap">
+        <h2>看清真实<span class="stamp">架构</span>，<br />只修真正致命的漏洞。</h2>
+        <p>30 秒在本地免费跑通第一张架构图，或为线上生产仓库开启持续 P0/P1 安全守卫。</p>
+        <div class="end-ctas">
+          <a class="btn primary" href="#how">30 秒免费开始</a>
+          <a class="btn" href="/zh/pro/#plans">查看 Pro 与团队方案</a>
+        </div>
+      </div>
     </section>
   </main>
 
+  
+
   <div class="film-modal" data-film-modal hidden>
-    <div class="film-dialog" role="dialog" aria-modal="true" aria-label="ArchRay — 28 秒完整演示">
-      <div class="film-head"><span>ArchRay — 28 秒完整演示</span><button type="button" data-close-film aria-label="Close">×</button></div>
+    <div class="film-dialog" role="dialog" aria-modal="true" aria-label="ArchRay — 28 秒完整产品演示">
+      <div class="film-head"><span>ArchRay — 28 秒完整产品演示</span><button type="button" data-close-film aria-label="Close">×</button></div>
       <video controls playsinline preload="none" poster="/media/poster-0s.webp"><source src="/media/archray-launch-web.mp4" type="video/mp4" /></video>
     </div>
   </div>
-  <script src="/home.js?v=075" defer></script>
-  <script src="/advisories-live.js?v=075" defer></script>
+  <script src="/home.js?v=076" defer></script>
+  <script src="/advisories-live.js?v=076" defer></script>
   <footer class="site-footer">
-    <div class="wrap footer-row">
-      <p style="font-size: 0.88rem;"><strong style="color: var(--ink-strong);">ArchRay</strong> · MIT 开源项目 · AI 优先的空间架构可视化工具</p>
-      <div class="footer-links">
+    <div class="wrap footer-inner">
+      <a class="brand-mark footer-brand" href="/zh/" aria-label="ArchRay 首页">
+        <span class="brand-box is-sm">
+          <img class="brand-logo brand-logo-light" src="/images/logo-mark-light.svg" width="22" height="22" alt="ArchRay" />
+          <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="22" height="22" alt="ArchRay" />
+        </span>
+        <span class="brand-name">ArchRay</span>
+      </a>
+      <nav class="footer-links" aria-label="页脚导航">
         <a href="/zh/">首页</a>
         <a href="/guides/">指南</a>
+        <a href="/compare/mermaid-structurizr-eraser/">对比</a>
+        <a href="/changelog/">更新日志</a>
         <a href="/advisories/">安全情报</a>
         <a href="/pro/">商用方案</a>
         <a href="/demo">全屏沙盒</a>
@@ -300,9 +528,11 @@
         <a href="https://billing.stripe.com/p/login/14A4gAg8e1qR3Ur43Ib7y00" target="_blank" rel="noopener noreferrer">管理订阅</a>
         <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:pro@archray.dev">pro@archray.dev</a>
-      </div>
+      </nav>
+      <span class="footer-copy">作者 <a class="maker" href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">David Yin</a> · MIT 开源项目 · 3D/2D 架构可视化、健康度评分与第三方漏洞诊断</span>
+      <span class="footer-fn">本地 CLI 与视图 100% 离线运行 · 云端持续巡检与修复包由 Pro 提供</span>
     </div>
   </footer>
-  <script src="/guides.js?v=075" defer></script>
+  <script src="/guides.js?v=076" defer></script>
 </body>
 </html>

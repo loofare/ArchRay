@@ -7,7 +7,7 @@
   <meta name="description" content="ArchRay가 검증한 npm, PyPI, Docker 보안 업그레이드 정보. P0/P1/P2 긴급도, 브랜치별 최소 안전 버전, CVE/GHSA/KEV/EPSS 신호와 공식 출처를 제공합니다." />
   <meta name="author" content="David Yin" />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
-  <meta name="theme-color" content="#EAEAE8" />
+  <meta name="theme-color" content="#FBF6EC" />
   <meta property="og:title" content="보안 업그레이드 공지 — 최소 안전 버전과 신호 — ArchRay" />
   <meta property="og:description" content="ArchRay가 검증한 npm, PyPI, Docker 보안 업그레이드 정보. P0/P1/P2 긴급도, 브랜치별 최소 안전 버전, CVE/GHSA/KEV/EPSS 신호와 공식 출처를 제공합니다." />
   <meta property="og:type" content="website" />
@@ -267,21 +267,25 @@
 }</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="/styles/tokens.css?v=075" />
-  <link rel="stylesheet" href="/styles/site.css?v=075" />
-  <link rel="stylesheet" href="/styles/guides.css?v=075" />
-  <link rel="stylesheet" href="/styles/advisories.css?v=075" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="/styles/tokens.css?v=076" />
+  <link rel="stylesheet" href="/styles/site.css?v=076" />
+  <link rel="stylesheet" href="/styles/guides.css?v=076" />
+  <link rel="stylesheet" href="/styles/advisories.css?v=076" />
   
 </head>
 <body>
-  <header class="site-header">
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header" id="siteHeader">
     <div class="wrap nav-bar">
       <a class="brand-mark" href="/ko/" aria-label="ArchRay home">
-        <img class="brand-logo brand-logo-light" src="/images/logo-mark-light.svg" width="24" height="24" alt="ArchRay" />
-        <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="24" height="24" alt="ArchRay" />
-        <span class="brand-name">ARCHRAY</span>
+        <span class="brand-box">
+          <img class="brand-logo brand-logo-light" src="/images/logo-mark-light.svg" width="26" height="26" alt="ArchRay" />
+          <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="26" height="26" alt="ArchRay" />
+        </span>
+        <span class="brand-name">ArchRay</span>
+        <span class="brand-tag">v0.7.1</span>
       </a>
       <nav class="nav-links" id="primaryNav" aria-label="내비게이션 열기">
         <a href="/">홈</a>
@@ -293,16 +297,16 @@
       <div class="nav-tools">
         <div class="lang-menu" data-lang-menu>
           <button type="button" class="pill-ctl lang-trigger" data-lang-trigger aria-label="언어" aria-haspopup="menu" aria-expanded="false">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21M12 3c-2.5 2.6-3.8 5.7-3.8 9S9.5 18.4 12 21"/></svg><span data-lang-label>한국어</span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            <span data-lang-label>한국어</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
-          <div class="lang-pop" data-lang-pop role="menu" hidden><a class="lang-item" href="/advisories/" hreflang="en" lang="en" role="menuitem">English</a><a class="lang-item" href="/zh/advisories/" hreflang="zh-CN" lang="zh-CN" role="menuitem">简体中文</a><a class="lang-item" href="/ja/advisories/" hreflang="ja" lang="ja" role="menuitem">日本語</a><a class="lang-item is-active" href="/ko/advisories/" hreflang="ko" lang="ko" role="menuitem" aria-current="true">한국어</a><a class="lang-item" href="/de/advisories/" hreflang="de" lang="de" role="menuitem">Deutsch</a><a class="lang-item" href="/es/advisories/" hreflang="es" lang="es" role="menuitem">Español</a></div>
+          <div class="lang-pop" data-lang-pop role="menu" hidden><a class="lang-item" href="/advisories/" hreflang="en" lang="en" role="menuitem"><span>English</span><span class="lang-code">EN</span></a><a class="lang-item" href="/zh/advisories/" hreflang="zh-CN" lang="zh-CN" role="menuitem"><span>简体中文</span><span class="lang-code">ZH</span></a><a class="lang-item" href="/ja/advisories/" hreflang="ja" lang="ja" role="menuitem"><span>日本語</span><span class="lang-code">JA</span></a><a class="lang-item is-active" href="/ko/advisories/" hreflang="ko" lang="ko" role="menuitem" aria-current="true"><span>한국어</span><span class="lang-code">KO</span></a><a class="lang-item" href="/de/advisories/" hreflang="de" lang="de" role="menuitem"><span>Deutsch</span><span class="lang-code">DE</span></a><a class="lang-item" href="/es/advisories/" hreflang="es" lang="es" role="menuitem"><span>Español</span><span class="lang-code">ES</span></a></div>
         </div>
         <button type="button" class="pill-ctl" id="themeToggle" aria-label="Switch color theme">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
           <span class="hide-xs" data-theme-label>다크</span>
         </button>
         <button type="button" class="pill-ctl share-ctl" id="shareToggle" aria-label="공유" aria-haspopup="dialog" aria-controls="pageShareDialog" title="공유">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" /></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" /></svg>
           <span class="hide-xs">공유</span>
         </button>
         <a class="pill-ctl nav-github" href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer" aria-label="ArchRay GitHub repository">
@@ -310,14 +314,15 @@
           <span>GitHub</span>
         </a>
         <button type="button" class="nav-toggle" id="navToggle" aria-label="내비게이션 열기" aria-expanded="false" aria-controls="primaryNav">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" /></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" /></svg>
         </button>
       </div>
+      <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
     </div>
-    <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
   </header>
-  <main class="wrap guide-main">
-    <nav class="guide-crumb" aria-label="Breadcrumb"><a href="/ko/">ArchRay</a><span class="guide-crumb-sep" aria-hidden="true">/</span><span aria-current="page">보안 공지</span></nav>
+  <main id="main" class="wrap guide-main">
+    <nav class="guide-crumb" aria-label="Breadcrumb"><a href="/ko/">ArchRay</a><span class="guide-crumb-sep" aria-hidden="true">›</span><span aria-current="page">보안 공지</span></nav>
+    <span class="eyebrow">공개 보안 피드 · 매일 동기화</span>
     <h1>보안 업그레이드 공지</h1>
     <p class="guide-lead">ArchRay가 검증한 npm, PyPI, Docker 보안 업그레이드 정보. P0/P1/P2 긴급도, 브랜치별 최소 안전 버전, CVE/GHSA/KEV/EPSS 신호와 공식 출처를 제공합니다.</p>
     <div class="adv-stats">
@@ -342,7 +347,7 @@
             <span class="sev-badge is-p0">P0 · URGENT</span>
             <span class="eco-badge">npm</span>
             <span class="ver-badge">→ 15.2.3</span>
-            <span class="adv-row-arrow" aria-hidden="true">View <span class="svg-arrow" aria-hidden="true"></span></span>
+            <span class="adv-row-arrow" aria-hidden="true">View →</span>
           </div>
           <h2 class="adv-row-title">next · ARC-2026-0101</h2>
           <p class="adv-row-summary">A Next.js middleware authorization bypass lets crafted requests skip login and permission checks by impersonating internal subrequests. Exploitation is simple and observed in the wild; upgrade public deployments to the fixed release for your branch and strip the spoofed header at the edge.</p>
@@ -355,7 +360,7 @@
             <span class="sev-badge is-p1">P1 · IMPORTANT</span>
             <span class="eco-badge">npm</span>
             <span class="ver-badge">→ 15.5.9</span>
-            <span class="adv-row-arrow" aria-hidden="true">View <span class="svg-arrow" aria-hidden="true"></span></span>
+            <span class="adv-row-arrow" aria-hidden="true">View →</span>
           </div>
           <h2 class="adv-row-title">next · ARC-2026-0102</h2>
           <p class="adv-row-summary">A denial-of-service flaw in Next.js React Server Components handling lets crafted requests exhaust server resources. It does not expose data, but can take public sites down; upgrade to the fixed patch for your branch and cap RSC concurrency.</p>
@@ -368,7 +373,7 @@
             <span class="sev-badge is-p1">P1 · IMPORTANT</span>
             <span class="eco-badge">npm</span>
             <span class="ver-badge">→ 15.5.10</span>
-            <span class="adv-row-arrow" aria-hidden="true">View <span class="svg-arrow" aria-hidden="true"></span></span>
+            <span class="adv-row-arrow" aria-hidden="true">View →</span>
           </div>
           <h2 class="adv-row-title">next · ARC-2026-0103</h2>
           <p class="adv-row-summary">Malformed RSC requests can exhaust Next.js server resources, causing denial of service. Patch to the fixed release for your branch and enforce request-size and rate limits for RSC traffic at the edge.</p>
@@ -381,7 +386,7 @@
             <span class="sev-badge is-p1">P1 · IMPORTANT</span>
             <span class="eco-badge">npm</span>
             <span class="ver-badge">→ 4.20.0</span>
-            <span class="adv-row-arrow" aria-hidden="true">View <span class="svg-arrow" aria-hidden="true"></span></span>
+            <span class="adv-row-arrow" aria-hidden="true">View →</span>
           </div>
           <h2 class="adv-row-title">express · ARC-2026-0104</h2>
           <p class="adv-row-summary">Express failed to encode user input in redirect responses, enabling reflected XSS. Upgrade to 4.20.0 and validate redirect targets against an allowlist.</p>
@@ -394,7 +399,7 @@
             <span class="sev-badge is-p1">P1 · IMPORTANT</span>
             <span class="eco-badge">npm</span>
             <span class="ver-badge">→ 4.19.2</span>
-            <span class="adv-row-arrow" aria-hidden="true">View <span class="svg-arrow" aria-hidden="true"></span></span>
+            <span class="adv-row-arrow" aria-hidden="true">View →</span>
           </div>
           <h2 class="adv-row-title">express · ARC-2026-0105</h2>
           <p class="adv-row-summary">Crafted URLs could make Express redirect users to attacker-controlled sites, enabling phishing and OAuth code theft. Upgrade to 4.19.2 and restrict redirect targets to trusted origins.</p>
@@ -407,7 +412,7 @@
             <span class="sev-badge is-p1">P1 · IMPORTANT</span>
             <span class="eco-badge">npm</span>
             <span class="ver-badge">→ 1.15.1</span>
-            <span class="adv-row-arrow" aria-hidden="true">View <span class="svg-arrow" aria-hidden="true"></span></span>
+            <span class="adv-row-arrow" aria-hidden="true">View →</span>
           </div>
           <h2 class="adv-row-title">axios · ARC-2026-0106</h2>
           <p class="adv-row-summary">Axios mishandles authentication data in some configurations, letting a network-positioned attacker bypass auth or tamper with requests. Upgrade to 1.15.1, or 1.16.0 to also cover the related MitM flaw.</p>
@@ -420,7 +425,7 @@
             <span class="sev-badge is-p1">P1 · IMPORTANT</span>
             <span class="eco-badge">npm</span>
             <span class="ver-badge">→ 0.45.2</span>
-            <span class="adv-row-arrow" aria-hidden="true">View <span class="svg-arrow" aria-hidden="true"></span></span>
+            <span class="adv-row-arrow" aria-hidden="true">View →</span>
           </div>
           <h2 class="adv-row-title">drizzle-orm · ARC-2026-0107</h2>
           <p class="adv-row-summary">Drizzle ORM could be tricked into SQL injection when dynamic table or column names contain user input. Upgrade to 0.45.2 and replace dynamic identifiers with allowlisted mappings.</p>
@@ -433,7 +438,7 @@
             <span class="sev-badge is-p2">P2 · LOW</span>
             <span class="eco-badge">npm</span>
             <span class="ver-badge">→ 0.25.0</span>
-            <span class="adv-row-arrow" aria-hidden="true">View <span class="svg-arrow" aria-hidden="true"></span></span>
+            <span class="adv-row-arrow" aria-hidden="true">View →</span>
           </div>
           <h2 class="adv-row-title">esbuild · ARC-2026-0108</h2>
           <p class="adv-row-summary">esbuild dev servers allowed any website to read local project files cross-origin, exposing developer machines. Upgrade to 0.25.0 and never bind dev servers to public interfaces.</p>
@@ -446,7 +451,7 @@
             <span class="sev-badge is-p1">P1 · IMPORTANT</span>
             <span class="eco-badge">npm</span>
             <span class="ver-badge">→ 1.20.3</span>
-            <span class="adv-row-arrow" aria-hidden="true">View <span class="svg-arrow" aria-hidden="true"></span></span>
+            <span class="adv-row-arrow" aria-hidden="true">View →</span>
           </div>
           <h2 class="adv-row-title">body-parser · ARC-2026-0109</h2>
           <p class="adv-row-summary">body-parser could be exhausted by malicious URL-encoded form payloads, affecting Express apps by default. Upgrade to 1.20.3 and cap request sizes at the edge.</p>
@@ -459,7 +464,7 @@
             <span class="sev-badge is-p0">P0 · URGENT</span>
             <span class="eco-badge">npm</span>
             <span class="ver-badge">→ 3.2.3</span>
-            <span class="adv-row-arrow" aria-hidden="true">View <span class="svg-arrow" aria-hidden="true"></span></span>
+            <span class="adv-row-arrow" aria-hidden="true">View →</span>
           </div>
           <h2 class="adv-row-title">jws · ARC-2026-0110</h2>
           <p class="adv-row-summary">The jws HMAC verification flaw lets attackers forge tokens that pass validation, impersonating users. Because jsonwebtoken and similar auth libraries depend on it, upgrade to 3.2.3/4.0.1 and rotate signing keys.</p>
@@ -472,7 +477,7 @@
             <span class="sev-badge is-p1">P1 · IMPORTANT</span>
             <span class="eco-badge">PyPI</span>
             <span class="ver-badge">→ 0.0.7</span>
-            <span class="adv-row-arrow" aria-hidden="true">View <span class="svg-arrow" aria-hidden="true"></span></span>
+            <span class="adv-row-arrow" aria-hidden="true">View →</span>
           </div>
           <h2 class="adv-row-title">python-multipart · ARC-2026-0111</h2>
           <p class="adv-row-summary">python-multipart, used by FastAPI for form uploads, had a ReDoS in Content-Type parsing that could stall the event loop. Upgrade python-multipart to 0.0.7 and FastAPI to 0.109.1 or later.</p>
@@ -485,7 +490,7 @@
             <span class="sev-badge is-p1">P1 · IMPORTANT</span>
             <span class="eco-badge">PyPI</span>
             <span class="ver-badge">→ 5.2.17</span>
-            <span class="adv-row-arrow" aria-hidden="true">View <span class="svg-arrow" aria-hidden="true"></span></span>
+            <span class="adv-row-arrow" aria-hidden="true">View →</span>
           </div>
           <h2 class="adv-row-title">django · ARC-2026-0112</h2>
           <p class="adv-row-summary">Django GeoDjango could write files and make server-side requests through crafted spatial queries, requiring an authenticated user and GIS features. Upgrade to 5.2.17/6.0.8; 4.2 is end-of-life.</p>
@@ -498,7 +503,7 @@
             <span class="sev-badge is-p1">P1 · IMPORTANT</span>
             <span class="eco-badge">PyPI</span>
             <span class="ver-badge">→ 0.3.80</span>
-            <span class="adv-row-arrow" aria-hidden="true">View <span class="svg-arrow" aria-hidden="true"></span></span>
+            <span class="adv-row-arrow" aria-hidden="true">View →</span>
           </div>
           <h2 class="adv-row-title">langchain-core · ARC-2026-0113</h2>
           <p class="adv-row-summary">LangChain prompt templates could be exploited through crafted input to evaluate unexpected expressions and leak secrets. Upgrade langchain-core to 0.3.80/1.0.7 and never treat user input as a template.</p>
@@ -511,7 +516,7 @@
             <span class="sev-badge is-p0">P0 · URGENT</span>
             <span class="eco-badge">PyPI</span>
             <span class="ver-badge">→ 2.10.0</span>
-            <span class="adv-row-arrow" aria-hidden="true">View <span class="svg-arrow" aria-hidden="true"></span></span>
+            <span class="adv-row-arrow" aria-hidden="true">View →</span>
           </div>
           <h2 class="adv-row-title">torch · ARC-2026-0114</h2>
           <p class="adv-row-summary">Malicious PyTorch checkpoints could escape the weights_only unpickler and execute code. Because models are often downloaded or user-supplied, upgrade to 2.10.0 and load only trusted or safetensors-format weights.</p>
@@ -524,7 +529,7 @@
             <span class="sev-badge is-p0">P0 · URGENT</span>
             <span class="eco-badge">PyPI</span>
             <span class="ver-badge">→ 1.27.2</span>
-            <span class="adv-row-arrow" aria-hidden="true">View <span class="svg-arrow" aria-hidden="true"></span></span>
+            <span class="adv-row-arrow" aria-hidden="true">View →</span>
           </div>
           <h2 class="adv-row-title">mcp · ARC-2026-0115</h2>
           <p class="adv-row-summary">A session-validation flaw in the MCP Python SDK could let attackers hijack sessions and invoke tools they are not authorized to use. Upgrade to 1.27.2 and bind every session to an authenticated principal.</p>
@@ -537,7 +542,7 @@
             <span class="sev-badge is-p0">P0 · URGENT</span>
             <span class="eco-badge">Docker</span>
             <span class="ver-badge">→ 8.2.2</span>
-            <span class="adv-row-arrow" aria-hidden="true">View <span class="svg-arrow" aria-hidden="true"></span></span>
+            <span class="adv-row-arrow" aria-hidden="true">View →</span>
           </div>
           <h2 class="adv-row-title">redis · ARC-2026-0116</h2>
           <p class="adv-row-summary">A use-after-free in Redis Lua scripting can lead to remote code execution, with public exploit details available. Upgrade to 8.2.2/8.0.4/7.4.6/7.2.11/6.2.20 and restrict scripting privileges.</p>
@@ -550,7 +555,7 @@
             <span class="sev-badge is-p1">P1 · IMPORTANT</span>
             <span class="eco-badge">Docker</span>
             <span class="ver-badge">→ 1.26.3</span>
-            <span class="adv-row-arrow" aria-hidden="true">View <span class="svg-arrow" aria-hidden="true"></span></span>
+            <span class="adv-row-arrow" aria-hidden="true">View →</span>
           </div>
           <h2 class="adv-row-title">nginx · ARC-2026-0117</h2>
           <p class="adv-row-summary">NGINX could skip client-certificate verification when reusing TLS 1.3 sessions, affecting mTLS-protected sites. Upgrade to 1.26.3/1.27.4, or temporarily disable TLS 1.3 session reuse.</p>
@@ -563,7 +568,7 @@
             <span class="sev-badge is-p1">P1 · IMPORTANT</span>
             <span class="eco-badge">Docker</span>
             <span class="ver-badge">→ 17.3</span>
-            <span class="adv-row-arrow" aria-hidden="true">View <span class="svg-arrow" aria-hidden="true"></span></span>
+            <span class="adv-row-arrow" aria-hidden="true">View →</span>
           </div>
           <h2 class="adv-row-title">postgresql · ARC-2026-0118</h2>
           <p class="adv-row-summary">PostgreSQL client escaping functions could be exploited for SQL injection via invalid multibyte encodings. Upgrade to 17.3/16.7/15.11/14.16/13.19 and use parameterized queries.</p>
@@ -576,7 +581,7 @@
             <span class="sev-badge is-p1">P1 · IMPORTANT</span>
             <span class="eco-badge">Docker</span>
             <span class="ver-badge">→ 3.6.3</span>
-            <span class="adv-row-arrow" aria-hidden="true">View <span class="svg-arrow" aria-hidden="true"></span></span>
+            <span class="adv-row-arrow" aria-hidden="true">View →</span>
           </div>
           <h2 class="adv-row-title">traefik · ARC-2026-0119</h2>
           <p class="adv-row-summary">Traefik path-normalization flaws let crafted URLs bypass middleware such as auth or rate limiting. Upgrade to 3.6.3/2.11.32 and reject encoded path traversal at the edge.</p>
@@ -589,7 +594,7 @@
             <span class="sev-badge is-p0">P0 · URGENT</span>
             <span class="eco-badge">npm</span>
             <span class="ver-badge">→ 7.8.0</span>
-            <span class="adv-row-arrow" aria-hidden="true">View <span class="svg-arrow" aria-hidden="true"></span></span>
+            <span class="adv-row-arrow" aria-hidden="true">View →</span>
           </div>
           <h2 class="adv-row-title">mongodb · ARC-2026-0120</h2>
           <p class="adv-row-summary">The MongoDB Node driver trusts malicious DNS SRV targets for mongodb+srv://, redirecting database traffic to an attacker host; TLS follows the redirected host and does not block it. Upgrade to 7.8.0, or temporarily use an explicit mongodb:// host list.</p>
@@ -602,7 +607,7 @@
             <span class="sev-badge is-p0">P0 · URGENT</span>
             <span class="eco-badge">PyPI</span>
             <span class="ver-badge">→ 0.3.81</span>
-            <span class="adv-row-arrow" aria-hidden="true">View <span class="svg-arrow" aria-hidden="true"></span></span>
+            <span class="adv-row-arrow" aria-hidden="true">View →</span>
           </div>
           <h2 class="adv-row-title">langchain-core · ARC-2026-0121</h2>
           <p class="adv-row-summary">LangChain Core dumps/dumpd does not escape an internal lc key in user-controlled dictionaries, allowing arbitrary object injection through load/loads and environment secret extraction. Upgrade to 0.3.81 or 1.2.5 and keep untrusted input out of the serialization boundary.</p>
@@ -615,7 +620,7 @@
             <span class="sev-badge is-p0">P0 · URGENT</span>
             <span class="eco-badge">npm</span>
             <span class="ver-badge">→ 15.5.28</span>
-            <span class="adv-row-arrow" aria-hidden="true">View <span class="svg-arrow" aria-hidden="true"></span></span>
+            <span class="adv-row-arrow" aria-hidden="true">View →</span>
           </div>
           <h2 class="adv-row-title">next · ARC-2026-0122</h2>
           <p class="adv-row-summary">Next.js Image Optimization on glibc Linux can trigger an upstream image-library memory flaw when processing malicious SVG, leading to unauthenticated remote code execution. Upgrade to 15.5.28 or 16.4.1 and ensure sharp &gt;=0.35.5 or disable dangerouslyAllowSVG.</p>
@@ -628,7 +633,7 @@
             <span class="sev-badge is-p0">P0 · URGENT</span>
             <span class="eco-badge">npm</span>
             <span class="ver-badge">→ 7.2.8</span>
-            <span class="adv-row-arrow" aria-hidden="true">View <span class="svg-arrow" aria-hidden="true"></span></span>
+            <span class="adv-row-arrow" aria-hidden="true">View →</span>
           </div>
           <h2 class="adv-row-title">astro · ARC-2026-0123</h2>
           <p class="adv-row-summary">Astro&#39;s default Sharp image service can trigger remote code execution through libheif when optimizing a malicious AVIF image (CVSS 9.8). Upgrade to 7.2.8 and ensure sharp &gt;=0.35.4 or disable remote optimization for untrusted images.</p>
@@ -642,28 +647,38 @@
       <div class="adv-cta-actions"><a class="btn-solid" href="/ko/pro/">Pro 및 엔터프라이즈 보기</a></div>
     </section>
   </main>
-  <script src="/advisories-live.js?v=075" defer></script>
+  <script src="/advisories-live.js?v=076" defer></script>
 
   <footer class="site-footer">
-    <div class="wrap footer-row">
-      <p style="font-size: 0.88rem;"><strong style="color: var(--ink-strong);">ArchRay</strong> · MIT 오픈 소스 · AI 우선 공간 아키텍처 시각화</p>
-      <div class="footer-links">
+    <div class="wrap footer-inner">
+      <a class="brand-mark footer-brand" href="/ko/" aria-label="ArchRay home">
+        <span class="brand-box is-sm">
+          <img class="brand-logo brand-logo-light" src="/images/logo-mark-light.svg" width="22" height="22" alt="ArchRay" />
+          <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="22" height="22" alt="ArchRay" />
+        </span>
+        <span class="brand-name">ArchRay</span>
+      </a>
+      <nav class="footer-links" aria-label="Footer navigation">
         <a href="/ko/">홈</a>
         <a href="/guides/">가이드</a>
+        <a href="/compare/mermaid-structurizr-eraser/">비교</a>
+        <a href="/changelog/">변경 내역</a>
         <a href="/advisories/">보안 인텔리전스</a>
         <a href="/pro/">상용 플랜</a>
         <a href="/demo">라이브 데모</a>
         <a href="/llms.txt">llms.txt</a>
         <a href="/feed.xml">피드</a>
-        <a href="/legal/terms/">Terms</a>
-        <a href="/legal/privacy/">Privacy</a>
-        <a href="/legal/refund/">Refunds</a>
-        <a href="https://billing.stripe.com/p/login/14A4gAg8e1qR3Ur43Ib7y00" target="_blank" rel="noopener noreferrer">Manage Billing</a>
+        <a href="/legal/terms/">이용약관</a>
+        <a href="/legal/privacy/">개인정보</a>
+        <a href="/legal/refund/">환불 정책</a>
+        <a href="https://billing.stripe.com/p/login/14A4gAg8e1qR3Ur43Ib7y00" target="_blank" rel="noopener noreferrer">구독 관리</a>
         <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:pro@archray.dev">pro@archray.dev</a>
-      </div>
+      </nav>
+      <span class="footer-copy">제작 <a class="maker" href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">David Yin</a> · MIT 오픈 소스 · 3D/2D 아키텍처 맵, 헬스 점수 및 서드파티 보안 진단</span>
+      <span class="footer-fn">로컬 CLI는 100% 오프라인 실행 · 클라우드 지속 가드는 Pro 제공</span>
     </div>
   </footer>
-  <script src="/guides.js?v=075" defer></script>
+  <script src="/guides.js?v=076" defer></script>
 </body>
 </html>
