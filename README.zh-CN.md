@@ -47,6 +47,8 @@
 
 </div>
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-loofare-archray-08495a1f/badge.svg)](https://www.tensorblock.co/mcp/servers/github-loofare-archray-08495a1f)
+
 ---
 
 ## 三大核心能力 · 本地优先零侵入
