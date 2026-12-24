@@ -25,6 +25,7 @@
     "get_impact",
     "list_structure_issues",
     "audit_dependencies",
+    "audit_ai_security",
     "render_diagram",
     "check_upgrade_advisories",
     "get_upgrade_playbook",

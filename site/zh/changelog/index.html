@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ArchRay 更新日志（v0.7.1）与宿主兼容性矩阵</title>
-  <meta name="description" content="ArchRay 从 v0.4.0 到 v0.7.1 的完整版本演进：3D 空间全景重塑、2D Bento 圆弧曲线、Windows UTF-8 无 BOM 乱码防护与五大 AI 宿主真实兼容边界。" />
-  <meta name="keywords" content="ArchRay 更新日志, ArchRay v0.6.0, Windows 中文乱码修复, AI 宿主兼容性矩阵" />
+  <title>ArchRay 更新日志（v0.8.0）与宿主兼容性矩阵</title>
+  <meta name="description" content="ArchRay 从 v0.4.0 到 v0.8.0 的完整演进：零上传 PR 安全门禁、18 条 AI/MCP/RLS 规则、SARIF 2.1.0、Windows UTF-8 防护与宿主兼容边界。" />
+  <meta name="keywords" content="ArchRay 更新日志, ArchRay v0.8.0, @archray/cli check, PR 安全门禁, AI 宿主兼容性矩阵" />
   <meta name="author" content="David Yin" />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
   <meta name="theme-color" content="#FBF6EC" />
-  <meta property="og:title" content="ArchRay 更新日志（v0.7.1）与宿主兼容性矩阵" />
-  <meta property="og:description" content="ArchRay 从 v0.4.0 到 v0.7.1 的完整版本演进：3D 空间全景重塑、2D Bento 圆弧曲线、Windows UTF-8 无 BOM 乱码防护与五大 AI 宿主真实兼容边界。" />
+  <meta property="og:title" content="ArchRay 更新日志（v0.8.0）与宿主兼容性矩阵" />
+  <meta property="og:description" content="ArchRay 从 v0.4.0 到 v0.8.0 的完整演进：零上传 PR 安全门禁、18 条 AI/MCP/RLS 规则、SARIF 2.1.0、Windows UTF-8 防护与宿主兼容边界。" />
   <meta property="og:type" content="article" />
   <meta property="article:published_time" content="2026-11-17" />
-  <meta property="article:modified_time" content="2026-12-10" />
+  <meta property="article:modified_time" content="2026-12-24" />
   <meta property="article:author" content="David Yin" />
   <meta property="article:section" content="版本与兼容性" />
   <meta property="og:url" content="https://archray.dev/zh/changelog/" />
@@ -25,8 +25,8 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="ArchRay 分享卡：给代码库拍张立体架构透视图" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="ArchRay 更新日志（v0.7.1）与宿主兼容性矩阵" />
-  <meta name="twitter:description" content="ArchRay 从 v0.4.0 到 v0.7.1 的完整版本演进：3D 空间全景重塑、2D Bento 圆弧曲线、Windows UTF-8 无 BOM 乱码防护与五大 AI 宿主真实兼容边界。" />
+  <meta name="twitter:title" content="ArchRay 更新日志（v0.8.0）与宿主兼容性矩阵" />
+  <meta name="twitter:description" content="ArchRay 从 v0.4.0 到 v0.8.0 的完整演进：零上传 PR 安全门禁、18 条 AI/MCP/RLS 规则、SARIF 2.1.0、Windows UTF-8 防护与宿主兼容边界。" />
   <meta name="twitter:image" content="https://archray.dev/share.png" />
   <meta name="twitter:image:alt" content="ArchRay 分享卡：给代码库拍张立体架构透视图" />
   <link rel="canonical" href="https://archray.dev/zh/changelog/" />
@@ -38,7 +38,8 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="alternate" type="application/atom+xml" href="https://archray.dev/zh/feed.xml" title="ArchRay 中文指南与更新" />
-  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" title="ArchRay LLM Summary (EN)" />
+  <link rel="describedby" type="text/plain" href="https://archray.dev/llms.txt" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/zh/changelog/index.md" title="ArchRay 更新日志（v0.8.0）与宿主兼容性矩阵 (Markdown)" />
   <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-full.txt" title="ArchRay Full LLM Context (EN)" />
   <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" title="ArchRay 中文 LLM 完整文档" />
   <script type="application/ld+json">{
@@ -76,15 +77,15 @@
       "applicationCategory": "DeveloperApplication",
       "applicationSubCategory": "软件架构可视化与代码库分析",
       "operatingSystem": "macOS, Linux, Windows",
-      "softwareVersion": "0.7.1",
+      "softwareVersion": "0.8.0",
       "softwareRequirements": "Node.js 20+",
       "datePublished": "2026-11-17",
-      "dateModified": "2026-12-10",
+      "dateModified": "2026-12-24",
       "url": "https://archray.dev/",
       "image": "https://archray.dev/share.png",
       "screenshot": "https://archray.dev/share.png",
       "downloadUrl": "https://github.com/loofare/ArchRay/releases/latest",
-      "releaseNotes": "https://github.com/loofare/ArchRay/releases/tag/v0.7.1",
+      "releaseNotes": "https://github.com/loofare/ArchRay/releases/tag/v0.8.0",
       "codeRepository": "https://github.com/loofare/ArchRay",
       "license": "https://opensource.org/license/mit",
       "sameAs": [
@@ -130,11 +131,11 @@
       "@type": "WebPage",
       "@id": "https://archray.dev/zh/changelog/#webpage",
       "url": "https://archray.dev/zh/changelog/",
-      "name": "ArchRay 更新日志（v0.7.1）与宿主兼容性矩阵",
-      "description": "ArchRay 从 v0.4.0 到 v0.7.1 的完整版本演进：3D 空间全景重塑、2D Bento 圆弧曲线、Windows UTF-8 无 BOM 乱码防护与五大 AI 宿主真实兼容边界。",
+      "name": "ArchRay 更新日志（v0.8.0）与宿主兼容性矩阵",
+      "description": "ArchRay 从 v0.4.0 到 v0.8.0 的完整演进：零上传 PR 安全门禁、18 条 AI/MCP/RLS 规则、SARIF 2.1.0、Windows UTF-8 防护与宿主兼容边界。",
       "inLanguage": "zh-CN",
       "datePublished": "2026-11-17",
-      "dateModified": "2026-12-10",
+      "dateModified": "2026-12-24",
       "isPartOf": {
         "@id": "https://archray.dev/#website"
       },
@@ -158,12 +159,12 @@
       "@type": "TechArticle",
       "@id": "https://archray.dev/zh/changelog/#article",
       "url": "https://archray.dev/zh/changelog/",
-      "headline": "ArchRay 更新日志（v0.7.1）与宿主兼容性",
-      "name": "ArchRay 更新日志（v0.7.1）与宿主兼容性矩阵",
-      "description": "ArchRay 从 v0.4.0 到 v0.7.1 的完整版本演进：3D 空间全景重塑、2D Bento 圆弧曲线、Windows UTF-8 无 BOM 乱码防护与五大 AI 宿主真实兼容边界。",
+      "headline": "ArchRay 更新日志（v0.8.0）与宿主兼容性",
+      "name": "ArchRay 更新日志（v0.8.0）与宿主兼容性矩阵",
+      "description": "ArchRay 从 v0.4.0 到 v0.8.0 的完整演进：零上传 PR 安全门禁、18 条 AI/MCP/RLS 规则、SARIF 2.1.0、Windows UTF-8 防护与宿主兼容边界。",
       "inLanguage": "zh-CN",
       "datePublished": "2026-11-17",
-      "dateModified": "2026-12-10",
+      "dateModified": "2026-12-24",
       "author": {
         "@id": "https://davidyin.dev/#person"
       },
@@ -180,8 +181,8 @@
         "@id": "https://archray.dev/zh/changelog/#webpage"
       },
       "articleSection": "版本与兼容性",
-      "keywords": "ArchRay 更新日志, ArchRay v0.6.0, Windows 中文乱码修复, AI 宿主兼容性矩阵",
-      "wordCount": 815,
+      "keywords": "ArchRay 更新日志, ArchRay v0.8.0, @archray/cli check, PR 安全门禁, AI 宿主兼容性矩阵",
+      "wordCount": 859,
       "proficiencyLevel": "Beginner to Intermediate",
       "dependencies": "Node.js 20+",
       "image": [
@@ -279,7 +280,7 @@
           <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="26" height="26" alt="ArchRay" />
         </span>
         <span class="brand-name">ArchRay</span>
-        <span class="brand-tag">架构透视</span>
+        <span class="brand-tag">安全门禁</span>
       </a>
       <nav class="nav-links" id="primaryNav" aria-label="打开导航">
         <a href="/zh/">首页</a>
@@ -319,22 +320,24 @@
     <nav class="guide-crumb" aria-label="面包屑导航"><a href="/zh/">首页</a><span class="guide-crumb-sep" aria-hidden="true">/</span><a href="/zh/guides/">指南</a><span class="guide-crumb-sep" aria-hidden="true">/</span><span aria-current="page">更新日志与兼容性</span></nav>
     <div class="guide-shell">
   <article class="guide-article">
-    <h1>ArchRay 更新日志（v0.7.1）与宿主兼容性</h1>
-    <p class="guide-lead">完整记录从 v0.4.0 到 v0.6.0 的版本变更、Windows 跨编码乱码防护机制、无损升级路径，以及五大 AI 宿主的真实验证口径。</p>
+    <h1>ArchRay 更新日志（v0.8.0）与宿主兼容性</h1>
+    <p class="guide-lead">完整记录从 v0.4.0 到 v0.8.0 的版本变更、PR 安全门禁与老债基线冻结机制、Windows 跨编码乱码防护，以及五大 AI 宿主的真实验证口径。</p>
     <div class="guide-meta">
-      <span>ArchRay v0.7.1</span>
-      <span><a href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">作者：David Yin</a></span>
-      <span><time datetime="2026-12-10">更新于 2026-12-10</time></span>
+      <span>ArchRay v0.8.0</span>
+      <span><a href="https://davidyin.dev" target="_blank" rel="author nofollow noopener noreferrer">作者：David Yin</a></span>
+      <span><time datetime="2026-12-24">更新于 2026-12-24</time></span>
       <span>MIT Open Source</span>
     </div>
     <section class="answer-box" aria-label="核心结论 · 速览">
       <div class="answer-box-label">核心结论 · 速览</div>
-      <p>ArchRay v0.7.1（2026-11-19 发布）带来四象限 3D 空间全景默认视图、2D Bento 圆弧连线与自适应换行、无裁切整图 PNG 及离线二维码海报导出，并彻底修复 Windows 下中文变成 <code>???</code> 乱码问题。v0.5.x 用户直接运行 <code>./.archray/archray update</code> 即可无损升级。</p>
+      <p>ArchRay v0.8.0（2026-12-24 发布）正式推出零源码上传、零大模型 API Key 的 PR 安全门禁（<code>npx -y @archray/cli check --fail-on p0 --format sarif</code> 与 GitHub Action <code>loofare/ArchRay@v0.8.0</code>）、18 条 AI/MCP/Supabase RLS 确定性安全规则（<code>ARC-AI-001..018</code>）、<code>--baseline</code> 老债基线冻结、签名级 HTML/PDF 审计报告，以及 <code>@archray/mcp</code> <code>audit_ai_security</code> 工具。</p>
     </section>
     
+    
     <section id="releases">
-  <h2>1. 版本演进历史（v0.4.0 – v0.6.0）</h2>
-  <p>每个正式版本均同步发布确定性 Schema、单文件离线 HTML 构建器与 GitHub Release SHA-256 校验清单：</p>
+  <h2>1. 版本演进历史（v0.4.0 – v0.8.0）</h2>
+  <p>每个正式版本均同步发布确定性 Schema、零源码上传本地引擎与 GitHub Release SHA-256 校验清单：</p>
+  
   
   
   <div class="table-scroll">
@@ -342,7 +345,8 @@
     <caption>ArchRay 各版本发布日期与核心工程改进摘要。</caption>
     <thead><tr><th scope="col">版本号</th><th scope="col">发布日期</th><th scope="col">核心变更摘要</th></tr></thead>
     <tbody>
-      <tr><th scope="row">v0.7.1</th><td>2026-11-19</td><td class="is-strong">Style B 3D 空间全景默认视图、2D Bento 圆弧曲线与超宽折行、可拖拽总览面板、无裁切整图 PNG + 离线二维码海报、UTF-8 无 BOM 强制校验与 GB18030/UTF-16 解码兜底</td></tr>
+      <tr><th scope="row">v0.8.0</th><td>2026-12-24</td><td class="is-strong">新增零大模型 Key 的 CLI 与 GitHub Action PR 安全门禁（<code>@archray/cli check</code>）、18 条 AI/MCP/Supabase RLS 确定性规则（<code>ARC-AI-001..018</code>）、SARIF 2.1.0、<code>--baseline</code> 老债冻结、签名级 HTML/PDF 报告及 <code>audit_ai_security</code> MCP 工具</td></tr>
+      <tr><th scope="row">v0.7.1</th><td>2026-11-19</td><td>Style B 3D 空间全景默认视图、2D Bento 圆弧曲线与超宽折行、可拖拽总览面板、无裁切整图 PNG + 离线二维码海报、UTF-8 无 BOM 强制校验与 GB18030/UTF-16 解码兜底</td></tr>
       <tr><th scope="row">v0.5.1</th><td>2026-11-18</td><td>修复缩放下标签可读性、详情外链限制 http/https、自更新拒绝 HTTPS 降级重定向、tar 路径安全预检、安装失败回滚加固、Ubuntu/macOS/Windows 三端 CI</td></tr>
       <tr><th scope="row">v0.5.0</th><td>2026-11-18</td><td>新增 <code>./.archray/archray update [--check]</code> 与 <code>uninstall [--purge]</code>、一行引导安装脚本、楼层/等轴视图导航、健康度与可替代性总览</td></tr>
       <tr><th scope="row">v0.4.0</th><td>2026-11-17</td><td>支持五大 AI 宿主（<code>--agent all</code>）、212 条技术提示、167 枚品牌图标、calcom/cal.com 33 节点大图验证与 25+ 模块可读缩放</td></tr>
@@ -354,6 +358,7 @@
 <section id="compatibility">
   <h2>2. 五大 AI 宿主真实验证口径</h2>
   <p>文件写入成功不等于所有外部 IDE 都完成了真实模型回合实测。以下如实列出每个宿主的安装路径与验证边界：</p>
+  
   
   
   <div class="table-scroll">
@@ -374,6 +379,7 @@
 <section id="upgrade">
   <h2>3. 无损升级指南（保留现有图谱与视角）</h2>
   <p>v0.5.x 安装过的仓库可直接使用内置 <code>update</code> 校验 SHA-256 升级；v0.4.0 及更早版本只需重新运行一次新版 <code>install.sh</code>（带 <code>--force</code>）：</p>
+  
   
   
   
@@ -439,7 +445,7 @@ curl -fsSL https://github.com/loofare/ArchRay/releases/latest/download/install.s
   </article>
   <aside class="guide-toc" aria-label="本页目录">
   <div class="guide-toc-title">本页目录</div>
-  <ul><li><a href="#releases">1. 版本演进历史（v0.4.0 – v0.6.0）</a></li><li><a href="#compatibility">2. 五大 AI 宿主真实验证口径</a></li><li><a href="#upgrade">3. 无损升级指南（保留现有图谱与视角）</a></li><li><a href="#faq">常见问题</a></li></ul>
+  <ul><li><a href="#releases">1. 版本演进历史（v0.4.0 – v0.8.0）</a></li><li><a href="#compatibility">2. 五大 AI 宿主真实验证口径</a></li><li><a href="#upgrade">3. 无损升级指南（保留现有图谱与视角）</a></li><li><a href="#faq">常见问题</a></li></ul>
 </aside>
 </div>
   </main>
@@ -470,8 +476,8 @@ curl -fsSL https://github.com/loofare/ArchRay/releases/latest/download/install.s
         <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:pro@archray.dev">pro@archray.dev</a>
       </nav>
-      <span class="footer-copy">作者 <a class="maker" href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">David Yin</a> · MIT 开源项目 · 3D/2D 架构可视化、健康度评分与第三方漏洞诊断</span>
-      <span class="footer-fn">本地 CLI 与视图 100% 离线运行 · 云端持续巡检与修复包由 Pro 提供 · 同系列生态：<a class="eco-link" href="https://initarch.com/" target="_blank" rel="noopener">InitArch</a>（Day 0 编码前架构设计） · <a class="eco-link" href="https://llmworth.com/" target="_blank" rel="noopener">LLMWorth</a>（Day 1 大模型 API 价格与选型）</span>
+      <span class="footer-copy">作者 <a class="maker" href="https://davidyin.dev" target="_blank" rel="author nofollow noopener noreferrer">David Yin</a> · MIT 开源项目 · 3D/2D 架构可视化、健康度评分与第三方漏洞诊断</span>
+      <span class="footer-fn">本地 CLI 与视图 100% 离线运行 · 云端持续巡检与修复包由 Pro 提供 · 同系列生态：<a class="eco-link" href="https://initarch.com/" target="_blank" rel="nofollow noopener">InitArch</a>（Day 0 编码前架构设计） · <a class="eco-link" href="https://llmworth.com/" target="_blank" rel="nofollow noopener">LLMWorth</a>（Day 1 大模型 API 价格与选型）</span>
     </div>
   </footer>
   <script src="/guides.js?v=079" defer></script>

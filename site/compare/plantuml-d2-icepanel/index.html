@@ -13,7 +13,7 @@
   <meta property="og:description" content="Compare ArchRay, PlantUML, D2 and IcePanel on source extraction, 196ms ELK layout, 66% CVE triage, offline HTML delivery and Open-Core pricing." />
   <meta property="og:type" content="article" />
   <meta property="article:published_time" content="2026-12-10" />
-  <meta property="article:modified_time" content="2026-12-10" />
+  <meta property="article:modified_time" content="2026-12-24" />
   <meta property="article:author" content="David Yin" />
   <meta property="article:section" content="Tool Comparisons" />
   <meta property="og:url" content="https://archray.dev/compare/plantuml-d2-icepanel/" />
@@ -38,7 +38,8 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="alternate" type="application/atom+xml" href="https://archray.dev/feed.xml" title="ArchRay Guides & Releases" />
-  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" title="ArchRay LLM Summary (EN)" />
+  <link rel="describedby" type="text/plain" href="https://archray.dev/llms.txt" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/compare/plantuml-d2-icepanel/index.md" title="ArchRay vs PlantUML, D2 &amp; IcePanel (Comparison) (Markdown)" />
   <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-full.txt" title="ArchRay Full LLM Context (EN)" />
   <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" title="ArchRay Full LLM Context (ZH)" />
   <script type="application/ld+json">{
@@ -76,15 +77,15 @@
       "applicationCategory": "DeveloperApplication",
       "applicationSubCategory": "Architecture visualization and codebase mapping",
       "operatingSystem": "macOS, Linux, Windows",
-      "softwareVersion": "0.7.1",
+      "softwareVersion": "0.8.0",
       "softwareRequirements": "Node.js 20+",
       "datePublished": "2026-11-17",
-      "dateModified": "2026-12-10",
+      "dateModified": "2026-12-24",
       "url": "https://archray.dev/",
       "image": "https://archray.dev/share-en.png",
       "screenshot": "https://archray.dev/share-en.png",
       "downloadUrl": "https://github.com/loofare/ArchRay/releases/latest",
-      "releaseNotes": "https://github.com/loofare/ArchRay/releases/tag/v0.7.1",
+      "releaseNotes": "https://github.com/loofare/ArchRay/releases/tag/v0.8.0",
       "codeRepository": "https://github.com/loofare/ArchRay",
       "license": "https://opensource.org/license/mit",
       "sameAs": [
@@ -134,7 +135,7 @@
       "description": "Compare ArchRay, PlantUML, D2 and IcePanel on source extraction, 196ms ELK layout, 66% CVE triage, offline HTML delivery and Open-Core pricing.",
       "inLanguage": "en",
       "datePublished": "2026-12-10",
-      "dateModified": "2026-12-10",
+      "dateModified": "2026-12-24",
       "isPartOf": {
         "@id": "https://archray.dev/#website"
       },
@@ -163,7 +164,7 @@
       "description": "Compare ArchRay, PlantUML, D2 and IcePanel on source extraction, 196ms ELK layout, 66% CVE triage, offline HTML delivery and Open-Core pricing.",
       "inLanguage": "en",
       "datePublished": "2026-12-10",
-      "dateModified": "2026-12-10",
+      "dateModified": "2026-12-24",
       "author": {
         "@id": "https://davidyin.dev/#person"
       },
@@ -181,7 +182,7 @@
       },
       "articleSection": "Tool Comparisons",
       "keywords": "ArchRay vs PlantUML, ArchRay vs D2, ArchRay vs IcePanel, C4-PlantUML alternative, Terrastruct D2 comparison",
-      "wordCount": 638,
+      "wordCount": 631,
       "proficiencyLevel": "Beginner to Intermediate",
       "dependencies": "Node.js 20+",
       "image": [
@@ -286,7 +287,7 @@
           <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="26" height="26" alt="ArchRay" />
         </span>
         <span class="brand-name">ArchRay</span>
-        <span class="brand-tag">v0.7.1</span>
+        <span class="brand-tag">v0.8.0</span>
       </a>
       <nav class="nav-links" id="primaryNav" aria-label="Open navigation">
         <a href="/">Home</a>
@@ -329,19 +330,24 @@
     <h1>ArchRay vs PlantUML, D2 &amp; IcePanel</h1>
     <p class="guide-lead">PlantUML and D2 give crisp hand-written syntax, while IcePanel hosts collaborative C4 models. Here is how each fits alongside source-backed ArchRay maps.</p>
     <div class="guide-meta">
-      <span>ArchRay v0.7.1</span>
-      <span><a href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">By David Yin</a></span>
-      <span><time datetime="2026-12-10">Updated 2026-12-10</time></span>
+      <span>ArchRay v0.8.0</span>
+      <span><a href="https://davidyin.dev" target="_blank" rel="author nofollow noopener noreferrer">By David Yin</a></span>
+      <span><time datetime="2026-12-24">Updated 2026-12-24</time></span>
       <span>MIT Open Source</span>
     </div>
     <section class="answer-box" aria-label="Direct Answer · Key Takeaway">
       <div class="answer-box-label">Direct Answer · Key Takeaway</div>
-      <p>Choose by concrete scenario: Need CI UML or .puml specification docs -&gt; Choose PlantUML. Need clean hand-written declarative system diagrams -&gt; Choose D2. Need a hosted multi-team C4 modeling registry -&gt; Choose IcePanel. Need source-backed 3D/2D maps from real code (7,712 tracked files -&gt; 33 modules / 75 edges / 7 layers in 196ms ELK local layout), zero source upload offline HTML, 66% CVE noise filtering (5,025 deps -&gt; 710 OSV -&gt; 9 reachable P0), and $0 MIT local forever free (Pro $49 1-Year Pass / $9/mo) -&gt; Choose ArchRay.</p>
+      <p>Choose by concrete scenario: Need CI UML or .puml specification docs -&gt; Choose PlantUML. Need clean hand-written declarative system diagrams -&gt; Choose D2. Need a hosted multi-team C4 modeling registry -&gt; Choose IcePanel. Need source-backed 3D/2D maps from real code (7,712 tracked files -&gt; 33 modules / 75 edges / 7 layers in 196ms ELK local layout), zero source upload offline HTML, 66% CVE noise filtering (5,025 deps -&gt; 710 OSV -&gt; 9 reachable P0), and $0 MIT local forever free (Pro $19/mo or $149/yr) -&gt; Choose ArchRay.</p>
     </section>
+    <div class="top-quick-cta">
+  <div class="top-quick-cmd"><span>0-upload local check:</span><code>npx -y @archray/cli check --fail-on p0</code></div>
+  <div class="top-quick-actions"><a class="btn-solid" href="/pro/">Enable PR Gate ($19/mo) →</a></div>
+</div>
     
     <section id="matrix">
   <h2>Feature Matrix: ArchRay vs PlantUML vs D2 vs IcePanel</h2>
   <p>PlantUML, D2, and IcePanel solve hand-authored documentation and collaborative C4 modeling from distinct angles. ArchRay focuses on source-code extraction and deterministic offline maps so views reflect real repository files.</p>
+  
   
   <figure class="guide-figure">
   <img src="/images/demo-2d-en.webp" width="1400" height="840" loading="lazy" decoding="async" alt="ArchRay 2D Bento Map view with curved Bezier conduits, layer containment, and minimap" />
@@ -349,8 +355,8 @@
 </figure>
   <div class="table-scroll">
   <table class="spec-table">
-    <caption>Comparison across ArchRay v0.7.1, PlantUML / C4-PlantUML, D2, and IcePanel.</caption>
-    <thead><tr><th scope="col">Dimension</th><th scope="col">ArchRay (v0.7.1)</th><th scope="col">PlantUML / C4-PlantUML</th><th scope="col">D2 (Terrastruct)</th><th scope="col">IcePanel</th></tr></thead>
+    <caption>Comparison across ArchRay v0.8.0, PlantUML / C4-PlantUML, D2, and IcePanel.</caption>
+    <thead><tr><th scope="col">Dimension</th><th scope="col">ArchRay (v0.8.0)</th><th scope="col">PlantUML / C4-PlantUML</th><th scope="col">D2 (Terrastruct)</th><th scope="col">IcePanel</th></tr></thead>
     <tbody>
       <tr><th scope="row">Primary Input</th><td class="is-strong">AI agent reads real source into Graph v2 JSON</td><td>Hand-authored .puml text DSL</td><td>Hand-authored .d2 text DSL</td><td>Hosted visual C4 editor</td></tr>
       <tr><th scope="row">Verified Monorepo Scale</th><td class="is-strong">calcom/cal.com: 7,712 tracked files -&gt; 33 modules / 75 edges / 7 layers in 196ms ELK</td><td>Graphviz dot/Smetana per file</td><td>Dagre / ELK / TALA per script</td><td>Manual canvas + auto-assist</td></tr>
@@ -359,7 +365,7 @@
       <tr><th scope="row">Dependency Risk Triage</th><td class="is-strong">66% noise filtered: 5,025 deps -&gt; 710 OSV -&gt; 9 reachable P0</td><td>None</td><td>None</td><td>None</td></tr>
       <tr><th scope="row">Runtime Dependencies</th><td class="is-strong">Node.js 20+ CLI -&gt; offline single-file HTML</td><td>Java + Graphviz (or server)</td><td>Go CLI binary / SVG export</td><td>Cloud SaaS web app</td></tr>
       <tr><th scope="row">Data Residency</th><td class="is-strong">Zero source upload · 100% local files (.archray/)</td><td>Local or public PlantUML server</td><td>Local CLI or Terrastruct Cloud</td><td>Hosted SaaS (enterprise tiers)</td></tr>
-      <tr><th scope="row">Open-Core Pricing</th><td class="is-strong">$0 MIT local forever free · Pro $49 1-Year Pass / $9/mo</td><td>GPL / EPL / MIT variants</td><td>MPL-2.0 (TALA paid)</td><td>Freemium / Paid per editor</td></tr>
+      <tr><th scope="row">Open-Core Pricing</th><td class="is-strong">$0 MIT local forever free · Pro $19/mo ($149/yr)</td><td>GPL / EPL / MIT variants</td><td>MPL-2.0 (TALA paid)</td><td>Freemium / Paid per editor</td></tr>
     </tbody>
   </table>
 </div>
@@ -368,7 +374,8 @@
 <section id="differences">
   <h2>Choose by Concrete Engineering Scenario</h2>
   <p>Matching the tool to your actual input avoids forcing a specification DSL or SaaS editor into the wrong job:</p>
-  <ul><li>Need formal UML sequence, class, or component specs inside Java/CI doc pipelines -&gt; Choose PlantUML.</li><li>Need readable hand-authored declarative system sketches with SVG/PNG CLI output -&gt; Choose D2.</li><li>Need a hosted multi-team C4 architecture registry maintained over months -&gt; Choose IcePanel.</li><li>Need fast hand-drawn early whiteboarding before code exists -&gt; Choose Excalidraw (or Mermaid for tiny PR markdown blocks).</li><li>Need real-code 3D/2D architecture maps (calcom/cal.com 7,712 tracked files -&gt; 33 modules / 75 edges / 7 layers, 196ms ELK local layout), offline single-file HTML with zero source upload, 66% CVE noise filtering (5,025 dependencies -&gt; 710 raw OSV matches -&gt; 9 reachable P0), and Open-Core pricing ($0 MIT local forever free, Pro $49 1-Year Pass / $9/mo) -&gt; Choose ArchRay.</li></ul>
+  <ul><li>Need formal UML sequence, class, or component specs inside Java/CI doc pipelines -&gt; Choose PlantUML.</li><li>Need readable hand-authored declarative system sketches with SVG/PNG CLI output -&gt; Choose D2.</li><li>Need a hosted multi-team C4 architecture registry maintained over months -&gt; Choose IcePanel.</li><li>Need fast hand-drawn early whiteboarding before code exists -&gt; Choose Excalidraw (or Mermaid for tiny PR markdown blocks).</li><li>Need real-code 3D/2D architecture maps (calcom/cal.com 7,712 tracked files -&gt; 33 modules / 75 edges / 7 layers, 196ms ELK local layout), offline single-file HTML with zero source upload, 66% CVE noise filtering (5,025 dependencies -&gt; 710 raw OSV matches -&gt; 9 reachable P0), and Open-Core pricing ($0 MIT local forever free, Pro $19/mo or $149/yr) -&gt; Choose ArchRay.</li></ul>
+  
   
   
   
@@ -376,6 +383,7 @@
 <section id="migrate-command">
   <h2>Generate a Local 2D Bento + 3D Map Alongside Your Docs</h2>
   <p>You do not need to rip out PlantUML or D2 documentation to adopt ArchRay—keep <code>.archray/</code> scoped in the repository root and export full-bounds PNGs whenever docs need an updated system view.</p>
+  
   
   
   
@@ -466,8 +474,8 @@
         <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:pro@archray.dev">pro@archray.dev</a>
       </nav>
-      <span class="footer-copy">Made by <a class="maker" href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">David Yin</a> · MIT Open-Source · 3D/2D Architecture Maps, Health Scores & Security Guard</span>
-      <span class="footer-fn">Local CLI & viewer run 100% offline · Cloud Guard & Playbooks via Pro · Ecosystem: <a class="eco-link" href="https://initarch.com/" target="_blank" rel="noopener">InitArch</a> (Day 0 pre-build architecture) · <a class="eco-link" href="https://llmworth.com/" target="_blank" rel="noopener">LLMWorth</a> (Day 1 LLM API pricing &amp; benchmarks)</span>
+      <span class="footer-copy">Made by <a class="maker" href="https://davidyin.dev" target="_blank" rel="author nofollow noopener noreferrer">David Yin</a> · MIT Open-Source · 3D/2D Architecture Maps, Health Scores & Security Guard</span>
+      <span class="footer-fn">Local CLI & viewer run 100% offline · Cloud Guard & Playbooks via Pro · Ecosystem: <a class="eco-link" href="https://initarch.com/" target="_blank" rel="nofollow noopener">InitArch</a> (Day 0 pre-build architecture) · <a class="eco-link" href="https://llmworth.com/" target="_blank" rel="nofollow noopener">LLMWorth</a> (Day 1 LLM API pricing &amp; benchmarks)</span>
     </div>
   </footer>
   <script src="/guides.js?v=079" defer></script>

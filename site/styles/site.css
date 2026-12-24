@@ -709,3 +709,42 @@ code:not(pre code) { overflow-wrap: anywhere; word-break: break-word; }
 @media (max-width: 520px) {
   .aiq-bar { left: 12px; right: 12px; bottom: 12px; width: auto; }
 }
+
+/* ---- /pro/ Self-Serve Key Recovery ---- */
+.key-recover-card {
+  margin-top: 28px;
+  padding: 24px 26px;
+  background: var(--surface);
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--r-xl);
+  box-shadow: var(--sh-card);
+}
+.key-recover-card h2 { margin: 0 0 8px; font-size: 20px; }
+.key-recover-card p { margin: 0 0 14px; color: var(--ink-muted); font-size: 14.5px; }
+.key-recover-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.key-recover-row input[type="email"] {
+  flex: 1 1 260px;
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--paper-2);
+  color: var(--ink-strong);
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+}
+.key-recover-status {
+  margin: 12px 0 0;
+  min-height: 20px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+.key-recover-status.is-ok { color: var(--emerald-text); }
+.key-recover-status.is-err { color: var(--tomato-ink); }

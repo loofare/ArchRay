@@ -33,7 +33,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="alternate" type="application/atom+xml" href="https://archray.dev/feed.xml" title="ArchRay Guides & Releases" />
-  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" title="ArchRay LLM Summary (EN)" />
+  <link rel="describedby" type="text/plain" href="https://archray.dev/llms.txt" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/legal/terms/index.md" title="Terms of Service · ArchRay Security Guard (Markdown)" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-full.txt" title="ArchRay Full LLM Context (EN)" />
   <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" title="ArchRay Full LLM Context (ZH)" />
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -56,7 +58,7 @@
       "description": "Terms of Service governing ArchRay open-source tools and ArchRay Security Guard Pro and Team commercial cloud subscriptions.",
       "inLanguage": "en",
       "datePublished": "2026-12-13",
-      "dateModified": "2026-12-13",
+      "dateModified": "2026-12-24",
       "isPartOf": {
         "@id": "https://archray.dev/#website"
       }
@@ -83,7 +85,7 @@
           <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="26" height="26" alt="ArchRay" />
         </span>
         <span class="brand-name">ArchRay</span>
-        <span class="brand-tag">v0.7.1</span>
+        <span class="brand-tag">v0.8.0</span>
       </a>
       <nav class="nav-links" id="primaryNav" aria-label="Open navigation">
         <a href="/">Home</a>
@@ -122,9 +124,9 @@
     <nav class="guide-crumb" aria-label="Breadcrumb"><a href="/">ArchRay</a><span class="guide-crumb-sep" aria-hidden="true">›</span><a href="/pro/">Pro</a><span class="guide-crumb-sep" aria-hidden="true">›</span><span aria-current="page">Terms of Service</span></nav>
     <article class="legal-doc">
       <h1>Terms of Service</h1>
-      <p class="legal-meta">Last updated: 2026-12-13 · Contact: pro@archray.dev</p>
+      <p class="legal-meta">Last updated: 2026-12-24 · Contact: pro@archray.dev</p>
       <h2>1. Scope &amp; Open-Core Split</h2><p>ArchRay CLI, the offline 3D/2D viewer, health scoring, and local MCP server are open-source software licensed under the MIT License and free for commercial internal use. Paid subscriptions (ArchRay Security Guard Pro and Team) cover access to the hosted intelligence hub at mcp.archray.dev, curated upgrade playbooks, guardrailed AI repair packs, and automated SBOM vulnerability patrol alerts.</p>
-      <h2>2. Billing, 1-Year Pass &amp; Cancellation</h2><p>Plans are billed in USD via Stripe as either a one-time 1-Year Pass (365 days, no auto-renewal, supporting Cards and WeChat Pay; repeat purchases stack 365 days) or a monthly recurring subscription. Immediately after payment settles, your API key is sent to the email entered at checkout. Monthly subscribers may cancel, update cards, or download invoices anytime through the Stripe Customer Portal.</p>
+      <h2>2. Billing, Auto-Renewal &amp; Cancellation</h2><p>Plans are billed in USD via Stripe as auto-renewing monthly or annual subscriptions (Pro $19/mo or $149/yr; Team $39/mo or $299/yr). Immediately after payment settles, your API key is sent to the email entered at checkout. Subscribers may cancel anytime, update cards, or download invoices through the Stripe Customer Portal.</p>
       <h2>3. Acceptable Use &amp; API Keys</h2><p>Keep your ARCHRAY_HUB_KEY / ARCHRAY_API_KEY confidential. Pro keys support up to 5 guarded repositories and Team keys support up to 25 guarded repositories. Do not scrape, resell, or redistribute private upgrade playbooks or AI prompt templates. We may suspend accounts engaged in abuse or unauthorized redistribution.</p>
       <h2>4. Disclaimer &amp; Security Responsibility</h2><p>ArchRay provides advisory intelligence and bounded upgrade guidance. ArchRay never automatically modifies repositories, executes code, or pushes commits. You remain solely responsible for reviewing, testing, and approving all dependency upgrades in your own environments. Services are provided &quot;as is&quot; without warranty of uninterrupted availability.</p>
       <h2>5. Contact</h2><p>Questions about these terms, invoicing, or enterprise agreements: email pro@archray.dev.</p>
@@ -157,8 +159,8 @@
         <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:pro@archray.dev">pro@archray.dev</a>
       </nav>
-      <span class="footer-copy">Made by <a class="maker" href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">David Yin</a> · MIT Open-Source · 3D/2D Architecture Maps, Health Scores & Security Guard</span>
-      <span class="footer-fn">Local CLI & viewer run 100% offline · Cloud Guard & Playbooks via Pro · Ecosystem: <a class="eco-link" href="https://initarch.com/" target="_blank" rel="noopener">InitArch</a> (Day 0 pre-build architecture) · <a class="eco-link" href="https://llmworth.com/" target="_blank" rel="noopener">LLMWorth</a> (Day 1 LLM API pricing &amp; benchmarks)</span>
+      <span class="footer-copy">Made by <a class="maker" href="https://davidyin.dev" target="_blank" rel="author nofollow noopener noreferrer">David Yin</a> · MIT Open-Source · 3D/2D Architecture Maps, Health Scores & Security Guard</span>
+      <span class="footer-fn">Local CLI & viewer run 100% offline · Cloud Guard & Playbooks via Pro · Ecosystem: <a class="eco-link" href="https://initarch.com/" target="_blank" rel="nofollow noopener">InitArch</a> (Day 0 pre-build architecture) · <a class="eco-link" href="https://llmworth.com/" target="_blank" rel="nofollow noopener">LLMWorth</a> (Day 1 LLM API pricing &amp; benchmarks)</span>
     </div>
   </footer>
   <script src="/guides.js?v=079" defer></script>

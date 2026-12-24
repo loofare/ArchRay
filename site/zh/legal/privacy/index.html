@@ -33,7 +33,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="alternate" type="application/atom+xml" href="https://archray.dev/zh/feed.xml" title="ArchRay 中文指南与更新" />
-  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" title="ArchRay LLM Summary (EN)" />
+  <link rel="describedby" type="text/plain" href="https://archray.dev/llms.txt" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/zh/legal/privacy/index.md" title="隐私政策 · ArchRay Security Guard (Markdown)" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-full.txt" title="ArchRay Full LLM Context (EN)" />
   <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" title="ArchRay Full LLM Context (ZH)" />
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -56,7 +58,7 @@
       "description": "ArchRay 隐私保护说明：零源码上传、仅同步脱敏包名与版本清单、Stripe 支付数据隔离及数据删除权利。",
       "inLanguage": "zh-CN",
       "datePublished": "2026-12-13",
-      "dateModified": "2026-12-13",
+      "dateModified": "2026-12-24",
       "isPartOf": {
         "@id": "https://archray.dev/#website"
       }
@@ -83,7 +85,7 @@
           <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="26" height="26" alt="ArchRay" />
         </span>
         <span class="brand-name">ArchRay</span>
-        <span class="brand-tag">架构透视</span>
+        <span class="brand-tag">安全门禁</span>
       </a>
       <nav class="nav-links" id="primaryNav" aria-label="打开导航">
         <a href="/zh/">首页</a>
@@ -122,7 +124,7 @@
     <nav class="guide-crumb" aria-label="面包屑导航"><a href="/zh/">ArchRay</a><span class="guide-crumb-sep" aria-hidden="true">›</span><a href="/zh/pro/">商用方案</a><span class="guide-crumb-sep" aria-hidden="true">›</span><span aria-current="page">隐私政策</span></nav>
     <article class="legal-doc">
       <h1>隐私政策</h1>
-      <p class="legal-meta">最后更新：2026-12-13 · 联系邮箱：pro@archray.dev</p>
+      <p class="legal-meta">最后更新：2026-12-24 · 联系邮箱：pro@archray.dev</p>
       <h2>1. 零源码上传承诺</h2><p>ArchRay 本地架构扫描与健康度评分 100% 在本机完成。云端情报中台（mcp.archray.dev）在接口层严格拦截包含源码、本机文件路径、.env 或密钥字段的请求。</p>
       <h2>2. 付费订阅收集的最小必要信息</h2><p>通过 Stripe 订阅后，我们仅在受保护的存储中保存：你的订阅邮箱、Stripe 客户与订阅 ID、套餐级别、API Key 的 SHA-256 哈希值（不存明文），以及你主动登记用于巡检的脱敏依赖清单（生态、包名、版本及可选暴露面标记）。</p>
       <h2>3. 支付与邮件基础设施</h2><p>银行卡与支付信息完全由 Stripe 托管处理，ArchRay 绝不接触或存储任何卡号信息。密钥交付与高危漏洞告警邮件由 alerts@archray.dev 通过 Cloudflare Email Sending（或 Resend 备用通道）发出。</p>
@@ -156,8 +158,8 @@
         <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:pro@archray.dev">pro@archray.dev</a>
       </nav>
-      <span class="footer-copy">作者 <a class="maker" href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">David Yin</a> · MIT 开源项目 · 3D/2D 架构可视化、健康度评分与第三方漏洞诊断</span>
-      <span class="footer-fn">本地 CLI 与视图 100% 离线运行 · 云端持续巡检与修复包由 Pro 提供 · 同系列生态：<a class="eco-link" href="https://initarch.com/" target="_blank" rel="noopener">InitArch</a>（Day 0 编码前架构设计） · <a class="eco-link" href="https://llmworth.com/" target="_blank" rel="noopener">LLMWorth</a>（Day 1 大模型 API 价格与选型）</span>
+      <span class="footer-copy">作者 <a class="maker" href="https://davidyin.dev" target="_blank" rel="author nofollow noopener noreferrer">David Yin</a> · MIT 开源项目 · 3D/2D 架构可视化、健康度评分与第三方漏洞诊断</span>
+      <span class="footer-fn">本地 CLI 与视图 100% 离线运行 · 云端持续巡检与修复包由 Pro 提供 · 同系列生态：<a class="eco-link" href="https://initarch.com/" target="_blank" rel="nofollow noopener">InitArch</a>（Day 0 编码前架构设计） · <a class="eco-link" href="https://llmworth.com/" target="_blank" rel="nofollow noopener">LLMWorth</a>（Day 1 大模型 API 价格与选型）</span>
     </div>
   </footer>
   <script src="/guides.js?v=079" defer></script>

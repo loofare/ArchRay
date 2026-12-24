@@ -56,16 +56,19 @@ export const HUB_UI = {
   },
 };
 
+const RELEASE_TODAY = '2026-12-24';
+
 export const EXTRA_HUBS = [
   {
     langKey: 'ja',
     lang: 'ja',
     rel: '/ja/guides/',
+    dateModified: RELEASE_TODAY,
     title: 'ArchRay ガイド — 3D/2D 構成図・AI 宿主設定・ツール比較・脆弱性監査',
-    description: 'ArchRay 公式ガイド集：実ソースからの3D/2Dアーキテクチャ可視化、Claude Code・Cursor・Codex導入、Mermaid/Structurizr比較、依存脆弱性トリアージを網羅。',
+    description: 'ArchRay 公式ガイド集：実ソースからの3D/2Dアーキテクチャ可視化、Claude Code・Cursor・MCPセキュリティ監査、Supabase RLS検査、Snyk比較を網羅。',
     h1: 'ArchRay ガイドと技術リファレンス',
-    lead: '実ソースコードからのオフライン 3D/2D アーキテクチャ生成、5大 AI コーディングエージェント連携、ツール比較、セキュリティ監査までを体系的に解説。',
-    tldr: '全 14 本の実践ガイド（詳細は英語記事へリンク・EN タグ表示）。まずは /ja/ の 3D サンドボックスやローカル CLI から 30 秒で始められます。',
+    lead: '実ソースコードからのオフライン 3D/2D アーキテクチャ生成、AI コード・MCP サプライチェーン PR セキュリティゲート、ツール比較を体系的に解説。',
+    tldr: '全 17 本の実践ガイド（詳細は英語記事へリンク・EN タグ表示）。ローカル CLI（npx -y @archray/cli check）または /ja/ の 3D サンドボックスから 30 秒で始められます。',
     crumbs: [{ label: 'ArchRay', href: '/ja/' }, { label: 'ガイド' }],
     extraLinks: [
       { label: 'ライブ 3D サンドボックス', href: '/demo' },
@@ -85,10 +88,11 @@ export const EXTRA_HUBS = [
       },
       {
         cat: 'comparison',
-        heading: 'アーキテクチャ図ツール比較',
+        heading: 'アーキテクチャ図・セキュリティツール比較',
         rows: [
-          { href: '/ja/compare/mermaid-structurizr-eraser/', isNative: true, title: 'ArchRay vs Mermaid・Structurizr・Eraser・Draw.io', desc: 'ソース根拠、決定論的 ELK レイアウト、オフライン性の徹底比較。', date: LASTMOD },
-          { href: '/compare/plantuml-d2-icepanel/', title: 'ArchRay vs PlantUML・D2・IcePanel', desc: 'テキスト DSL とクラウド C4 ツールとの適用境界を整理。', date: LASTMOD },
+          { href: '/compare/snyk-dependabot-semgrep/', title: 'ArchRay vs Snyk・Dependabot・Semgrep（AI コード & PR セキュリティゲート比較）', desc: '66% CVE ノイズ削減、Supabase RLS 欠落・MCP 汚染検出、ソース送信ゼロ比較。', date: RELEASE_TODAY },
+          { href: '/ja/compare/mermaid-structurizr-eraser/', isNative: true, title: 'ArchRay vs Mermaid・Structurizr・Eraser・Draw.io', desc: 'ソース根拠、決定論的 ELK レイアウト、オフライン性の徹底比較。', date: RELEASE_TODAY },
+          { href: '/compare/plantuml-d2-icepanel/', title: 'ArchRay vs PlantUML・D2・IcePanel', desc: 'テキスト DSL とクラウド C4 ツールとの適用境界を整理。', date: RELEASE_TODAY },
         ],
       },
       {
@@ -105,13 +109,15 @@ export const EXTRA_HUBS = [
         heading: '仕様・スキーマ・リリース履歴',
         rows: [
           { href: '/guides/architecture-layers-reference/', title: '標準 10 層 (L0–L9)・19 種ノード・Graph v2 リファレンス', desc: '正規化レイヤー、14 種プロトコル、4 視覚テーマの公式仕様。', date: LASTMOD },
-          { href: '/changelog/', title: 'ArchRay 更新履歴（v0.7.1）と互換性マトリクス', desc: 'Official MCP Registry 対応、UTF-8 厳格検証、最新リリース情報。', date: LASTMOD },
+          { href: '/changelog/', title: 'ArchRay 更新履歴（v0.8.0）と互換性マトリクス', desc: 'CLI PR セキュリティゲート（18 AI/MCP/RLS ルール）、SARIF 2.1.0、UTF-8 厳格検証。', date: RELEASE_TODAY },
         ],
       },
       {
         cat: 'security',
         heading: 'セキュリティ・MCP・継続的ガード',
         rows: [
+          { href: '/guides/claude-code-cursor-mcp-security/', title: 'Claude Code・Cursor・MCP サーバーセキュリティ監査（19 OSS リポ実測）', desc: 'SKILL.md ステガノグラフィ、未固定 MCP 依存、漏洩鍵を CI で自動ブロック。', date: RELEASE_TODAY },
+          { href: '/guides/supabase-rls-security-audit/', title: 'Supabase RLS 欠落と service_role 露出を CI で防ぐ方法', desc: 'SQL マイグレーション横断で RLS 無効テーブルをデプロイ前に検出。', date: RELEASE_TODAY },
           { href: '/guides/architecture-aware-security-upgrade/', title: 'アーキテクチャ認識セキュリティアップグレード監査', desc: '公開面トリアージで 66% の誤検知を削減し最小安全版を特定。', date: LASTMOD },
           { href: '/guides/local-remote-mcp-setup/', title: 'Local Stdio & Remote HTTP MCP セットアップ', desc: '@archray/mcp と mcp.archray.dev の接続・認証設定。', date: LASTMOD },
           { href: '/guides/ci-sbom-continuous-guard/', title: '5 行 GitHub Action SBOM 継続ガード', desc: 'ソース送信なしで日次 P0 即時通知と週次ダイジェストを受信。', date: LASTMOD },
@@ -124,11 +130,12 @@ export const EXTRA_HUBS = [
     langKey: 'ko',
     lang: 'ko',
     rel: '/ko/guides/',
+    dateModified: RELEASE_TODAY,
     title: 'ArchRay 가이드 — 3D/2D 맵, AI 호스트 연동, 도구 비교 및 보안 감사',
-    description: 'ArchRay 공식 가이드 허브: 실제 소스 기반 3D/2D 아키텍처 시각화, Claude Code·Cursor·Codex 설정, Mermaid/Structurizr 비교, 의존성 보안 감사 안내.',
+    description: 'ArchRay 공식 가이드 허브: 실제 소스 기반 3D/2D 시각화, Claude Code·Cursor·MCP 보안 게이트, Supabase RLS 감사, Snyk 비교 안내.',
     h1: 'ArchRay 가이드 및 기술 레퍼런스',
-    lead: '실제 소스 코드 기반의 오프라인 3D/2D 아키텍처 맵 생성, 5대 AI 코딩 에이전트 연동, 다이어그램 도구 비교 및 의존성 보안 감사를 정리했습니다.',
-    tldr: '총 14개 실전 가이드(상세 문서는 영문 원문으로 연결되며 EN 배지로 표시됩니다). 먼저 /ko/의 3D 샌드박스나 로컬 CLI로 30초 만에 시작해 보세요.',
+    lead: '실제 소스 코드 기반의 오프라인 3D/2D 아키텍처 맵 생성, AI 코드·MCP 공급망 PR 보안 게이트, 다이어그램 및 보안 도구 비교를 정리했습니다.',
+    tldr: '총 17개 실전 가이드(상세 문서는 영문 원문으로 연결되며 EN 배지로 표시됩니다). 로컬 CLI(npx -y @archray/cli check)나 /ko/의 3D 샌드박스로 30초 만에 시작해 보세요.',
     crumbs: [{ label: 'ArchRay', href: '/ko/' }, { label: '가이드' }],
     extraLinks: [
       { label: '라이브 3D 샌드박스', href: '/demo' },
@@ -148,10 +155,11 @@ export const EXTRA_HUBS = [
       },
       {
         cat: 'comparison',
-        heading: '아키텍처 다이어그램 도구 비교',
+        heading: '아키텍처 및 보안 도구 비교',
         rows: [
-          { href: '/ko/compare/mermaid-structurizr-eraser/', isNative: true, title: 'ArchRay vs Mermaid, Structurizr, Eraser & Draw.io', desc: '소스 증거, 결정론적 ELK 레이아웃, 오프라인 프라이버시 비교.', date: LASTMOD },
-          { href: '/compare/plantuml-d2-icepanel/', title: 'ArchRay vs PlantUML, D2 & IcePanel', desc: '텍스트 DSL 및 호스팅 C4 모델링 도구와의 적합성 비교.', date: LASTMOD },
+          { href: '/compare/snyk-dependabot-semgrep/', title: 'ArchRay vs Snyk, Dependabot & Semgrep (AI 코드 PR 보안 게이트 비교)', desc: '66% CVE 노이즈 제거, Supabase RLS 누락 및 MCP 오염 탐지 비교.', date: RELEASE_TODAY },
+          { href: '/ko/compare/mermaid-structurizr-eraser/', isNative: true, title: 'ArchRay vs Mermaid, Structurizr, Eraser & Draw.io', desc: '소스 증거, 결정론적 ELK 레이아웃, 오프라인 프라이버시 비교.', date: RELEASE_TODAY },
+          { href: '/compare/plantuml-d2-icepanel/', title: 'ArchRay vs PlantUML, D2 & IcePanel', desc: '텍스트 DSL 및 호스팅 C4 모델링 도구와의 적합성 비교.', date: RELEASE_TODAY },
         ],
       },
       {
@@ -168,13 +176,15 @@ export const EXTRA_HUBS = [
         heading: '스펙, 스키마 & 릴리스 내역',
         rows: [
           { href: '/guides/architecture-layers-reference/', title: '표준 10계층(L0–L9), 19종 노드 & Graph v2 레퍼런스', desc: '계층 분류, 14종 프로토콜, 4가지 시각 스타일 공식 명세.', date: LASTMOD },
-          { href: '/changelog/', title: 'ArchRay 변경 내역 (v0.7.1) & 호스트 호환성', desc: 'Official MCP Registry 등록, UTF-8 무손실 검증 및 최신 개선 사항.', date: LASTMOD },
+          { href: '/changelog/', title: 'ArchRay 변경 내역 (v0.8.0) & 호스트 호환성', desc: 'CLI PR 보안 게이트(18개 AI/MCP/RLS 규칙), SARIF 2.1.0 및 UTF-8 검증.', date: RELEASE_TODAY },
         ],
       },
       {
         cat: 'security',
         heading: '보안, MCP & 지속 가드',
         rows: [
+          { href: '/guides/claude-code-cursor-mcp-security/', title: 'Claude Code, Cursor & MCP 서버 보안 감사 (19개 오픈소스 실측)', desc: 'SKILL.md 은닉 주입, 미고정 MCP 의존성, 유출 키 CI 자동 차단.', date: RELEASE_TODAY },
+          { href: '/guides/supabase-rls-security-audit/', title: 'Supabase RLS 누락 및 service_role 노출 CI 사전 차단 가이드', desc: '다중 SQL 마이그레이션을 재생해 RLS 비활성 테이블을 배포 전 차단.', date: RELEASE_TODAY },
           { href: '/guides/architecture-aware-security-upgrade/', title: '아키텍처 기반 보안 업그레이드 감사', desc: '노출면 필터링으로 오탐 66%를 제거하고 최소 안전 버전을 도출.', date: LASTMOD },
           { href: '/guides/local-remote-mcp-setup/', title: 'Local Stdio & Remote HTTP MCP 설정', desc: '@archray/mcp 및 mcp.archray.dev 연동과 API 키 구성.', date: LASTMOD },
           { href: '/guides/ci-sbom-continuous-guard/', title: '5줄 GitHub Action SBOM 지속 가드', desc: '소스 업로드 없이 일일 P0 즉시 알림과 주간 리포트 수신.', date: LASTMOD },
@@ -187,11 +197,12 @@ export const EXTRA_HUBS = [
     langKey: 'de',
     lang: 'de',
     rel: '/de/guides/',
+    dateModified: RELEASE_TODAY,
     title: 'ArchRay Leitfäden — 3D/2D-Karten, AI-Hosts, Tool-Vergleich & Security',
-    description: 'ArchRay Leitfäden: 3D/2D-Architekturkarten aus echtem Code, Claude Code/Cursor/Codex-Setup, Mermaid/Structurizr-Vergleich und sicheres Dependency-Audit.',
+    description: 'ArchRay Leitfäden: 3D/2D-Architekturkarten aus echtem Code, Claude Code/Cursor/MCP-Security-Gate, Supabase-RLS-Prüfung und Snyk-Vergleich.',
     h1: 'ArchRay Leitfäden & Technische Referenz',
-    lead: 'Praxisnahe Anleitungen für deterministische Offline-3D/2D-Architekturkarten, fünf AI-Coding-Hosts, Tool-Vergleiche und expositionsbewusste Sicherheitsaudits.',
-    tldr: 'Alle 14 Leitfäden im Überblick (Vertiefungsartikel verlinken mit EN-Badge auf die englische Vollversion). Starten Sie direkt über die Live-Sandbox oder lokale CLI.',
+    lead: 'Praxisnahe Anleitungen für Offline-3D/2D-Architekturkarten, KI-Code- & MCP-PR-Security-Gates, Tool-Vergleiche und expositionsbewusste Sicherheitsaudits.',
+    tldr: 'Alle 17 Leitfäden im Überblick (Vertiefungsartikel verlinken mit EN-Badge auf die englische Vollversion). Starten Sie direkt über npx -y @archray/cli check oder die Live-Sandbox.',
     crumbs: [{ label: 'ArchRay', href: '/de/' }, { label: 'Leitfäden' }],
     extraLinks: [
       { label: 'Live-3D-Sandbox', href: '/demo' },
@@ -211,10 +222,11 @@ export const EXTRA_HUBS = [
       },
       {
         cat: 'comparison',
-        heading: 'Vergleich von Diagramm-Tools',
+        heading: 'Vergleich von Security- & Diagramm-Tools',
         rows: [
-          { href: '/de/compare/mermaid-structurizr-eraser/', isNative: true, title: 'ArchRay vs Mermaid, Structurizr, Eraser & Draw.io', desc: 'Quellcode-Nachweise, deterministisches ELK-Layout und Offline-Betrieb.', date: LASTMOD },
-          { href: '/compare/plantuml-d2-icepanel/', title: 'ArchRay vs PlantUML, D2 & IcePanel', desc: 'Wann Text-DSL oder Cloud-C4 besser passt und wo ArchRay punktet.', date: LASTMOD },
+          { href: '/compare/snyk-dependabot-semgrep/', title: 'ArchRay vs Snyk, Dependabot & Semgrep (KI-Code PR Security Gate)', desc: '66 % weniger CVE-Rauschen, Supabase-RLS- & MCP-Poisoning-Schutz ohne Code-Upload.', date: RELEASE_TODAY },
+          { href: '/de/compare/mermaid-structurizr-eraser/', isNative: true, title: 'ArchRay vs Mermaid, Structurizr, Eraser & Draw.io', desc: 'Quellcode-Nachweise, deterministisches ELK-Layout und Offline-Betrieb.', date: RELEASE_TODAY },
+          { href: '/compare/plantuml-d2-icepanel/', title: 'ArchRay vs PlantUML, D2 & IcePanel', desc: 'Wann Text-DSL oder Cloud-C4 besser passt und wo ArchRay punktet.', date: RELEASE_TODAY },
         ],
       },
       {
@@ -231,13 +243,15 @@ export const EXTRA_HUBS = [
         heading: 'Spezifikationen, Schemas & Releases',
         rows: [
           { href: '/guides/architecture-layers-reference/', title: 'Kanonische Layer (L0–L9), 19 Node-Typen & Graph v2', desc: 'Referenz für Layer-Taxonomie, 14 Protokolle und vier visuelle Stile.', date: LASTMOD },
-          { href: '/changelog/', title: 'ArchRay Changelog (v0.7.1) & Host-Kompatibilität', desc: 'Official MCP Registry, strikte UTF-8-Prüfung und aktuelle Verbesserungen.', date: LASTMOD },
+          { href: '/changelog/', title: 'ArchRay Changelog (v0.8.0) & Host-Kompatibilität', desc: 'CLI PR-Security-Gate (18 KI/MCP/RLS-Regeln), SARIF 2.1.0 und strikte UTF-8-Prüfung.', date: RELEASE_TODAY },
         ],
       },
       {
         cat: 'security',
         heading: 'Security, MCP & Continuous Guard',
         rows: [
+          { href: '/guides/claude-code-cursor-mcp-security/', title: 'Claude Code, Cursor & MCP-Server Security Audit (19 OSS-Repos gemessen)', desc: 'SKILL.md-Prompt-Injection, ungepinnte MCP-Pakete und geleakte Keys in CI blockieren.', date: RELEASE_TODAY },
+          { href: '/guides/supabase-rls-security-audit/', title: 'Fehlende Supabase-RLS & service_role-Leaks in CI erkennen', desc: 'SQL-Migrationen lokal abspielen und ungeschützte public-Tabellen vor dem Merge stoppen.', date: RELEASE_TODAY },
           { href: '/guides/architecture-aware-security-upgrade/', title: 'Architekturbewusstes Security-Upgrade-Audit', desc: '66 % weniger Fehlalarme dank Expositions-Triage und Blast Radius.', date: LASTMOD },
           { href: '/guides/local-remote-mcp-setup/', title: 'Local Stdio & Remote HTTP MCP einrichten', desc: '@archray/mcp lokal und mcp.archray.dev für Pro/Team konfigurieren.', date: LASTMOD },
           { href: '/guides/ci-sbom-continuous-guard/', title: '5-Zeilen-GitHub-Action SBOM Guard', desc: 'Tägliche P0-Alarme und wöchentliche Digests ohne Quellcode-Upload.', date: LASTMOD },
@@ -250,11 +264,12 @@ export const EXTRA_HUBS = [
     langKey: 'es',
     lang: 'es',
     rel: '/es/guides/',
+    dateModified: RELEASE_TODAY,
     title: 'Guías ArchRay — Mapas 3D/2D, Hosts IA, Comparativas y Seguridad',
-    description: 'Guías oficiales de ArchRay: mapas 3D/2D desde código real, configuración en Claude Code, Cursor y Codex, comparativas frente a Mermaid y auditorías de seguridad.',
+    description: 'Guías oficiales de ArchRay: puerta de seguridad PR para Claude Code, Cursor y MCP, auditoría Supabase RLS, comparativa Snyk y mapas 3D/2D offline.',
     h1: 'Guías y Referencia Técnica de ArchRay',
-    lead: 'Guías prácticas para generar mapas 3D/2D offline desde código real, integrar cinco asistentes de programación IA, comparar herramientas y auditar dependencias.',
-    tldr: 'Las 14 guías clave en un solo lugar (los artículos extensos enlazan a la versión completa con etiqueta EN). Prueba la sandbox 3D o la CLI local en 30 segundos.',
+    lead: 'Guías prácticas para bloquear brechas en código IA y servidores MCP, auditar Supabase RLS, comparar herramientas y generar mapas 3D/2D offline.',
+    tldr: 'Las 17 guías clave en un solo lugar (los artículos extensos enlazan a la versión completa con etiqueta EN). Prueba npx -y @archray/cli check o la sandbox 3D en 30 segundos.',
     crumbs: [{ label: 'ArchRay', href: '/es/' }, { label: 'Guías' }],
     extraLinks: [
       { label: 'Sandbox 3D en vivo', href: '/demo' },
@@ -274,10 +289,11 @@ export const EXTRA_HUBS = [
       },
       {
         cat: 'comparison',
-        heading: 'Comparativas de Herramientas',
+        heading: 'Comparativas de Seguridad y Diagramas',
         rows: [
-          { href: '/es/compare/mermaid-structurizr-eraser/', isNative: true, title: 'ArchRay vs Mermaid, Structurizr, Eraser y Draw.io', desc: 'Comparativa de evidencia en código, layout ELK determinista y modo offline.', date: LASTMOD },
-          { href: '/compare/plantuml-d2-icepanel/', title: 'ArchRay vs PlantUML, D2 e IcePanel', desc: 'Cuándo elegir DSL de texto, C4 en la nube o extracción con agentes IA.', date: LASTMOD },
+          { href: '/compare/snyk-dependabot-semgrep/', title: 'ArchRay vs Snyk, Dependabot y Semgrep (Puerta PR para Código IA)', desc: '66 % menos ruido CVE, detección de Supabase RLS y MCP envenenados sin subir código.', date: RELEASE_TODAY },
+          { href: '/es/compare/mermaid-structurizr-eraser/', isNative: true, title: 'ArchRay vs Mermaid, Structurizr, Eraser y Draw.io', desc: 'Comparativa de evidencia en código, layout ELK determinista y modo offline.', date: RELEASE_TODAY },
+          { href: '/compare/plantuml-d2-icepanel/', title: 'ArchRay vs PlantUML, D2 e IcePanel', desc: 'Cuándo elegir DSL de texto, C4 en la nube o extracción con agentes IA.', date: RELEASE_TODAY },
         ],
       },
       {
@@ -294,13 +310,15 @@ export const EXTRA_HUBS = [
         heading: 'Especificaciones, Esquemas y Versiones',
         rows: [
           { href: '/guides/architecture-layers-reference/', title: 'Capas canónicas (L0–L9), 19 tipos de nodo y Graph v2', desc: 'Referencia completa de taxonomía, 14 protocolos y 4 estilos visuales.', date: LASTMOD },
-          { href: '/changelog/', title: 'Historial de cambios (v0.7.1) y compatibilidad', desc: 'Registro en Official MCP Registry, validación UTF-8 y últimas mejoras.', date: LASTMOD },
+          { href: '/changelog/', title: 'Historial de cambios (v0.8.0) y compatibilidad', desc: 'Puerta PR CLI (18 reglas AI/MCP/RLS), SARIF 2.1.0 y validación estricta UTF-8.', date: RELEASE_TODAY },
         ],
       },
       {
         cat: 'security',
         heading: 'Seguridad, MCP y Guardia Continua',
         rows: [
+          { href: '/guides/claude-code-cursor-mcp-security/', title: 'Auditoría de Seguridad Claude Code, Cursor y MCP (19 repos OSS medidos)', desc: 'Bloquea inyección en SKILL.md, paquetes MCP sin fijar y claves filtradas en CI.', date: RELEASE_TODAY },
+          { href: '/guides/supabase-rls-security-audit/', title: 'Detectar tablas Supabase sin RLS y fugas service_role en CI', desc: 'Reproduce migraciones SQL localmente antes de fusionar un Pull Request.', date: RELEASE_TODAY },
           { href: '/guides/architecture-aware-security-upgrade/', title: 'Auditoría de actualizaciones con contexto de arquitectura', desc: 'Reduce 66 % de falsos positivos y fija versiones mínimas seguras.', date: LASTMOD },
           { href: '/guides/local-remote-mcp-setup/', title: 'Configuración de Local Stdio y Remote HTTP MCP', desc: 'Conecta @archray/mcp en local y mcp.archray.dev para Pro/Team.', date: LASTMOD },
           { href: '/guides/ci-sbom-continuous-guard/', title: 'Guardia continua SBOM en 5 líneas de GitHub Action', desc: 'Alertas P0 al instante y resúmenes semanales sin subir código fuente.', date: LASTMOD },

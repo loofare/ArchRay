@@ -1,29 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-CN">
   <title>ArchRay 中文指南、对比与更新日志</title>
-  <subtitle>从真实仓库源码生成可分层、可交互、100% 离线分享的 3D 与 2D 空间架构图。</subtitle>
+  <subtitle>零源码上传的 AI 代码、MCP 供应链与架构安全门禁，附离线 3D/2D 空间架构图。</subtitle>
   <link href="https://archray.dev/zh/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://archray.dev/zh/" rel="alternate" type="text/html"/>
   <id>https://archray.dev/zh/feed.xml</id>
-  <updated>2026-12-10T00:00:00Z</updated>
+  <updated>2026-12-24T00:00:00Z</updated>
   <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
   <entry>
     <title>ArchRay 对比 Mermaid、Structurizr 与 Eraser</title>
     <link href="https://archray.dev/zh/compare/mermaid-structurizr-eraser/" rel="alternate" type="text/html"/>
     <id>https://archray.dev/zh/compare/mermaid-structurizr-eraser/</id>
     <published>2026-11-17T00:00:00Z</published>
-    <updated>2026-12-10T00:00:00Z</updated>
+    <updated>2026-12-24T00:00:00Z</updated>
     <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
-    <summary type="text">按明确工程场景分流：需要在 PR 描述或 README 插入 5 步小流程图 -&gt; 直接选 Mermaid；需要企业级纯手工 C4 架构治理模型 -&gt; 直接选 Structurizr；需要云端 AI 白板协作 -&gt; 直接选 Eraser；需要零源码前期自由涂鸦 -&gt; 直接选 Excalidraw；需要 AI 编程助手直读真实源码（实测 calcom/cal.com 7,712 个跟踪文件 -&gt; 33 模块 / 75 边 / 7 层，196ms 确定性 ELK 本地布局）、零源码上传离线单文件 HTML、并按架构暴露面过滤 66% 依赖误报（5,025 依赖 -&gt; 710 原始 OSV 命中 -&gt; 9 条公网可达 P0）与 Open-Core 定价（$0 MIT 本地永久免费，Pro $49 一年通行证 / $9 月付）-&gt; 直接选 ArchRay。</summary>
+    <summary type="text">按明确工程场景分流：需要在 PR 描述或 README 插入 5 步小流程图 -&gt; 直接选 Mermaid；需要企业级纯手工 C4 架构治理模型 -&gt; 直接选 Structurizr；需要云端 AI 白板协作 -&gt; 直接选 Eraser；需要零源码前期自由涂鸦 -&gt; 直接选 Excalidraw；需要 AI 编程助手直读真实源码（实测 calcom/cal.com 7,712 个跟踪文件 -&gt; 33 模块 / 75 边 / 7 层，196ms 确定性 ELK 本地布局）、零源码上传离线单文件 HTML、并按架构暴露面过滤 66% 依赖误报（5,025 依赖 -&gt; 710 原始 OSV 命中 -&gt; 9 条公网可达 P0）与 Open-Core 定价（$0 MIT 本地永久免费，Pro $19/月 或 $149/年）-&gt; 直接选 ArchRay。</summary>
   </entry>
   <entry>
     <title>ArchRay 对比 PlantUML、D2 与 IcePanel</title>
     <link href="https://archray.dev/zh/compare/plantuml-d2-icepanel/" rel="alternate" type="text/html"/>
     <id>https://archray.dev/zh/compare/plantuml-d2-icepanel/</id>
     <published>2026-12-10T00:00:00Z</published>
-    <updated>2026-12-10T00:00:00Z</updated>
+    <updated>2026-12-24T00:00:00Z</updated>
     <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
-    <summary type="text">按明确工程场景分流：需要文档流水线维护 .puml 与 UML 时序图 -&gt; 直接选 PlantUML；需要手写简洁声明式系统架构草图 -&gt; 直接选 D2；需要多人云端协作维护长期 C4 模型库 -&gt; 直接选 IcePanel；需要基于真实源码出图（calcom/cal.com 7,712 个跟踪文件 -&gt; 33 模块 / 75 边 / 7 层，196ms 确定性 ELK 本地布局）、零源码上传离线单文件 HTML、并过滤 66% 依赖误报（5,025 依赖 -&gt; 710 原始 OSV 命中 -&gt; 9 条公网可达 P0）与 Open-Core 定价（$0 MIT 本地永久免费，Pro $49 一年通行证 / $9 月付）-&gt; 直接选 ArchRay。</summary>
+    <summary type="text">按明确工程场景分流：需要文档流水线维护 .puml 与 UML 时序图 -&gt; 直接选 PlantUML；需要手写简洁声明式系统架构草图 -&gt; 直接选 D2；需要多人云端协作维护长期 C4 模型库 -&gt; 直接选 IcePanel；需要基于真实源码出图（calcom/cal.com 7,712 个跟踪文件 -&gt; 33 模块 / 75 边 / 7 层，196ms 确定性 ELK 本地布局）、零源码上传离线单文件 HTML、并过滤 66% 依赖误报（5,025 依赖 -&gt; 710 原始 OSV 命中 -&gt; 9 条公网可达 P0）与 Open-Core 定价（$0 MIT 本地永久免费，Pro $19/月 或 $149/年）-&gt; 直接选 ArchRay。</summary>
   </entry>
   <entry>
     <title>如何从真实仓库源码自动生成 3D/2D 架构图</title>
@@ -89,13 +89,13 @@
     <summary type="text">ArchRay Graph v2 定义了 10 个规范架构层（client 至 observability）、19 种节点类型（kind）与 14 种已知连接协议，支持 tech/blueprint/glass/paper 四套皮肤，内置 212 条技术栈识别提示与 167 枚离线矢量品牌徽标。</summary>
   </entry>
   <entry>
-    <title>ArchRay 更新日志（v0.7.1）与宿主兼容性</title>
+    <title>ArchRay 更新日志（v0.8.0）与宿主兼容性</title>
     <link href="https://archray.dev/zh/changelog/" rel="alternate" type="text/html"/>
     <id>https://archray.dev/zh/changelog/</id>
     <published>2026-11-17T00:00:00Z</published>
-    <updated>2026-12-10T00:00:00Z</updated>
+    <updated>2026-12-24T00:00:00Z</updated>
     <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
-    <summary type="text">ArchRay v0.7.1（2026-11-19 发布）带来四象限 3D 空间全景默认视图、2D Bento 圆弧连线与自适应换行、无裁切整图 PNG 及离线二维码海报导出，并彻底修复 Windows 下中文变成 ??? 乱码问题。v0.5.x 用户直接运行 ./.archray/archray update 即可无损升级。</summary>
+    <summary type="text">ArchRay v0.8.0（2026-12-24 发布）正式推出零源码上传、零大模型 API Key 的 PR 安全门禁（npx -y @archray/cli check --fail-on p0 --format sarif 与 GitHub Action loofare/ArchRay@v0.8.0）、18 条 AI/MCP/Supabase RLS 确定性安全规则（ARC-AI-001..018）、--baseline 老债基线冻结、签名级 HTML/PDF 审计报告，以及 @archray/mcp audit_ai_security 工具。</summary>
   </entry>
   <entry>
     <title>架构感知的安全升级审计</title>
@@ -132,6 +132,33 @@
     <updated>2026-12-09T00:00:00Z</updated>
     <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
     <summary type="text">已有情报卡时使用本地提示词；粘贴到 Claude Code、Cursor、Codex 或任意 Agent，要求先给计划、再做最小补丁、最后跑测试与锁文件核验。</summary>
+  </entry>
+  <entry>
+    <title>ArchRay 对比 Snyk、Dependabot 与 Semgrep</title>
+    <link href="https://archray.dev/zh/compare/snyk-dependabot-semgrep/" rel="alternate" type="text/html"/>
+    <id>https://archray.dev/zh/compare/snyk-dependabot-semgrep/</id>
+    <published>2026-12-24T00:00:00Z</published>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
+    <summary type="text">按明确研发场景分流：需要免费自动提依赖升级 PR -&gt; 保留 GitHub Dependabot；需要安全团队编写跨语言自定义 AST 污点规则 -&gt; 选 Semgrep；需要大型企业容器与 IaC 合规大盘 -&gt; 选 Snyk；需要零源码上传、CI 零大模型 Key，一键拦截 Supabase RLS 裸奔、泄露密钥、投毒 SKILL.md/.mcp.json 并砍掉 66% 不可达 CVE 假警报，且不按人头收费（本地 MIT 永久 $0，Pro $19/月守 5 仓，Team $39/月守 25 仓）-&gt; 选 ArchRay。</summary>
+  </entry>
+  <entry>
+    <title>Claude Code、Cursor 与 MCP 供应链安全门禁实战</title>
+    <link href="https://archray.dev/zh/guides/claude-code-cursor-mcp-security/" rel="alternate" type="text/html"/>
+    <id>https://archray.dev/zh/guides/claude-code-cursor-mcp-security/</id>
+    <published>2026-12-24T00:00:00Z</published>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
+    <summary type="text">我们使用 npx -y @archray/cli check --offline --only-ai（零大模型 Key、零源码上传）对 19 个热门开源 AI、Vibe Coding 与 MCP 仓库做了离线实测：8 个仓库拿到 97–100/100（A 级），同时真实揪出 8 个仓库的 P0 阻断级隐患（含 CORS * + credentials: true、5 张 public.* 表漏开 RLS、.env.production 真密钥入库及未锁 * 的 MCP 依赖）。在本地与 GitHub Actions 运行 @archray/cli check --fail-on p0 即可在合并前拦截全部 18 类 ARC-AI-001..018 风险。</summary>
+  </entry>
+  <entry>
+    <title>如何在 CI 自动拦截 Supabase RLS 裸奔与 service_role 泄露</title>
+    <link href="https://archray.dev/zh/guides/supabase-rls-security-audit/" rel="alternate" type="text/html"/>
+    <id>https://archray.dev/zh/guides/supabase-rls-security-audit/</id>
+    <published>2026-12-24T00:00:00Z</published>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
+    <summary type="text">单文件正则扫描抓不准 RLS 漏洞，因为建表往往在 0001_init.sql 而权限补丁在 0005_auth.sql。在本地或 GitHub Actions 运行 npx -y @archray/cli check --fail-on p0（零数据库连接、零源码上传），引擎会按迁移顺序跨文件回放全部 SQL 状态（ARC-AI-014），并同步拦截前端打包泄露的 SUPABASE_SERVICE_ROLE_KEY 与硬编码 service_role JWT（ARC-AI-002 / ARC-AI-004）。</summary>
   </entry>
   <!-- advisories:start -->
   <entry>

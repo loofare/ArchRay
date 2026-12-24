@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ArchRay ガイド — 3D/2D 構成図・AI 宿主設定・ツール比較・脆弱性監査</title>
-  <meta name="description" content="ArchRay 公式ガイド集：実ソースからの3D/2Dアーキテクチャ可視化、Claude Code・Cursor・Codex導入、Mermaid/Structurizr比較、依存脆弱性トリアージを網羅。" />
+  <meta name="description" content="ArchRay 公式ガイド集：実ソースからの3D/2Dアーキテクチャ可視化、Claude Code・Cursor・MCPセキュリティ監査、Supabase RLS検査、Snyk比較を網羅。" />
   <meta name="keywords" content="" />
   <meta name="author" content="David Yin" />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
   <meta name="theme-color" content="#FBF6EC" />
   <meta property="og:title" content="ArchRay ガイド — 3D/2D 構成図・AI 宿主設定・ツール比較・脆弱性監査" />
-  <meta property="og:description" content="ArchRay 公式ガイド集：実ソースからの3D/2Dアーキテクチャ可視化、Claude Code・Cursor・Codex導入、Mermaid/Structurizr比較、依存脆弱性トリアージを網羅。" />
+  <meta property="og:description" content="ArchRay 公式ガイド集：実ソースからの3D/2Dアーキテクチャ可視化、Claude Code・Cursor・MCPセキュリティ監査、Supabase RLS検査、Snyk比較を網羅。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://archray.dev/ja/guides/" />
   <meta property="og:site_name" content="ArchRay" />
@@ -26,7 +26,7 @@
   <meta property="og:image:alt" content="ArchRay share card: a 3D architecture X-ray of your codebase" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="ArchRay ガイド — 3D/2D 構成図・AI 宿主設定・ツール比較・脆弱性監査" />
-  <meta name="twitter:description" content="ArchRay 公式ガイド集：実ソースからの3D/2Dアーキテクチャ可視化、Claude Code・Cursor・Codex導入、Mermaid/Structurizr比較、依存脆弱性トリアージを網羅。" />
+  <meta name="twitter:description" content="ArchRay 公式ガイド集：実ソースからの3D/2Dアーキテクチャ可視化、Claude Code・Cursor・MCPセキュリティ監査、Supabase RLS検査、Snyk比較を網羅。" />
   <meta name="twitter:image" content="https://archray.dev/share-en.png" />
   <meta name="twitter:image:alt" content="ArchRay share card: a 3D architecture X-ray of your codebase" />
   <link rel="canonical" href="https://archray.dev/ja/guides/" />
@@ -42,7 +42,8 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="alternate" type="application/atom+xml" href="https://archray.dev/feed.xml" title="ArchRay Guides & Releases" />
-  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" title="ArchRay LLM Summary (EN)" />
+  <link rel="describedby" type="text/plain" href="https://archray.dev/llms.txt" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/ja/guides/index.md" title="ArchRay ガイド — 3D/2D 構成図・AI 宿主設定・ツール比較・脆弱性監査 (Markdown)" />
   <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-full.txt" title="ArchRay Full LLM Context (EN)" />
   <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" title="ArchRay Full LLM Context (ZH)" />
   <script type="application/ld+json">{
@@ -80,15 +81,15 @@
       "applicationCategory": "DeveloperApplication",
       "applicationSubCategory": "Architecture visualization and codebase mapping",
       "operatingSystem": "macOS, Linux, Windows",
-      "softwareVersion": "0.7.1",
+      "softwareVersion": "0.8.0",
       "softwareRequirements": "Node.js 20+",
       "datePublished": "2026-11-17",
-      "dateModified": "2026-12-10",
+      "dateModified": "2026-12-24",
       "url": "https://archray.dev/",
       "image": "https://archray.dev/share-en.png",
       "screenshot": "https://archray.dev/share-en.png",
       "downloadUrl": "https://github.com/loofare/ArchRay/releases/latest",
-      "releaseNotes": "https://github.com/loofare/ArchRay/releases/tag/v0.7.1",
+      "releaseNotes": "https://github.com/loofare/ArchRay/releases/tag/v0.8.0",
       "codeRepository": "https://github.com/loofare/ArchRay",
       "license": "https://opensource.org/license/mit",
       "sameAs": [
@@ -136,10 +137,10 @@
       "url": "https://archray.dev/ja/guides/",
       "name": "ArchRay ガイド — 3D/2D 構成図・AI 宿主設定・ツール比較・脆弱性監査",
       "headline": "ArchRay ガイドと技術リファレンス",
-      "description": "ArchRay 公式ガイド集：実ソースからの3D/2Dアーキテクチャ可視化、Claude Code・Cursor・Codex導入、Mermaid/Structurizr比較、依存脆弱性トリアージを網羅。",
+      "description": "ArchRay 公式ガイド集：実ソースからの3D/2Dアーキテクチャ可視化、Claude Code・Cursor・MCPセキュリティ監査、Supabase RLS検査、Snyk比較を網羅。",
       "inLanguage": "ja",
       "datePublished": "2026-11-17",
-      "dateModified": "2026-12-10",
+      "dateModified": "2026-12-24",
       "isPartOf": {
         "@id": "https://archray.dev/#website"
       },
@@ -169,7 +170,7 @@
       "@type": "ItemList",
       "@id": "https://archray.dev/ja/guides/#itemlist",
       "name": "ArchRay ガイドと技術リファレンス",
-      "numberOfItems": 14,
+      "numberOfItems": 17,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -195,76 +196,97 @@
         {
           "@type": "ListItem",
           "position": 4,
+          "name": "ArchRay vs Snyk・Dependabot・Semgrep（AI コード & PR セキュリティゲート比較）",
+          "description": "66% CVE ノイズ削減、Supabase RLS 欠落・MCP 汚染検出、ソース送信ゼロ比較。",
+          "url": "https://archray.dev/compare/snyk-dependabot-semgrep/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
           "name": "ArchRay vs Mermaid・Structurizr・Eraser・Draw.io",
           "description": "ソース根拠、決定論的 ELK レイアウト、オフライン性の徹底比較。",
           "url": "https://archray.dev/ja/compare/mermaid-structurizr-eraser/"
         },
         {
           "@type": "ListItem",
-          "position": 5,
+          "position": 6,
           "name": "ArchRay vs PlantUML・D2・IcePanel",
           "description": "テキスト DSL とクラウド C4 ツールとの適用境界を整理。",
           "url": "https://archray.dev/compare/plantuml-d2-icepanel/"
         },
         {
           "@type": "ListItem",
-          "position": 6,
+          "position": 7,
           "name": "Claude Code アーキテクチャ図ガイド（/archray）",
           "description": "Claude Code に /archray スキルを組み込み L0–L9 スライス出力。",
           "url": "https://archray.dev/guides/claude-code-architecture-diagram/"
         },
         {
           "@type": "ListItem",
-          "position": 7,
+          "position": 8,
           "name": "Cursor コードベース可視化ガイド（/archray）",
           "description": "MDC ルールとスラッシュコマンドで巨大リポジトリを高速把握。",
           "url": "https://archray.dev/guides/cursor-codebase-visualization/"
         },
         {
           "@type": "ListItem",
-          "position": 8,
+          "position": 9,
           "name": "Codex・Pi・Antigravity 統合ガイド",
           "description": "5大ホスト間の同一グラフ互換と RPC 検証手順を解説。",
           "url": "https://archray.dev/guides/codex-pi-antigravity/"
         },
         {
           "@type": "ListItem",
-          "position": 9,
+          "position": 10,
           "name": "標準 10 層 (L0–L9)・19 種ノード・Graph v2 リファレンス",
           "description": "正規化レイヤー、14 種プロトコル、4 視覚テーマの公式仕様。",
           "url": "https://archray.dev/guides/architecture-layers-reference/"
         },
         {
           "@type": "ListItem",
-          "position": 10,
-          "name": "ArchRay 更新履歴（v0.7.1）と互換性マトリクス",
-          "description": "Official MCP Registry 対応、UTF-8 厳格検証、最新リリース情報。",
+          "position": 11,
+          "name": "ArchRay 更新履歴（v0.8.0）と互換性マトリクス",
+          "description": "CLI PR セキュリティゲート（18 AI/MCP/RLS ルール）、SARIF 2.1.0、UTF-8 厳格検証。",
           "url": "https://archray.dev/changelog/"
         },
         {
           "@type": "ListItem",
-          "position": 11,
+          "position": 12,
+          "name": "Claude Code・Cursor・MCP サーバーセキュリティ監査（19 OSS リポ実測）",
+          "description": "SKILL.md ステガノグラフィ、未固定 MCP 依存、漏洩鍵を CI で自動ブロック。",
+          "url": "https://archray.dev/guides/claude-code-cursor-mcp-security/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "Supabase RLS 欠落と service_role 露出を CI で防ぐ方法",
+          "description": "SQL マイグレーション横断で RLS 無効テーブルをデプロイ前に検出。",
+          "url": "https://archray.dev/guides/supabase-rls-security-audit/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
           "name": "アーキテクチャ認識セキュリティアップグレード監査",
           "description": "公開面トリアージで 66% の誤検知を削減し最小安全版を特定。",
           "url": "https://archray.dev/guides/architecture-aware-security-upgrade/"
         },
         {
           "@type": "ListItem",
-          "position": 12,
+          "position": 15,
           "name": "Local Stdio & Remote HTTP MCP セットアップ",
           "description": "@archray/mcp と mcp.archray.dev の接続・認証設定。",
           "url": "https://archray.dev/guides/local-remote-mcp-setup/"
         },
         {
           "@type": "ListItem",
-          "position": 13,
+          "position": 16,
           "name": "5 行 GitHub Action SBOM 継続ガード",
           "description": "ソース送信なしで日次 P0 即時通知と週次ダイジェストを受信。",
           "url": "https://archray.dev/guides/ci-sbom-continuous-guard/"
         },
         {
           "@type": "ListItem",
-          "position": 14,
+          "position": 17,
           "name": "AI 依存アップグレード防越境ガードレール",
           "description": "git push 禁止・秘密情報保護を含む安全な AI 修復パック設計。",
           "url": "https://archray.dev/guides/ai-dependency-upgrade-guardrails/"
@@ -309,7 +331,7 @@
           <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="26" height="26" alt="ArchRay" />
         </span>
         <span class="brand-name">ArchRay</span>
-        <span class="brand-tag">v0.7.1</span>
+        <span class="brand-tag">v0.8.0</span>
       </a>
       <nav class="nav-links" id="primaryNav" aria-label="ナビゲーションを開く">
         <a href="/ja/">ホーム</a>
@@ -351,16 +373,16 @@
   <article class="guide-article">
     <span class="eyebrow">ドキュメントと実践ガイド</span>
     <h1>ArchRay ガイドと技術リファレンス</h1>
-    <p class="guide-lead">実ソースコードからのオフライン 3D/2D アーキテクチャ生成、5大 AI コーディングエージェント連携、ツール比較、セキュリティ監査までを体系的に解説。</p>
+    <p class="guide-lead">実ソースコードからのオフライン 3D/2D アーキテクチャ生成、AI コード・MCP サプライチェーン PR セキュリティゲート、ツール比較を体系的に解説。</p>
     <div class="guide-meta">
-      <span>ArchRay v0.7.1</span>
-      <span><a href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">作者：David Yin</a></span>
-      <span><time datetime="2026-12-10">更新日 2026-12-10</time></span>
+      <span>ArchRay v0.8.0</span>
+      <span><a href="https://davidyin.dev" target="_blank" rel="author nofollow noopener noreferrer">作者：David Yin</a></span>
+      <span><time datetime="2026-12-24">更新日 2026-12-24</time></span>
       <span><a href="/demo">3D サンドボックスを開く ↗</a></span>
     </div>
     <section class="answer-box" aria-label="要点サマリー">
       <div class="answer-box-label">要点サマリー</div>
-      <p>全 14 本の実践ガイド（詳細は英語記事へリンク・EN タグ表示）。まずは /ja/ の 3D サンドボックスやローカル CLI から 30 秒で始められます。</p>
+      <p>全 17 本の実践ガイド（詳細は英語記事へリンク・EN タグ表示）。ローカル CLI（npx -y @archray/cli check）または /ja/ の 3D サンドボックスから 30 秒で始められます。</p>
     </section>
     <p style="margin-top: 16px; font-size: 0.9rem; color: var(--ink-muted);">関連リソース：<a href="/demo">ライブ 3D サンドボックス</a> · <a href="/ja/advisories/">セキュリティ情報</a> · <a href="/ja/pro/">商用プラン</a> · <a href="/schema/v2/graph.json">Graph v2 Schema</a></p>
     <div class="hub-filters" role="group" aria-label="すべて">
@@ -406,14 +428,24 @@
   </ul>
 </section>
 <section class="hub-section" data-category="comparison">
-  <h2>アーキテクチャ図ツール比較</h2>
+  <h2>アーキテクチャ図・セキュリティツール比較</h2>
   <ul class="hub-list" style="list-style:none;margin:0;padding:0;">
     <li class="hub-row" data-category="comparison">
+  <a class="hub-row-link" href="/compare/snyk-dependabot-semgrep/">
+    <div>
+      <span class="hub-row-title">ArchRay vs Snyk・Dependabot・Semgrep（AI コード &amp; PR セキュリティゲート比較）<span class="lang-tag-pill">EN</span></span>
+      <span class="hub-row-desc">66% CVE ノイズ削減、Supabase RLS 欠落・MCP 汚染検出、ソース送信ゼロ比較。</span>
+      <span class="hub-row-meta"><span>比較</span><span>2026-12-24</span></span>
+    </div>
+    <span class="hub-row-arrow" aria-hidden="true">読む →</span>
+  </a>
+</li>
+<li class="hub-row" data-category="comparison">
   <a class="hub-row-link" href="/ja/compare/mermaid-structurizr-eraser/">
     <div>
       <span class="hub-row-title">ArchRay vs Mermaid・Structurizr・Eraser・Draw.io</span>
       <span class="hub-row-desc">ソース根拠、決定論的 ELK レイアウト、オフライン性の徹底比較。</span>
-      <span class="hub-row-meta"><span>比較</span><span>2026-12-10</span></span>
+      <span class="hub-row-meta"><span>比較</span><span>2026-12-24</span></span>
     </div>
     <span class="hub-row-arrow" aria-hidden="true">読む →</span>
   </a>
@@ -423,7 +455,7 @@
     <div>
       <span class="hub-row-title">ArchRay vs PlantUML・D2・IcePanel<span class="lang-tag-pill">EN</span></span>
       <span class="hub-row-desc">テキスト DSL とクラウド C4 ツールとの適用境界を整理。</span>
-      <span class="hub-row-meta"><span>比較</span><span>2026-12-10</span></span>
+      <span class="hub-row-meta"><span>比較</span><span>2026-12-24</span></span>
     </div>
     <span class="hub-row-arrow" aria-hidden="true">読む →</span>
   </a>
@@ -481,9 +513,9 @@
 <li class="hub-row" data-category="release">
   <a class="hub-row-link" href="/changelog/">
     <div>
-      <span class="hub-row-title">ArchRay 更新履歴（v0.7.1）と互換性マトリクス<span class="lang-tag-pill">EN</span></span>
-      <span class="hub-row-desc">Official MCP Registry 対応、UTF-8 厳格検証、最新リリース情報。</span>
-      <span class="hub-row-meta"><span>仕様と履歴</span><span>2026-12-10</span></span>
+      <span class="hub-row-title">ArchRay 更新履歴（v0.8.0）と互換性マトリクス<span class="lang-tag-pill">EN</span></span>
+      <span class="hub-row-desc">CLI PR セキュリティゲート（18 AI/MCP/RLS ルール）、SARIF 2.1.0、UTF-8 厳格検証。</span>
+      <span class="hub-row-meta"><span>仕様と履歴</span><span>2026-12-24</span></span>
     </div>
     <span class="hub-row-arrow" aria-hidden="true">読む →</span>
   </a>
@@ -494,6 +526,26 @@
   <h2>セキュリティ・MCP・継続的ガード</h2>
   <ul class="hub-list" style="list-style:none;margin:0;padding:0;">
     <li class="hub-row" data-category="security">
+  <a class="hub-row-link" href="/guides/claude-code-cursor-mcp-security/">
+    <div>
+      <span class="hub-row-title">Claude Code・Cursor・MCP サーバーセキュリティ監査（19 OSS リポ実測）<span class="lang-tag-pill">EN</span></span>
+      <span class="hub-row-desc">SKILL.md ステガノグラフィ、未固定 MCP 依存、漏洩鍵を CI で自動ブロック。</span>
+      <span class="hub-row-meta"><span>セキュリティ</span><span>2026-12-24</span></span>
+    </div>
+    <span class="hub-row-arrow" aria-hidden="true">読む →</span>
+  </a>
+</li>
+<li class="hub-row" data-category="security">
+  <a class="hub-row-link" href="/guides/supabase-rls-security-audit/">
+    <div>
+      <span class="hub-row-title">Supabase RLS 欠落と service_role 露出を CI で防ぐ方法<span class="lang-tag-pill">EN</span></span>
+      <span class="hub-row-desc">SQL マイグレーション横断で RLS 無効テーブルをデプロイ前に検出。</span>
+      <span class="hub-row-meta"><span>セキュリティ</span><span>2026-12-24</span></span>
+    </div>
+    <span class="hub-row-arrow" aria-hidden="true">読む →</span>
+  </a>
+</li>
+<li class="hub-row" data-category="security">
   <a class="hub-row-link" href="/guides/architecture-aware-security-upgrade/">
     <div>
       <span class="hub-row-title">アーキテクチャ認識セキュリティアップグレード監査<span class="lang-tag-pill">EN</span></span>
@@ -568,8 +620,8 @@
         <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:pro@archray.dev">pro@archray.dev</a>
       </nav>
-      <span class="footer-copy">作者 <a class="maker" href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">David Yin</a> · MIT オープンソース · 3D/2D アーキテクチャ可視化・健全性評価・依存脆弱性診断</span>
-      <span class="footer-fn">ローカル CLI は 100% オフライン · クラウド継続監視は Pro で提供 · エコシステム: <a class="eco-link" href="https://initarch.com/" target="_blank" rel="noopener">InitArch</a>（Day 0 実装前アーキテクチャ設計） · <a class="eco-link" href="https://llmworth.com/" target="_blank" rel="noopener">LLMWorth</a>（Day 1 LLM API 価格・モデル比較）</span>
+      <span class="footer-copy">作者 <a class="maker" href="https://davidyin.dev" target="_blank" rel="author nofollow noopener noreferrer">David Yin</a> · MIT オープンソース · 3D/2D アーキテクチャ可視化・健全性評価・依存脆弱性診断</span>
+      <span class="footer-fn">ローカル CLI は 100% オフライン · クラウド継続監視は Pro で提供 · エコシステム: <a class="eco-link" href="https://initarch.com/" target="_blank" rel="nofollow noopener">InitArch</a>（Day 0 実装前アーキテクチャ設計） · <a class="eco-link" href="https://llmworth.com/" target="_blank" rel="nofollow noopener">LLMWorth</a>（Day 1 LLM API 価格・モデル比較）</span>
     </div>
   </footer>
   <script src="/guides.js?v=079" defer></script>

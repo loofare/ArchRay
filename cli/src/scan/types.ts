@@ -98,6 +98,7 @@ export interface AuditOptions extends ScanOptions {
   includeDev?: boolean;
   privacy?: 'standard' | 'strict';
   advisories?: string;
+  extraCards?: import('../../../core/src/advisory').AdvisoryCard[];
   hubUrl?: string;
   apiKey?: string;
   cacheDir?: string;

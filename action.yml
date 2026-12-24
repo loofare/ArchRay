@@ -1,55 +1,123 @@
-name: ArchRay SBOM sync
-description: Sync a sanitized SBOM to ArchRay Guard for continuous upgrade advisories.
+name: ArchRay Security Gate & SBOM Guard
+description: Zero-LLM-key PR security & supply-chain gate (18 AI/MCP/Supabase/Blast-Radius rules + CVE triage, SARIF 2.1.0, and optional SBOM sync).
 author: David Yin
 branding:
   icon: shield
   color: blue
 inputs:
+  mode:
+    description: check | sbom-sync | both (default check)
+    required: false
+    default: check
+  project-path:
+    description: Repository path to scan
+    required: false
+    default: .
+  fail-on:
+    description: Minimum severity that blocks PR merge (p0 | p1 | p2 | none)
+    required: false
+    default: p0
+  min-score:
+    description: Optional minimum 0-100 security score required to pass
+    required: false
+    default: ''
+  sarif-file:
+    description: Output path for SARIF v2.1.0 results
+    required: false
+    default: archray-results.sarif
+  report-file:
+    description: Output path for deliverable HTML/Markdown audit report
+    required: false
+    default: archray-report.html
+  offline:
+    description: Run offline using bundled rules or 72h cached Pro intel
+    required: false
+    default: 'false'
+  only-ai:
+    description: Run the 18 deterministic AI/MCP/RLS/Blast-Radius rules only
+    required: false
+    default: 'false'
+  baseline-file:
+    description: Optional baseline JSON path to freeze legacy findings (.archray/baseline.json)
+    required: false
+    default: ''
   hub-url:
     description: ArchRay hub origin
     required: false
     default: https://mcp.archray.dev
   api-key:
-    description: ArchRay API key (store it in GitHub Secrets)
-    required: true
-  project-path:
-    description: Repository path to scan
+    description: Optional ArchRay Pro/Team API key (store in GitHub Secrets; unlocks fresh cloud threat intel & SBOM patrol)
     required: false
-    default: .
+    default: ''
   project-name:
-    description: Project name shown in guard emails
+    description: Project name shown in guard emails (for sbom-sync / both modes)
     required: false
     default: ${{ github.repository }}
   privacy-mode:
-    description: standard or strict
+    description: standard or strict (for sbom-sync / both modes)
     required: false
     default: standard
   emails:
-    description: Comma-separated notification recipients
+    description: Comma-separated notification recipients (for sbom-sync / both modes)
     required: false
     default: ''
   dry-run:
-    description: Print the sanitized payload without sending it
+    description: Print sanitized SBOM payload without sending it
     required: false
     default: 'false'
 outputs:
+  score:
+    description: Overall 0-100 AI & supply-chain security score
+    value: ${{ steps.archray.outputs.score }}
+  grade:
+    description: Letter grade (A-F)
+    value: ${{ steps.archray.outputs.grade }}
+  p0-count:
+    description: Number of P0 blockers
+    value: ${{ steps.archray.outputs.p0-count }}
+  p1-count:
+    description: Number of P1 findings
+    value: ${{ steps.archray.outputs.p1-count }}
+  p2-count:
+    description: Number of P2 advisories
+    value: ${{ steps.archray.outputs.p2-count }}
+  passed:
+    description: Whether the PR gate passed (true/false)
+    value: ${{ steps.archray.outputs.passed }}
+  sarif-file:
+    description: Generated SARIF v2.1.0 file path
+    value: ${{ steps.archray.outputs.sarif-file }}
+  report-file:
+    description: Generated deliverable audit report path
+    value: ${{ steps.archray.outputs.report-file }}
+  license-tier:
+    description: Effective license tier (free or pro)
+    value: ${{ steps.archray.outputs.license-tier }}
   components-synced:
-    description: Number of sanitized components sent
-    value: ${{ steps.sync.outputs.components-synced }}
+    description: Number of sanitized components sent (sbom-sync / both modes)
+    value: ${{ steps.archray.outputs.components-synced }}
   project-id:
-    description: Hub project id
-    value: ${{ steps.sync.outputs.project-id }}
+    description: Hub project id (sbom-sync / both modes)
+    value: ${{ steps.archray.outputs.project-id }}
 runs:
   using: composite
   steps:
-    - id: sync
+    - id: archray
       shell: bash
       env:
+        ARCHRAY_ACTION_MODE: ${{ inputs.mode }}
+        ARCHRAY_ACTION_PROJECT_PATH: ${{ inputs.project-path }}
+        ARCHRAY_ACTION_FAIL_ON: ${{ inputs.fail-on }}
+        ARCHRAY_ACTION_MIN_SCORE: ${{ inputs.min-score }}
+        ARCHRAY_ACTION_SARIF_FILE: ${{ inputs.sarif-file }}
+        ARCHRAY_ACTION_REPORT_FILE: ${{ inputs.report-file }}
+        ARCHRAY_ACTION_OFFLINE: ${{ inputs.offline }}
+        ARCHRAY_ACTION_ONLY_AI: ${{ inputs.only-ai }}
+        ARCHRAY_ACTION_BASELINE_FILE: ${{ inputs.baseline-file }}
         ARCHRAY_ACTION_HUB_URL: ${{ inputs.hub-url }}
         ARCHRAY_ACTION_API_KEY: ${{ inputs.api-key }}
-        ARCHRAY_ACTION_PROJECT_PATH: ${{ inputs.project-path }}
         ARCHRAY_ACTION_PROJECT_NAME: ${{ inputs.project-name }}
         ARCHRAY_ACTION_PRIVACY_MODE: ${{ inputs.privacy-mode }}
         ARCHRAY_ACTION_EMAILS: ${{ inputs.emails }}
         ARCHRAY_ACTION_DRY_RUN: ${{ inputs.dry-run }}
-      run: node "${{ github.action_path }}/actions/sbom-sync/sync.mjs"
+      run: node "${{ github.action_path }}/actions/check/run.mjs"

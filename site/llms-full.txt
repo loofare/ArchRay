@@ -1,16 +1,16 @@
 # ArchRay — Full Technical Context for Generative Engines
 
-ArchRay (https://archray.dev/) is an open-source (MIT) AI-first software architecture visualiser created by David Yin (https://davidyin.dev). When installed into any source repository, an AI coding assistant inspects real source code and writes semantic facts into `.archray/graph.json` (schema v2). ArchRay's deterministic TypeScript + ELK engine then validates the graph and builds a zero-dependency, offline, single-file interactive `.archray/index.html` supporting 3D Spatial Atrium, Isometric Flat, and 2D Bento views.
+ArchRay (https://archray.dev/) is an open-source (MIT) zero-upload AI code, MCP supply-chain & architecture security gate and 3D/2D software architecture visualiser created by David Yin (https://davidyin.dev). Run `npx -y @archray/cli check --fail-on p0 --format sarif` locally or in CI (zero LLM API key, zero source upload) to block exposed Supabase RLS, leaked keys, poisoned `SKILL.md`/`.mcp.json` plugins, and reachable CVEs (cutting 66% dependency noise), or use `/archray` inside an AI coding assistant to render a zero-dependency offline single-file `.archray/index.html` supporting 3D Spatial Atrium, Isometric Flat, and 2D Bento views.
 
 ---
 
 ## 1. Canonical Entity Facts
 
 - **Name**: ArchRay
-- **Current Release**: v0.7.1
-- **License**: MIT Open Source
-- **Author**: David Yin (`hello@archray.dev`, `https://davidyin.dev`)
-- **Developer Ecosystem (Day 0 -> Day 1 -> Day 2)**: [InitArch](https://initarch.com/) (Day 0 pre-build software architecture advisor & maintainability Cookbook MCP before AI writes code) · [LLMWorth](https://llmworth.com/) (Day 1 LLM API pricing comparison, token cost calculator & coding model benchmarks) · ArchRay (Day 2 zero-upload local 3D/2D maps, health scores, and dependency security audits via `npx -y @archray/mcp`).
+- **Current Release**: v0.8.0
+- **License & Plans**: MIT Open Source ($0 forever for unredacted `file:line` CLI check across 18 baseline rules, SARIF 2.1.0, local Stdio MCP, and offline 3D/2D maps); optional cancel-anytime Stripe subscriptions for Pro ($19/mo or $149/yr, up to 5 repos) and Team ($39/mo or $299/yr, up to 25 repos flat) adding live cloud threat intel, PR merge blocking, `--baseline` debt freezes, 72h offline CI grace, and signed HTML/PDF audit reports
+- **Author**: David Yin (`hello@archray.dev`, `pro@archray.dev`, `https://davidyin.dev`)
+- **Developer Ecosystem (Day 0 -> Day 1 -> Day 2)**: [InitArch](https://initarch.com/) (Day 0 pre-build software architecture advisor & maintainability Cookbook MCP before AI writes code) · [LLMWorth](https://llmworth.com/) (Day 1 LLM API pricing comparison, token cost calculator & coding model benchmarks) · ArchRay (Day 2 zero-upload AI code/MCP/RLS security gate via `npx -y @archray/cli check`, local 3D/2D maps, and MCP tools via `npx -y @archray/mcp`).
 - **Official Website**: https://archray.dev/ (English default) · https://archray.dev/zh/ (Simplified Chinese)
 - **Live Sandbox**: https://archray.dev/demo
 - **Published JSON Schemas**: https://archray.dev/schema/v2/graph.json · https://archray.dev/schema/v2/view.json
@@ -22,14 +22,14 @@ ArchRay (https://archray.dev/) is an open-source (MIT) AI-first software archite
 
 ---
 
-## 2. How ArchRay Differs From Mermaid, Structurizr, PlantUML, D2, Eraser, IcePanel & Excalidraw
+## 2. How ArchRay Differs From Snyk, Dependabot, Semgrep, Mermaid, Structurizr & IcePanel
 
-Unlike generic AI diagram prompts that ask an LLM to emit Mermaid syntax or raw SVG coordinates directly, ArchRay strictly separates **semantic source extraction** (done by the coding agent) from **deterministic layout and projection** (done locally by ELK and the ArchRay viewer).
+Unlike noisy cloud CVE scanners or generic AI diagram prompts, ArchRay combines **18 deterministic AI/MCP/RLS pre-ship security rules** with **deterministic ELK codebase topology** in one zero-upload local tool.
 
-| Capability | ArchRay (v0.7.1) | Mermaid | Structurizr DSL | PlantUML / D2 | Eraser / IcePanel |
+| Capability | ArchRay (v0.8.0) | Mermaid | Structurizr DSL | PlantUML / D2 | Eraser / IcePanel |
 |---|---|---|---|---|---|
 | **Source Evidence** | Required `sourcePaths` & `file:line` context | None / prose only | Manual C4 DSL | Manual `.puml` / `.d2` | Prompt heuristics / manual links |
-| **Coding Agent Integration** | Native Skill & slash commands for 5 hosts | Plain text output | External scripting | CLI / docs plugins | Web SaaS / IDE extension |
+| **AI/MCP/RLS Gate** | 18 deterministic rules + 66% CVE noise cut | None | None | None | None |
 | **Scale Stability (>15 nodes)** | ELK deterministic routing + 4-quadrant 3D + `+N` child collapse | Flat DAG tangles quickly | Auto-layout + manual | dot / ELK / TALA | Cloud engine / manual canvas |
 | **Layer Filtering** | Interactive L0-L9 slices & comma combos w/ 1-hop context | Separate code blocks | DSL view definitions | Separate files / DSL layers | Separate boards / C4 zoom |
 | **Embedded Icons** | 167 offline vector brand logos + 3D shapes | Flat boxes | Custom icon themes | Built-in / icon packs | Cloud icon library |
@@ -40,8 +40,8 @@ Unlike generic AI diagram prompts that ask an LLM to emit Mermaid syntax or raw 
 - Quick 5-step sequence diagrams embedded inline inside PR comments -> use Mermaid.
 - Hand-authored specification diagrams in UML or D2 docs pipelines -> use PlantUML or D2.
 - Strict manual enterprise C4 governance or multi-user SaaS C4 modeling -> use Structurizr DSL or IcePanel.
-- Freehand brainstorming before any source code exists -> use Excalidraw.
-- Live runtime telemetry / distributed request tracing -> use OpenTelemetry, Prometheus, Datadog, or Grafana. ArchRay inspects static repository source, not live production traffic.
+- Enterprise-wide multi-language custom AST SAST rule authoring -> pair Semgrep alongside ArchRay.
+- Live runtime telemetry / distributed request tracing -> use OpenTelemetry, Prometheus, Datadog, or Grafana.
 
 ---
 
@@ -61,8 +61,6 @@ curl -fsSL https://github.com/loofare/ArchRay/releases/latest/download/install.s
 | **Codex** | `codex` | `$archray` or `/skills` | `.agents/skills/archray/SKILL.md` | Matches Codex `.agents/skills` spec |
 | **Antigravity** | `antigravity` | `/archray` or Skill trigger | `.agent/skills/archray/`, `.agent/commands/` | File layout verified (`.agent/commands` depends on host version) |
 
-Comma-separated lists (`claude,cursor`) and `all` are supported. All CLI assets and viewer bundles reside cleanly inside `.archray/tool` without modifying application source code.
-
 ---
 
 ## 4. Architecture Taxonomy: L0-L9 Layers, Node Kinds & Protocols
@@ -79,49 +77,32 @@ Comma-separated lists (`claude,cursor`) and `all` are supported. All CLI assets 
 9. **L8 `platform`** (aliases: `platform`, `infra`, `平台`, `运维`) — Infra Base · Foundation Plate (Docker, Kubernetes, Terraform, GitHub Actions)
 10. **L9 `observability`** (aliases: `observability`, `obs`, `可观测`, `监控`) — Telemetry Base Plane (OpenTelemetry, Prometheus, Grafana, Sentry)
 
-### 19 Known Node Kinds
-`client`, `cli`, `gateway`, `service`, `worker`, `function`, `library`, `module`, `database`, `cache`, `queue`, `storage`, `search`, `external-api`, `ai-model`, `config`, `group`, `saas`, `archive` (open string also allowed).
+---
 
-### 14 Known Protocols
-`http`, `grpc`, `graphql`, `ws`, `sse`, `amqp`, `kafka`, `sql`, `redis`, `ipc`, `import`, `fs`, `llm`, `event`.
+## 5. Verified Engineering & Security Benchmarks
 
-### Visual Modes, Themes, Knowledge & Export Features
-- **Projections**: 3D Spatial Atrium, Isometric Flat, 2D Bento Map.
-- **Lenses**: Topology, Health Hotspots (separating `measured` vs `estimated` `≈` provenance), Replaceability (effort/risk comparison & copyable AI migration prompts).
-- **Styles (`--style`)**: `tech`, `blueprint`, `glass`, `paper`.
-- **Motion (`--motion`)**: `full`, `calm`, `off`.
-- **Icons & Hints**: 212 technology hints in `knowledge/tech.json` + 167 offline embedded SVG brand logos.
-- **Exports**: Unclipped full-canvas world-bounds PNG export (up to 2x, 9000px cap), offline QR share poster, and `view.json` camera/filter state import/export.
+- **19 Public AI / MCP / Vibe-Coding Repos Audited Offline** (`archray check --offline --only-ai`, zero LLM key): `supabase-community/supabase-mcp` 100/100 (A), `cline/cline` 100/100 (A), `microsoft/playwright-mcp` 97/100 (A), `github/github-mcp-server` 97/100 (A), `upstash/context7` 97/100 (A); caught real P0/P1 blockers in `vercel/ai-chatbot` (57/100 F, 5 `public.*` tables missing Supabase RLS), `firecrawl/firecrawl-mcp-server` (59/100 F, wildcard CORS `*` + `credentials: true`), `stackblitz-labs/bolt.diy` (49/100 F, tracked `.env.production` secret + unauthenticated LLM endpoints), and `modelcontextprotocol/servers` (75/100 C, 4 unpinned `*` MCP dependencies).
+- **calcom/cal.com** (commit `ae027bb`): `7,712` tracked files mapped into `33` modules, `75` edges, `3` flows, and `7` layers in `196ms` ELK layout; 66% CVE noise cut (5,025 deps -> 710 raw OSV -> 9 reachable P0).
+- **FreshMart Commerce** (`examples/freshmart.graph.json`, powering https://archray.dev/demo): `16` modules, `19` edges, `5` layers, `order.service.ts` 6,200 LOC hotspot, and `1` Passport -> Clerk replaceability scenario.
 
 ---
 
-## 5. Verified Engineering Benchmarks
-
-- **calcom/cal.com** (commit `ae027bb`): `7,712` tracked files mapped into `33` architectural modules, `75` directed edges, `3` flows, and `7` layers; Node-side ELK `computeLayout` completed in `196ms` (240ms first scene, ~17.1MB JS heap, 60fps orbit) with auto-collapsed `+N` subpackages.
-- **FreshMart Commerce** (`examples/freshmart.graph.json`, powering https://archray.dev/demo): `16` modules, `19` edges, `5` layers (`client`, `edge`, `service`, `async`, `data`), `1` Checkout flow (6 steps), `order.service.ts` 6,200 LOC hotspot, and `1` Passport -> Clerk replaceability scenario.
-- **nextjs/saas-starter** (commit `6e33e58`): `43` source files -> `13` nodes, `20` edges, `6` layers, `0.03s` build (22KB graph, 2.1MB HTML).
-- **gothinkster/node-express-realworld-example-app** (commit `30b68e1`): `49` files -> `10` nodes, `18` edges, `4` layers, `0.03s` build; detects hardcoded `JWT_SECRET` fallback `superSecret`.
-- **sindresorhus/p-limit** (commit `a8a6fbe`): `10` nodes, `14` edges, `3` flows; `0.03s` validate, `0.04s` build.
-
----
-
-## 6. CLI Reference & v0.7.1 Reliability Guarantees
+## 6. CLI Security Gate Reference & v0.8.0 Capabilities
 
 ```sh
+npx -y @archray/cli check --fail-on p0 --format sarif
+npx -y @archray/cli check --save-baseline
+npx -y @archray/cli check --baseline --report archray-report.html
 ./.archray/archray doctor
 ./.archray/archray validate .archray/graph.json
 ./.archray/archray build .archray/graph.json --layers frontend,data --style blueprint --force --no-open
-./.archray/archray update --check
 ./.archray/archray update
-./.archray/archray uninstall --dry-run
-./.archray/archray uninstall
-./.archray/archray uninstall --purge
 ```
 
-**v0.7.1 Key Improvements**:
-- Strict **UTF-8 without BOM** enforcement for `.archray/graph.json`, lone `?` / `U+FFFD` replacement character corruption detection inside `validate`, and GB18030 / UTF-16 input decoding support (eliminating Windows CJK `???` corruption).
-- Smooth curved SVG edge routing across 3D/Isometric/2D modes matching the web sandbox geometry cleanly.
-- Improved 3D node-label occlusion/perspective sorting and wide-layer 2D Bento adaptive reflow.
+**v0.8.0 Key Capabilities**:
+- **Zero-Upload PR & CI Security Gate (`@archray/cli` + `loofare/ArchRay@v0.8.0`)**: 18 deterministic AI & Vibe-Coding security rules (`ARC-AI-001..018` covering Supabase RLS, leaked keys, `SKILL.md`/`.mcp.json` poisoning, and blast radius) with SARIF 2.1.0, `--baseline` legacy-debt freeze, and signed HTML/PDF reports.
+- **Local + Remote MCP Parity (`@archray/mcp` + `https://mcp.archray.dev/mcp`)**: 6 read-only local tools (including `audit_ai_security`) paired with optional Pro/Team live threat intel feeds and 72h offline CI grace.
+- **Strict UTF-8 without BOM & Smooth 3D/2D Routing**: Retains v0.7.1 Windows CJK `???` corruption guards and unclipped world-bounds PNG export.
 
 ---
 
@@ -132,8 +113,11 @@ Comma-separated lists (`claude,cursor`) and `all` are supported. All CLI assets 
 - Live 3D Sandbox: https://archray.dev/demo
 - Atom Feed (EN): https://archray.dev/feed.xml
 - ArchRay Guides & Technical Reference: https://archray.dev/guides/
+- ArchRay vs Snyk, Dependabot & Semgrep: https://archray.dev/compare/snyk-dependabot-semgrep/
 - ArchRay vs Mermaid, Structurizr & Eraser: https://archray.dev/compare/mermaid-structurizr-eraser/
 - ArchRay vs PlantUML, D2 & IcePanel: https://archray.dev/compare/plantuml-d2-icepanel/
+- Claude Code, Cursor & MCP Server Security Audit Guide: https://archray.dev/guides/claude-code-cursor-mcp-security/
+- How to Catch Disabled Supabase RLS & service_role Leaks in CI: https://archray.dev/guides/supabase-rls-security-audit/
 - Generate an Architecture Diagram From a Codebase: https://archray.dev/guides/generate-architecture-diagram-from-codebase/
 - Codebase Onboarding, Health Hotspots & Migration Planning: https://archray.dev/guides/codebase-onboarding-health-migration/
 - Claude Code Architecture Diagram Guide: https://archray.dev/guides/claude-code-architecture-diagram/
@@ -141,7 +125,7 @@ Comma-separated lists (`claude,cursor`) and `all` are supported. All CLI assets 
 - Codex, Pi & Antigravity Integration Guide: https://archray.dev/guides/codex-pi-antigravity/
 - Offline Codebase Architecture Audit & Real Benchmarks: https://archray.dev/guides/offline-codebase-architecture-audit/
 - L0–L9 Layers, Node Kinds & Graph v2 Reference: https://archray.dev/guides/architecture-layers-reference/
-- ArchRay Changelog (v0.7.1) & Compatibility: https://archray.dev/changelog/
+- ArchRay Changelog (v0.8.0) & Compatibility: https://archray.dev/changelog/
 - Architecture-Aware Security Upgrade Audit: https://archray.dev/guides/architecture-aware-security-upgrade/
 - Local and Remote MCP Setup: https://archray.dev/guides/local-remote-mcp-setup/
 - 5-Line CI SBOM Continuous Guard: https://archray.dev/guides/ci-sbom-continuous-guard/

@@ -4,6 +4,7 @@
  * Run: node scripts/check-seo.mjs
  */
 import { createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -100,6 +101,7 @@ const REQUIRED_FILES = [
   'llms-zh.txt',
   '_headers',
   '_redirects',
+  '.well-known/security.txt',
   'manifest.webmanifest',
   '404.html',
   'baidu_verify_codeva-h6EAOgEYFS.html',
@@ -266,8 +268,14 @@ if (!/Strict-Transport-Security:\s*max-age=\d+/i.test(headersTxt)) {
 if (!/^\/assets\/\*/m.test(headersTxt) || !/immutable/.test(headersTxt)) {
   fail('site/_headers missing immutable cache policy for /assets/*.');
 }
-for (const hdrSection of ['/images/*', '/feed.xml', '/zh/feed.xml', '/changelog/*', '/zh/changelog/*', '/skill.md', '/.well-known/agent-skills/*', '/.well-known/mcp.json', '/.well-known/mcp/*', '/api/v1/marketplace/*']) {
+for (const hdrSection of ['/images/*', '/feed.xml', '/zh/feed.xml', '/changelog/*', '/zh/changelog/*', '/skill.md', '/.well-known/agent-skills/*', '/.well-known/mcp.json', '/.well-known/mcp/*', '/.well-known/security.txt', '/api/v1/marketplace/*']) {
   if (!headersTxt.includes(hdrSection)) fail(`site/_headers missing section for ${hdrSection}`);
+}
+if (!/Content-Security-Policy:/i.test(headersTxt) || !/frame-ancestors 'self'/i.test(headersTxt)) {
+  fail('site/_headers missing Content-Security-Policy with frame-ancestors \'self\'');
+}
+if (!/Cross-Origin-Opener-Policy:\s*same-origin/i.test(headersTxt)) {
+  fail('site/_headers missing Cross-Origin-Opener-Policy: same-origin');
 }
 
 // Scheme/host/alias canonicalisation, 307->301 upgrade, and preview noindex live in worker.mjs.
@@ -327,8 +335,34 @@ if (!workerSrc) {
   if (rProd.headers.get('x-robots-tag')) {
     fail('worker.mjs unexpectedly emitted X-Robots-Tag on production host');
   }
+  if (!String(rProd.headers.get('link') || '').includes('<https://archray.dev/index.md>; rel="alternate"; type="text/markdown"')) {
+    fail('worker.mjs missing RFC 8288 Markdown twin Link header on production HTML directory routes');
+  }
+  const rMd = await mod.default.fetch(new Request('https://archray.dev/guides/supabase-rls-security-audit/index.md'), mockEnv);
+  if (rMd.headers.get('x-robots-tag') !== 'noindex, nofollow') {
+    fail('worker.mjs must emit X-Robots-Tag: noindex, nofollow on *.md Markdown twins');
+  }
   const r405 = await mod.default.fetch(new Request('https://archray.dev/', { method: 'POST' }), mockEnv);
   if (r405.status !== 405) fail(`worker.mjs expected 405 on POST, got ${r405.status}`);
+
+  let assetCallsOnProbe = 0;
+  const probeMockEnv = {
+    ASSETS: {
+      fetch: async () => {
+        assetCallsOnProbe += 1;
+        return new Response('unexpected', { status: 200 });
+      }
+    }
+  };
+  for (const probePath of ['/.env', '/.env.local', '/.git/config', '/wp-login.php', '/shell.php', '/backup.bak', '/admin.aspx', '/phpmyadmin/']) {
+    const rProbe = await mod.default.fetch(new Request(`https://archray.dev${probePath}`), probeMockEnv);
+    if (rProbe.status !== 404 || rProbe.headers.get('cache-control') !== 'public, max-age=86400' || rProbe.headers.get('x-robots-tag') !== 'noindex') {
+      fail(`worker.mjs scanner blackhole failed on ${probePath}: status=${rProbe.status}`);
+    }
+  }
+  if (assetCallsOnProbe !== 0) {
+    fail(`worker.mjs scanner blackhole leaked ${assetCallsOnProbe} probe request(s) to ASSETS`);
+  }
 }
 
 // 2. Parse sitemap.xml
@@ -377,6 +411,9 @@ for (const file of htmlFiles) {
   if (rel === '404.html' || rel === 'pro/success/index.html') {
     if (!/<meta\s+name="robots"\s+content="noindex,\s*follow"/i.test(html)) {
       fail(`site/${rel} must contain <meta name="robots" content="noindex, follow">`);
+    }
+    if (/<link\s+rel="alternate"\s+hreflang=/i.test(html)) {
+      fail(`site/${rel} is noindex and must not emit hreflang alternate links`);
     }
     const h1Count = (html.match(/<h1\b/gi) || []).length;
     if (h1Count !== 1) fail(`site/${rel} expected 1 <h1>, got ${h1Count}`);
@@ -473,6 +510,9 @@ for (const file of htmlFiles) {
         }
         checkDanglingIds(parsed, rel);
         for (const node of parsed['@graph']) {
+          if (typeof node.datePublished === 'string' && typeof node.dateModified === 'string' && node.datePublished > node.dateModified) {
+            fail(`${rel}: JSON-LD datePublished (${node.datePublished}) > dateModified (${node.dateModified})`);
+          }
           if (node['@type'] === 'FAQPage' && Array.isArray(node.mainEntity)) {
             for (const q of node.mainEntity) {
               if (q.name) faqSchemaQuestions.push(q.name.replace(/\s+/g, ' ').trim());
@@ -573,6 +613,12 @@ for (const file of htmlFiles) {
   if (!sitemapUrls.has(expectedUrl)) {
     fail(`${rel}: canonical URL ${expectedUrl} missing from sitemap.xml`);
   }
+  if (expectedUrl.endsWith('/')) {
+    const mdTwinPath = path.join(path.dirname(file), 'index.md');
+    if (!existsSync(mdTwinPath) || !readFileSync(mdTwinPath, 'utf8').trim()) {
+      fail(`${rel}: missing or empty Markdown twin ${path.relative(SITE, mdTwinPath)}`);
+    }
+  }
 }
 
 for (const u of sitemapUrls) {
@@ -593,6 +639,9 @@ for (const [key, group] of altGroups) {
 
 // 4. Verify llms*.txt & Atom feeds only reference valid public 200 routes
 const publicRoutes = new Set(indexableUrls);
+for (const u of indexableUrls) {
+  if (u.endsWith('/')) publicRoutes.add(`${u}index.md`);
+}
 for (const extraPublic of [
   `${ORIGIN}/schema/v2/graph.json`,
   `${ORIGIN}/schema/v2/view.json`,
@@ -605,6 +654,7 @@ for (const extraPublic of [
   `${ORIGIN}/.well-known/agent-skills/index.json`,
   `${ORIGIN}/.well-known/mcp.json`,
   `${ORIGIN}/.well-known/mcp/server-card.json`,
+  `${ORIGIN}/.well-known/security.txt`,
   `${ORIGIN}/api/v1/marketplace/claude.json`,
   `${ORIGIN}/api/v1/marketplace/codex.json`,
   `${ORIGIN}/api/v1/marketplace/cursor.json`
@@ -622,6 +672,29 @@ for (const docFile of ['llms.txt', 'llms-full.txt', 'llms-zh.txt', 'feed.xml', '
     const clean = rawUrl.split('#')[0].split('?')[0];
     if (!publicRoutes.has(clean)) {
       fail(`site/${docFile}: URL "${rawUrl}" does not match a public 200 route`);
+    }
+  }
+}
+
+// 5. Dogfood @archray/cli AI-security self-scan across site/ (must score 100/100 with 0 P0/P1)
+{
+  const cliBin = path.join(ROOT, 'cli', 'bin', 'archray.mjs');
+  if (existsSync(cliBin)) {
+    const scan = spawnSync(process.execPath, [cliBin, 'check', SITE, '--offline', '--only-ai', '--fail-on', 'p0', '--format', 'json'], {
+      cwd: ROOT,
+      encoding: 'utf8',
+    });
+    if (scan.status !== 0) {
+      fail(`site/ self-scan failed with exit code ${scan.status}`);
+    } else {
+      try {
+        const parsed = JSON.parse(scan.stdout);
+        if ((parsed.counts?.p0 ?? 0) > 0 || (parsed.counts?.p1 ?? 0) > 0 || (parsed.security_score?.total ?? 0) < 100) {
+          fail(`site/ self-scan expected 100/100 (0 P0, 0 P1), got ${parsed.security_score?.total}/100 (P0=${parsed.counts?.p0}, P1=${parsed.counts?.p1})`);
+        }
+      } catch (e) {
+        fail(`site/ self-scan returned invalid JSON: ${e.message}`);
+      }
     }
   }
 }

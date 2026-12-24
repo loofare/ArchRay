@@ -33,7 +33,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="alternate" type="application/atom+xml" href="https://archray.dev/zh/feed.xml" title="ArchRay 中文指南与更新" />
-  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" title="ArchRay LLM Summary (EN)" />
+  <link rel="describedby" type="text/plain" href="https://archray.dev/llms.txt" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/zh/legal/terms/index.md" title="服务条款 · ArchRay Security Guard (Markdown)" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-full.txt" title="ArchRay Full LLM Context (EN)" />
   <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" title="ArchRay Full LLM Context (ZH)" />
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -56,7 +58,7 @@
       "description": "ArchRay 开源本地工具及 ArchRay Security Guard Pro / Team 商业云端安全情报订阅服务条款说明。",
       "inLanguage": "zh-CN",
       "datePublished": "2026-12-13",
-      "dateModified": "2026-12-13",
+      "dateModified": "2026-12-24",
       "isPartOf": {
         "@id": "https://archray.dev/#website"
       }
@@ -83,7 +85,7 @@
           <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="26" height="26" alt="ArchRay" />
         </span>
         <span class="brand-name">ArchRay</span>
-        <span class="brand-tag">架构透视</span>
+        <span class="brand-tag">安全门禁</span>
       </a>
       <nav class="nav-links" id="primaryNav" aria-label="打开导航">
         <a href="/zh/">首页</a>
@@ -122,9 +124,9 @@
     <nav class="guide-crumb" aria-label="面包屑导航"><a href="/zh/">ArchRay</a><span class="guide-crumb-sep" aria-hidden="true">›</span><a href="/zh/pro/">商用方案</a><span class="guide-crumb-sep" aria-hidden="true">›</span><span aria-current="page">服务条款</span></nav>
     <article class="legal-doc">
       <h1>服务条款</h1>
-      <p class="legal-meta">最后更新：2026-12-13 · 联系邮箱：pro@archray.dev</p>
+      <p class="legal-meta">最后更新：2026-12-24 · 联系邮箱：pro@archray.dev</p>
       <h2>1. 适用范围与 Open-Core 边界</h2><p>ArchRay 本地 CLI、离线 3D/2D 视图、健康度评分与本地 Stdio MCP 采用 MIT 协议开源，允许个人及商业公司内部永久免费使用。付费订阅（Security Guard Pro 与 Team）对应托管于 mcp.archray.dev 的私有漏洞情报中台、升级避坑手册、AI 防越界修复任务包与自动化 SBOM 每日巡检服务。</p>
-      <h2>2. 计费方式、一年通行证与随时取消</h2><p>付费方案以美元（USD）通过 Stripe 结算：年付为一次性「一年通行证」（有效期 365 天，不自动续费，支持微信支付与银行卡，重复购买自动顺延 365 天）；月付为按月自动续费订阅。付款确认后，系统将在数秒内将专属 API Key 发送至下单邮箱。月付用户可随时通过 Stripe 客户门户自主取消续费、换卡或下载收据/发票；到期后账号自动降级为免费版，不删除已登记项目配置。</p>
+      <h2>2. 计费方式、自动续费与随时取消</h2><p>付费方案以美元（USD）通过 Stripe 按月或按年自动续费订阅（Pro $19/月或 $149/年，Team $39/月或 $299/年）。付款确认后，系统将在数秒内将专属 API Key 发送至下单邮箱。订阅用户可随时通过 Stripe 客户门户自主取消续费、换卡或下载收据/发票；到期后账号自动降级为免费版，不删除已登记项目配置。</p>
       <h2>3. 合理使用与密钥保管</h2><p>请妥善保管你的专属 API Key。Pro 套餐支持最多 5 个守护仓库，Team 套餐支持最多 25 个守护仓库。不得将私有升级避坑手册或 AI 修复任务包模板批量抓取、转售或公开再分发。</p>
       <h2>4. 免责声明与变更责任</h2><p>ArchRay 仅提供核验后的升级建议与带护栏的修复指令，绝不会自动修改你的代码仓库或推送提交。所有依赖升级与回归验证均由你的研发团队自主审阅并承担最终决策责任。</p>
       <h2>5. 联系方式</h2><p>如对条款、发票或企业私有化方案有疑问，请联系 pro@archray.dev。</p>
@@ -157,8 +159,8 @@
         <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:pro@archray.dev">pro@archray.dev</a>
       </nav>
-      <span class="footer-copy">作者 <a class="maker" href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">David Yin</a> · MIT 开源项目 · 3D/2D 架构可视化、健康度评分与第三方漏洞诊断</span>
-      <span class="footer-fn">本地 CLI 与视图 100% 离线运行 · 云端持续巡检与修复包由 Pro 提供 · 同系列生态：<a class="eco-link" href="https://initarch.com/" target="_blank" rel="noopener">InitArch</a>（Day 0 编码前架构设计） · <a class="eco-link" href="https://llmworth.com/" target="_blank" rel="noopener">LLMWorth</a>（Day 1 大模型 API 价格与选型）</span>
+      <span class="footer-copy">作者 <a class="maker" href="https://davidyin.dev" target="_blank" rel="author nofollow noopener noreferrer">David Yin</a> · MIT 开源项目 · 3D/2D 架构可视化、健康度评分与第三方漏洞诊断</span>
+      <span class="footer-fn">本地 CLI 与视图 100% 离线运行 · 云端持续巡检与修复包由 Pro 提供 · 同系列生态：<a class="eco-link" href="https://initarch.com/" target="_blank" rel="nofollow noopener">InitArch</a>（Day 0 编码前架构设计） · <a class="eco-link" href="https://llmworth.com/" target="_blank" rel="nofollow noopener">LLMWorth</a>（Day 1 大模型 API 价格与选型）</span>
     </div>
   </footer>
   <script src="/guides.js?v=079" defer></script>

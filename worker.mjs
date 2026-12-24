@@ -25,6 +25,18 @@ export function isPreviewHost(hostname) {
   return hostname.endsWith('.workers.dev');
 }
 
+const SCANNER_PROBE_RE = /^\/(?:\.env(?:[./_-]|$)|\.git(?:\/|$)|wp-(?:admin|login|content|includes|json|cron)|phpmyadmin|pma|mysql|adminer|.*\.(?:php|asp|aspx|jsp|bak|sql|swp|tar\.gz|tgz)$)/i;
+
+/**
+ * Edge zero-compute blackhole for automated vulnerability scanner probes.
+ * Returns true for /.env*, /.git*, /wp-*, *.php, *.asp*, *.bak, /phpmyadmin*.
+ * @param {string} pathname
+ * @returns {boolean}
+ */
+export function isScannerProbePath(pathname) {
+  return SCANNER_PROBE_RE.test(String(pathname || ''));
+}
+
 /**
  * Normalize known non-canonical path aliases in a single hop.
  * @param {string} pathname
@@ -99,6 +111,16 @@ export default {
    */
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (isScannerProbePath(url.pathname)) {
+      return new Response('Not Found', {
+        status: 404,
+        headers: {
+          'Cache-Control': 'public, max-age=86400',
+          'X-Robots-Tag': 'noindex',
+          'Strict-Transport-Security': HSTS
+        }
+      });
+    }
     const location = canonicalLocation(url);
     if (location) {
       return new Response(null, {
@@ -132,13 +154,35 @@ export default {
       }
     }
 
-    if (preview) {
+    if (preview || url.pathname.endsWith('.md')) {
       const headers = new Headers(response.headers);
       headers.set('X-Robots-Tag', 'noindex, nofollow');
+      if (url.pathname.endsWith('.md') && response.status === 200) {
+        headers.set('Content-Type', 'text/markdown; charset=utf-8');
+      }
       return new Response(response.body, {
         status: response.status,
         statusText: response.statusText,
         headers
+      });
+    }
+
+    const ct = (response.headers.get('content-type') || '').toLowerCase();
+    if (
+      response.status === 200 &&
+      ct.includes('text/html') &&
+      url.pathname.endsWith('/') &&
+      url.pathname !== '/pro/success/'
+    ) {
+      const headers = new Headers(response.headers);
+      headers.set(
+        'Link',
+        `<${ORIGIN}/llms.txt>; rel="describedby"; type="text/plain", <${ORIGIN}${url.pathname}index.md>; rel="alternate"; type="text/markdown"`,
+      );
+      return new Response(response.body, {
+        status: response.status,
+        statusText: response.statusText,
+        headers,
       });
     }
 

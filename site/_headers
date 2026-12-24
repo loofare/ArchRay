@@ -4,6 +4,8 @@
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Strict-Transport-Security: max-age=31536000
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self'; connect-src 'self' https://mcp.archray.dev; frame-src 'self'; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://mcp.archray.dev
 
 # Content-addressed demo bundle + stylesheet (hashed filenames → safe to cache forever).
 /assets/*
@@ -130,6 +132,16 @@
 
 /guides.js
   Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/pro.js
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/home.js
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/.well-known/security.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=86400
 
 /*.png
   Cache-Control: public, max-age=604800, stale-while-revalidate=2592000

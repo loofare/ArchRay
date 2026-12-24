@@ -211,6 +211,15 @@ export async function auditProject(projectPath: string, options: AuditOptions = 
     cards.push(...local.cards);
     warnings.push(...local.warnings);
   }
+  if (Array.isArray(options.extraCards) && options.extraCards.length) {
+    const seenCardIds = new Set(cards.map((c) => c.advisory_id));
+    for (const c of options.extraCards) {
+      if (!seenCardIds.has(c.advisory_id)) {
+        seenCardIds.add(c.advisory_id);
+        cards.push(c);
+      }
+    }
+  }
   if (options.hubUrl) {
     const hub = await fetchHubCards(options.hubUrl, loaded.graph, mapped, options.privacy ?? 'standard', options.apiKey);
     cards.push(...hub.cards);

@@ -8,11 +8,11 @@
 
 <h1>ArchRay</h1>
 
-<p><strong>看清真实架构，精准修复第三方漏洞。</strong><br />
-本地零侵入生成 3D/2D 交互架构图与健康度评分，按真实架构暴露面精准降噪第三方依赖漏洞，并输出带防越界护栏的 AI 修复指令。</p>
+<p><strong>别让 AI 写的代码带病上线。</strong><br />
+100% 本地零源码上传的 PR 安全门禁与确定性 CLI：一行命令抓出裸奔 Supabase RLS、泄露密钥、投毒 MCP/Skill 插件与公网可达依赖漏洞，借真实架构拓扑砍掉 66% 假警报，并附赠离线 3D/2D 架构图。</p>
 
 <p>
-  <a href="https://github.com/loofare/ArchRay/releases/latest"><img src="https://img.shields.io/badge/version-v0.7.1-FFC93C?style=flat-square&labelColor=17130C" alt="Version v0.7.1" /></a>
+  <a href="https://github.com/loofare/ArchRay/releases/latest"><img src="https://img.shields.io/badge/version-v0.8.0-FFC93C?style=flat-square&labelColor=17130C" alt="Version v0.8.0" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-3CCB9A?style=flat-square&labelColor=17130C" alt="License MIT" /></a>
   <a href="https://www.npmjs.com/package/@archray/mcp"><img src="https://img.shields.io/npm/v/@archray/mcp?style=flat-square&label=npm%20%40archray%2Fmcp&labelColor=17130C&color=4AA8FF" alt="npm @archray/mcp" /></a>
   <a href="https://glama.ai/mcp/servers/loofare/ArchRay"><img src="https://img.shields.io/badge/MCP-Registry%20%2B%20Glama-2563EB?style=flat-square&labelColor=17130C" alt="MCP Registry & Glama" /></a>
@@ -30,63 +30,142 @@
 
 <p>
   <a href="https://archray.dev/zh/">官方网站</a> ·
-  <a href="https://archray.dev/demo?locale=zh-CN">在线 3D 沙盒</a> ·
-  <a href="https://archray.dev/zh/guides/">使用指南</a> ·
   <a href="https://archray.dev/zh/advisories/">安全情报（23 条已核验）</a> ·
   <a href="https://archray.dev/zh/pro/">商用方案与价格</a> ·
+  <a href="https://archray.dev/demo?locale=zh-CN">在线 3D 沙盒</a> ·
+  <a href="https://archray.dev/zh/guides/">使用指南</a> ·
   <a href="https://archray.dev/zh/compare/mermaid-structurizr-eraser/">工具对比</a>
 </p>
 
-<br />
+</div>
+
+---
+
+## 1. 一行命令启用 PR 安全门禁（零源码上传 · CI 零大模型 Key）
+
+在本地或 CI 中运行确定性扫描引擎，完整输出不打码 `file:line`、SARIF 2.1.0、`--baseline` 老债基线冻结，以及可直接打印 PDF 交差报销的签名级 HTML 审计报告：
+
+```sh
+# 1. 上线前 / PR 门禁一键排雷（发现 P0 阻断项返回退出码 1）
+npx -y @archray/cli check . --fail-on p0
+
+# 2. 冻结存量老债，仅对新引入 P0 阻断合并，并输出 SARIF + 签名级 HTML 报告
+npx -y @archray/cli check . --save-baseline .archray/baseline.json --fail-on none
+npx -y @archray/cli check . --baseline .archray/baseline.json --fail-on p0 --format sarif --report archray-report.html
+
+# 3. 安装陌生 Skill / MCP 插件前离线验毒
+npx -y @archray/cli vet ./some-skill-or-mcp
+```
+
+**零大模型 Key 的 GitHub Marketplace Action（`action.yml`）：**
+
+```yaml
+- uses: loofare/ArchRay@v0.8.0
+  with:
+    mode: check
+    fail-on: p0
+    baseline-file: .archray/baseline.json
+    sarif-file: archray-results.sarif
+    report-file: archray-report.html
+    api-key: ${{ secrets.ARCHRAY_API_KEY }} # 可选：解锁云端最新投毒快照与 72h 离线宽限期
+```
+
+> 旧子路径 [`actions/sbom-sync/`](actions/sbom-sync/action.yml) 继续兼容。
+
+---
+
+## 2. 18 条确定性 AI/MCP/RLS 红线 + 真实开源仓实测基准
+
+ArchRay 将 **18 条零大模型确定性规则（`ARC-AI-001..018`）** 与 **架构暴露层可达性降噪** 结合（`5,025` 个依赖实例 → **砍掉 66% 假警报** → 精准锁定 `9` 个公网可达真 P0）：
+
+- **AI 与后端新盲区（`ARC-AI-001..007, 014–015`）**：跨迁移重放抓出 Supabase RLS 裸奔（建表未开 `ENABLE ROW LEVEL SECURITY`）、硬编码密钥与入库 `.env.production`、CORS `*` + `credentials: true`、未鉴权 LLM 接口。
+- **MCP 与 Skill 供应链投毒（`ARC-AI-008..013`）**：零宽 / Unicode Tag（`U+E0000..E007F`）与 Bidi（`U+202E`）隐写注入、未锁版本 `*` 依赖、未锁 Commit SHA 远程指令投毒（`curl | sh`）、越权读取 `~/.ssh` / `~/.claude` / `~/.cursor`。
+- **静态爆炸半径防呆（`ARC-AI-016..018`）**：生产写权限引信暴露、无门禁不可逆破坏脚本、宿主防呆边界缺失提示，全程严守 **Redaction-First** 内存脱敏与 **Repo-Root Jail** 目录隔离。
+
+**首批 19 个热门 AI / MCP 仓库离线实测精选（零大模型 API Key）：**
+
+| 仓库 | 安全评分 | P0 | P1 | 真实核验发现摘要 |
+|---|---|---|---|---|
+| `supabase-community/supabase-mcp` | **100/100 (A)** | 0 | 0 | 基线干净 |
+| `github/github-mcp-server` | **97/100 (A)** | 0 | 0 | 单测假密钥已自动降级零误报 |
+| `firecrawl/firecrawl-mcp-server` | **59/100 (F)** | 1 | 0 | `P0 ARC-AI-005`（`src/mcp/runtime.ts:1020`，CORS `*` + 凭据） |
+| `vercel/ai-chatbot` | **57/100 (F)** | 7 | 2 | `P0 ARC-AI-014`（`lib/db/migrations/0000_initial.sql`，RLS 未开启） |
+| `browser-use/browser-use` | **59/100 (F)** | 3 | 0 | `P0 ARC-AI-008` / `ARC-AI-013` |
+| `stackblitz-labs/bolt.diy` | **49/100 (F)** | 2 | 4 | `P0 ARC-AI-001`（`.env.example:32`）+ `P0 ARC-AI-003`（`.env.production:141`） |
+
+---
+
+## 3. Open-Core 边界与定价：`$0` MIT 底座 · `$19/月` Pro · `$39/月` Team
+
+本地 `@archray/cli`、完整不打码 `file:line` 输出、离线 3D/2D 视图、健康度评分与本地 Stdio MCP 遵循 **MIT 开源协议，个人及商业公司内部永久免费商用**：
+
+| 方案 | 价格 | 核心权益 |
+|---|---|---|
+| **Free（MIT 开源）** | **`$0` 永久免费** | 完整 `file:line` CLI `check`（18 条本地规则）· SARIF 2.1.0 输出 · 本地 3D/2D 视图与健康度评分 · 本地 Stdio MCP（6 工具）· 1 个试用项目周报 |
+| **Security Guard Pro** | **`$19/月`** *（或 **`$149/年`**，约 `$0.41/天`）* | 最多 **5 个守护仓库** · 最新云端威胁情报 + MCP/Skill 投毒快照 · **72 小时离线 CI 宽限期**与签名级 HTML/PDF 报告 · P0 即时邮件 + 飞书/钉钉/Slack Webhook |
+| **团队与企业（Team）** | **`$39/月`** *（或 **`$299/年`**，25 仓不按人头罚钱）* | 最多 **25 个守护仓库（扁平配额）** · `--baseline` 老债基线冻结 + 交付审计报告包 · PR 阻断 GitHub Action + SBOM 同步 · 极严零元数据模式 · 团队共享密钥 |
+
+- **随时取消订阅计费**：Stripe 自动续费随时一键取消（Visa / Mastercard / JCB / Apple Pay / Google Pay；Pro `$19/月` 或 `$149/年` · Team `$39/月` 或 `$299/年`）· 14 天无理由全额退款：[archray.dev/zh/pro](https://archray.dev/zh/pro/)。
+- 服务条款与合规：[服务条款](https://archray.dev/zh/legal/terms/) · [隐私政策](https://archray.dev/zh/legal/privacy/) · [14 天退款政策](https://archray.dev/zh/legal/refund/) · 联系邮箱：`pro@archray.dev`。
+
+---
+
+## 4. 本地与云端 MCP Server + 每日核验漏洞情报目录
+
+ArchRay 内置零依赖 **Local Stdio MCP Server**（`@archray/mcp` / `archray mcp`），不上传一行源码即可让 AI 编程助手获得真实的爆炸半径（`impactOf`）与安全体检决策：
+
+```json
+{
+  "mcpServers": {
+    "archray": {
+      "command": "npx",
+      "args": ["-y", "@archray/mcp"]
+    }
+  }
+}
+```
+
+| MCP 工具 | 核心能力 |
+|---|---|
+| `get_architecture` | 读取 `.archray/graph.json` 或零 LLM 冷启动生成 `measured` 实测骨架图 |
+| `get_impact` | 按模块 ID 或源码路径计算确定性爆炸半径（`direct` / `upstream` / `mustKeep` / `flows`） |
+| `list_structure_issues` | 列出带 `file:line` 证据的架构健康热点与低可替代性锁定风险 |
+| `audit_dependencies` | 扫描 npm / pnpm / yarn、PyPI 与 Docker 中间件镜像，按架构层暴露面分级 P0 / P1 / P2 |
+| `audit_ai_security` | 运行 18 条确定性 AI/MCP/RLS/爆炸半径安全规则（`ARC-AI-001..018`），自带内存脱敏与目录沙箱 |
+| `render_diagram` | 按需构建离线 `.archray/index.html` 并支持 `?select=<module_id>` 打开即定位问题模块 |
+
+[![ArchRay MCP server](https://glama.ai/mcp/servers/loofare/ArchRay/badges/score.svg)](https://glama.ai/mcp/servers/loofare/ArchRay)
+
+- **npm**：[`@archray/mcp`](https://www.npmjs.com/package/@archray/mcp)（`npx -y @archray/mcp`）· **Official MCP Registry**：`io.github.loofare/archray`
+- **Glama**：[详情与评分](https://glama.ai/mcp/servers/loofare/ArchRay) · [MCP Inspector 在线测试](https://glama.ai/mcp/inspector) · [Glama Connector](https://glama.ai/mcp/connectors/io.github.loofare/archray)
+- **托管 Remote HTTP MCP**：`https://mcp.archray.dev/mcp`（公开情报免费；配置 `ARCHRAY_HUB_KEY` 解锁 Pro 避坑手册与 AI 修复任务包）
+- **每日核验漏洞情报目录**：[archray.dev/zh/advisories](https://archray.dev/zh/advisories/)（覆盖 npm / PyPI / Docker 共 23 张已核验高危情报卡，7 路官方安全源每日 08:30 同步）
+
+---
+
+## 5. 附赠免费 MIT 底座：可视化爆炸半径与 3D/2D 架构拓扑
+
+> **环境要求**：Node.js 20+、`curl`、`tar`（Windows 请在 Git Bash 或 WSL 中运行，自动生成 `.archray\archray.cmd`）。
+
+一行命令装入目标仓库（含 CLI 与五大宿主斜杠指令），生成 100% 离线单文件 `.archray/index.html`：
+
+```sh
+curl -fsSL https://github.com/loofare/ArchRay/releases/latest/download/install.sh | sh -s -- . claude
+```
+
+把末尾的 `claude` 替换为你的 AI 编程宿主（支持逗号多选如 `claude,cursor` 或全宿主 `all`）：
+
+| AI 宿主 | 安装参数 | 会话触发指令 | 写入仓库的适配器路径 |
+|---|---|---|---|
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./docs/assets/readme/icons/claude.svg" /><img src="./docs/assets/readme/icons/claude.svg" alt="Claude Code" width="16" height="16" align="absmiddle" /></picture> &nbsp;**Claude Code** | `claude` | `/archray`、`/archray:frontend` 等 | `.claude/skills/archray/`、`.claude/commands/` |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./docs/assets/readme/icons/cursor-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./docs/assets/readme/icons/cursor-light.svg" /><img src="./docs/assets/readme/icons/cursor-light.svg" alt="Cursor" width="16" height="16" align="absmiddle" /></picture> &nbsp;**Cursor** | `cursor` | `/archray`、`/archray-frontend` 等 | `.cursor/rules/archray.mdc`、`.cursor/commands/` |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./docs/assets/readme/icons/antigravity.svg" /><img src="./docs/assets/readme/icons/antigravity.svg" alt="Antigravity" width="16" height="16" align="absmiddle" /></picture> &nbsp;**Antigravity** | `antigravity` | `/archray` 或通过 Skill 匹配唤醒 | `.agent/skills/archray/`、`.agent/commands/` |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./docs/assets/readme/icons/pi.svg" /><img src="./docs/assets/readme/icons/pi.svg" alt="Pi" width="16" height="16" align="absmiddle" /></picture> &nbsp;**Pi** | `pi` | `/archray`、`/archray-frontend`、`/skill:archray` | `.agents/skills/archray/`、`.pi/prompts/` |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./docs/assets/readme/icons/codex-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./docs/assets/readme/icons/codex-light.svg" /><img src="./docs/assets/readme/icons/codex-light.svg" alt="Codex" width="16" height="16" align="absmiddle" /></picture> &nbsp;**Codex** | `codex` | `$archray` 或 `/skills` | `.agents/skills/archray/SKILL.md` |
 
 <a href="https://archray.dev/demo?locale=zh-CN">
   <img src="./docs/assets/readme/screenshots/demo-3d-zh.png" alt="ArchRay 3D 空间全景实机演示 — FreshMart 电商示例（5 个架构层 · 16 个模块 · 19 条有向依赖）" width="100%" />
 </a>
-
-<p><sub>实机截图自 <a href="https://archray.dev/demo?locale=zh-CN">archray.dev/demo</a>：支持 3D 空间透视、2D Bento 版图、健康度热点与可替代性迁移方案——点击图片直接体验交互沙盒。</sub></p>
-
-</div>
-
----
-
-## 三大核心能力 · 本地优先零侵入
-
-<table>
-  <tr>
-    <td width="33%" valign="top">
-      <p><img src="./docs/assets/readme/icons/ic-layers.svg" alt="" width="20" height="20" align="absmiddle" /> &nbsp;<strong>1. 3D / 2D 交互架构图</strong><br /><code>免费 · MIT 允许内部商用</code></p>
-      <p>基于 <strong>ELK 确定性端口路由</strong>将真实仓库渲染为 100% 离线单文件 <code>.archray/index.html</code>，每个模块绑定真实 <code>file:line</code> 源码证据，内置 <strong>167 枚矢量技术栈图标</strong>。</p>
-    </td>
-    <td width="33%" valign="top">
-      <p><img src="./docs/assets/readme/icons/ic-health.svg" alt="" width="20" height="20" align="absmiddle" /> &nbsp;<strong>2. 健康度评分与组件平替</strong><br /><code>免费 · MIT 允许内部商用</code></p>
-      <p>0–100 架构健康度评分严格区隔实测数据（<code>measured</code>）与静态估算（<code>≈</code>），揪出高耦合巨石模块与供应商锁定，一键复制 AI 迁移 Prompt。</p>
-    </td>
-    <td width="34%" valign="top">
-      <p><img src="./docs/assets/readme/icons/ic-evidence.svg" alt="" width="20" height="20" align="absmiddle" /> &nbsp;<strong>3. 第三方依赖漏洞降噪守卫</strong><br /><code>核心 · PRO 持续巡检</code></p>
-      <p>结合真实架构暴露面<strong>过滤 66% 依赖误报</strong>（5,025 个实例实测：710 条原始告警收敛为 9 条可达真 P0），交付带防越界护栏的 AI 修复任务包，绝不自动改仓。</p>
-    </td>
-  </tr>
-</table>
-
----
-
-## 工作原理：语义事实与确定性排版解耦
-
-大模型擅长读懂源码语义，但不擅长直接手算坐标或维持大图排版不乱线。ArchRay 将两者彻底分离，确保每次构建稳定可复现：
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/readme/pipeline-zh-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./docs/assets/readme/pipeline-zh-light.svg" />
-    <img src="./docs/assets/readme/pipeline-zh-light.svg" alt="ArchRay 四阶段工作流：真实仓库源码 → AI 宿主读码输出 graph.json → ELK 确定性排版 → 离线单文件 HTML" width="100%" />
-  </picture>
-</div>
-
----
-
-## 视图画廊：四种实战视角切换
-
-在同一份经过 `validate` 校验的 `.archray/graph.json` 上，无需再次消耗 Token 重读源码即可无缝切换视角与导出交付物：
 
 <table>
   <tr>
@@ -127,121 +206,6 @@
   </tr>
 </table>
 
----
-
-## 1. 30 秒快速接入
-
-> **环境要求**：Node.js 20+、`curl`、`tar`（Windows 请在 Git Bash 或 WSL 中运行，自动生成 `.archray\archray.cmd`）。
-
-### 方式 A — 零安装直接接入 MCP Server（`npx`）
-
-```json
-{
-  "mcpServers": {
-    "archray": {
-      "command": "npx",
-      "args": ["-y", "@archray/mcp"]
-    }
-  }
-}
-```
-
-### 方式 B — 一行命令装入目标仓库（含 CLI 与五大宿主斜杠指令）
-
-```sh
-curl -fsSL https://github.com/loofare/ArchRay/releases/latest/download/install.sh | sh -s -- . claude
-```
-
-把末尾的 `claude` 替换为你的 AI 编程宿主（支持逗号多选如 `claude,cursor` 或一键安装全宿主 `all`）：
-
-| AI 宿主 | 安装参数 | 会话触发指令 | 写入仓库的适配器路径 |
-|---|---|---|---|
-| <picture><source media="(prefers-color-scheme: dark)" srcset="./docs/assets/readme/icons/claude.svg" /><img src="./docs/assets/readme/icons/claude.svg" alt="Claude Code" width="16" height="16" align="absmiddle" /></picture> &nbsp;**Claude Code** | `claude` | `/archray`、`/archray:frontend` 等 | `.claude/skills/archray/`、`.claude/commands/` |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="./docs/assets/readme/icons/cursor-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./docs/assets/readme/icons/cursor-light.svg" /><img src="./docs/assets/readme/icons/cursor-light.svg" alt="Cursor" width="16" height="16" align="absmiddle" /></picture> &nbsp;**Cursor** | `cursor` | `/archray`、`/archray-frontend` 等 | `.cursor/rules/archray.mdc`、`.cursor/commands/` |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="./docs/assets/readme/icons/antigravity.svg" /><img src="./docs/assets/readme/icons/antigravity.svg" alt="Antigravity" width="16" height="16" align="absmiddle" /></picture> &nbsp;**Antigravity** | `antigravity` | `/archray` 或通过 Skill 匹配唤醒 | `.agent/skills/archray/`、`.agent/commands/` |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="./docs/assets/readme/icons/pi.svg" /><img src="./docs/assets/readme/icons/pi.svg" alt="Pi" width="16" height="16" align="absmiddle" /></picture> &nbsp;**Pi** | `pi` | `/archray`、`/archray-frontend`、`/skill:archray` | `.agents/skills/archray/`、`.pi/prompts/` |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="./docs/assets/readme/icons/codex-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./docs/assets/readme/icons/codex-light.svg" /><img src="./docs/assets/readme/icons/codex-light.svg" alt="Codex" width="16" height="16" align="absmiddle" /></picture> &nbsp;**Codex** | `codex` | `$archray` 或 `/skills` | `.agents/skills/archray/SKILL.md` |
-
-<details>
-<summary>不想敲终端？复制这段话发给你的 AI 助手让它帮你安装</summary>
-
-```text
-请下载 https://github.com/loofare/ArchRay/releases/latest/download/install.sh 到临时文件并校验后，在当前仓库根目录执行 `sh <临时文件> . claude`（将 claude 替换为你的宿主），完成后告诉我即可。
-```
-
-</details>
-
-### 首次运行三步走
-
-1. 安装完成后**重开一个 AI 编程会话**（使新斜杠指令生效）。
-2. 输入 `/archray`（Codex 使用 `$archray`），或直接说：**“用 archray 分析源码并画出 3D 架构图”**。
-3. 在浏览器直接双击打开本地生成的 `.archray/index.html` 即可交互查看。
-
----
-
-## 2. 本地与云端 MCP Server · 架构感知安全升级体检
-
-ArchRay 内置零依赖 **Local Stdio MCP Server**（`@archray/mcp` / `archray mcp`）与确定性依赖/中间件扫描引擎，不上传一行源码即可让 AI 编程助手获得真实的爆炸半径（`impactOf`）与按架构暴露面降噪后的安全升级决策：
-
-| MCP 工具 | 核心能力 |
-|---|---|
-| `get_architecture` | 读取 `.archray/graph.json` 或零 LLM 冷启动生成 `measured` 实测骨架图 |
-| `get_impact` | 按模块 ID 或源码路径计算确定性爆炸半径（`direct` / `upstream` / `mustKeep` / `flows`） |
-| `list_structure_issues` | 列出带 `file:line` 证据的架构健康热点与低可替代性锁定风险 |
-| `audit_dependencies` | 扫描 npm / pnpm / yarn、PyPI 与 Docker 中间件镜像，按架构层暴露面分级 P0 / P1 / P2 |
-| `render_diagram` | 按需构建离线 `.archray/index.html` 并支持 `?select=<module_id>` 打开即定位问题模块 |
-
-**MCP 注册表、目录与托管端点：**
-
-[![ArchRay MCP server](https://glama.ai/mcp/servers/loofare/ArchRay/badges/score.svg)](https://glama.ai/mcp/servers/loofare/ArchRay)
-
-- **npm**：[`@archray/mcp`](https://www.npmjs.com/package/@archray/mcp)（`npx -y @archray/mcp`）
-- **Official MCP Registry**：`io.github.loofare/archray`
-- **Glama**：[详情与评分](https://glama.ai/mcp/servers/loofare/ArchRay) · [MCP Inspector 在线测试](https://glama.ai/mcp/inspector) · [Glama Connector](https://glama.ai/mcp/connectors/io.github.loofare/archray)
-- **托管 Remote HTTP MCP**：`https://mcp.archray.dev/mcp`（公开情报免费；配置 `ARCHRAY_HUB_KEY` 解锁 Pro 避坑手册与 AI 修复任务包）
-- **每日核验漏洞情报目录**：[archray.dev/zh/advisories](https://archray.dev/zh/advisories/)（覆盖 npm / PyPI / Docker 共 23 张已核验高危情报卡，7 路官方安全源每日 08:30 同步）
-
-**本地安全体检命令：**
-
-```sh
-./.archray/archray scan .                                      # 零 LLM 扫描锁文件与 Docker 中间件
-./.archray/archray audit . --offline                           # 架构感知 P0/P1/P2 分级体检
-./.archray/archray audit . --advisory ARC-2026-0110 --prompt   # 本地拼装含爆炸半径的 AI 修复任务包
-./.archray/archray mcp                                         # 启动本地 Stdio MCP 服务
-```
-
-**5 行零依赖 GitHub Marketplace Action（零源码上传）：**
-
-直接引用根目录 [`action.yml`](action.yml)（已上架 GitHub Marketplace；旧子路径 [`actions/sbom-sync/`](actions/sbom-sync/action.yml) 继续兼容），支持 `standard` / `strict` 两档字段白名单脱敏，严禁上传源码、本地路径、`.env`、密钥或私有作用域包名：
-
-```yaml
-- uses: loofare/ArchRay@v0.7.1
-  with:
-    api-key: ${{ secrets.ARCHRAY_API_KEY }}
-    project-name: ${{ github.repository }}
-```
-
----
-
-## 3. Open-Core 商用边界与 Security Guard 方案
-
-本地 ArchRay CLI、离线 3D/2D 视图、健康度评分与本地 Stdio MCP 遵循 **MIT 开源协议，个人及商业公司内部永久免费商用**；云端私有漏洞情报中台、每日自动巡检告警与专家级防越界 AI 修复包按需订阅：
-
-| 方案 | 价格 | 核心权益 |
-|---|---|---|
-| **Free（MIT 开源）** | **`$0` 永久免费** | 本地 3D/2D 视图与健康度评分 · 本地 Stdio MCP 与 CLI 审计 · 公开漏洞情报库 · 1 个试用项目周报巡检 |
-| **Security Guard Pro** | **`$49/年` 早鸟价** *（或 `$9/月`）* | 最多 **5 个守护仓库** · P0 紧急邮件秒推 + P1 周报巡检 · Remote MCP 避坑手册与 AI 防越界修复任务包 · Slack / 飞书 / 钉钉 Webhook |
-| **团队与企业（Team）** | **`$249/年`** *（或 `$29/月`；50+ 仓可定制）* | 最多 **25 个守护仓库** · 5 行 CI 自动同步 · 极严零元数据模式 · 团队共享密钥与优先新栈响应 · 可选私有化部署 |
-
-- 查看套餐与在线开通：[archray.dev/zh/pro](https://archray.dev/zh/pro/)（Stripe 结算后数秒内邮件直发专属 API Key · 支持 14 天无理由全额退款）。
-- 服务条款与合规：[服务条款](https://archray.dev/zh/legal/terms/) · [隐私政策](https://archray.dev/zh/legal/privacy/) · [14 天退款政策](https://archray.dev/zh/legal/refund/) · 联系邮箱：`pro@archray.dev`。
-
----
-
-## 4. L0–L9 空间分层与自由组合切片
-
-一次审查源码写出 `.archray/graph.json` 后，无需重扫全库即可按单层或逗号组合秒级切片，直接相连的一跳上下游自动保持半透明上下文：
-
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/readme/layers-zh-dark.svg" />
@@ -250,29 +214,13 @@ ArchRay 内置零依赖 **Local Stdio MCP Server**（`@archray/mcp` / `archray m
   </picture>
 </div>
 
-| 目标视角 | 斜杠命令 / 参数 | 渲染焦点与说明 |
-|---|---|---|
-| **查看全部（默认）** | `/archray` 或 `/archray:full` | 展示 `L0–L9` 完整仓库拓扑 |
-| **前端视角** | `/archray:frontend` 或 `/archray frontend` | 聚焦 `L0 client` 客户端与应用入口 |
-| **后端与异步** | `/archray:backend` 或 `/archray backend` | 聚焦 `L3 service` 业务服务与 `L4 async` 队列任务 |
-| **数据与存储** | `/archray:data` 或 `/archray data` | 聚焦 `L5 data` 数据库、缓存、检索与对象存储 |
-| **网络与接入** | `/archray:network` 或 `/archray network` | 聚焦 `L1 edge` 与 `L2 gateway` 入口网关链路 |
-| **安全与鉴权** | `/archray:security` 或 `/archray security` | 聚焦 `L2 gateway` OAuth/OIDC、JWT 与限流边界 |
-| **跨端自由组合** | `/archray frontend,backend`<br>`/archray 前端,后端,数据`<br>`/archray ai,async,data` | 支持中英文别名与逗号任意拼接 |
-| **视觉主题 / 语言** | `--style blueprint --lang en` | 内置四套主题：`tech` / `blueprint` / `glass` / `paper` |
-| **工具升级 / 卸载** | `/archray update` / `/archray uninstall` | 默认保留已有 `.archray/graph.json`、`view.json` 与 HTML |
-
----
-
-## 5. 真实仓库基准实测与命令行维护
-
-在真实开源工程验证中，ArchRay 严格验证大型 Monorepo 不卡顿、标签零重叠，并强制检测 Windows 环境下的 UTF-8 无 BOM 编码（杜绝中文乱码）：
-
-| 验证仓库 / 样本 | 架构体量 | 布局与构建耗时 | 核验表现亮点 |
-|---|---|---|---|
-| **calcom/cal.com**（`ae027bb`） | `7,712` 文件 → `33` 模块 · `75` 边 · `7` 层 | Node 侧 ELK 布局 **`196ms`** | 密集子包自动 `+N` 折叠，60fps 流畅缩放 |
-| **FreshMart Commerce**（官网沙盒） | `16` 模块 · `19` 边 · `5` 层 · Checkout 6 步 | 本地单文件瞬间构建 | 精确标记 `6,200` 行同步锁热点与 Clerk 迁移方案 |
-| **SaaS Starter & RealWorld** | `43–49` 源文件 | **`0.03s`** CLI 构建 | 映射 App Router/Prisma/Stripe，捕获硬编码 `JWT_SECRET` |
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/readme/pipeline-zh-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./docs/assets/readme/pipeline-zh-light.svg" />
+    <img src="./docs/assets/readme/pipeline-zh-light.svg" alt="ArchRay 四阶段工作流：真实仓库源码 → AI 宿主读码输出 graph.json → ELK 确定性排版 → 离线单文件 HTML" width="100%" />
+  </picture>
+</div>
 
 ```sh
 ./.archray/archray doctor                                      # 检查内置资源、Schema 与 Node 版本

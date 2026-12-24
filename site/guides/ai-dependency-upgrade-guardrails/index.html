@@ -38,7 +38,8 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="alternate" type="application/atom+xml" href="https://archray.dev/feed.xml" title="ArchRay Guides & Releases" />
-  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" title="ArchRay LLM Summary (EN)" />
+  <link rel="describedby" type="text/plain" href="https://archray.dev/llms.txt" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/guides/ai-dependency-upgrade-guardrails/index.md" title="AI Dependency Upgrade Guardrails (Markdown)" />
   <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-full.txt" title="ArchRay Full LLM Context (EN)" />
   <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" title="ArchRay Full LLM Context (ZH)" />
   <script type="application/ld+json">{
@@ -76,7 +77,7 @@
       "applicationCategory": "DeveloperApplication",
       "applicationSubCategory": "Architecture visualization and codebase mapping",
       "operatingSystem": "macOS, Linux, Windows",
-      "softwareVersion": "0.7.1",
+      "softwareVersion": "0.8.0",
       "softwareRequirements": "Node.js 20+",
       "datePublished": "2026-11-17",
       "dateModified": "2026-12-09",
@@ -84,7 +85,7 @@
       "image": "https://archray.dev/share-en.png",
       "screenshot": "https://archray.dev/share-en.png",
       "downloadUrl": "https://github.com/loofare/ArchRay/releases/latest",
-      "releaseNotes": "https://github.com/loofare/ArchRay/releases/tag/v0.7.1",
+      "releaseNotes": "https://github.com/loofare/ArchRay/releases/tag/v0.8.0",
       "codeRepository": "https://github.com/loofare/ArchRay",
       "license": "https://opensource.org/license/mit",
       "sameAs": [
@@ -271,7 +272,7 @@
           <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="26" height="26" alt="ArchRay" />
         </span>
         <span class="brand-name">ArchRay</span>
-        <span class="brand-tag">v0.7.1</span>
+        <span class="brand-tag">v0.8.0</span>
       </a>
       <nav class="nav-links" id="primaryNav" aria-label="Open navigation">
         <a href="/">Home</a>
@@ -314,8 +315,8 @@
     <h1>AI Dependency Upgrade Guardrails</h1>
     <p class="guide-lead">An agent needs a bounded task, not a wish. ArchRay renders a package with the installed version, fixed version, architecture impact, breaking hints, verification steps and explicit stop conditions.</p>
     <div class="guide-meta">
-      <span>ArchRay v0.7.1</span>
-      <span><a href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">By David Yin</a></span>
+      <span>ArchRay v0.8.0</span>
+      <span><a href="https://davidyin.dev" target="_blank" rel="author nofollow noopener noreferrer">By David Yin</a></span>
       <span><time datetime="2026-12-09">Updated 2026-12-09</time></span>
       <span>MIT Open Source</span>
     </div>
@@ -323,10 +324,15 @@
       <div class="answer-box-label">Direct Answer · Key Takeaway</div>
       <p>Use the local prompt when you already have a card. Paste it into Claude Code, Cursor, Codex or any agent; require a plan first, then the smallest patch, then test and lockfile verification.</p>
     </section>
+    <div class="top-quick-cta">
+  <div class="top-quick-cmd"><span>0-upload local check:</span><code>npx -y @archray/cli check --fail-on p0</code></div>
+  <div class="top-quick-actions"><a class="btn-solid" href="/pro/">Enable PR Gate ($19/mo) →</a></div>
+</div>
     
     <section id="anatomy">
   <h2>1. What a repair package contains</h2>
   <p>The package is generated from the same verified card and graph that produced the finding. It names the exact installed version and exact safe version; there is no “upgrade to latest” shortcut.</p>
+  
   
   
   <div class="table-scroll">
@@ -350,6 +356,7 @@
   
   
   
+  
   <div class="code-block">
   <div class="code-head"><span>Strict local prompt</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div>
   <pre><code># 1) Scan and audit locally (no source upload)
@@ -365,6 +372,7 @@ archray audit . --advisory ARC-2026-0110 --prompt
   <h2>3. Review the agent, not just the diff</h2>
   <p>Require the agent to restate the affected module, the contract it must preserve and the rollback path. A patch that changes unrelated files or hides a second lockfile copy is a failed repair.</p>
   <ul><li>Reject upgrades that silently change major branches.</li><li>Require explicit lockfile consistency checks.</li><li>Keep the generated package with the pull request for auditability.</li></ul>
+  
   
   
   
@@ -437,8 +445,8 @@ archray audit . --advisory ARC-2026-0110 --prompt
         <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:pro@archray.dev">pro@archray.dev</a>
       </nav>
-      <span class="footer-copy">Made by <a class="maker" href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">David Yin</a> · MIT Open-Source · 3D/2D Architecture Maps, Health Scores & Security Guard</span>
-      <span class="footer-fn">Local CLI & viewer run 100% offline · Cloud Guard & Playbooks via Pro · Ecosystem: <a class="eco-link" href="https://initarch.com/" target="_blank" rel="noopener">InitArch</a> (Day 0 pre-build architecture) · <a class="eco-link" href="https://llmworth.com/" target="_blank" rel="noopener">LLMWorth</a> (Day 1 LLM API pricing &amp; benchmarks)</span>
+      <span class="footer-copy">Made by <a class="maker" href="https://davidyin.dev" target="_blank" rel="author nofollow noopener noreferrer">David Yin</a> · MIT Open-Source · 3D/2D Architecture Maps, Health Scores & Security Guard</span>
+      <span class="footer-fn">Local CLI & viewer run 100% offline · Cloud Guard & Playbooks via Pro · Ecosystem: <a class="eco-link" href="https://initarch.com/" target="_blank" rel="nofollow noopener">InitArch</a> (Day 0 pre-build architecture) · <a class="eco-link" href="https://llmworth.com/" target="_blank" rel="nofollow noopener">LLMWorth</a> (Day 1 LLM API pricing &amp; benchmarks)</span>
     </div>
   </footer>
   <script src="/guides.js?v=079" defer></script>

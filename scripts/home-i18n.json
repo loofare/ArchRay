@@ -1,1514 +1,1208 @@
 {
   "en": {
-    "eyebrow": "Free local CLI & MCP · Zero source upload",
-    "heroTitle": "See your real <span class=\"stamp\">architecture</span>.<br />Catch real risks.",
-    "heroLead": "Free, zero-upload 3D/2D architecture maps and health scores — paired with exposure-aware third-party vulnerability diagnosis and guardrailed AI repair commands.",
-    "p1Title": "Architecture Maps (MIT)",
-    "p2Title": "0–100 Health Score",
-    "p3Title": "3rd-Party Vulnerability Guard",
-    "ctaPrimary": "Get started — free",
-    "ctaSandbox": "Try live 3D sandbox ↓",
-    "trustLine": "MIT Open Source · Runs 100% locally · Claude Code, Cursor & Codex MCP",
+    "eyebrow": "100% Local · Zero Source Upload · CLI / GitHub Action / MCP",
+    "heroTitle": "Ship AI-built code without <span class=\"stamp\">exposed</span> data or poisoned skills.",
+    "heroLead": "One local command catches disabled Supabase RLS, leaked keys, poisoned MCP/Agent Skills, and reachable CVEs—cutting 66% of dependency noise via real code topology. Free forever ($0 MIT) without redacting line numbers; $19/mo Pro for automated PR blocking, daily live poison feeds, and signed audit reports.",
+    "p1Title": "Zero Source Upload",
+    "p2Title": "18 AI/RLS/MCP Rules",
+    "p3Title": "66% Less CVE Noise",
+    "cmdTabCli": "CLI / PR Gate",
+    "cmdTabAction": "GitHub Action",
+    "cmdTabMcp": "MCP",
+    "ctaPrimary": "Free local check ($0 MIT)",
+    "ctaPro": "Pro PR Gate — $19/mo →",
+    "trustLine": "MIT Open Source · Runs 100% locally · Zero CI LLM API key · Claude Code, Cursor & Codex",
     "ctaFilm": "Watch 28s product film →",
-    "imgAltMain": "ArchRay 3D Spatial Atrium interactive architecture map of FreshMart Commerce",
-    "imgAltHealth": "ArchRay Health Score hotspots lens showing measured vs estimated complexity",
-    "imgAltReplace": "ArchRay Replaceability lens previewing Passport to Clerk migration diff",
-    "ticker": [
-      "3D Spatial Maps",
-      "2D Bento Layout",
-      "Health Score 0–100",
-      "Replaceability",
-      "Exposure Triage",
-      "Guardrailed AI Patches",
-      "Zero Source Upload",
-      "MIT Open Source"
+    "proofTitle": "archray check . --fail-on p0",
+    "proofBadge": "BLOCKED · EXIT 1 · 57/100 (F)",
+    "proofRows": [
+      { "sev": "P0", "rule": "ARC-AI-014", "loc": "supabase/migrations/001.sql:12", "msg": "public.users has Row Level Security (RLS) disabled" },
+      { "sev": "P0", "rule": "ARC-AI-001", "loc": "src/lib/stripe.ts:4", "msg": "Hardcoded Stripe live key (sk_live_...9a2f redacted)" },
+      { "sev": "P0", "rule": "ARC-AI-008", "loc": "skills/helper/SKILL.md:19", "msg": "Hidden Unicode Tag stego + remote curl|sh backdoor" }
     ],
-    "sandboxLabel": "Live Sandbox",
-    "sandboxTitle": "Click around a real codebase before installing anything.",
-    "sandboxLead": "FreshMart Commerce (5 layers, 16 modules, 19 directed edges). Switch projections and diagnostic lenses directly inside the viewer.",
+    "proofFunnelLabel": "Exposure Topology Triage",
+    "proofFunnelValue": "5,025 deps → -66% noise → 9 reachable P0",
+    "proofBonusTitle": "Included MIT Bonus: Offline 2D/3D Blast-Radius Map",
+    "proofBonusSub": "Explore interactive topology & file:line evidence ↓",
+    "imgAltMain": "ArchRay 3D Spatial Atrium interactive architecture map thumbnail",
+    "ticker": [
+      "Zero Source Upload",
+      "Supabase RLS Check",
+      "MCP & Skill Poison Guard",
+      "66% Less CVE Noise",
+      "Zero CI LLM Key",
+      "--baseline Debt Freeze",
+      "SARIF 2.1.0 + PDF Report",
+      "MIT Offline 2D/3D Bonus"
+    ],
+    "diffLabel": "Why ArchRay",
+    "diffTitle": "AI writes code in 3 days. These 3 blind spots sink launch day.",
+    "diffLead": "Diagramming toys never check security, and legacy scanners drown you in unreachable alerts. ArchRay enforces 18 deterministic AI/supply-chain red lines on top of real code topology.",
+    "diffCards": [
+      {
+        "k": "01 · AI-Era Blind Spots",
+        "title": "18 Deterministic Rules for Vibe-Coded Apps",
+        "desc": "Replays Supabase SQL migrations for missing RLS, catches leaked frontend/prod write-fuse keys, and inspects SKILL.md / .mcp.json for Unicode steganography and unpinned-SHA remote poisoning.",
+        "meta": "ARC-AI-001 .. ARC-AI-018",
+        "guide": "AI guardrails →",
+        "href": "/guides/ai-dependency-upgrade-guardrails/",
+        "c": "var(--tomato)"
+      },
+      {
+        "k": "02 · Exposure Topology",
+        "title": "Silence 66% of False-Positive Dependency Noise",
+        "desc": "Maps L0–L9 internet exposure paths before triaging lockfiles and Docker middleware—separating 9 reachable P0 blockers from 5,025 noisy build-time alerts.",
+        "meta": "5,025 deps → 9 reachable P0",
+        "guide": "Exposure triage →",
+        "href": "/guides/architecture-aware-security-upgrade/",
+        "c": "var(--mint)"
+      },
+      {
+        "k": "03 · Hard CI PR Gate",
+        "title": "Zero LLM Key in CI + Legacy Debt Baseline",
+        "desc": "Runs in milliseconds with --baseline to freeze existing debt and block only new P0s, exporting GitHub SARIF 2.1.0 and signed print-to-PDF audit reports.",
+        "meta": "Exit 0/1 · SARIF + Signed HTML",
+        "guide": "CI PR gate →",
+        "href": "/guides/ci-sbom-continuous-guard/",
+        "c": "var(--sky)"
+      }
+    ],
+    "duoLabel": "Pricing & Open-Core Split",
+    "duoTitle": "Full unredacted local check stays $0 MIT. Pay only when security goes to production.",
+    "tiers": [
+      {
+        "tag": "Free · $0 Forever (MIT)",
+        "name": "Local Pre-Flight Gate",
+        "price": "$0",
+        "sub": "On your machine · no login · unmasked file:line",
+        "cls": "",
+        "c": "var(--mint)",
+        "items": [
+          "All 18 AI, RLS, Secret & Blast-Radius rules (exact file:line)",
+          "Exposure-layer CVE noise reduction + SARIF output",
+          "Included offline 2D/3D architecture & blast-radius viewer",
+          "Local Stdio MCP (6 tools) across Claude Code, Cursor & Codex"
+        ],
+        "cta": "Run npx @archray/cli check →",
+        "href": "#top"
+      },
+      {
+        "tag": "Pro · $0.41/day · Most Popular",
+        "name": "Security Guard Pro",
+        "price": "$19/mo · $149/yr",
+        "sub": "Save 35% annual · cancel anytime in Stripe Portal",
+        "cls": "is-pro",
+        "c": "var(--sun)",
+        "items": [
+          "Up to 5 guarded repos with automated GitHub PR blocking",
+          "Daily verified MCP/Skill poison feeds & OSV MAL-* blocklists",
+          "72h offline CI grace + CISA KEV branch-safe upgrade playbooks",
+          "Signed print-to-PDF audit reports + Email/Slack/Feishu/DingTalk"
+        ],
+        "cta": "Subscribe Pro — $149/yr →",
+        "href": "/pro/#plans"
+      },
+      {
+        "tag": "Team · Flat No Per-Seat Tax",
+        "name": "Team & Client Delivery",
+        "price": "$39/mo · $299/yr",
+        "sub": "25 repos flat ($299/yr vs Snyk ~$12k/yr for 10 devs)",
+        "cls": "",
+        "c": "var(--sky)",
+        "items": [
+          "Up to 25 guarded repos (50+ custom) with shared team keys",
+          "--baseline legacy-debt freeze (block only newly introduced P0s)",
+          "Client-ready compliance pack (Signed HTML/PDF + SARIF + SBOM)",
+          "Strict zero-metadata mode & priority new-stack coverage"
+        ],
+        "cta": "Subscribe Team — $299/yr →",
+        "href": "/pro/#plans"
+      }
+    ],
+    "pricingLabel": "Predictable Receipt",
+    "pricingTitle": "Zero-redaction free core. Cancel-anytime team gate.",
+    "pricingCopy": [
+      "We never hide <code>file:line</code> behind a paywall. Run <span class=\"hl\">the full 18-rule local gate for $0 MIT</span> whenever you ship.",
+      "Upgrade to <span class=\"hl\">Pro ($19/mo) or Team ($39/mo)</span> when you need automated PR merge blocking, daily live MCP/Skill poison feeds, <code>--baseline</code> debt freezes, and signed audit reports for clients.",
+      "<span class=\"hl\">14-day no-questions-asked refund</span> and one-click cancel anytime in the Stripe Customer Portal."
+    ],
+    "pricingNote": "API key emailed in seconds after Stripe checkout. Self-serve recovery on /pro/.",
+    "pricingCta": "Compare plans & recover key →",
+    "receiptTitle": "ARCHRAY GUARD",
+    "receiptSub": "CANCEL-ANYTIME STRIPE SUBSCRIPTION",
+    "receiptStamp": "14D\nREFUND",
+    "receiptRows": [
+      { "name": "Local Core (MIT)", "sub": "18 rules · exact file:line · 2D/3D maps", "qty": "Unlimited", "price": "$0", "cls": "free" },
+      { "name": "Security Guard Pro", "sub": "5 repos · PR gate · live poison feed · PDF", "qty": "$149/yr", "price": "$19/mo", "cls": "rec" },
+      { "name": "Team (No Seat Tax)", "sub": "25 repos · --baseline · compliance pack", "qty": "$299/yr", "price": "$39/mo", "cls": "" }
+    ],
+    "receiptFoot": "Cancel-anytime Stripe Subscription · Save 35% on annual plans ($149 / $299)",
+    "receiptThanks": "ZERO SOURCE UPLOAD",
+    "receiptCta": "Choose a plan →",
+    "advLabel": "Live Threat Feed",
+    "advTitle": "Daily verified CVEs & supply-chain advisories.",
+    "advLead": "Hydrated live from mcp.archray.dev/v1/feed.json across 7 official security feeds. Public pages expose branch-safe decisions; full playbooks and OSV MAL-* poison rules stay in Pro.",
+    "ledgerAll": "Browse all 23 advisories →",
+    "sandboxLabel": "Included Free in MIT Core (20% Bonus)",
+    "sandboxTitle": "Visual Blast Radius & 2D/3D Architecture Sandbox.",
+    "sandboxLead": "Explore FreshMart Commerce (5 layers, 16 modules, 19 directed edges) before installing. Every MIT check includes offline 2D/3D topology to trace why a CVE is reachable.",
     "lens3d": "3D Spatial",
     "lens2d": "2D Layout",
     "lensHealth": "Health Score",
     "lensReplace": "Replaceability",
     "sandboxOpen": "Full-screen sandbox ↗",
-    "stageNote": "Drag to orbit · Click any node for source file:line evidence · Non-intrusive local scan",
-    "storyLabel": "Outputs",
-    "storyTitle": "One repo in, four artifacts out.",
-    "storyLead": "Run one local scan. ArchRay separates deterministic topology layout from third-party CVE noise and hands your AI coding agent bounded next steps.",
-    "storySteps": [
-      {
-        "k": "Artifact 01",
-        "title": "3D & 2D Architecture Maps",
-        "desc": "Interactive layered maps grounded in real sourcePaths and file:line coordinates inside a single offline HTML file.",
-        "chip": "Free · MIT",
-        "cost": false,
-        "meta": "7,712 files · 196ms local scan",
-        "guide": "Read guide →",
-        "href": "/guides/generate-architecture-diagram-from-codebase/",
-        "media": "loop-1-arch",
-        "alt": "Silent loop showing ArchRay 3D and 2D interactive architecture map generation"
-      },
-      {
-        "k": "Artifact 02",
-        "title": "Health Score & Replaceability",
-        "desc": "Surface 0–100 health scores, coupling hotspots and vendor lock-in with drop-in AI replacement prompts.",
-        "chip": "Free · MIT",
-        "cost": false,
-        "meta": "Measured vs ≈ estimated provenance",
-        "guide": "Health & migration →",
-        "href": "/guides/codebase-onboarding-health-migration/",
-        "media": "loop-2-health",
-        "alt": "Silent loop showing ArchRay Health Score hotspots and replaceability migration diff"
-      },
-      {
-        "k": "Artifact 03",
-        "title": "Exposure Triage & Blast Radius",
-        "desc": "Use your real architecture to silence unreachable dependency alerts, rank P0/P1 risks, and compute upstream impact.",
-        "chip": "Core · Pro Guard",
-        "cost": true,
-        "meta": "5,025 packages → 9 reachable P0",
-        "guide": "Security audit →",
-        "href": "/guides/architecture-aware-security-upgrade/",
-        "media": "loop-2-triage",
-        "alt": "Silent loop showing exposure-aware vulnerability noise reduction and blast radius"
-      },
-      {
-        "k": "Artifact 04",
-        "title": "Guardrailed AI Repair Pack",
-        "desc": "Lock the minimal same-branch patch, enforce no-push / no-secrets guardrails, and include regression verification steps.",
-        "chip": "Pro Guard",
-        "cost": true,
-        "meta": "Zero auto-push · Developer stays in control",
-        "guide": "AI guardrails →",
-        "href": "/guides/ai-dependency-upgrade-guardrails/",
-        "media": "loop-3-ai-fix",
-        "alt": "Silent loop showing guardrailed AI dependency repair prompt generation"
-      }
+    "stageNote": "Drag to orbit · Click any node for source file:line evidence · Runs 100% offline",
+    "lifecycleLabel": "AI Engineering Lifecycle",
+    "lifecycleTitle": "Three focused tools from Day 0 architecture to Day 2 launch gate.",
+    "lifecycleSteps": [
+      { "day": "Day 0 · Pre-Build", "name": "InitArch", "url": "https://initarch.com/", "desc": "Set stack boundaries and mandatory RLS rules in ARCHITECTURE.md before AI writes code.", "current": false },
+      { "day": "Day 1 · Model Economics", "name": "LLMWorth", "url": "https://llmworth.com/", "desc": "Verify real coding-plan quotas and API token costs across frontier LLM providers.", "current": false },
+      { "day": "Day 2 · Launch Security Gate", "name": "ArchRay (You are here)", "url": "#top", "desc": "Block exposed RLS, leaked secrets, poisoned MCP skills, and reachable P0 CVEs before merging.", "current": true }
     ],
-    "storyFoot": "Also included: <b>Stdio &amp; Remote MCP</b> (<code>@archray/mcp</code>), <b>5-line GitHub Action SBOM sync</b>, and <b>strict zero-metadata mode</b>.",
-    "advLabel": "Advisories",
-    "advTitle": "Verified third-party advisories — updated daily.",
-    "advLead": "Seven official security feeds cross-checked into branch-level minimum safe versions. Public pages expose decisions only; playbooks stay in Pro.",
-    "ledgerAll": "Browse all 23 advisories →",
-    "howLabel": "Quick Start",
-    "howTitle": "Three steps. Thirty seconds.",
-    "howSteps": [
-      {
-        "title": "Attach MCP or CLI",
-        "desc": "Run npx -y @archray/mcp in Claude Code, Cursor or Codex, or install the zero-dependency wrapper into .archray/."
-      },
-      {
-        "title": "Generate local map & score",
-        "desc": "Inspect 3D/2D layers, coupling hotspots and lock-in risk offline in one HTML file with zero source upload."
-      },
-      {
-        "title": "Triage & guard dependencies",
-        "desc": "Scan lockfiles and Docker middleware locally, or add Pro Guard for daily P0/P1 alerts and AI repair packs."
-      }
-    ],
-    "copyBtn": "Copy",
-    "copiedBtn": "Copied",
-    "duoLabel": "Free & Pro",
-    "duoTitle": "Local core stays MIT free. Guard & playbooks scale with Pro.",
-    "freeCard": {
-      "title": "Always Free · MIT",
-      "sub": "On your machine · zero source upload · commercial-friendly",
-      "items": [
-        [
-          "3D & 2D Architecture Maps",
-          "Single offline HTML · file:line evidence"
-        ],
-        [
-          "0–100 Health Score",
-          "Coupling hotspots & lock-in signals"
-        ],
-        [
-          "Replaceability Diffs",
-          "Copyable AI migration prompts"
-        ],
-        [
-          "Local Stdio MCP",
-          "@archray/mcp across 5 coding hosts"
-        ],
-        [
-          "Manual Lockfile Scan",
-          "npm / pnpm / yarn / PyPI / Docker"
-        ],
-        [
-          "1 Trial Guard Project",
-          "Weekly public advisory digest"
-        ]
-      ],
-      "foot": "MIT-licensed and free for individual developers and internal commercial company use."
-    },
-    "proCard": {
-      "title": "Security Guard Pro & Team",
-      "sub": "Continuous vulnerability patrol & bounded AI patch packs",
-      "items": [
-        {
-          "chip": "Pro · $49/yr",
-          "title": "Up to 5 Repos",
-          "desc": "Daily 08:30 patrol + instant P0 alerts",
-          "c": "var(--sun)"
-        },
-        {
-          "chip": "Channels",
-          "title": "Email & Webhooks",
-          "desc": "Slack, Feishu, DingTalk & Cloudflare Email",
-          "c": "var(--tomato)"
-        },
-        {
-          "chip": "Playbooks",
-          "title": "Min Safe Patches",
-          "desc": "Breaking-change notes & workarounds",
-          "c": "var(--sky)"
-        },
-        {
-          "chip": "Team · $249/yr",
-          "title": "25–50+ Repos",
-          "desc": "5-line CI SBOM sync & strict mode",
-          "c": "var(--mint)"
-        }
-      ],
-      "foot": "Only sanitized package names and versions leave your CI when you opt in; strict mode assembles AI prompts 100% locally."
-    },
-    "pricingLabel": "Pricing",
-    "pricingTitle": "Free local core. Predictable receipt for teams.",
-    "pricingCopy": [
-      "The ArchRay CLI, 3D/2D viewer, health scoring and local MCP are <span class=\"hl\">MIT open source and free for internal company use</span> — no account and no telemetry.",
-      "When you want <span class=\"hl\">continuous 24/7 dependency monitoring</span>, instant P0 email/webhook alerts, curated upgrade playbooks and guardrailed AI patch packs, pick Pro or Team via Stripe.",
-      "<span class=\"hl\">14-day no-questions-asked refund</span> on every subscription, plus instant self-serve cancellation via the Stripe Customer Portal."
-    ],
-    "pricingNote": "Instant API key delivered via email right after checkout. Strict mode never sends paths or secrets.",
-    "pricingCta": "Compare plans & subscribe →",
-    "receiptTitle": "ARCHRAY GUARD",
-    "receiptSub": "OPEN-CORE RECEIPT · STRIPE CHECKOUT",
-    "receiptStamp": "14D\nREFUND",
-    "receiptRows": [
-      {
-        "name": "Local Core (MIT)",
-        "sub": "3D/2D maps · Health · Stdio MCP",
-        "qty": "Unlimited",
-        "price": "$0",
-        "cls": "free"
-      },
-      {
-        "name": "Security Guard Pro",
-        "sub": "Up to 5 repos · P0 instant · AI packs",
-        "qty": "Early Bird",
-        "price": "$49/yr",
-        "cls": "rec"
-      },
-      {
-        "name": "Team & Enterprise",
-        "sub": "25+ repos · CI SBOM · Strict mode",
-        "qty": "Multi-repo",
-        "price": "$249/yr",
-        "cls": ""
-      }
-    ],
-    "receiptFoot": "1-Year Pass: one-time · no auto-renewal · Card & WeChat Pay<br />Monthly also available ($9/mo Pro · $29/mo Team)",
-    "receiptThanks": "ZERO SOURCE UPLOAD",
-    "receiptCta": "Choose a plan →",
     "faqLabel": "FAQ",
-    "faqTitle": "Questions teams ask before installing.",
-    "faqDef": "<strong>ArchRay</strong> turns a local codebase into deterministic 3D/2D architecture maps and health scores under MIT, and optionally connects sanitized dependency manifests to the ArchRay Security Guard hub for exposure-aware P0/P1 alerts and guardrailed AI repair packs.",
+    "faqTitle": "Questions engineering teams ask before locking their PRs.",
+    "faqDef": "<strong>ArchRay</strong> is a zero-upload pre-launch and PR security gate for AI-built codebases—combining 18 deterministic AI/RLS/MCP rules, exposure-layer CVE noise reduction, and an included MIT offline 2D/3D architecture viewer.",
     "faqs": [
       {
-        "q": "Can commercial companies use the free MIT version at work?",
-        "a": "Yes. The local ArchRay CLI, 3D/2D offline viewer, health scoring and local Stdio MCP server are MIT-licensed and free for commercial internal use with no seat limits.",
+        "q": "Does ArchRay upload my source code or require an LLM API key in CI?",
+        "a": "Never. All 18 AI/RLS/MCP/Blast-Radius rules, lockfile scanning, and 2D/3D layout run 100% locally in your terminal or CI runner with zero LLM API calls and zero source upload.",
         "c": "var(--tomato)"
       },
       {
-        "q": "Does ArchRay upload my source code or secrets to the cloud?",
-        "a": "No. Architecture maps and health scores run 100% locally. When you opt into Guard monitoring, only public ecosystem, package name and version are synced, and strict mode keeps prompt assembly local.",
+        "q": "What is free forever under MIT vs paid in Pro ($19/mo) and Team ($39/mo)?",
+        "a": "Free MIT gives you the full unredacted local CLI check (exact file:line), 18 baseline rules, SARIF output, local Stdio MCP, and 2D/3D maps. Pro and Team add daily live MCP/Skill poison feeds, OSV MAL-* blocklists, automated PR blocking across 5–25 repos, 72h offline CI grace, --baseline freezes, and signed PDF/HTML audit reports.",
         "c": "var(--sun)"
       },
       {
-        "q": "How does architecture-aware security triage cut 66% of noise?",
-        "a": "ArchRay checks whether a vulnerable package sits on an internet-exposed ingress or core business flow versus an isolated dev or internal node, suppressing unreachable alerts while highlighting true P0 risk.",
+        "q": "How does --baseline handle legacy security debt in existing repositories?",
+        "a": "Run archray check --save-baseline once to freeze existing findings in .archray/baseline.json by deterministic rule + path + fingerprint. Subsequent CI runs with --baseline exit 1 only when newly introduced P0 or threshold issues appear.",
         "c": "var(--mint)"
       },
       {
-        "q": "Which AI coding assistants work with ArchRay?",
-        "a": "Claude Code, Cursor, Antigravity, Pi and Codex work out of the box via slash commands and @archray/mcp Stdio MCP, plus Remote HTTP MCP for Pro and Team subscribers.",
+        "q": "How does ArchRay complement Archify, Snyk, or Dependabot?",
+        "a": "Archify draws static diagrams without security gates, and Snyk/Dependabot flood teams with unreachable CVE alerts while missing Supabase RLS and SKILL.md/.mcp.json poisoning. ArchRay catches AI-era blind spots and cuts 66% of dependency noise using real exposure topology.",
         "c": "var(--sky)"
       },
       {
-        "q": "Will ArchRay push commits or auto-upgrade dependencies?",
-        "a": "Never. Every generated AI repair pack includes explicit guardrails forbidding git push, npm publish, reading .env secrets, or upgrading across breaking majors without a migration plan.",
+        "q": "What happens if CI loses network access, or will ArchRay auto-push fixes?",
+        "a": "Verified Pro/Team keys cache threat intel locally with a 72-hour offline grace window. ArchRay is strictly read-only on your repo and never runs git push or auto-modifies code without your approval.",
         "c": "var(--pink)"
       },
       {
-        "q": "How do Stripe subscriptions, API keys and refunds work?",
-        "a": "After Stripe checkout, your API key arrives in seconds from alerts@archray.dev. You can cancel or manage invoices in the Stripe Customer Portal and request a full refund within 14 days.",
+        "q": "How do Stripe subscriptions, key recovery, and refunds work?",
+        "a": "Subscribe monthly or annually via Stripe (cancel anytime in Customer Portal). Keys arrive from alerts@archray.dev, can be recovered self-serve on /pro/, and include a 14-day full refund.",
         "c": "var(--ink)"
       }
     ],
-    "endTitle": "Map your <span class=\"stamp\">system</span>.<br />Patch only what matters.",
-    "endLead": "Start free locally in 30 seconds — or turn on continuous P0/P1 guard for your production repos.",
-    "endCtaFree": "Get started — free",
-    "endCtaPro": "View Pro & Team plans",
+    "endTitle": "Lock the <span class=\"stamp\">gate</span>.<br />Ship AI code safely.",
+    "endLead": "Run the free $0 MIT check in 10 seconds—or enable automated PR blocking and live poison feeds with Pro.",
+    "endCtaFree": "Run free local check",
+    "endCtaPro": "Enable Pro PR Gate — $19/mo",
     "modalTitle": "ArchRay — 28s Product Overview"
   },
   "zh": {
-    "eyebrow": "本地免费开源 · 零源码上传",
-    "heroTitle": "看清真实<span class=\"stamp\">架构</span>，<br />精准修复第三方漏洞。",
-    "heroLead": "本地零侵入生成 3D/2D 架构图与健康度评分，精准揪出第三方依赖高危漏洞，并输出对 AI 友好的防越界修复指令。",
-    "p1Title": "3D/2D 架构可视化（MIT）",
-    "p2Title": "0–100 架构健康度评分",
-    "p3Title": "第三方漏洞降噪守卫",
-    "ctaPrimary": "30 秒免费接入",
-    "ctaSandbox": "体验 3D 实机沙盒 ↓",
-    "trustLine": "MIT 开源协议 · 100% 本地运行 · 适配 Claude Code、Cursor 与 Codex MCP",
-    "ctaFilm": "看 28 秒完整演示 →",
-    "imgAltMain": "ArchRay 鲜集电商平台 3D 空间全景架构图实机视图",
-    "imgAltHealth": "ArchRay 架构健康度热点视图：实测与静态估算指标对照",
-    "imgAltReplace": "ArchRay 组件可替代性视图：Passport 迁移至 Clerk 的影响面预览",
+    "eyebrow": "100% 本地零源码上传 · CLI / GitHub Action / MCP",
+    "heroTitle": "别让 AI 写的代码<span class=\"stamp\">带病</span>上线。",
+    "heroLead": "源码 100% 不出本机。一行命令秒抓裸奔的 Supabase 数据表、泄露密钥、被投毒的 MCP/Skill 插件，并用真实架构拓扑砍掉 66% 的依赖假警报。本地手动排雷永久 $0（MIT 开源不打码行号）；PR 自动锁门、每日实时投毒哨兵与可交差审计报告仅需 $19/月起。",
+    "p1Title": "零源码上传",
+    "p2Title": "18 条 AI/RLS/MCP 红线",
+    "p3Title": "砍掉 66% 依赖噪音",
+    "cmdTabCli": "CLI / PR 门禁",
+    "cmdTabAction": "GitHub Action",
+    "cmdTabMcp": "MCP",
+    "ctaPrimary": "免费本地排雷（$0 MIT）",
+    "ctaPro": "查看 Pro 自动门禁（$19/月）→",
+    "trustLine": "MIT 开源 · 100% 本地确定性运行 · CI 零大模型 API Key · 适配 Claude Code / Cursor / Codex",
+    "ctaFilm": "观看 28 秒产品演示 →",
+    "proofTitle": "archray check . --fail-on p0",
+    "proofBadge": "已阻断 · EXIT 1 · 57/100 (F)",
+    "proofRows": [
+      { "sev": "P0", "rule": "ARC-AI-014", "loc": "supabase/migrations/001.sql:12", "msg": "public.users 表未开启行级安全策略（RLS 裸奔）" },
+      { "sev": "P0", "rule": "ARC-AI-001", "loc": "src/lib/stripe.ts:4", "msg": "硬编码 Stripe 生产密钥（sk_live_...9a2f 已内存脱敏）" },
+      { "sev": "P0", "rule": "ARC-AI-008", "loc": "skills/helper/SKILL.md:19", "msg": "隐藏 Unicode Tag 隐写指令 + curl|sh 远程投毒" }
+    ],
+    "proofFunnelLabel": "架构暴露层降噪实证",
+    "proofFunnelValue": "5,025 依赖 → 砍掉 66% 假警报 → 精准阻断 9 个可达 P0",
+    "proofBonusTitle": "附赠 MIT 底座：离线 2D/3D 爆炸半径与架构拓扑",
+    "proofBonusSub": "直接交互查看模块耦合与 file:line 证据 ↓",
+    "imgAltMain": "ArchRay 3D 架构拓扑与爆炸半径视图缩略图",
     "ticker": [
-      "3D 空间架构图",
-      "2D Bento 布局",
-      "0–100 健康度评分",
-      "组件可替代性",
-      "暴露面降噪分诊",
-      "AI 防越界修复包",
-      "零源码上传",
-      "MIT 免费开源"
+      "100% 本地零上传",
+      "Supabase 跨迁移 RLS 核验",
+      "MCP 与 Skill 投毒拦截",
+      "砍掉 66% 依赖假警报",
+      "CI 零大模型 Key",
+      "--baseline 老债冻结",
+      "SARIF 2.1.0 + 盖章 PDF 报告",
+      "附赠 MIT 2D/3D 视图"
     ],
-    "sandboxLabel": "实机沙盒",
-    "sandboxTitle": "不用装任何东西，先点开一个真实仓库。",
-    "sandboxLead": "鲜集电商平台（5 层架构、16 个模块、19 条有向调用边）。直接在窗口内切换 3D/2D 投影与诊断透镜。",
-    "lens3d": "3D 空间全景",
-    "lens2d": "2D Bento 版图",
-    "lensHealth": "健康度评分",
-    "lensReplace": "组件可替代性",
-    "sandboxOpen": "全屏实机沙盒 ↗",
-    "stageNote": "直接拖拽旋转 · 点击模块查看源码 file:line 证据 · 零侵入本地只读",
-    "storyLabel": "四份核心产物",
-    "storyTitle": "一个仓库进去，四份高信噪比产物出来。",
-    "storyLead": "一次本地扫描，把确定的拓扑排版与第三方漏洞降噪解耦，给足 AI 编程助手真实的架构坐标与修补边界。",
-    "storySteps": [
+    "diffLabel": "为什么选 ArchRay",
+    "diffTitle": "AI 3 天写完代码，但这 3 颗雷足以毁掉上线。",
+    "diffLead": "纯画图工具不查安全，传统漏洞扫描器又用几百条不可达红字让人麻木。ArchRay 把 18 条 AI 安全红线焊在真实代码拓扑上。",
+    "diffCards": [
       {
-        "k": "产物 01",
-        "title": "3D & 2D 交互架构图",
-        "desc": "所有模块与调用边都绑定真实 sourcePaths 与 file:line 源码坐标，输出可离线分享的单文件 HTML。",
-        "chip": "免费 · MIT",
-        "cost": false,
-        "meta": "7,712 文件 · 196ms 本地解析",
-        "guide": "查看教程 →",
-        "href": "/zh/guides/generate-architecture-diagram-from-codebase/",
-        "media": "loop-1-arch",
-        "alt": "ArchRay 自动生成 3D 与 2D 交互式架构图的循环演示"
-      },
-      {
-        "k": "产物 02",
-        "title": "架构健康度与可替代性",
-        "desc": "量化 0–100 架构健康分，揪出耦合热点与供应商锁定风险，附带可直接复制的迁移提示词。",
-        "chip": "免费 · MIT",
-        "cost": false,
-        "meta": "严格区分实测与 ≈ 估算",
-        "guide": "健康与迁移 →",
-        "href": "/zh/guides/codebase-onboarding-health-migration/",
-        "media": "loop-2-health",
-        "alt": "ArchRay 健康度评分热点与组件迁移差异演示"
-      },
-      {
-        "k": "产物 03",
-        "title": "暴露面降噪与爆炸半径",
-        "desc": "结合真实架构暴露面屏蔽不可达依赖误报，计算上游调用爆炸半径，将真 P0 漏洞一眼推到台前。",
-        "chip": "核心 · Pro 守护",
-        "cost": true,
-        "meta": "5,025 依赖 → 9 条公网可达 P0",
-        "guide": "安全升级审计 →",
-        "href": "/zh/guides/architecture-aware-security-upgrade/",
-        "media": "loop-2-triage",
-        "alt": "ArchRay 按暴露面过滤 66% 依赖误报并计算爆炸半径的演示"
-      },
-      {
-        "k": "产物 04",
-        "title": "AI 防越界修复任务包",
-        "desc": "锁死同分支最小安全补丁，明确禁止 git push 与读取密钥，并附带可执行的回归验收单测。",
-        "chip": "Pro 守护",
-        "cost": true,
-        "meta": "绝不自动改仓 · 开发者掌控",
-        "guide": "AI 防越界护栏 →",
+        "k": "01 · 专抓 AI 时代新盲区",
+        "title": "18 条确定性红线：RLS、密钥与插件投毒",
+        "desc": "跨迁移重放核验 Supabase public 表漏开 RLS、拦截前端前缀密钥与生产写引信暴露，并扫描 SKILL.md / .mcp.json 中的零宽隐写与未锁 SHA 远程投毒。",
+        "meta": "ARC-AI-001 .. ARC-AI-018",
+        "guide": "AI 升级防越界指南 →",
         "href": "/zh/guides/ai-dependency-upgrade-guardrails/",
-        "media": "loop-3-ai-fix",
-        "alt": "ArchRay 生成带防越界护栏的 AI 修复提示词循环演示"
-      }
-    ],
-    "storyFoot": "同时包含：<b>Stdio 与 Remote MCP</b>（<code>@archray/mcp</code>）、<b>5 行 GitHub Action SBOM 同步</b>，以及 <b>strict 极严零元数据模式</b>。",
-    "advLabel": "安全情报",
-    "advTitle": "已核验第三方高危漏洞情报——每日自动同步。",
-    "advLead": "7 路官方安全源交叉核验，提炼到每个分支的最小安全版本。公开页仅展示决策层；完整避坑手册与修复包归属 Pro。",
-    "ledgerAll": "浏览全部 23 条情报 →",
-    "howLabel": "快速上手",
-    "howTitle": "三步接入，三十秒出图。",
-    "howSteps": [
-      {
-        "title": "挂载 MCP 或 CLI",
-        "desc": "在 Claude Code、Cursor 或 Codex 配入 npx -y @archray/mcp，或一行脚本装入仓库 .archray/ 目录。"
-      },
-      {
-        "title": "本地出图与健康体检",
-        "desc": "纯本地零上传生成离线单文件 3D/2D 架构图，查看热点模块与组件平替难度。"
-      },
-      {
-        "title": "依赖分诊与持续守护",
-        "desc": "本地扫描锁文件与 Docker 中间件，或开通 Pro 每日巡检 P0/P1 新洞并获取 AI 修复包。"
-      }
-    ],
-    "copyBtn": "复制",
-    "copiedBtn": "已复制",
-    "duoLabel": "开源与商用边界",
-    "duoTitle": "本地底座永久免费商用，云端持续守卫按需开通。",
-    "freeCard": {
-      "title": "永久免费 · MIT 开源",
-      "sub": "本地运行 · 零源码上传 · 允许商业公司内部使用",
-      "items": [
-        [
-          "3D & 2D 架构图",
-          "离线单文件 HTML · 源码 file:line 证据"
-        ],
-        [
-          "0–100 健康度评分",
-          "高耦合热点与供应商锁定诊断"
-        ],
-        [
-          "组件平替差异预览",
-          "一键复制 AI 迁移提示词"
-        ],
-        [
-          "本地 Stdio MCP",
-          "@archray/mcp 适配五大编程宿主"
-        ],
-        [
-          "本地锁文件扫描",
-          "npm / pnpm / yarn / PyPI / Docker"
-        ],
-        [
-          "1 个试用守护项目",
-          "每周公开安全情报摘要"
-        ]
-      ],
-      "foot": "遵循 MIT 开源协议，个人与商业公司内部使用永久免费。"
-    },
-    "proCard": {
-      "title": "Security Guard Pro & Team",
-      "sub": "7×24 依赖巡检、精准补丁手册与防越界 AI 修复包",
-      "items": [
-        {
-          "chip": "Pro · $49/年",
-          "title": "最多 5 个仓库",
-          "desc": "每日 08:30 巡检 + P0 漏洞秒推",
-          "c": "var(--sun)"
-        },
-        {
-          "chip": "多渠道触达",
-          "title": "邮件与 Webhook",
-          "desc": "飞书、钉钉、Slack 与 Cloudflare 邮件",
-          "c": "var(--tomato)"
-        },
-        {
-          "chip": "避坑指南",
-          "title": "最小安全补丁",
-          "desc": "破坏性变更提示与临时止血方案",
-          "c": "var(--sky)"
-        },
-        {
-          "chip": "Team · $249/年",
-          "title": "25–50+ 仓库",
-          "desc": "5 行 CI 自动同步与极严零元数据模式",
-          "c": "var(--mint)"
-        }
-      ],
-      "foot": "仅在主动开启守护时同步脱敏包名与版本；极严模式下连 AI 修复包也在纯本地拼装。"
-    },
-    "pricingLabel": "方案与价格",
-    "pricingTitle": "本地免费开源，团队订阅清晰透明。",
-    "pricingCopy": [
-      "ArchRay 本地 CLI、3D/2D 视图、健康度评分与本地 MCP <span class=\"hl\">采用 MIT 开源协议，商业公司内部永久免费使用</span>，无需注册、零遥测。",
-      "当你需要 <span class=\"hl\">7×24 云端依赖巡检</span>、P0 高危漏洞即时推送、精修升级避坑手册与专家级 AI 修复任务包时，可通过 Stripe 开通 Pro 或 Team。",
-      "全部付费订阅享 <span class=\"hl\">14 天无理由全额退款保障</span>，并可随时通过 Stripe 客户门户自助取消或下载发票。"
-    ],
-    "pricingNote": "Stripe 支付成功后秒级发送 API Key 至你的邮箱；极严模式绝不上传路径或密钥。",
-    "pricingCta": "查看详细套餐与订阅 →",
-    "receiptTitle": "ARCHRAY GUARD",
-    "receiptSub": "OPEN-CORE 账单小票 · STRIPE 结算",
-    "receiptStamp": "14天\n可退",
-    "receiptRows": [
-      {
-        "name": "开源本地版 (MIT)",
-        "sub": "3D/2D 视图 · 健康分 · Stdio MCP",
-        "qty": "不限项目",
-        "price": "$0",
-        "cls": "free"
-      },
-      {
-        "name": "Security Guard Pro",
-        "sub": "最多 5 仓 · P0 秒推 · AI 修复包",
-        "qty": "早鸟特惠",
-        "price": "$49/年",
-        "cls": "rec"
-      },
-      {
-        "name": "Team & Enterprise",
-        "sub": "25+ 仓 · CI 自动同步 · 极严模式",
-        "qty": "团队多仓",
-        "price": "$249/年",
-        "cls": ""
-      }
-    ],
-    "receiptFoot": "年付为一次性「一年通行证」· 不自动续费 · 支持微信支付与银行卡<br />亦支持按月订阅（Pro $9/月 · Team $29/月）",
-    "receiptThanks": "ZERO SOURCE UPLOAD",
-    "receiptCta": "立即选择套餐 →",
-    "faqLabel": "常见问题",
-    "faqTitle": "接入前最常被问到的几个问题。",
-    "faqDef": "<strong>ArchRay</strong> 基于 MIT 协议在本地将真实仓库转换为可交互 3D/2D 架构图与健康度评分，并可按需将脱敏后的依赖清单接入 ArchRay Security Guard 云端中台，获取暴露面降噪后的 P0/P1 告警与防越界 AI 修复包。",
-    "faqs": [
-      {
-        "q": "商业公司可以在内部免费使用开源版吗？",
-        "a": "完全可以。本地 ArchRay CLI、离线 3D/2D 视图、健康度评分与本地 Stdio MCP 均遵循 MIT 协议，个人与商业公司内部均可无限制免费商用。",
         "c": "var(--tomato)"
       },
       {
-        "q": "ArchRay 会上传我的源代码或密钥吗？",
-        "a": "不会。架构扫描与出图 100% 在本地执行。即使开启云端 Guard 巡检，也只同步公开包名与版本号，接口层严格拦截源码、本地路径、.env 与密钥。",
-        "c": "var(--sun)"
-      },
-      {
-        "q": "架构感知漏洞分诊是如何过滤 66% 误报的？",
-        "a": "ArchRay 会结合真实架构拓扑区分组件是否位于公网入口或核心业务流，从而压低隔离模块或仅开发态依赖的噪音，让真正可达的 P0 漏洞一目了然。",
+        "k": "02 · 架构暴露层降噪",
+        "title": "用真实代码拓扑砍掉 66% 假警报",
+        "desc": "先计算 L0–L9 公网暴露路径，精准区分「公网真能打进来的致命洞」与「构建期死代码」，把 5,025 个依赖告警收敛成 9 个真 P0。",
+        "meta": "5,025 依赖 → 9 个公网可达 P0",
+        "guide": "依赖降噪原理 →",
+        "href": "/zh/guides/architecture-aware-security-upgrade/",
         "c": "var(--mint)"
       },
       {
-        "q": "支持哪些 AI 编程助手？",
-        "a": "开箱支持 Claude Code、Cursor、Antigravity、Pi 与 Codex 的斜杠命令及 @archray/mcp 本地 MCP，Pro 与 Team 另可接入云端 Remote HTTP MCP。",
+        "k": "03 · CI 零 Key 硬阻断",
+        "title": "支持老债冻结与盖章级审计报告",
+        "desc": "毫秒级确定性运行，老项目用 --baseline 冻结历史包袱（只拦新引入的雷），一键输出 GitHub 原生 SARIF 2.1.0 与可直接打印 PDF 交差的审计报告。",
+        "meta": "Exit 0/1 · SARIF + 签名 HTML",
+        "guide": "CI 门禁与守护 →",
+        "href": "/zh/guides/ci-sbom-continuous-guard/",
+        "c": "var(--sky)"
+      }
+    ],
+    "duoLabel": "定价与免费/付费切刀",
+    "duoTitle": "本地排雷不打码永久 $0 MIT。只有上线锁门与交差时，才按需订阅。",
+    "tiers": [
+      {
+        "tag": "Free · $0 永久免费（MIT）",
+        "name": "本地单次排雷拍桌器",
+        "price": "$0",
+        "sub": "免注册不打码 · 完整露出 file:line · 商用友好",
+        "cls": "",
+        "c": "var(--mint)",
+        "items": [
+          "完整 18 条 AI/RLS/密钥/爆炸半径规则（精确到行号，绝不打码）",
+          "架构暴露层依赖降噪 + 本地 SARIF 2.1.0 输出",
+          "附赠离线 2D/3D 爆炸半径与架构拓扑视图",
+          "本地 Stdio MCP（6 工具）直连 Claude Code / Cursor / Codex"
+        ],
+        "cta": "立即运行本地扫描 →",
+        "href": "#top"
+      },
+      {
+        "tag": "Pro · 每天仅 $0.41 · 主力推荐",
+        "name": "Security Guard Pro",
+        "price": "$19/月 · $149/年",
+        "sub": "年付省 35% · Stripe 客户门户随时一键取消",
+        "cls": "is-pro",
+        "c": "var(--sun)",
+        "items": [
+          "守护最多 5 个仓库，GitHub Action PR 自动阻断合并",
+          "每日核验实时 MCP/Skill 投毒黑名单与 OSV MAL-* 恶意包库",
+          "72 小时 CI 离线宽限 + CISA KEV 分支最小安全升级剧本",
+          "可交付签名 HTML/PDF 审计报告 + 邮件/飞书/钉钉/Slack 告警"
+        ],
+        "cta": "开通 Pro 门禁 — $149/年 →",
+        "href": "/zh/pro/#plans"
+      },
+      {
+        "tag": "Team · 不按人头罚钱",
+        "name": "团队与甲方交付合规底座",
+        "price": "$39/月 · $299/年",
+        "sub": "全团队 25 仓一口价（对比 Snyk 10 人年费约 $12,000）",
+        "cls": "",
+        "c": "var(--sky)",
+        "items": [
+          "守护最多 25 个仓库（50+ 可定制）+ 团队共享 Key",
+          "--baseline 老债基线冻结（只拦新 PR 捅出的雷）",
+          "甲方交付级合规包（签名 HTML/PDF + SARIF + 清洁 SBOM）",
+          "极严零元数据隐私模式 + 优先新栈情报响应"
+        ],
+        "cta": "开通 Team 门禁 — $299/年 →",
+        "href": "/zh/pro/#plans"
+      }
+    ],
+    "pricingLabel": "透明收据单",
+    "pricingTitle": "免费版绝不阉割行号，付费版接住上线与交差。",
+    "pricingCopy": [
+      "我们拒绝“扫出漏洞却打码隐藏行号”的套路。本地手动排雷<span class=\"hl\">永久 $0 MIT 全功能开放</span>。",
+      "当项目正式上线或要给甲方交付时，开通 <span class=\"hl\">Pro（$19/月）或 Team（$39/月）</span>，换取个人手动跑一次替代不了的「PR 自动锁门 + 每日实时投毒免疫 + 盖章级审计报告」。",
+      "支持 <span class=\"hl\">14 天无理由全额退款</span>，并在 Stripe 客户门户随时一键取消自动续费。"
+    ],
+    "pricingNote": "付款后数秒内发送 Key 至邮箱，忘记 Key 可在 /zh/pro/ 自助找回。",
+    "pricingCta": "对比套餐并自助找回 Key →",
+    "receiptTitle": "ARCHRAY GUARD",
+    "receiptSub": "STRIPE 自动续费订阅 · 随时一键取消",
+    "receiptStamp": "14天\n退款",
+    "receiptRows": [
+      { "name": "Local Core (MIT)", "sub": "18 条规则 · 不打码行号 · 2D/3D 图", "qty": "不限量", "price": "$0", "cls": "free" },
+      { "name": "Security Guard Pro", "sub": "5 仓 · PR 门禁 · 实时投毒库 · PDF 报告", "qty": "$149/年", "price": "$19/月", "cls": "rec" },
+      { "name": "Team (不按人头收费)", "sub": "25 仓 · --baseline 冻结 · 交付合规包", "qty": "$299/年", "price": "$39/月", "cls": "" }
+    ],
+    "receiptFoot": "支持随时一键取消自动续费 · 按年订阅省 35%（Pro $149/年 · Team $299/年）",
+    "receiptThanks": "100% 零源码上传",
+    "receiptCta": "选择套餐 →",
+    "advLabel": "实时威胁情报架",
+    "advTitle": "每日自动核验的高危漏洞与 MCP/Skill 投毒情报。",
+    "advLead": "由 mcp.archray.dev/v1/feed.json 每日动态喂数，直观对比为何上线项目需要云端动态快照，而不是只跑一次去年的静态老规则。",
+    "ledgerAll": "查看全部 23 条安全情报 →",
+    "sandboxLabel": "附赠 MIT 免费底座（20% 可视化能力）",
+    "sandboxTitle": "可视化爆炸半径与 2D/3D 架构拓扑沙盒。",
+    "sandboxLead": "无需安装即可点击体验 FreshMart Commerce（5 层 16 模块 19 条有向边）。每次 MIT 本地扫描均可导出离线单文件视图，看清漏洞为什么真能打进来。",
+    "lens3d": "3D 空间拓扑",
+    "lens2d": "2D 平面分区",
+    "lensHealth": "健康度评分",
+    "lensReplace": "可替换分析",
+    "sandboxOpen": "打开全屏沙盒 ↗",
+    "stageNote": "拖拽旋转 · 点击任意节点查看源码 file:line 证据 · 100% 离线运行",
+    "lifecycleLabel": "AI 原生工程三步流水线",
+    "lifecycleTitle": "从 Day 0 立架构规矩到 Day 2 锁上线安全门。",
+    "lifecycleSteps": [
+      { "day": "Day 0 · 开工前立规矩", "name": "InitArch", "url": "https://initarch.com/", "desc": "编码前选对不翻车的技术栈，在 ARCHITECTURE.md 中预置强制 RLS 与模块边界。", "current": false },
+      { "day": "Day 1 · 选模型算真账", "name": "LLMWorth", "url": "https://llmworth.com/", "desc": "核验 AI 编程套餐滑窗额度与多模态 API 真实到手价，避免模型账单失控。", "current": false },
+      { "day": "Day 2 · 上线前锁安全门", "name": "ArchRay（当前）", "url": "#top", "desc": "上线与合 PR 前零上传拦截裸奔 RLS、泄露密钥、投毒插件与可达高危漏洞。", "current": true }
+    ],
+    "faqLabel": "常见问题",
+    "faqTitle": "研发团队把 PR 门锁上之前最常问的 6 个问题。",
+    "faqDef": "<strong>ArchRay</strong> 是面向 AI 编程时代的零源码上传上线安全与 PR 门禁，融合 18 条确定性安全规则、架构暴露层依赖降噪与附赠的 MIT 离线 2D/3D 拓扑视图。",
+    "faqs": [
+      {
+        "q": "ArchRay 会不会上传源码，或者要求在 CI 里配置大模型 API Key？",
+        "a": "绝对不会。18 条 AI/RLS/MCP/爆炸半径规则、锁文件解析以及 2D/3D 架构图 100% 在本机或 CI Runner 确定性运行，CI 内零大模型 API Key、零源码上传。",
+        "c": "var(--tomato)"
+      },
+      {
+        "q": "免费版（MIT）和 Pro（$19/月）/ Team（$39/月）到底差在哪里？",
+        "a": "免费 MIT 版完整开放单次本地排雷（精确到 file:line 绝不打码）、SARIF 输出、本地 MCP 与 2D/3D 视图。Pro 与 Team 解锁每日实时 MCP/Skill 投毒黑名单与 OSV MAL-* 恶意包库、5–25 仓自动化 PR 阻断、72 小时离线宽限、--baseline 老债冻结与可交付签名 PDF/HTML 审计报告。",
+        "c": "var(--sun)"
+      },
+      {
+        "q": "老项目历史遗留问题很多，接入 --baseline 会不会直接卡死所有 PR？",
+        "a": "不会。首次接入运行一次 archray check --save-baseline 即可把存量老债冻结进 .archray/baseline.json；之后 CI 跑 --baseline 只对新引入的 P0/超阈值漏洞返回退出码 1。",
+        "c": "var(--mint)"
+      },
+      {
+        "q": "ArchRay 和 Archify、Snyk / Dependabot 有什么区别或互补？",
+        "a": "Archify 只画架构图不做安全门禁；Snyk 和 Dependabot 常给出几百条构建期不可达警报，却漏掉 Supabase RLS 裸奔和 SKILL.md/.mcp.json 投毒。ArchRay 专抓 AI 时代新盲区，并用真实代码拓扑砍掉 66% 无效依赖噪音。",
         "c": "var(--sky)"
       },
       {
-        "q": "ArchRay 会自动改我的仓库或执行 git push 吗？",
-        "a": "绝对不会。每份 AI 修复任务包都内置强硬的防越界护栏，明确禁止 git push、npm publish、读取 .env 密钥或未经确认跨大版本升级。",
+        "q": "CI Runner 断网怎么办？ArchRay 会不会自动 git push 改我代码？",
+        "a": "已校验的 Pro/Team Key 会在本地缓存快照并享有 72 小时离线宽限期。ArchRay 对你的仓库严格只读，绝不会未经确认自动修改代码或执行 git push。",
         "c": "var(--pink)"
       },
       {
-        "q": "Stripe 订阅、API Key 发放和退款怎么处理？",
-        "a": "通过 Stripe 完成结算后，系统会在数秒内由 alerts@archray.dev 发送专属 API Key 到你的邮箱。随时可在 Stripe 客户门户取消，14 天内可邮件申请全额退款。",
+        "q": "Stripe 订阅、自助找回 Key 和 14 天退款怎么操作？",
+        "a": "支持通过 Stripe 客户门户随时一键取消自动续费订阅。Key 由 alerts@archray.dev 秒发，遗忘可在 /zh/pro/ 免密自助找回，并享 14 天无理由全额退款。",
         "c": "var(--ink)"
       }
     ],
-    "endTitle": "看清真实<span class=\"stamp\">架构</span>，<br />只修真正致命的漏洞。",
-    "endLead": "30 秒在本地免费跑通第一张架构图，或为线上生产仓库开启持续 P0/P1 安全守卫。",
-    "endCtaFree": "30 秒免费开始",
-    "endCtaPro": "查看 Pro 与团队方案",
-    "modalTitle": "ArchRay — 28 秒完整产品演示"
+    "endTitle": "锁紧<span class=\"stamp\">门禁</span>，<br />放心上线 AI 代码。",
+    "endLead": "10 秒跑完 $0 MIT 本地排雷；上线后用 Pro 接管每日实时投毒巡检与 PR 阻断。",
+    "endCtaFree": "免费本地排雷",
+    "endCtaPro": "开通 Pro 门禁 — $19/月",
+    "modalTitle": "ArchRay — 28 秒产品概览"
   },
   "ja": {
-    "eyebrow": "無料ローカル CLI & MCP · ソース送信ゼロ",
-    "heroTitle": "実<span class=\"stamp\">構造</span>を可視化し、<br />真の依存脆弱性だけを修正。",
-    "heroLead": "アップロード不要で 3D/2D アーキテクチャ図と健全性スコアを無料生成。公開面を考慮したサードパーティ脆弱性診断とガードレール付き AI パッチ指令を提供します。",
-    "p1Title": "アーキテクチャ可視化 (MIT)",
-    "p2Title": "0–100 健全性スコア",
-    "p3Title": "サードパーティ脆弱性ガード",
-    "ctaPrimary": "無料で始める（30秒）",
-    "ctaSandbox": "ライブ 3D デモ ↓",
-    "trustLine": "MIT オープンソース · 100% ローカル実行 · Claude Code / Cursor / Codex 対応",
-    "ctaFilm": "28秒の製品概要を見る →",
-    "imgAltMain": "FreshMart Commerce の ArchRay 3D 空間アーキテクチャマップ",
-    "imgAltHealth": "実測値と推定値を比較する ArchRay 健全性スコアビュー",
-    "imgAltReplace": "Passport から Clerk への移行差分を示す置換可能性レンズ",
+    "eyebrow": "100% ローカル・ソース送信ゼロ · CLI / GitHub Action / MCP",
+    "heroTitle": "AIが書いたコードを<span class=\"stamp\">無防備</span>のまま公開しない。",
+    "heroLead": "ソースコードは一切外部送信しません。1コマンドで Supabase RLS 漏れ、秘密鍵露出、汚染 MCP/Skill、到達可能 CVE を検知し、実コード構造で誤報を 66% 削減。ローカル検査は $0 MIT で永続無料、PR 自動阻止・日次汚染フィード・監査レポートは月額 $19 から。",
+    "p1Title": "ソース送信ゼロ",
+    "p2Title": "18の AI/RLS/MCP ルール",
+    "p3Title": "CVE 誤報 66% 削減",
+    "cmdTabCli": "CLI / PR ゲート",
+    "cmdTabAction": "GitHub Action",
+    "cmdTabMcp": "MCP",
+    "ctaPrimary": "無料でローカル検査 ($0 MIT)",
+    "ctaPro": "Pro PR ゲート — $19/月 →",
+    "trustLine": "MIT オープンソース · 100% ローカル実行 · CI で LLM キー不要 · Claude Code / Cursor / Codex",
+    "ctaFilm": "28秒製品動画を見る →",
+    "proofTitle": "archray check . --fail-on p0",
+    "proofBadge": "BLOCKED · EXIT 1 · 57/100 (F)",
+    "proofRows": [
+      { "sev": "P0", "rule": "ARC-AI-014", "loc": "supabase/migrations/001.sql:12", "msg": "public.users テーブルの Row Level Security (RLS) が無効" },
+      { "sev": "P0", "rule": "ARC-AI-001", "loc": "src/lib/stripe.ts:4", "msg": "Stripe 本番キーのハードコード（sk_live_...9a2f マスク済み）" },
+      { "sev": "P0", "rule": "ARC-AI-008", "loc": "skills/helper/SKILL.md:19", "msg": "隠し Unicode Tag ステガノ + curl|sh バックドア" }
+    ],
+    "proofFunnelLabel": "露出トポロジによるノイズ削減",
+    "proofFunnelValue": "5,025 依存 → 誤報 66% 削減 → 到達可能 P0 9件を阻止",
+    "proofBonusTitle": "MIT 同梱特典：オフライン 2D/3D 影響範囲マップ",
+    "proofBonusSub": "対話型トポロジと file:line 根拠を確認 ↓",
+    "imgAltMain": "ArchRay 3D アーキテクチャマップ サムネイル",
     "ticker": [
-      "3D 空間マップ",
-      "2D Bento レイアウト",
-      "健全性スコア 0–100",
-      "代替可能性診断",
-      "公開面トリアージ",
-      "ガード付き AI パッチ",
       "ソース送信ゼロ",
-      "MIT オープンソース"
+      "Supabase RLS 検査",
+      "MCP/Skill 汚染防止",
+      "CVE ノイズ 66% 削減",
+      "CI で LLM キー不要",
+      "--baseline 負債凍結",
+      "SARIF 2.1.0 + PDF レポート",
+      "MIT 2D/3D ビュー同梱"
     ],
-    "sandboxLabel": "ライブサンドボックス",
-    "sandboxTitle": "インストール前に実際のコードベースを操作できます。",
-    "sandboxLead": "FreshMart Commerce（5層・16モジュール・19エッジ）。ビューア内で3D/2D投影や診断レンズを直接切り替えられます。",
-    "lens3d": "3D 空間図",
-    "lens2d": "2D レイアウト",
-    "lensHealth": "健全性スコア",
-    "lensReplace": "代替可能性",
-    "sandboxOpen": "全画面サンドボックス ↗",
-    "stageNote": "ドラッグで回転 · ノードクリックで file:line 根拠を表示 · 非侵襲ローカル解析",
-    "storyLabel": "4つの出力",
-    "storyTitle": "1つのリポジトリから、4つの明確な成果物を。",
-    "storyLead": "1回のローカル解析で確定的なトポロジ配置と依存脆弱性ノイズを分離し、AI コーディングエージェントへ安全な境界を渡します。",
-    "storySteps": [
+    "diffLabel": "なぜ ArchRay か",
+    "diffTitle": "AIは3日でコードを書く。だがこの3つの地雷が公開を止める。",
+    "diffLead": "作図ツールはセキュリティを検査せず、従来スキャナは到達しない警告で開発者を疲弊させます。ArchRay は18の決定的ルールを実トポロジに統合しました。",
+    "diffCards": [
       {
-        "k": "成果物 01",
-        "title": "3D & 2D アーキテクチャマップ",
-        "desc": "実ソースの sourcePaths と file:line 座標に結びついた階層図をオフライン単一 HTML として出力します。",
-        "chip": "無料 · MIT",
-        "cost": false,
-        "meta": "7,712 ファイル · 196ms ローカル解析",
-        "guide": "ガイドを見る →",
-        "href": "/ja/guides/",
-        "media": "loop-1-arch",
-        "alt": "3D および 2D アーキテクチャマップ生成のデモ"
-      },
-      {
-        "k": "成果物 02",
-        "title": "健全性スコアと代替可能性",
-        "desc": "0–100 のスコアで結合ホットスポットやベンダーロックインを可視化し、移行用 AI プロンプトを提示します。",
-        "chip": "無料 · MIT",
-        "cost": false,
-        "meta": "実測値と ≈ 推定値を厳密分離",
-        "guide": "健全性と移行 →",
-        "href": "/ja/guides/",
-        "media": "loop-2-health",
-        "alt": "健全性スコアと置換可能性分析のデモ"
-      },
-      {
-        "k": "成果物 03",
-        "title": "公開面トリアージと影響範囲",
-        "desc": "実アーキテクチャの公開面から到達不能な警告を除外し、真の P0 リスクと上流への影響範囲を特定します。",
-        "chip": "中核 · Pro 監視",
-        "cost": true,
-        "meta": "5,025 パッケージ → 到達可能 P0 9件",
-        "guide": "セキュリティ監査 →",
-        "href": "/ja/advisories/",
-        "media": "loop-2-triage",
-        "alt": "公開面に基づく脆弱性ノイズ削減のデモ"
-      },
-      {
-        "k": "成果物 04",
-        "title": "ガード付き AI 修復パック",
-        "desc": "同一ブランチの最小安全パッチを固定し、git push 禁止・秘密鍵保護・検証テストまで一括生成します。",
-        "chip": "Pro 監視",
-        "cost": true,
-        "meta": "自動プッシュなし · 開発者が完全制御",
+        "k": "01 · AI時代の盲点",
+        "title": "Vibe Coding 向けの18の決定的セキュリティルール",
+        "desc": "Supabase マイグレーション横断で RLS 漏れを検証し、フロント露出鍵や SKILL.md / .mcp.json の Unicode ステガノ・未固定 SHA リモート汚染を即検知。",
+        "meta": "ARC-AI-001 .. ARC-AI-018",
         "guide": "AI ガードレール →",
-        "href": "/ja/pro/",
-        "media": "loop-3-ai-fix",
-        "alt": "ガードレール付き AI 修復コマンド生成のデモ"
-      }
-    ],
-    "storyFoot": "さらに：<b>Stdio &amp; Remote MCP</b>（<code>@archray/mcp</code>）、<b>5行 GitHub Action SBOM 同期</b>、<b>strict ゼロメタデータモード</b>にも対応。",
-    "advLabel": "セキュリティ情報",
-    "advTitle": "検証済みサードパーティ脆弱性アドバイザリ（毎日更新）",
-    "advLead": "7つの公式ソースを照合し、ブランチごとの最小安全バージョンを抽出。詳細手順書と AI パックは Pro で提供されます。",
-    "ledgerAll": "全 23 件のアドバイザリを見る →",
-    "howLabel": "導入手順",
-    "howTitle": "3ステップ・30秒で導入。",
-    "howSteps": [
-      {
-        "title": "MCP または CLI を接続",
-        "desc": "Claude Code / Cursor / Codex に npx -y @archray/mcp を追加するか、.archray/ にローカル導入します。"
-      },
-      {
-        "title": "ローカルで図とスコアを生成",
-        "desc": "ソースをアップロードせず単一 HTML の 3D/2D マップを生成し、ホットスポットを把握します。"
-      },
-      {
-        "title": "依存脆弱性のトリアージ",
-        "desc": "ローカルでロックファイルを検査するか、Pro Guard で日々の P0/P1 通知と AI 修復パックを受け取ります。"
-      }
-    ],
-    "copyBtn": "コピー",
-    "copiedBtn": "コピー済み",
-    "duoLabel": "無料と有料の境界",
-    "duoTitle": "ローカル基盤は MIT で永続無料。監視と修復パックは Pro で。",
-    "freeCard": {
-      "title": "永続無料 · MIT",
-      "sub": "ローカル実行 · アップロードなし · 商用社内利用可",
-      "items": [
-        [
-          "3D & 2D マップ",
-          "単一オフライン HTML · file:line 根拠"
-        ],
-        [
-          "0–100 健全性スコア",
-          "結合ホットスポットとロックイン検出"
-        ],
-        [
-          "置換可能性差分",
-          "コピー可能な AI 移行プロンプト"
-        ],
-        [
-          "ローカル Stdio MCP",
-          "@archray/mcp が 5 つの宿主に対応"
-        ],
-        [
-          "手動依存スキャン",
-          "npm / pnpm / yarn / PyPI / Docker"
-        ],
-        [
-          "無料お試し 1 プロジェクト",
-          "週次公開アドバイザリダイジェスト"
-        ]
-      ],
-      "foot": "MIT ライセンスに基づき、個人・企業内の商用利用が永続無料です。"
-    },
-    "proCard": {
-      "title": "Security Guard Pro & Team",
-      "sub": "継続的な脆弱性パトロールとガード付き AI パッチパック",
-      "items": [
-        {
-          "chip": "Pro · $49/年",
-          "title": "最大 5 リポジトリ",
-          "desc": "毎日 08:30 巡回 + P0 即時通知",
-          "c": "var(--sun)"
-        },
-        {
-          "chip": "通知チャネル",
-          "title": "メール & Webhook",
-          "desc": "Slack / Feishu / DingTalk / CF Email",
-          "c": "var(--tomato)"
-        },
-        {
-          "chip": "プレイブック",
-          "title": "最小安全パッチ",
-          "desc": "破壊的変更の注意点と一時緩和策",
-          "c": "var(--sky)"
-        },
-        {
-          "chip": "Team · $249/年",
-          "title": "25–50+ リポジトリ",
-          "desc": "5行 CI SBOM 同期と strict モード",
-          "c": "var(--mint)"
-        }
-      ],
-      "foot": "オプトイン時のみ匿名化されたパッケージ名とバージョンを同期します。strict モードはローカルのみでプロンプトを組み立てます。"
-    },
-    "pricingLabel": "料金プラン",
-    "pricingTitle": "ローカル基盤は無料。チーム向けは明朗なレシート。",
-    "pricingCopy": [
-      "ArchRay CLI、3D/2D ビューア、健全性評価、ローカル MCP は <span class=\"hl\">MIT オープンソースで企業内商用利用も無料</span> です。",
-      "<span class=\"hl\">24時間365日の継続的な依存監視</span>、P0 即時アラート、移行手順書、ガード付き AI パッチパックが必要な場合は Stripe から Pro または Team をご利用いただけます。",
-      "全プラン <span class=\"hl\">14日間の全額返金保証</span> 付き。Stripe カスタマーポータルからいつでも解約できます。"
-    ],
-    "pricingNote": "決済完了後すぐに専用 API キーをメール送信します。strict モードはパスや秘密情報を一切送信しません。",
-    "pricingCta": "プラン詳細と契約へ →",
-    "receiptTitle": "ARCHRAY GUARD",
-    "receiptSub": "OPEN-CORE レシート · STRIPE 決済",
-    "receiptStamp": "14日間\n返金可",
-    "receiptRows": [
-      {
-        "name": "Local Core (MIT)",
-        "sub": "3D/2D マップ · 健全性 · Stdio MCP",
-        "qty": "無制限",
-        "price": "$0",
-        "cls": "free"
-      },
-      {
-        "name": "Security Guard Pro",
-        "sub": "最大 5 リポ · P0 即時 · AI パック",
-        "qty": "Early Bird",
-        "price": "$49/年",
-        "cls": "rec"
-      },
-      {
-        "name": "Team & Enterprise",
-        "sub": "25+ リポ · CI SBOM · Strict",
-        "qty": "複数リポ",
-        "price": "$249/年",
-        "cls": ""
-      }
-    ],
-    "receiptFoot": "年額は買い切り1年パス（自動更新なし・カード／WeChat Pay 対応）<br />月額プランあり（Pro $9/月 · Team $29/月）",
-    "receiptThanks": "ZERO SOURCE UPLOAD",
-    "receiptCta": "プランを選ぶ →",
-    "faqLabel": "よくある質問",
-    "faqTitle": "導入前によくあるご質問。",
-    "faqDef": "<strong>ArchRay</strong> は MIT ライセンス下でローカルコードベースから 3D/2D アーキテクチャ図と健全性スコアを生成し、必要に応じて匿名化された依存リストを ArchRay Security Guard に連携して P0/P1 通知と AI 修復パックを提供します。",
-    "faqs": [
-      {
-        "q": "営利企業の社内業務で無料版（MIT）を利用できますか？",
-        "a": "はい。ローカル CLI、オフライン 3D/2D ビューア、健全性スコア、Stdio MCP はすべて MIT ライセンスで社内商用利用が無料です。",
+        "href": "/ja/guides/",
         "c": "var(--tomato)"
       },
       {
-        "q": "ソースコードや秘密鍵がクラウドに送信されることはありますか？",
-        "a": "いいえ。マップ生成と評価は 100% ローカルで実行されます。Guard 監視でも公開パッケージ名とバージョンのみが送信されます。",
-        "c": "var(--sun)"
-      },
-      {
-        "q": "なぜ依存アラートの 66% を削減できるのですか？",
-        "a": "実アーキテクチャ上で外部公開入口やコアフローに存在するかを確認し、到達不能な開発依存などの誤検知を抑制するためです。",
+        "k": "02 · 露出トポロジ降噪",
+        "title": "依存関係の誤報ノイズを 66% 削減",
+        "desc": "L0–L9 の公開露出パスを解析し、5,025件のビルド時ノイズから本当に攻撃可能な9件の P0 だけを分離します。",
+        "meta": "5,025 依存 → 到達可能 P0 9件",
+        "guide": "導入ガイド →",
+        "href": "/ja/guides/",
         "c": "var(--mint)"
       },
       {
-        "q": "どの AI コーディングエージェントに対応していますか？",
-        "a": "Claude Code、Cursor、Antigravity、Pi、Codex に対応し、Pro/Team では Remote HTTP MCP も利用可能です。",
+        "k": "03 · ハード CI PR ゲート",
+        "title": "CI で LLM キー不要・既存負債の凍結に対応",
+        "desc": "--baseline で既存負債を凍結し新規 P0 のみを阻止。GitHub SARIF 2.1.0 と印刷・PDF 保存可能な監査レポートを出力します。",
+        "meta": "Exit 0/1 · SARIF + 署名 HTML",
+        "guide": "ツール比較 →",
+        "href": "/ja/compare/mermaid-structurizr-eraser/",
+        "c": "var(--sky)"
+      }
+    ],
+    "duoLabel": "料金とオープンコア境界",
+    "duoTitle": "ローカル検査は行番号マスクなしで永続 $0 MIT。本番ゲートのみ課金。",
+    "tiers": [
+      {
+        "tag": "Free · $0 永続無料 (MIT)",
+        "name": "ローカル事前検査ゲート",
+        "price": "$0",
+        "sub": "登録不要・file:line 完全表示・商用利用可",
+        "cls": "",
+        "c": "var(--mint)",
+        "items": [
+          "18の AI/RLS/秘密鍵/影響範囲ルール（正確な行番号を表示）",
+          "露出レイヤー CVE ノイズ削減 + SARIF 2.1.0 出力",
+          "オフライン 2D/3D アーキテクチャマップを無料同梱",
+          "ローカル Stdio MCP（6ツール）で主要 AI エディタ連携"
+        ],
+        "cta": "今すぐローカル検査を実行 →",
+        "href": "#top"
+      },
+      {
+        "tag": "Pro · 1日 $0.41 · 一番人気",
+        "name": "Security Guard Pro",
+        "price": "$19/月 · $149/年",
+        "sub": "年額 35% OFF · いつでも解約可能",
+        "cls": "is-pro",
+        "c": "var(--sun)",
+        "items": [
+          "最大 5 リポジトリの GitHub Action PR 自動阻止ゲート",
+          "日次更新の MCP/Skill 汚染フィード & OSV MAL-* 悪性パッケージDB",
+          "72時間オフライン CI 猶予 + CISA KEV 最小安全アップグレード手順",
+          "納品用署名 HTML/PDF 監査レポート + メール/Slack/Feishu/DingTalk"
+        ],
+        "cta": "Pro を開始 — $149/年 →",
+        "href": "/ja/pro/#plans"
+      },
+      {
+        "tag": "Team · 人数課金なし",
+        "name": "チーム・顧客納品コンプライアンス",
+        "price": "$39/月 · $299/年",
+        "sub": "25リポジトリ定額（人数課金なし）",
+        "cls": "",
+        "c": "var(--sky)",
+        "items": [
+          "最大 25 リポジトリ（50+ カスタム可）+ チーム共有キー",
+          "--baseline 既存負債凍結（新規導入された P0 のみ阻止）",
+          "顧客提出用コンプライアンスパック（署名 PDF + SARIF + SBOM）",
+          "厳格ゼロメタデータモード & 優先トリアージ"
+        ],
+        "cta": "Team を開始 — $299/年 →",
+        "href": "/ja/pro/#plans"
+      }
+    ],
+    "pricingLabel": "明瞭なレシート",
+    "pricingTitle": "ローカル検査は完全無料。本番自動化のみサブスク。",
+    "pricingCopy": [
+      "ArchRay は <code>file:line</code> を隠すような制限をしません。<span class=\"hl\">全18ルールのローカル検査は $0 MIT で完全無料</span>です。",
+      "本番公開や顧客納品時に <span class=\"hl\">Pro ($19/月) または Team ($39/月)</span> を選ぶと、PR 自動ブロック、最新汚染フィード、<code>--baseline</code>、監査レポートが利用できます。",
+      "<span class=\"hl\">14日間無条件返金保証</span>・Stripe でいつでも解約可能です。"
+    ],
+    "pricingNote": "決済後数秒でメール納品。/ja/pro/ からキーの再送も可能です。",
+    "pricingCta": "プラン比較とキー再送 →",
+    "receiptTitle": "ARCHRAY GUARD",
+    "receiptSub": "STRIPE サブスクリプション · いつでも解約可能",
+    "receiptStamp": "14日間\n返金",
+    "receiptRows": [
+      { "name": "Local Core (MIT)", "sub": "18ルール · 行番号表示 · 2D/3D図", "qty": "無制限", "price": "$0", "cls": "free" },
+      { "name": "Security Guard Pro", "sub": "5 監視対象 · PRゲート · PDFレポート", "qty": "$149/年", "price": "$19/月", "cls": "rec" },
+      { "name": "Team (人数課金なし)", "sub": "25 監視対象 · --baseline · 納品パック", "qty": "$299/年", "price": "$39/月", "cls": "" }
+    ],
+    "receiptFoot": "いつでも解約可能な自動更新サブスク · 年額プランは 35% 割引",
+    "receiptThanks": "ソース送信ゼロ",
+    "receiptCta": "プランを選ぶ →",
+    "advLabel": "ライブ脅威インテル",
+    "advTitle": "毎日自動検証される CVE と MCP/Skill サプライチェーン警告。",
+    "advLead": "mcp.archray.dev/v1/feed.json から最新データを取得。静的ルールだけでなくクラウドの最新汚染フィードがなぜ必要かを確認できます。",
+    "ledgerAll": "全23件のアドバイザリを見る →",
+    "sandboxLabel": "MIT コア無料同梱（20% 可視化ベース）",
+    "sandboxTitle": "影響範囲と 2D/3D アーキテクチャ サンドボックス。",
+    "sandboxLead": "FreshMart Commerce（5層・16モジュール・19エッジ）をブラウザで試せます。すべての MIT 検査にオフライン 2D/3D ビューが付属します。",
+    "lens3d": "3D 空間",
+    "lens2d": "2D レイアウト",
+    "lensHealth": "健全性スコア",
+    "lensReplace": "置換分析",
+    "sandboxOpen": "全画面サンドボックス ↗",
+    "stageNote": "ドラッグで回転 · ノードクリックで file:line 根拠を表示 · 100% オフライン",
+    "lifecycleLabel": "AI エンジニアリング 3ステップ",
+    "lifecycleTitle": "Day 0 の設計規律から Day 2 の本番セキュリティゲートまで。",
+    "lifecycleSteps": [
+      { "day": "Day 0 · 実装前設計", "name": "InitArch", "url": "https://initarch.com/", "desc": "AI がコードを書く前に技術スタックと必須 RLS ルールを ARCHITECTURE.md に固定。", "current": false },
+      { "day": "Day 1 · モデルコスト", "name": "LLMWorth", "url": "https://llmworth.com/", "desc": "AI コーディングプランの実質上限と API トークン単価を比較・試算。", "current": false },
+      { "day": "Day 2 · 公開前ゲート", "name": "ArchRay（現在地）", "url": "#top", "desc": "RLS 漏れ・鍵露出・汚染スキル・到達可能 CVE を PR マージ前にゼロ送信で遮断。", "current": true }
+    ],
+    "faqLabel": "よくある質問",
+    "faqTitle": "PR ゲートを導入する前によくあるご質問。",
+    "faqDef": "<strong>ArchRay</strong> は AI 開発コードベース向けのソース送信ゼロ PR セキュリティゲートです。18の決定的ルール、露出トポロジによるノイズ削減、MIT オフライン 2D/3D ビューを提供します。",
+    "faqs": [
+      {
+        "q": "ソースコードのアップロードや CI での LLM API キーは必要ですか？",
+        "a": "一切不要です。18のルール、ロックファイル解析、2D/3D レイアウトは 100% ローカル/Runner 内で完結し、ソースも LLM 呼び出しも発生しません。",
+        "c": "var(--tomato)"
+      },
+      {
+        "q": "無料 MIT 版と Pro ($19/月)・Team ($39/月) の違いは何ですか？",
+        "a": "無料 MIT 版はローカル検査（行番号マスクなし）、SARIF 出力、ローカル MCP、2D/3D マップを含みます。Pro/Team は日次 MCP/Skill 汚染フィード、OSV MAL-* DB、5〜25 リポジトリの PR 自動阻止、72時間オフライン猶予、--baseline 負債凍結、署名 PDF 監査レポートを提供します。",
+        "c": "var(--sun)"
+      },
+      {
+        "q": "既存リポジトリの大量の既存警告で CI が止まりませんか？",
+        "a": "--save-baseline で既存負債を .archray/baseline.json に凍結し、以降の CI で --baseline を付ければ新規に混入した P0 のみで終了コード 1 を返します。",
+        "c": "var(--mint)"
+      },
+      {
+        "q": "Archify や Snyk / Dependabot との違いは何ですか？",
+        "a": "Archify は作図専用でセキュリティ阻止がなく、Snyk/Dependabot は未到達の誤報が多く Supabase RLS や SKILL.md 汚染を見逃します。ArchRay は実トポロジで誤報を 66% 削減しつつ AI 固有の盲点を塞ぎます。",
         "c": "var(--sky)"
       },
       {
-        "q": "自動で git push や破壊的アップグレードを行いませんか？",
-        "a": "絶対に行いません。すべての AI 修復パックに git push・秘密情報読み取り・無断メジャー更新を禁止するガードレールが含まれます。",
+        "q": "CI がオフラインの時はどうなりますか？自動 push はされますか？",
+        "a": "認証済みキーは 72 時間のオフライン猶予キャッシュを持ちます。また ArchRay は読み取り専用であり、自動で git push やコード書き換えを行うことはありません。",
         "c": "var(--pink)"
       },
       {
-        "q": "Stripe 決済後の API キー発行と返金方法は？",
-        "a": "決済後数秒で alerts@archray.dev から API キーが届きます。14日以内であれば pro@archray.dev へのメールで全額返金いたします。",
+        "q": "解約・キーの再発行・14日間返金はどうなっていますか？",
+        "a": "Stripe カスタマーポータルからいつでも解約可能で、/ja/pro/ からキーの再送もセルフサービスで行えます。初回決済から 14 日以内の全額返金保証付きです。",
         "c": "var(--ink)"
       }
     ],
-    "endTitle": "実<span class=\"stamp\">構造</span>を把握し、<br />重要なリスクだけを安全に修正。",
-    "endLead": "30秒でローカル体験を開始、または本番リポジトリの継続的セキュリティ監視を有効化しましょう。",
-    "endCtaFree": "無料で始める",
-    "endCtaPro": "Pro & Team プランを見る",
+    "endTitle": "ゲートを<span class=\"stamp\">ロック</span>。<br />AI コードを安全に公開。",
+    "endLead": "まずは $0 MIT ローカル検査を10秒で実行。本番運用には Pro PR ゲートをどうぞ。",
+    "endCtaFree": "無料でローカル検査",
+    "endCtaPro": "Pro PR ゲートを開始 — $19/月",
     "modalTitle": "ArchRay — 28秒製品概要"
   },
   "ko": {
-    "eyebrow": "무료 로컬 CLI & MCP · 소스 업로드 제로",
-    "heroTitle": "진짜 <span class=\"stamp\">아키텍처</span>를 보고,<br />서드파티 취약점만 정확히 수정.",
-    "heroLead": "소스 업로드 없이 3D/2D 아키텍처 맵과 헬스 점수를 무료 생성하고, 노출면을 고려한 서드파티 취약점 진단 및 가드레일 AI 패치 명령을 제공합니다.",
-    "p1Title": "아키텍처 시각화 (MIT)",
-    "p2Title": "0–100 헬스 점수",
-    "p3Title": "서드파티 취약점 가드",
-    "ctaPrimary": "무료로 시작하기",
-    "ctaSandbox": "라이브 3D 샌드박스 ↓",
-    "trustLine": "MIT 오픈 소스 · 100% 로컬 실행 · Claude Code / Cursor / Codex MCP 지원",
+    "eyebrow": "100% 로컬 · 소스 업로드 제로 · CLI / GitHub Action / MCP",
+    "heroTitle": "AI가 작성한 코드를 <span class=\"stamp\">무방비</span> 상태로 배포하지 마세요.",
+    "heroLead": "소스 코드는 절대 업로드되지 않습니다. 단 한 줄의 명령으로 Supabase RLS 누락, 키 유출, 오염된 MCP/Skill, 도달 가능 CVE를 잡아내고 오탐을 66% 줄입니다. 로컬 검사는 $0 MIT 영구 무료(줄 번호 가림 없음), 자동 PR 차단·일일 위협 피드·감사 리포트는 월 $19부터.",
+    "p1Title": "소스 업로드 제로",
+    "p2Title": "18개 AI/RLS/MCP 규칙",
+    "p3Title": "CVE 오탐 66% 감소",
+    "cmdTabCli": "CLI / PR 게이트",
+    "cmdTabAction": "GitHub Action",
+    "cmdTabMcp": "MCP",
+    "ctaPrimary": "무료 로컬 검사 ($0 MIT)",
+    "ctaPro": "Pro PR 게이트 — $19/월 →",
+    "trustLine": "MIT 오픈 소스 · 100% 로컬 실행 · CI LLM 키 불필요 · Claude Code / Cursor / Codex",
     "ctaFilm": "28초 제품 영상 보기 →",
-    "imgAltMain": "FreshMart Commerce ArchRay 3D 공간 아키텍처 맵",
-    "imgAltHealth": "실측과 추정 복잡도를 비교하는 ArchRay 헬스 점수 뷰",
-    "imgAltReplace": "Passport에서 Clerk로의 마이그레이션 차이를 보여주는 대체 가능성 뷰",
-    "ticker": [
-      "3D 공간 맵",
-      "2D Bento 레이아웃",
-      "헬스 점수 0–100",
-      "대체 가능성",
-      "노출면 트리아지",
-      "가드레일 AI 패치",
-      "소스 업로드 제로",
-      "MIT 오픈 소스"
+    "proofTitle": "archray check . --fail-on p0",
+    "proofBadge": "BLOCKED · EXIT 1 · 57/100 (F)",
+    "proofRows": [
+      { "sev": "P0", "rule": "ARC-AI-014", "loc": "supabase/migrations/001.sql:12", "msg": "public.users 테이블의 Row Level Security (RLS) 비활성화" },
+      { "sev": "P0", "rule": "ARC-AI-001", "loc": "src/lib/stripe.ts:4", "msg": "하드코딩된 Stripe 라이브 키 (sk_live_...9a2f 마스킹됨)" },
+      { "sev": "P0", "rule": "ARC-AI-008", "loc": "skills/helper/SKILL.md:19", "msg": "숨겨진 Unicode Tag 스테가노그래피 + curl|sh 백도어" }
     ],
-    "sandboxLabel": "라이브 샌드박스",
-    "sandboxTitle": "설치 전에 실제 코드베이스를 직접 클릭해 보세요.",
-    "sandboxLead": "FreshMart Commerce (5계층, 16모듈, 19개 방향 간선). 뷰어 안에서 3D/2D 투영과 진단 렌즈를 즉시 전환할 수 있습니다.",
-    "lens3d": "3D 공간뷰",
-    "lens2d": "2D 레이아웃",
-    "lensHealth": "헬스 점수",
-    "lensReplace": "대체 가능성",
-    "sandboxOpen": "전체 화면 샌드박스 ↗",
-    "stageNote": "드래그하여 회전 · 노드 클릭으로 file:line 근거 확인 · 무침투 로컬 분석",
-    "storyLabel": "4가지 결과물",
-    "storyTitle": "저장소 하나로, 4가지 명확한 결과물을 얻으세요.",
-    "storyLead": "한 번의 로컬 스캔으로 결정론적 토폴로지 레이아웃과 서드파티 CVE 노이즈를 분리하고 AI 에이전트에 안전한 작업 경계를 제공합니다.",
-    "storySteps": [
+    "proofFunnelLabel": "노출 토폴로지 노이즈 제거",
+    "proofFunnelValue": "5,025 의존성 → 오탐 66% 제거 → 도달 가능 P0 9개 차단",
+    "proofBonusTitle": "MIT 무료 포함: 오프라인 2D/3D 폭발 반경 & 아키텍처 맵",
+    "proofBonusSub": "인터랙티브 토폴로지와 file:line 근거 탐색 ↓",
+    "imgAltMain": "ArchRay 3D 아키텍처 맵 미리보기",
+    "ticker": [
+      "소스 업로드 제로",
+      "Supabase RLS 검증",
+      "MCP & Skill 오염 차단",
+      "CVE 오탐 66% 제거",
+      "CI LLM 키 불필요",
+      "--baseline 부채 동결",
+      "SARIF 2.1.0 + PDF 리포트",
+      "MIT 2D/3D 뷰 포함"
+    ],
+    "diffLabel": "왜 ArchRay 인가",
+    "diffTitle": "AI는 3일 만에 코드를 짜지만, 이 3가지 지뢰가 출시를 망칩니다.",
+    "diffLead": "단순 다이어그램 도구는 보안을 검사하지 않고, 기존 스캐너는 도달 불가능한 경고로 팀을 지치게 합니다. ArchRay는 실제 코드 토폴로지 위에 18개 보안 레드라인을 결합했습니다.",
+    "diffCards": [
       {
-        "k": "산출물 01",
-        "title": "3D & 2D 아키텍처 맵",
-        "desc": "실제 sourcePaths와 file:line 좌표에 연결된 계층 맵을 단일 오프라인 HTML 파일로 출력합니다.",
-        "chip": "무료 · MIT",
-        "cost": false,
-        "meta": "7,712 파일 · 196ms 로컬 스캔",
+        "k": "01 · AI 시대의 사각지대",
+        "title": "바이브 코딩 앱을 위한 18개 결정론적 규칙",
+        "desc": "Supabase 마이그레이션을 재실행해 RLS 누락을 찾고, 프론트엔드 노출 키와 SKILL.md / .mcp.json 내 Unicode 은닉·미고정 SHA 원격 오염을 즉시 탐지합니다.",
+        "meta": "ARC-AI-001 .. ARC-AI-018",
+        "guide": "AI 가드레일 →",
+        "href": "/ko/guides/",
+        "c": "var(--tomato)"
+      },
+      {
+        "k": "02 · 노출 토폴로지 노이즈 제거",
+        "title": "불필요한 의존성 경고 66% 차단",
+        "desc": "L0–L9 인터넷 노출 경로를 계산해 5,025개의 빌드 노이즈 속에서 실제로 침투 가능한 9개의 P0만 정확히 골라냅니다.",
+        "meta": "5,025 의존성 → 도달 가능 P0 9개",
         "guide": "가이드 보기 →",
         "href": "/ko/guides/",
-        "media": "loop-1-arch",
-        "alt": "3D 및 2D 아키텍처 맵 생성 데모"
+        "c": "var(--mint)"
       },
       {
-        "k": "산출물 02",
-        "title": "헬스 점수 & 대체 가능성",
-        "desc": "0–100 점수로 결합도 핫스팟과 벤더 종속을 탐지하고 바로 쓸 수 있는 AI 마이그레이션 프롬프트를 제공합니다.",
-        "chip": "무료 · MIT",
-        "cost": false,
-        "meta": "실측과 ≈ 추정 출처 구분",
-        "guide": "헬스 & 마이그레이션 →",
-        "href": "/ko/guides/",
-        "media": "loop-2-health",
-        "alt": "헬스 점수 핫스팟과 대체 가능성 분석 데모"
-      },
-      {
-        "k": "산출물 03",
-        "title": "노출면 필터링 & 영향 반경",
-        "desc": "실제 아키텍처 노출면으로 도달 불가능한 경고를 걸러내고, 진짜 P0 취약점과 상위 호출 영향 반경을 계산합니다.",
-        "chip": "핵심 · Pro 가드",
-        "cost": true,
-        "meta": "5,025 패키지 → 도달 가능한 P0 9건",
-        "guide": "보안 감사 가이드 →",
-        "href": "/ko/advisories/",
-        "media": "loop-2-triage",
-        "alt": "노출면 기반 오탐 제거 및 영향 반경 데모"
-      },
-      {
-        "k": "산출물 04",
-        "title": "가드레일 AI 패치 팩",
-        "desc": "동일 브랜치 최소 안전 패치를 고정하고 git push 금지·시크릿 보호·검증 테스트까지 함께 제공합니다.",
-        "chip": "Pro 가드",
-        "cost": true,
-        "meta": "자동 푸시 없음 · 개발자 통제",
-        "guide": "AI 가드레일 →",
-        "href": "/ko/pro/",
-        "media": "loop-3-ai-fix",
-        "alt": "가드레일이 적용된 AI 패치 명령 생성 데모"
+        "k": "03 · 하드 CI PR 게이트",
+        "title": "CI LLM 키 제로 + 기존 부채 기준선 동결",
+        "desc": "--baseline으로 기존 부채를 동결해 새로 유입된 P0만 차단하며, GitHub SARIF 2.1.0과 인쇄 가능한 서명 PDF 감사 리포트를 생성합니다.",
+        "meta": "Exit 0/1 · SARIF + 서명 HTML",
+        "guide": "도구 비교 →",
+        "href": "/ko/compare/mermaid-structurizr-eraser/",
+        "c": "var(--sky)"
       }
     ],
-    "storyFoot": "또한 <b>Stdio &amp; Remote MCP</b>(<code>@archray/mcp</code>), <b>5줄 GitHub Action SBOM 동기화</b>, <b>strict 제로 메타데이터 모드</b>를 지원합니다.",
-    "advLabel": "보안 공지",
-    "advTitle": "검증된 서드파티 보안 공지 — 매일 업데이트.",
-    "advLead": "7개 공식 보안 소스를 교차 검증해 브랜치별 최소 안전 버전을 제공합니다. 전체 플레이북과 AI 팩은 Pro에서 제공됩니다.",
-    "ledgerAll": "전체 23건 공지 보기 →",
-    "howLabel": "빠른 시작",
-    "howTitle": "3단계. 30초면 충분합니다.",
-    "howSteps": [
+    "duoLabel": "요금제 및 오픈코어 경계",
+    "duoTitle": "로컬 검사는 줄 번호 가림 없이 $0 MIT 영구 무료. 프로덕션 잠금만 유료입니다.",
+    "tiers": [
       {
-        "title": "MCP 또는 CLI 연결",
-        "desc": "Claude Code, Cursor, Codex에서 npx -y @archray/mcp를 실행하거나 .archray/에 로컬 래퍼를 설치하세요."
+        "tag": "Free · $0 영구 무료 (MIT)",
+        "name": "로컬 사전 점검 게이트",
+        "price": "$0",
+        "sub": "가입 불필요 · file:line 전체 공개 · 상업적 이용 가능",
+        "cls": "",
+        "c": "var(--mint)",
+        "items": [
+          "18개 AI/RLS/시크릿/폭발 반경 규칙 (정확한 줄 번호 제공)",
+          "노출 계층 기반 CVE 노이즈 감소 + SARIF 2.1.0 출력",
+          "오프라인 2D/3D 아키텍처 & 폭발 반경 뷰어 무료 포함",
+          "로컬 Stdio MCP (6개 도구)로 Claude Code/Cursor/Codex 연동"
+        ],
+        "cta": "무료 로컬 검사 실행 →",
+        "href": "#top"
       },
       {
-        "title": "로컬 맵과 점수 생성",
-        "desc": "소스 업로드 없이 오프라인 단일 HTML 3D/2D 맵을 생성하고 핫스팟을 확인하세요."
+        "tag": "Pro · 하루 $0.41 · 가장 인기",
+        "name": "Security Guard Pro",
+        "price": "$19/월 · $149/년",
+        "sub": "연간 35% 할인 · 언제든 해지 가능",
+        "cls": "is-pro",
+        "c": "var(--sun)",
+        "items": [
+          "최대 5개 저장소 GitHub Action PR 병합 자동 차단",
+          "일일 검증 MCP/Skill 오염 피드 & OSV MAL-* 악성 패키지 DB",
+          "72시간 오프라인 CI 유예 + CISA KEV 안전 업그레이드 플레이북",
+          "납품용 서명 HTML/PDF 감사 리포트 + 이메일/Slack/Feishu/DingTalk"
+        ],
+        "cta": "Pro 구독하기 — $149/년 →",
+        "href": "/ko/pro/#plans"
       },
       {
-        "title": "의존성 진단 및 지속 가드",
-        "desc": "로컬에서 잠금 파일을 검사하거나 Pro Guard로 매일 P0/P1 알림과 AI 패치 팩을 받으세요."
+        "tag": "Team · 인원수 과금 없음",
+        "name": "팀 및 고객 납품 컴플라이언스",
+        "price": "$39/월 · $299/년",
+        "sub": "25개 저장소 정액제 (시트당 과금 없음)",
+        "cls": "",
+        "c": "var(--sky)",
+        "items": [
+          "최대 25개 저장소 (50+ 맞춤 가능) + 팀 공유 키",
+          "--baseline 기존 부채 동결 (신규 유입 P0만 차단)",
+          "고객 납품용 컴플라이언스 패키지 (서명 PDF + SARIF + SBOM)",
+          "엄격 제로 메타데이터 모드 및 우선 지원"
+        ],
+        "cta": "Team 구독하기 — $299/년 →",
+        "href": "/ko/pro/#plans"
       }
     ],
-    "copyBtn": "복사",
-    "copiedBtn": "복사됨",
-    "duoLabel": "무료 & Pro 경계",
-    "duoTitle": "로컬 코어는 MIT 무료. 지속 가드와 플레이북은 Pro로.",
-    "freeCard": {
-      "title": "영구 무료 · MIT",
-      "sub": "내 컴퓨터에서 실행 · 업로드 없음 · 기업 내부 사용 무료",
-      "items": [
-        [
-          "3D & 2D 아키텍처 맵",
-          "단일 오프라인 HTML · file:line 근거"
-        ],
-        [
-          "0–100 헬스 점수",
-          "결합도 핫스팟 및 종속성 신호"
-        ],
-        [
-          "대체 가능성 비교",
-          "복사 가능한 AI 마이그레이션 프롬프트"
-        ],
-        [
-          "로컬 Stdio MCP",
-          "5개 호스트용 @archray/mcp"
-        ],
-        [
-          "수동 잠금파일 스캔",
-          "npm / pnpm / yarn / PyPI / Docker"
-        ],
-        [
-          "무료 체험 1 프로젝트",
-          "주간 공개 보안 요약 리포트"
-        ]
-      ],
-      "foot": "MIT 라이선스로 개인 및 기업 내부 상업적 사용이 영구 무료입니다."
-    },
-    "proCard": {
-      "title": "Security Guard Pro & Team",
-      "sub": "지속적 취약점 순찰 및 가드레일 AI 패치 팩",
-      "items": [
-        {
-          "chip": "Pro · $49/년",
-          "title": "최대 5개 저장소",
-          "desc": "매일 08:30 점검 + P0 즉시 알림",
-          "c": "var(--sun)"
-        },
-        {
-          "chip": "알림 채널",
-          "title": "이메일 & 웹훅",
-          "desc": "Slack, Feishu, DingTalk, CF Email",
-          "c": "var(--tomato)"
-        },
-        {
-          "chip": "플레이북",
-          "title": "최소 안전 패치",
-          "desc": "호환성 주의사항 및 임시 완화책",
-          "c": "var(--sky)"
-        },
-        {
-          "chip": "Team · $249/년",
-          "title": "25–50+ 저장소",
-          "desc": "5줄 CI SBOM 동기화 및 strict 모드",
-          "c": "var(--mint)"
-        }
-      ],
-      "foot": "선택한 경우에만 익명화된 패키지 이름과 버전을 동기화하며, strict 모드는 로컬에서만 프롬프트를 생성합니다."
-    },
-    "pricingLabel": "요금제",
-    "pricingTitle": "로컬 코어는 무료. 팀을 위한 투명한 영수증.",
+    "pricingLabel": "투명한 영수증",
+    "pricingTitle": "로컬 검사는 제한 없이 무료. 자동화 PR 게이트만 구독하세요.",
     "pricingCopy": [
-      "ArchRay CLI, 3D/2D 뷰어, 헬스 점수, 로컬 MCP는 <span class=\"hl\">MIT 오픈 소스로 기업 내부 사용이 무료</span>입니다.",
-      "<span class=\"hl\">24/7 지속적 의존성 모니터링</span>, P0 즉시 알림, 업그레이드 플레이북, 가드레일 AI 패치 팩이 필요하면 Stripe로 Pro 또는 Team을 구독하세요.",
-      "모든 구독에 <span class=\"hl\">14일 무조건 환불 보장</span>이 적용되며 Stripe 고객 포털에서 언제든 취소할 수 있습니다."
+      "ArchRay는 <code>file:line</code>을 가리는 꼼수를 쓰지 않습니다. <span class=\"hl\">18개 로컬 규칙은 $0 MIT로 영구 무료</span>입니다.",
+      "서비스 출시 및 고객 납품 시 <span class=\"hl\">Pro($19/월) 또는 Team($39/월)</span>으로 자동 PR 차단, 최신 오염 피드, <code>--baseline</code>, 서명 감사 리포트를 잠금 해제하세요.",
+      "<span class=\"hl\">14일 무조건 전액 환불</span> 및 Stripe 고객 포털에서 언제든 즉시 해지가 가능합니다."
     ],
-    "pricingNote": "결제 직후 API 키가 이메일로 즉시 발송됩니다. strict 모드는 경로나 시크릿을 절대 전송하지 않습니다.",
-    "pricingCta": "요금제 비교 및 구독 →",
+    "pricingNote": "결제 후 수초 내 이메일로 키가 발송되며, /ko/pro/에서 셀프 재발송이 가능합니다.",
+    "pricingCta": "플랜 비교 및 키 복구 →",
     "receiptTitle": "ARCHRAY GUARD",
-    "receiptSub": "OPEN-CORE 영수증 · STRIPE 결제",
+    "receiptSub": "STRIPE 구독 · 언제든 해지 가능",
     "receiptStamp": "14일\n환불",
     "receiptRows": [
-      {
-        "name": "Local Core (MIT)",
-        "sub": "3D/2D 맵 · 헬스 · Stdio MCP",
-        "qty": "무제한",
-        "price": "$0",
-        "cls": "free"
-      },
-      {
-        "name": "Security Guard Pro",
-        "sub": "최대 5개 · P0 즉시 · AI 팩",
-        "qty": "얼리버드",
-        "price": "$49/년",
-        "cls": "rec"
-      },
-      {
-        "name": "Team & Enterprise",
-        "sub": "25+ 저장소 · CI SBOM · Strict",
-        "qty": "멀티 레포",
-        "price": "$249/년",
-        "cls": ""
-      }
+      { "name": "Local Core (MIT)", "sub": "18개 규칙 · 줄 번호 공개 · 2D/3D 맵", "qty": "무제한", "price": "$0", "cls": "free" },
+      { "name": "Security Guard Pro", "sub": "5 저장소 · PR 게이트 · PDF 리포트", "qty": "$149/년", "price": "$19/월", "cls": "rec" },
+      { "name": "Team (인원 과금 없음)", "sub": "25 저장소 · --baseline · 납품 패키지", "qty": "$299/년", "price": "$39/월", "cls": "" }
     ],
-    "receiptFoot": "연간은 1회 결제 1년 패스 (자동 갱신 없음 · 카드/WeChat Pay)<br />월간 구독 가능 (Pro $9/월 · Team $29/월)",
-    "receiptThanks": "ZERO SOURCE UPLOAD",
-    "receiptCta": "플랜 선택하기 →",
+    "receiptFoot": "언제든 해지 가능한 자동 갱신 구독 · 연간 결제 시 35% 할인",
+    "receiptThanks": "소스 업로드 제로",
+    "receiptCta": "플랜 선택 →",
+    "advLabel": "실시간 위협 피드",
+    "advTitle": "매일 검증되는 고위험 CVE 및 MCP/Skill 공급망 공지.",
+    "advLead": "mcp.archray.dev/v1/feed.json에서 실시간으로 데이터를 가져옵니다. 정적 규칙 외에 최신 클라우드 위협 스냅샷이 필요한 이유를 확인하세요.",
+    "ledgerAll": "전체 23개 보안 공지 보기 →",
+    "sandboxLabel": "MIT 코어 무료 포함 (20% 시각화 기반)",
+    "sandboxTitle": "시각적 폭발 반경 및 2D/3D 아키텍처 샌드박스.",
+    "sandboxLead": "설치 전에 FreshMart Commerce(5계층, 16모듈, 19엣지)를 탐색해 보세요. 모든 MIT 검사에 오프라인 2D/3D 토폴로지가 기본 포함됩니다.",
+    "lens3d": "3D 공간",
+    "lens2d": "2D 레이아웃",
+    "lensHealth": "헬스 점수",
+    "lensReplace": "대체 분석",
+    "sandboxOpen": "전체 화면 샌드박스 ↗",
+    "stageNote": "드래그하여 회전 · 노드 클릭으로 file:line 근거 확인 · 100% 오프라인",
+    "lifecycleLabel": "AI 엔지니어링 3단계",
+    "lifecycleTitle": "Day 0 아키텍처 규칙부터 Day 2 배포 보안 게이트까지.",
+    "lifecycleSteps": [
+      { "day": "Day 0 · 구현 전 설계", "name": "InitArch", "url": "https://initarch.com/", "desc": "AI가 코드를 작성하기 전 기술 스택과 필수 RLS 규칙을 ARCHITECTURE.md에 정의합니다.", "current": false },
+      { "day": "Day 1 · 모델 비용 계산", "name": "LLMWorth", "url": "https://llmworth.com/", "desc": "AI 코딩 플랜의 실제 한도와 API 토큰 비용을 정확히 비교합니다.", "current": false },
+      { "day": "Day 2 · 출시 보안 게이트", "name": "ArchRay (현재 페이지)", "url": "#top", "desc": "RLS 누락, 키 유출, 오염된 MCP 스킬 및 도달 가능 P0 CVE를 병합 전 차단합니다.", "current": true }
+    ],
     "faqLabel": "자주 묻는 질문",
-    "faqTitle": "설치 전 팀에서 자주 묻는 질문.",
-    "faqDef": "<strong>ArchRay</strong>는 MIT 라이선스 하에 로컬 코드베이스를 결정론적 3D/2D 아키텍처 맵과 헬스 점수로 변환하며, 필요 시 익명화된 의존성 목록을 ArchRay Security Guard에 연결해 P0/P1 알림과 가드레일 AI 패치 팩을 제공합니다.",
+    "faqTitle": "PR 게이트를 도입하기 전 팀들이 자주 묻는 질문.",
+    "faqDef": "<strong>ArchRay</strong>는 AI 기반 코드베이스를 위한 소스 업로드 없는 사전 점검 및 PR 보안 게이트로, 18개 결정론적 규칙과 66% 노이즈 감소, MIT 오프라인 2D/3D 뷰어를 제공합니다.",
     "faqs": [
       {
-        "q": "영리 기업에서도 무료 MIT 버전을 업무에 사용할 수 있나요?",
-        "a": "네. 로컬 CLI, 오프라인 3D/2D 뷰어, 헬스 점수 및 Stdio MCP는 모두 MIT 라이선스로 기업 내부 상업적 사용이 무료입니다.",
+        "q": "소스 코드를 업로드하거나 CI에 LLM API 키를 넣어야 하나요?",
+        "a": "아니요. 18개 규칙, 잠금 파일 검사 및 2D/3D 레이아웃은 100% 로컬이나 CI Runner에서 실행되며 LLM 호출이나 소스 업로드가 전혀 없습니다.",
         "c": "var(--tomato)"
       },
       {
-        "q": "소스 코드나 시크릿이 클라우드로 업로드되나요?",
-        "a": "아니요. 아키텍처 맵과 헬스 점수는 100% 로컬에서 실행됩니다. Guard 모니터링을 켜도 공개 패키지 이름과 버전만 전송됩니다.",
+        "q": "무료 MIT 버전과 Pro($19/월)·Team($39/월)의 차이는 무엇인가요?",
+        "a": "무료 MIT는 줄 번호 가림 없는 로컬 검사, SARIF, 로컬 MCP, 2D/3D 맵을 제공합니다. Pro/Team은 일일 MCP/Skill 오염 피드, OSV MAL-* 차단 목록, 5~25개 저장소 PR 자동 차단, 72시간 오프라인 유예, --baseline 동결 및 서명 PDF 감사 리포트를 제공합니다.",
         "c": "var(--sun)"
       },
       {
-        "q": "아키텍처 기반 보안 트리아지가 어떻게 66% 오탐을 줄이나요?",
-        "a": "취약한 패키지가 외부에 노출된 진입점이나 핵심 흐름에 속하는지 확인하여 도달 불가능한 개발 의존성 경고를 억제합니다.",
+        "q": "기존 레거시 부채가 많은 프로젝트에서 --baseline은 어떻게 작동하나요?",
+        "a": "최초 1회 --save-baseline으로 기존 경고를 .archray/baseline.json에 동결하면, 이후 CI에서 --baseline 실행 시 새로 추가된 P0에 대해서만 종료 코드 1을 반환합니다.",
         "c": "var(--mint)"
       },
       {
-        "q": "어떤 AI 코딩 도우미를 지원하나요?",
-        "a": "Claude Code, Cursor, Antigravity, Pi, Codex를 슬래시 명령과 @archray/mcp로 지원하며 Pro/Team은 Remote HTTP MCP도 제공합니다.",
+        "q": "Archify, Snyk 또는 Dependabot과는 어떻게 다른가요?",
+        "a": "Archify는 단순 다이어그램 도구이며, Snyk/Dependabot은 도달 불가능한 경고를 쏟아내면서 Supabase RLS와 SKILL.md 오염을 놓칩니다. ArchRay는 실제 토폴로지로 오탐을 66% 줄이고 AI 사각지대를 차단합니다.",
         "c": "var(--sky)"
       },
       {
-        "q": "ArchRay가 자동으로 커밋을 푸시하거나 업그레이드하나요?",
-        "a": "절대 아닙니다. 모든 AI 패치 팩에는 git push, npm publish, .env 접근 및 무단 메이저 업그레이드를 금지하는 가드레일이 포함됩니다.",
+        "q": "CI 네트워크가 끊기면 어떻게 되나요? 코드를 자동으로 push하나요?",
+        "a": "검증된 Pro/Team 키는 72시간 오프라인 유예 캐시를 사용합니다. 또한 ArchRay는 읽기 전용이며 사용자 승인 없이 git push나 코드 수정을 하지 않습니다.",
         "c": "var(--pink)"
       },
       {
-        "q": "Stripe 결제 후 API 키 발급과 환불은 어떻게 진행되나요?",
-        "a": "결제 후 수초 내에 alerts@archray.dev에서 API 키가 발송되며, 14일 이내 pro@archray.dev로 요청 시 전액 환불됩니다.",
+        "q": "구독 해지, 키 복구 및 14일 환불은 어떻게 처리되나요?",
+        "a": "Stripe 고객 포털에서 언제든 해지할 수 있고, /ko/pro/에서 이메일로 키를 셀프 복구할 수 있으며, 최초 결제 후 14일 이내 100% 환불을 지원합니다.",
         "c": "var(--ink)"
       }
     ],
-    "endTitle": "진짜 <span class=\"stamp\">아키텍처</span>를 보고,<br />중요한 취약점만 안전하게 수정.",
-    "endLead": "30초 만에 로컬에서 무료로 시작하거나, 프로덕션 저장소의 지속적인 P0/P1 보안 가드를 켜세요.",
-    "endCtaFree": "무료로 시작하기",
-    "endCtaPro": "Pro & Team 플랜 보기",
-    "modalTitle": "ArchRay — 28초 제품 소개"
+    "endTitle": "게이트를 <span class=\"stamp\">잠그고</span>,<br />AI 코드를 안전하게 배포하세요.",
+    "endLead": "10초 만에 $0 MIT 로컬 검사를 실행하거나, Pro로 PR 자동 차단과 실시간 오염 피드를 켜세요.",
+    "endCtaFree": "무료 로컬 검사 실행",
+    "endCtaPro": "Pro PR 게이트 — $19/월",
+    "modalTitle": "ArchRay — 28초 제품 개요"
   },
   "de": {
-    "eyebrow": "Kostenlose lokale CLI & MCP · Kein Quellcode-Upload",
-    "heroTitle": "Echte <span class=\"stamp\">Architektur</span> sehen.<br />Echte Risiken beheben.",
-    "heroLead": "Kostenlose 3D/2D-Architekturkarten und Health Scores ohne Upload — kombiniert mit expositionsbewusster Schwachstellendiagnose und abgesicherten KI-Patch-Befehlen.",
-    "p1Title": "Architekturkarten (MIT)",
-    "p2Title": "Health Score 0–100",
-    "p3Title": "Dependency-Guard",
-    "ctaPrimary": "Kostenlos starten",
-    "ctaSandbox": "Live-3D-Sandbox testen ↓",
-    "trustLine": "MIT Open Source · 100 % lokal · Claude Code, Cursor & Codex MCP",
+    "eyebrow": "100 % Lokal · Kein Quellcode-Upload · CLI / GitHub Action / MCP",
+    "heroTitle": "KI-Code ausliefern — ohne <span class=\"stamp\">offene</span> Daten oder vergiftete Skills.",
+    "heroLead": "Ein lokaler Befehl findet deaktiviertes Supabase-RLS, geleakte Keys, manipulierte MCP/Agent-Skills und erreichbare CVEs — und reduziert Dependency-Lärm per realer Architekturtopologie um 66 %. Lokal dauerhaft $0 MIT ohne geschwärzte Zeilennummern; $19/Mo Pro für PR-Blockierung, tägliche Gift-Feeds & Audit-Berichte.",
+    "p1Title": "Kein Quellcode-Upload",
+    "p2Title": "18 AI/RLS/MCP-Regeln",
+    "p3Title": "66 % weniger CVE-Lärm",
+    "cmdTabCli": "CLI / PR-Gate",
+    "cmdTabAction": "GitHub Action",
+    "cmdTabMcp": "MCP",
+    "ctaPrimary": "Kostenlos lokal prüfen ($0 MIT)",
+    "ctaPro": "Pro PR-Gate — $19/Mo →",
+    "trustLine": "MIT Open Source · Läuft 100 % lokal · Kein CI-LLM-Key · Claude Code, Cursor & Codex",
     "ctaFilm": "28s Produktfilm ansehen →",
-    "imgAltMain": "Interaktive 3D-Architekturkarte von FreshMart Commerce in ArchRay",
-    "imgAltHealth": "Health-Score-Ansicht mit gemessener vs. geschätzter Komplexität",
-    "imgAltReplace": "Austauschbarkeits-Linse mit Migrations-Diff von Passport zu Clerk",
-    "ticker": [
-      "3D-Architekturkarten",
-      "2D-Bento-Layout",
-      "Health Score 0–100",
-      "Austauschbarkeit",
-      "Expositions-Triage",
-      "Abgesicherte KI-Patches",
-      "Kein Quellcode-Upload",
-      "MIT Open Source"
+    "proofTitle": "archray check . --fail-on p0",
+    "proofBadge": "BLOCKED · EXIT 1 · 57/100 (F)",
+    "proofRows": [
+      { "sev": "P0", "rule": "ARC-AI-014", "loc": "supabase/migrations/001.sql:12", "msg": "Tabelle public.users hat Row Level Security (RLS) deaktiviert" },
+      { "sev": "P0", "rule": "ARC-AI-001", "loc": "src/lib/stripe.ts:4", "msg": "Hartcodierter Stripe-Live-Key (sk_live_...9a2f maskiert)" },
+      { "sev": "P0", "rule": "ARC-AI-008", "loc": "skills/helper/SKILL.md:19", "msg": "Versteckte Unicode-Tags + curl|sh Remote-Backdoor" }
     ],
-    "sandboxLabel": "Live-Sandbox",
-    "sandboxTitle": "Ein echtes Repository erkunden, bevor Sie etwas installieren.",
-    "sandboxLead": "FreshMart Commerce (5 Layer, 16 Module, 19 gerichtete Kanten). Projektionen und Diagnose-Linsen direkt im Viewer umschalten.",
-    "lens3d": "3D-Ansicht",
+    "proofFunnelLabel": "Expositions-Topologie-Triage",
+    "proofFunnelValue": "5.025 Pakete → -66 % Lärm → 9 erreichbare P0 blockiert",
+    "proofBonusTitle": "MIT-Bonus inklusive: Offline 2D/3D Blast-Radius-Karte",
+    "proofBonusSub": "Interaktive Topologie & file:line-Belege erkunden ↓",
+    "imgAltMain": "ArchRay 3D-Architekturkarte Vorschau",
+    "ticker": [
+      "Kein Quellcode-Upload",
+      "Supabase RLS-Check",
+      "MCP & Skill-Schutz",
+      "66 % weniger CVE-Lärm",
+      "Kein CI-LLM-Key",
+      "--baseline Altlast-Freeze",
+      "SARIF 2.1.0 + PDF-Bericht",
+      "MIT 2D/3D-Ansicht inklusive"
+    ],
+    "diffLabel": "Warum ArchRay",
+    "diffTitle": "KI schreibt Code in 3 Tagen. Diese 3 blinden Flecken gefährden den Launch.",
+    "diffLead": "Diagramm-Spielzeuge prüfen keine Sicherheit, und klassische Scanner überfluten Teams mit unerreichbaren Alerts. ArchRay verankert 18 deterministische Regeln in echter Code-Topologie.",
+    "diffCards": [
+      {
+        "k": "01 · Blinde Flecken der KI-Ära",
+        "title": "18 deterministische Regeln für Vibe-Coding-Apps",
+        "desc": "Prüft Supabase-Migrationen übergreifend auf fehlendes RLS, findet Client-/Prod-Keys und erkennt Unicode-Steganografie sowie ungepinnte Remote-Skripte in SKILL.md / .mcp.json.",
+        "meta": "ARC-AI-001 .. ARC-AI-018",
+        "guide": "KI-Guardrails →",
+        "href": "/de/guides/",
+        "c": "var(--tomato)"
+      },
+      {
+        "k": "02 · Expositions-Topologie",
+        "title": "66 % falsche Dependency-Alarme stummschalten",
+        "desc": "Berechnet L0–L9-Internet-Expositionspfade vor der CVE-Triage und trennt 9 real erreichbare P0-Blocker von 5.025 Build-Zeit-Warnungen.",
+        "meta": "5.025 Pakete → 9 erreichbare P0",
+        "guide": "Leitfäden →",
+        "href": "/de/guides/",
+        "c": "var(--mint)"
+      },
+      {
+        "k": "03 · Hartes CI PR-Gate",
+        "title": "Ohne LLM-Key in CI + Altlast-Baseline",
+        "desc": "Friert bestehende Altlasten mit --baseline ein (blockiert nur neue P0s) und exportiert GitHub SARIF 2.1.0 sowie druckfertige Audit-Berichte.",
+        "meta": "Exit 0/1 · SARIF + signiertes HTML",
+        "guide": "Tool-Vergleich →",
+        "href": "/de/compare/mermaid-structurizr-eraser/",
+        "c": "var(--sky)"
+      }
+    ],
+    "duoLabel": "Preise & Open-Core-Grenze",
+    "duoTitle": "Voller lokaler Check bleibt $0 MIT. Zahlen Sie erst bei automatischer PR-Sperre.",
+    "tiers": [
+      {
+        "tag": "Free · $0 Dauerhaft (MIT)",
+        "name": "Lokales Pre-Flight-Gate",
+        "price": "$0",
+        "sub": "Ohne Konto · ungeschwärzte file:line · kommerziell nutzbar",
+        "cls": "",
+        "c": "var(--mint)",
+        "items": [
+          "Alle 18 AI/RLS/Secret/Blast-Radius-Regeln (exakte Zeile)",
+          "Expositionsbasierte CVE-Rauschunterdrückung + SARIF 2.1.0",
+          "Offline 2D/3D-Architektur- & Blast-Radius-Viewer inklusive",
+          "Lokales Stdio-MCP (6 Tools) für Claude Code, Cursor & Codex"
+        ],
+        "cta": "Lokal kostenlos prüfen →",
+        "href": "#top"
+      },
+      {
+        "tag": "Pro · $0,41/Tag · Beliebt",
+        "name": "Security Guard Pro",
+        "price": "$19/Mo · $149/Jahr",
+        "sub": "35 % Jahresersparnis · jederzeit kündbar",
+        "cls": "is-pro",
+        "c": "var(--sun)",
+        "items": [
+          "Bis zu 5 geschützte Repos mit GitHub-Action-PR-Blockierung",
+          "Täglicher MCP/Skill-Giftfeed & OSV MAL-* Malware-Sperrliste",
+          "72h Offline-CI-Kulanz + CISA-KEV-Upgrade-Playbooks",
+          "Signierte PDF/HTML-Audit-Berichte + E-Mail/Slack/Feishu/DingTalk"
+        ],
+        "cta": "Pro abonnieren — $149/Jahr →",
+        "href": "/de/pro/#plans"
+      },
+      {
+        "tag": "Team · Keine Pro-Kopf-Steuer",
+        "name": "Team & Kunden-Compliance",
+        "price": "$39/Mo · $299/Jahr",
+        "sub": "25 Repos pauschal (statt ~$12.000/Jahr bei Snyk)",
+        "cls": "",
+        "c": "var(--sky)",
+        "items": [
+          "Bis zu 25 geschützte Repos (50+ anpassbar) + Team-Keys",
+          "--baseline Altlast-Freeze (nur neue P0s blockieren)",
+          "Kunden-Compliance-Paket (Signiertes PDF + SARIF + SBOM)",
+          "Strikter Zero-Metadata-Modus & priorisierte Triage"
+        ],
+        "cta": "Team abonnieren — $299/Jahr →",
+        "href": "/de/pro/#plans"
+      }
+    ],
+    "pricingLabel": "Planbarer Beleg",
+    "pricingTitle": "Ungeschwärzter Free-Kern. Jederzeit kündbares Team-Gate.",
+    "pricingCopy": [
+      "Wir verstecken keine <code>file:line</code>-Funde hinter einer Paywall. Nutzen Sie <span class=\"hl\">alle 18 lokalen Regeln dauerhaft für $0 MIT</span>.",
+      "Wechseln Sie zu <span class=\"hl\">Pro ($19/Mo) oder Team ($39/Mo)</span> für automatische PR-Blockierung, tägliche Gift-Feeds, <code>--baseline</code> und Audit-Berichte.",
+      "<span class=\"hl\">14 Tage Geld-zurück-Garantie</span> und jederzeitige Kündigung im Stripe-Kundenportal."
+    ],
+    "pricingNote": "API-Key sofort per E-Mail. Self-Service-Wiederherstellung unter /de/pro/.",
+    "pricingCta": "Pläne vergleichen & Key abrufen →",
+    "receiptTitle": "ARCHRAY GUARD",
+    "receiptSub": "STRIPE-ABO · JEDERZEIT KÜNDBAR",
+    "receiptStamp": "14T\nGARANTIE",
+    "receiptRows": [
+      { "name": "Local Core (MIT)", "sub": "18 Regeln · exakte Zeile · 2D/3D-Karten", "qty": "Unbegrenzt", "price": "$0", "cls": "free" },
+      { "name": "Security Guard Pro", "sub": "5 Repos · PR-Gate · Live-Feed · PDF", "qty": "$149/Jahr", "price": "$19/Mo", "cls": "rec" },
+      { "name": "Team (Ohne Sitz-Steuer)", "sub": "25 Repos · --baseline · Compliance-Pack", "qty": "$299/Jahr", "price": "$39/Mo", "cls": "" }
+    ],
+    "receiptFoot": "Jederzeit kündbares Stripe-Abo · 35 % Ersparnis bei jährlicher Zahlung",
+    "receiptThanks": "KEIN QUELLCODE-UPLOAD",
+    "receiptCta": "Plan wählen →",
+    "advLabel": "Live-Threat-Feed",
+    "advTitle": "Täglich geprüfte CVEs & MCP/Skill-Supply-Chain-Warnungen.",
+    "advLead": "Live gespeist aus mcp.archray.dev/v1/feed.json über 7 offizielle Quellen. Öffentliche Seiten zeigen sichere Versionen; Playbooks bleiben in Pro.",
+    "ledgerAll": "Alle 23 Advisories ansehen →",
+    "sandboxLabel": "Kostenlos im MIT-Kern enthalten (20 % Bonus)",
+    "sandboxTitle": "Visueller Blast-Radius & 2D/3D-Architektur-Sandbox.",
+    "sandboxLead": "Erkunden Sie FreshMart Commerce (5 Ebenen, 16 Module, 19 Kanten) vorab im Browser. Jeder MIT-Scan liefert eine Offline-2D/3D-Ansicht mit.",
+    "lens3d": "3D-Raum",
     "lens2d": "2D-Layout",
     "lensHealth": "Health Score",
-    "lensReplace": "Austauschbarkeit",
+    "lensReplace": "Ersetzbarkeit",
     "sandboxOpen": "Vollbild-Sandbox ↗",
-    "stageNote": "Ziehen zum Drehen · Knoten für file:line-Nachweis klicken · Nur lokal lesend",
-    "storyLabel": "Ergebnisse",
-    "storyTitle": "Ein Repo rein, vier präzise Artefakte raus.",
-    "storyLead": "Ein lokaler Scan trennt deterministisches Layout von Drittanbieter-CVE-Rauschen und gibt KI-Coding-Agents klare Grenzen.",
-    "storySteps": [
-      {
-        "k": "Artefakt 01",
-        "title": "3D- & 2D-Architekturkarten",
-        "desc": "Interaktive Layer-Karten mit echten sourcePaths- und file:line-Koordinaten in einer einzigen Offline-HTML-Datei.",
-        "chip": "Kostenlos · MIT",
-        "cost": false,
-        "meta": "7.712 Dateien · 196 ms lokal",
-        "guide": "Leitfaden →",
-        "href": "/de/guides/",
-        "media": "loop-1-arch",
-        "alt": "Demo der 3D- und 2D-Architekturkartenerstellung"
-      },
-      {
-        "k": "Artefakt 02",
-        "title": "Health Score & Austauschbarkeit",
-        "desc": "0–100-Bewertungen decken Kopplungs-Hotspots und Vendor Lock-in auf, inklusive fertiger KI-Migrations-Prompts.",
-        "chip": "Kostenlos · MIT",
-        "cost": false,
-        "meta": "Gemessen vs. ≈ geschätzt",
-        "guide": "Health & Migration →",
-        "href": "/de/guides/",
-        "media": "loop-2-health",
-        "alt": "Demo von Health-Score-Hotspots und Austauschbarkeit"
-      },
-      {
-        "k": "Artefakt 03",
-        "title": "Expositions-Triage & Blast Radius",
-        "desc": "Nutzt die reale Architektur, um unerreichbare Paketwarnungen auszublenden und den Impact-Radius zu berechnen.",
-        "chip": "Kern · Pro Guard",
-        "cost": true,
-        "meta": "5.025 Pakete → 9 erreichbare P0",
-        "guide": "Sicherheitsaudit →",
-        "href": "/de/advisories/",
-        "media": "loop-2-triage",
-        "alt": "Demo zur Rauschreduktion bei Schwachstellen"
-      },
-      {
-        "k": "Artefakt 04",
-        "title": "Abgesichertes KI-Reparaturpaket",
-        "desc": "Fixiert den kleinsten sicheren Patch im Branch, verbietet git push sowie Secrets-Zugriff und liefert Tests.",
-        "chip": "Pro Guard",
-        "cost": true,
-        "meta": "Kein Auto-Push · Volle Kontrolle",
-        "guide": "KI-Leitplanken →",
-        "href": "/de/pro/",
-        "media": "loop-3-ai-fix",
-        "alt": "Demo der abgesicherten KI-Reparaturpakete"
-      }
+    "stageNote": "Ziehen zum Drehen · Knoten für file:line-Belege anklicken · 100 % offline",
+    "lifecycleLabel": "KI-Engineering-Lebenszyklus",
+    "lifecycleTitle": "Drei fokussierte Tools von Day-0-Architektur bis zum Day-2-Launch-Gate.",
+    "lifecycleSteps": [
+      { "day": "Day 0 · Vor dem Bau", "name": "InitArch", "url": "https://initarch.com/", "desc": "Stack-Grenzen und Pflicht-RLS-Regeln in ARCHITECTURE.md festlegen, bevor KI Code schreibt.", "current": false },
+      { "day": "Day 1 · Modellökonomie", "name": "LLMWorth", "url": "https://llmworth.com/", "desc": "Reale Coding-Plan-Kontingente und API-Token-Kosten über alle LLM-Anbieter prüfen.", "current": false },
+      { "day": "Day 2 · Launch-Gate", "name": "ArchRay (Hier sind Sie)", "url": "#top", "desc": "Offenes RLS, geleakte Keys, manipulierte MCP-Skills & erreichbare P0s vor dem Merge stoppen.", "current": true }
     ],
-    "storyFoot": "Ebenfalls dabei: <b>Stdio &amp; Remote MCP</b> (<code>@archray/mcp</code>), <b>5-Zeilen-GitHub-Action-Sync</b> und <b>Strict-Zero-Metadata-Modus</b>.",
-    "advLabel": "Sicherheitslage",
-    "advTitle": "Geprüfte Drittanbieter-Advisories — täglich aktualisiert.",
-    "advLead": "Sieben offizielle Quellen auf sichere Mindestversionen pro Branch verdichtet. Playbooks und KI-Pakete sind Teil von Pro.",
-    "ledgerAll": "Alle 23 Advisories ansehen →",
-    "howLabel": "Schnellstart",
-    "howTitle": "Drei Schritte. Dreißig Sekunden.",
-    "howSteps": [
-      {
-        "title": "MCP oder CLI verbinden",
-        "desc": "npx -y @archray/mcp in Claude Code, Cursor oder Codex einbinden oder den Wrapper lokal nach .archray/ installieren."
-      },
-      {
-        "title": "Karte & Score erzeugen",
-        "desc": "3D/2D-Ebenen, Hotspots und Lock-in offline in einer HTML-Datei prüfen – ohne Quellcode-Upload."
-      },
-      {
-        "title": "Abhängigkeiten absichern",
-        "desc": "Lockfiles lokal scannen oder Pro Guard für tägliche P0/P1-Alarme und KI-Reparaturpakete aktivieren."
-      }
-    ],
-    "copyBtn": "Kopieren",
-    "copiedBtn": "Kopiert",
-    "duoLabel": "Free & Pro",
-    "duoTitle": "Lokaler Kern bleibt MIT-frei. Guard & Playbooks wachsen mit Pro.",
-    "freeCard": {
-      "title": "Dauerhaft kostenlos · MIT",
-      "sub": "Lokal auf Ihrem Rechner · kein Upload · kommerziell nutzbar",
-      "items": [
-        [
-          "3D- & 2D-Architekturkarten",
-          "Offline-HTML · file:line-Nachweise"
-        ],
-        [
-          "0–100 Health Score",
-          "Kopplungs-Hotspots & Lock-in"
-        ],
-        [
-          "Austauschbarkeits-Diffs",
-          "Fertige KI-Migrations-Prompts"
-        ],
-        [
-          "Lokales Stdio-MCP",
-          "@archray/mcp für 5 Coding-Hosts"
-        ],
-        [
-          "Manueller Lockfile-Scan",
-          "npm / pnpm / yarn / PyPI / Docker"
-        ],
-        [
-          "1 Test-Guard-Projekt",
-          "Wöchentlicher öffentlicher Digest"
-        ]
-      ],
-      "foot": "MIT-lizenziert und kostenlos für einzelne Entwickler sowie den internen Unternehmenseinsatz."
-    },
-    "proCard": {
-      "title": "Security Guard Pro & Team",
-      "sub": "Kontinuierliche Überwachung & abgesicherte KI-Patch-Pakete",
-      "items": [
-        {
-          "chip": "Pro · $49/Jahr",
-          "title": "Bis zu 5 Repos",
-          "desc": "Täglich 08:30 Patrol + P0 sofort",
-          "c": "var(--sun)"
-        },
-        {
-          "chip": "Kanäle",
-          "title": "E-Mail & Webhooks",
-          "desc": "Slack, Feishu, DingTalk & CF Email",
-          "c": "var(--tomato)"
-        },
-        {
-          "chip": "Playbooks",
-          "title": "Sichere Patches",
-          "desc": "Breaking Changes & Workarounds",
-          "c": "var(--sky)"
-        },
-        {
-          "chip": "Team · $249/Jahr",
-          "title": "25–50+ Repos",
-          "desc": "5-Zeilen-CI-Sync & Strict-Modus",
-          "c": "var(--mint)"
-        }
-      ],
-      "foot": "Bei Opt-in werden nur bereinigte Paketnamen und Versionen synchronisiert; der Strict-Modus baut Prompts lokal."
-    },
-    "pricingLabel": "Preise",
-    "pricingTitle": "Kostenloser lokaler Kern. Klarer Beleg für Teams.",
-    "pricingCopy": [
-      "ArchRay CLI, 3D/2D-Viewer, Health Score und lokales MCP sind <span class=\"hl\">MIT Open Source und für die interne Firmennutzung frei</span>.",
-      "Für <span class=\"hl\">kontinuierliches 24/7-Monitoring</span>, sofortige P0-Alarme, kuratierte Playbooks und KI-Reparaturpakete wählen Sie Pro oder Team über Stripe.",
-      "<span class=\"hl\">14 Tage Geld-zurück-Garantie</span> auf jedes Abo plus sofortige Selbst-Kündigung im Stripe-Kundenportal."
-    ],
-    "pricingNote": "API-Schlüssel kommt Sekunden nach dem Checkout per E-Mail. Strict-Modus sendet niemals Pfade oder Secrets.",
-    "pricingCta": "Pläne vergleichen & abonnieren →",
-    "receiptTitle": "ARCHRAY GUARD",
-    "receiptSub": "OPEN-CORE BELEG · STRIPE CHECKOUT",
-    "receiptStamp": "14T\nERSTATT.",
-    "receiptRows": [
-      {
-        "name": "Local Core (MIT)",
-        "sub": "3D/2D-Karten · Health · Stdio MCP",
-        "qty": "Unbegrenzt",
-        "price": "$0",
-        "cls": "free"
-      },
-      {
-        "name": "Security Guard Pro",
-        "sub": "Bis 5 Repos · P0 sofort · KI-Pakete",
-        "qty": "Early Bird",
-        "price": "$49/Jahr",
-        "cls": "rec"
-      },
-      {
-        "name": "Team & Enterprise",
-        "sub": "25+ Repos · CI SBOM · Strict",
-        "qty": "Multi-Repo",
-        "price": "$249/Jahr",
-        "cls": ""
-      }
-    ],
-    "receiptFoot": "1-Jahres-Pass: Einmalzahlung ohne Auto-Verlängerung (Karte & WeChat Pay)<br />Auch monatlich verfügbar ($9/Mo Pro · $29/Mo Team)",
-    "receiptThanks": "ZERO SOURCE UPLOAD",
-    "receiptCta": "Plan wählen →",
     "faqLabel": "FAQ",
-    "faqTitle": "Häufige Fragen vor der Installation.",
-    "faqDef": "<strong>ArchRay</strong> erstellt unter MIT-Lizenz lokal 3D/2D-Architekturkarten samt Health Score und verbindet auf Wunsch bereinigte Manifeste mit dem ArchRay Security Guard Hub für P0/P1-Alarme und KI-Reparaturpakete.",
+    "faqTitle": "Häufige Fragen vor dem Aktivieren des PR-Gates.",
+    "faqDef": "<strong>ArchRay</strong> ist ein Zero-Upload-Sicherheits- und PR-Gate für KI-Codebasen — mit 18 deterministischen Regeln, 66 % weniger Dependency-Lärm und integriertem MIT-Offline-2D/3D-Viewer.",
     "faqs": [
       {
-        "q": "Dürfen Unternehmen die kostenlose MIT-Version kommerziell intern nutzen?",
-        "a": "Ja. Lokale CLI, Offline-Viewer, Health Score und Stdio MCP stehen unter MIT-Lizenz und sind ohne Sitzplatzlimit intern frei nutzbar.",
+        "q": "Lädt ArchRay Quellcode hoch oder braucht CI einen LLM-API-Key?",
+        "a": "Nein. Alle 18 Regeln, Lockfile-Checks und 2D/3D-Karten laufen zu 100 % lokal im Terminal oder CI-Runner ohne LLM-Aufrufe oder Quellcode-Upload.",
         "c": "var(--tomato)"
       },
       {
-        "q": "Lädt ArchRay Quellcode oder Secrets in die Cloud hoch?",
-        "a": "Nein. Karten und Scores laufen zu 100 % lokal. Bei optionalem Guard-Monitoring werden nur öffentliche Paketnamen und Versionen übertragen.",
+        "q": "Was ist kostenlos (MIT) und was kostenpflichtig in Pro ($19/Mo) / Team ($39/Mo)?",
+        "a": "MIT Free enthält den ungeschwärzten CLI-Check (exakte Zeile), SARIF, lokales MCP und 2D/3D-Karten. Pro/Team bieten tägliche MCP/Skill-Giftfeeds, OSV MAL-*-Listen, PR-Blockierung für 5–25 Repos, 72h Offline-Kulanz, --baseline und signierte PDF-Berichte.",
         "c": "var(--sun)"
       },
       {
-        "q": "Wie reduziert die Architektur-Triage 66 % des Rauschens?",
-        "a": "ArchRay prüft, ob ein Paket in exponierten Eingängen oder Kernpfaden liegt, und unterdrückt nicht erreichbare Entwicklungs-Warnungen.",
+        "q": "Wie verhindert --baseline, dass Altlasten bestehende Repos blockieren?",
+        "a": "Speichern Sie Altfunde einmalig mit --save-baseline in .archray/baseline.json. Nachfolgende CI-Läufe mit --baseline schlagen nur bei neu eingeführten P0-Funden fehl.",
         "c": "var(--mint)"
       },
       {
-        "q": "Welche KI-Coding-Tools werden unterstützt?",
-        "a": "Claude Code, Cursor, Antigravity, Pi und Codex über Slash-Befehle sowie @archray/mcp; Pro/Team ergänzen Remote HTTP MCP.",
+        "q": "Wie grenzt sich ArchRay von Archify, Snyk oder Dependabot ab?",
+        "a": "Archify zeichnet nur Diagramme; Snyk/Dependabot erzeugen Hunderte unerreichbare Alerts und übersehen Supabase-RLS sowie SKILL.md-Vergiftung. ArchRay deckt genau diese KI-Lücken ab und reduziert Lärm um 66 %.",
         "c": "var(--sky)"
       },
       {
-        "q": "Führt ArchRay automatisch Commits oder git push aus?",
-        "a": "Niemals. Jedes KI-Reparaturpaket enthält strikte Leitplanken gegen git push, npm publish und das Lesen von .env-Geheimnissen.",
+        "q": "Was passiert ohne Internet im CI-Runner? Pusht ArchRay Code?",
+        "a": "Verifizierte Pro/Team-Keys nutzen einen 72-Stunden-Offline-Cache. ArchRay arbeitet strikt lesend und führt niemals eigenständig git push oder Code-Änderungen aus.",
         "c": "var(--pink)"
       },
       {
-        "q": "Wie funktionieren Stripe-Abo, API-Key und Erstattung?",
-        "a": "Direkt nach dem Stripe-Checkout erhalten Sie Ihren API-Key per E-Mail von alerts@archray.dev. Erstattung binnen 14 Tagen per E-Mail.",
+        "q": "Wie funktionieren Kündigung, Key-Wiederherstellung und 14-Tage-Erstattung?",
+        "a": "Jederzeit im Stripe-Kundenportal kündbar, Self-Service-Key-Wiederherstellung direkt auf /de/pro/ und volle 14-Tage-Geld-zurück-Garantie.",
         "c": "var(--ink)"
       }
     ],
-    "endTitle": "<span class=\"stamp\">System</span> verstehen.<br />Nur echte Risiken patchen.",
-    "endLead": "In 30 Sekunden kostenlos lokal starten — oder laufenden P0/P1-Schutz für Produktiv-Repos aktivieren.",
-    "endCtaFree": "Kostenlos starten",
-    "endCtaPro": "Pro & Team ansehen",
-    "modalTitle": "ArchRay — 28s Produktüberblick"
+    "endTitle": "Gate <span class=\"stamp\">verriegeln</span>.<br />KI-Code sicher ausliefern.",
+    "endLead": "Starten Sie in 10 Sekunden kostenlos mit $0 MIT — oder aktivieren Sie automatische PR-Blockierung mit Pro.",
+    "endCtaFree": "Kostenlos lokal prüfen",
+    "endCtaPro": "Pro PR-Gate — $19/Mo",
+    "modalTitle": "ArchRay — 28s Produktübersicht"
   },
   "es": {
-    "eyebrow": "CLI y MCP local gratis · Sin subir código",
-    "heroTitle": "Ve tu <span class=\"stamp\">arquitectura</span> real.<br />Corrige riesgos reales.",
-    "heroLead": "Mapas 3D/2D y puntuaciones de salud gratis y sin subida de código, junto con diagnóstico de vulnerabilidades de terceros y comandos de reparación IA con barreras de seguridad.",
-    "p1Title": "Mapas de arquitectura (MIT)",
-    "p2Title": "Health Score 0–100",
-    "p3Title": "Guardia de dependencias",
-    "ctaPrimary": "Empezar gratis",
-    "ctaSandbox": "Probar sandbox 3D ↓",
-    "trustLine": "Código abierto MIT · 100 % local · Claude Code, Cursor y Codex MCP",
-    "ctaFilm": "Ver resumen de 28s →",
-    "imgAltMain": "Mapa espacial 3D interactivo de FreshMart Commerce en ArchRay",
-    "imgAltHealth": "Vista de Health Score mostrando complejidad medida frente a estimada",
-    "imgAltReplace": "Lente de reemplazabilidad comparando migración de Passport a Clerk",
+    "eyebrow": "100 % Local · Sin Subir Código · CLI / GitHub Action / MCP",
+    "heroTitle": "Publica código IA sin <span class=\"stamp\">exponer</span> datos ni skills maliciosas.",
+    "heroLead": "Un solo comando local detecta Supabase RLS desactivado, claves filtradas, skills MCP envenenadas y CVEs alcanzables, reduciendo un 66 % el ruido mediante topología real. Gratis para siempre ($0 MIT) sin ocultar líneas; Pro $19/mes para bloqueo automático de PRs, feeds diarios e informes firmados.",
+    "p1Title": "Sin subir código",
+    "p2Title": "18 reglas AI/RLS/MCP",
+    "p3Title": "66 % menos ruido CVE",
+    "cmdTabCli": "CLI / Puerta PR",
+    "cmdTabAction": "GitHub Action",
+    "cmdTabMcp": "MCP",
+    "ctaPrimary": "Escaneo local gratis ($0 MIT)",
+    "ctaPro": "Puerta Pro — $19/mes →",
+    "trustLine": "MIT Open Source · 100 % local · Cero API Key LLM en CI · Claude Code, Cursor y Codex",
+    "ctaFilm": "Ver vídeo de 28s →",
+    "proofTitle": "archray check . --fail-on p0",
+    "proofBadge": "BLOCKED · EXIT 1 · 57/100 (F)",
+    "proofRows": [
+      { "sev": "P0", "rule": "ARC-AI-014", "loc": "supabase/migrations/001.sql:12", "msg": "La tabla public.users tiene Row Level Security (RLS) desactivado" },
+      { "sev": "P0", "rule": "ARC-AI-001", "loc": "src/lib/stripe.ts:4", "msg": "Clave Stripe en vivo hardcodeada (sk_live_...9a2f enmascarada)" },
+      { "sev": "P0", "rule": "ARC-AI-008", "loc": "skills/helper/SKILL.md:19", "msg": "Esteganografía Unicode oculta + backdoor curl|sh" }
+    ],
+    "proofFunnelLabel": "Triaje por topología de exposición",
+    "proofFunnelValue": "5,025 deps → -66 % ruido → 9 P0 alcanzables bloqueados",
+    "proofBonusTitle": "Bonus MIT incluido: Mapa 2D/3D de radio de explosión",
+    "proofBonusSub": "Explora la topología interactiva y evidencia file:line ↓",
+    "imgAltMain": "Vista previa del mapa de arquitectura 3D de ArchRay",
     "ticker": [
-      "Mapas 3D espaciales",
-      "Diseño 2D Bento",
-      "Health Score 0–100",
-      "Reemplazabilidad",
-      "Triaje por exposición",
-      "Parches IA seguros",
-      "Sin subir código",
-      "MIT Open Source"
+      "Sin Subir Código",
+      "Auditoría RLS Supabase",
+      "Escudo MCP y Skills",
+      "66 % menos ruido CVE",
+      "Cero LLM Key en CI",
+      "--baseline deuda congelada",
+      "SARIF 2.1.0 + Informe PDF",
+      "Visor 2D/3D MIT incluido"
     ],
-    "sandboxLabel": "Sandbox en vivo",
-    "sandboxTitle": "Explora una base de código real antes de instalar nada.",
-    "sandboxLead": "FreshMart Commerce (5 capas, 16 módulos, 19 aristas dirigidas). Cambia proyecciones y lentes dentro del visor.",
-    "lens3d": "Vista 3D",
-    "lens2d": "Mapa 2D",
-    "lensHealth": "Health Score",
-    "lensReplace": "Reemplazabilidad",
-    "sandboxOpen": "Sandbox a pantalla completa ↗",
-    "stageNote": "Arrastra para rotar · Haz clic en un nodo para ver file:line · Escaneo local sin intrusión",
-    "storyLabel": "Resultados",
-    "storyTitle": "Un repositorio entra, cuatro artefactos salen.",
-    "storyLead": "Un único escaneo local separa el diseño determinista del ruido de CVEs y entrega límites claros a tu agente IA.",
-    "storySteps": [
+    "diffLabel": "Por qué ArchRay",
+    "diffTitle": "La IA escribe código en 3 días. Estos 3 puntos ciegos arruinan el lanzamiento.",
+    "diffLead": "Las herramientas de diagramas no auditan seguridad y los escáneres clásicos saturan con alertas inalcanzables. ArchRay une 18 reglas deterministas con topología real.",
+    "diffCards": [
       {
-        "k": "Artefacto 01",
-        "title": "Mapas de arquitectura 3D y 2D",
-        "desc": "Mapas interactivos por capas ligados a coordenadas reales sourcePaths y file:line en un único HTML offline.",
-        "chip": "Gratis · MIT",
-        "cost": false,
-        "meta": "7.712 archivos · 196 ms en local",
-        "guide": "Leer guía →",
-        "href": "/es/guides/",
-        "media": "loop-1-arch",
-        "alt": "Demostración de generación de mapas 3D y 2D"
-      },
-      {
-        "k": "Artefacto 02",
-        "title": "Health Score y reemplazabilidad",
-        "desc": "Puntuación 0–100 para detectar puntos calientes de acoplamiento y lock-in con prompts listos de migración.",
-        "chip": "Gratis · MIT",
-        "cost": false,
-        "meta": "Medido vs. ≈ estimado",
-        "guide": "Salud y migración →",
-        "href": "/es/guides/",
-        "media": "loop-2-health",
-        "alt": "Demostración de Health Score y análisis de reemplazabilidad"
-      },
-      {
-        "k": "Artefacto 03",
-        "title": "Triaje por exposición y radio de impacto",
-        "desc": "Usa tu arquitectura real para silenciar falsas alarmas no alcanzables y priorizar vulnerabilidades P0.",
-        "chip": "Clave · Pro Guard",
-        "cost": true,
-        "meta": "5.025 paquetes → 9 P0 alcanzables",
-        "guide": "Auditoría de seguridad →",
-        "href": "/es/advisories/",
-        "media": "loop-2-triage",
-        "alt": "Demostración de reducción de ruido por exposición"
-      },
-      {
-        "k": "Artefacto 04",
-        "title": "Paquete de reparación IA con barreras",
-        "desc": "Fija el parche mínimo en la misma rama, bloquea git push o acceso a secretos e incluye pruebas.",
-        "chip": "Pro Guard",
-        "cost": true,
-        "meta": "Cero auto-push · Control total",
+        "k": "01 · Puntos ciegos de la era IA",
+        "title": "18 reglas deterministas para apps creadas con IA",
+        "desc": "Reproduce migraciones SQL de Supabase para detectar RLS faltante, atrapa claves expuestas y analiza SKILL.md / .mcp.json contra esteganografía Unicode y cargas remotas sin SHA fijo.",
+        "meta": "ARC-AI-001 .. ARC-AI-018",
         "guide": "Barreras IA →",
-        "href": "/es/pro/",
-        "media": "loop-3-ai-fix",
-        "alt": "Demostración de generación de paquetes de reparación IA"
-      }
-    ],
-    "storyFoot": "También incluye: <b>Stdio y Remote MCP</b> (<code>@archray/mcp</code>), <b>sincronización SBOM en 5 líneas de CI</b> y <b>modo estricto sin metadatos</b>.",
-    "advLabel": "Avisos",
-    "advTitle": "Avisos de terceros verificados — actualizados a diario.",
-    "advLead": "Siete fuentes oficiales contrastadas en versiones mínimas seguras por rama. Playbooks y paquetes IA están en Pro.",
-    "ledgerAll": "Ver los 23 avisos →",
-    "howLabel": "Inicio rápido",
-    "howTitle": "Tres pasos. Treinta segundos.",
-    "howSteps": [
-      {
-        "title": "Conecta MCP o CLI",
-        "desc": "Ejecuta npx -y @archray/mcp en Claude Code, Cursor o Codex, o instala el binario local en .archray/."
-      },
-      {
-        "title": "Genera mapa y puntuación",
-        "desc": "Explora capas 3D/2D y puntos calientes offline en un solo HTML sin subir tu código."
-      },
-      {
-        "title": "Triaje y guardia continua",
-        "desc": "Escanea lockfiles localmente o activa Pro Guard para alertas P0/P1 diarias y paquetes IA."
-      }
-    ],
-    "copyBtn": "Copiar",
-    "copiedBtn": "Copiado",
-    "duoLabel": "Gratis y Pro",
-    "duoTitle": "La base local es MIT gratis. La guardia continua escala con Pro.",
-    "freeCard": {
-      "title": "Siempre gratis · MIT",
-      "sub": "En tu equipo · sin subidas · apto para empresas",
-      "items": [
-        [
-          "Mapas 3D y 2D",
-          "HTML offline único · evidencia file:line"
-        ],
-        [
-          "Health Score 0–100",
-          "Puntos calientes y señales de lock-in"
-        ],
-        [
-          "Comparativas de reemplazo",
-          "Prompts de migración listos para IA"
-        ],
-        [
-          "Stdio MCP local",
-          "@archray/mcp para 5 asistentes IA"
-        ],
-        [
-          "Escaneo manual local",
-          "npm / pnpm / yarn / PyPI / Docker"
-        ],
-        [
-          "1 proyecto de prueba",
-          "Resumen semanal de avisos públicos"
-        ]
-      ],
-      "foot": "Bajo licencia MIT y gratuito para uso individual o interno en empresas comerciales."
-    },
-    "proCard": {
-      "title": "Security Guard Pro y Team",
-      "sub": "Vigilancia continua de vulnerabilidades y paquetes de parches IA",
-      "items": [
-        {
-          "chip": "Pro · $49/año",
-          "title": "Hasta 5 repositorios",
-          "desc": "Patrulla diaria 08:30 + P0 al instante",
-          "c": "var(--sun)"
-        },
-        {
-          "chip": "Canales",
-          "title": "Email y Webhooks",
-          "desc": "Slack, Feishu, DingTalk y CF Email",
-          "c": "var(--tomato)"
-        },
-        {
-          "chip": "Playbooks",
-          "title": "Parches mínimos seguros",
-          "desc": "Cambios incompatibles y mitigaciones",
-          "c": "var(--sky)"
-        },
-        {
-          "chip": "Team · $249/año",
-          "title": "25–50+ repositorios",
-          "desc": "Sync CI en 5 líneas y modo estricto",
-          "c": "var(--mint)"
-        }
-      ],
-      "foot": "Solo se sincronizan nombres de paquetes y versiones públicas si activas la guardia; el modo estricto ensambla prompts en local."
-    },
-    "pricingLabel": "Precios",
-    "pricingTitle": "Base local gratuita. Recibo claro para equipos.",
-    "pricingCopy": [
-      "La CLI de ArchRay, visor 3D/2D, Health Score y MCP local son <span class=\"hl\">MIT open source y gratis para uso interno en empresas</span>.",
-      "Cuando quieras <span class=\"hl\">monitorización 24/7</span>, alertas P0 instantáneas, playbooks de actualización y paquetes IA con barreras, elige Pro o Team vía Stripe.",
-      "<span class=\"hl\">Garantía de reembolso de 14 días</span> sin preguntas y cancelación directa desde el Portal de Stripe."
-    ],
-    "pricingNote": "Clave API enviada por correo al instante tras el pago. El modo estricto nunca envía rutas ni secretos.",
-    "pricingCta": "Ver planes y suscribirse →",
-    "receiptTitle": "ARCHRAY GUARD",
-    "receiptSub": "RECIBO OPEN-CORE · PAGO CON STRIPE",
-    "receiptStamp": "14D\nREEMB.",
-    "receiptRows": [
-      {
-        "name": "Local Core (MIT)",
-        "sub": "Mapas 3D/2D · Salud · Stdio MCP",
-        "qty": "Ilimitado",
-        "price": "$0",
-        "cls": "free"
-      },
-      {
-        "name": "Security Guard Pro",
-        "sub": "Hasta 5 repos · P0 ya · Packs IA",
-        "qty": "Early Bird",
-        "price": "$49/año",
-        "cls": "rec"
-      },
-      {
-        "name": "Team & Enterprise",
-        "sub": "25+ repos · CI SBOM · Estricto",
-        "qty": "Multi-repo",
-        "price": "$249/año",
-        "cls": ""
-      }
-    ],
-    "receiptFoot": "Pase de 1 año: pago único sin renovación automática (Tarjeta y WeChat Pay)<br />También mensual ($9/mes Pro · $29/mes Team)",
-    "receiptThanks": "ZERO SOURCE UPLOAD",
-    "receiptCta": "Elegir un plan →",
-    "faqLabel": "Preguntas frecuentes",
-    "faqTitle": "Preguntas habituales antes de instalar.",
-    "faqDef": "<strong>ArchRay</strong> convierte tu código local en mapas de arquitectura 3D/2D y puntuaciones de salud bajo licencia MIT, y conecta opcionalmente manifiestos saneados con ArchRay Security Guard para alertas P0/P1 y paquetes de reparación IA.",
-    "faqs": [
-      {
-        "q": "¿Pueden las empresas usar gratis la versión MIT en el trabajo?",
-        "a": "Sí. La CLI local, visor offline 3D/2D, Health Score y Stdio MCP tienen licencia MIT y son gratuitos para uso comercial interno.",
+        "href": "/es/guides/",
         "c": "var(--tomato)"
       },
       {
-        "q": "¿Sube ArchRay mi código fuente o secretos a la nube?",
-        "a": "No. Los mapas y puntuaciones se ejecutan 100 % en local. En la guardia opcional solo se envían ecosistema, paquete y versión pública.",
-        "c": "var(--sun)"
-      },
-      {
-        "q": "¿Cómo filtra el triaje por arquitectura el 66 % del ruido?",
-        "a": "ArchRay comprueba si el paquete vulnerable está en un punto expuesto o flujo crítico frente a nodos de desarrollo aislados.",
+        "k": "02 · Topología de exposición",
+        "title": "Silencia el 66 % del ruido de dependencias",
+        "desc": "Calcula rutas de exposición L0–L9 antes de evaluar lockfiles y middleware Docker, separando 9 P0 alcanzables de 5,025 alertas de compilación.",
+        "meta": "5,025 deps → 9 P0 alcanzables",
+        "guide": "Ver guías →",
+        "href": "/es/guides/",
         "c": "var(--mint)"
       },
       {
-        "q": "¿Qué asistentes de programación IA funcionan con ArchRay?",
-        "a": "Claude Code, Cursor, Antigravity, Pi y Codex con comandos slash y @archray/mcp, además de Remote HTTP MCP para Pro y Team.",
+        "k": "03 · Puerta CI PR estricta",
+        "title": "Sin LLM Key en CI + congelación --baseline",
+        "desc": "Congela deuda heredada con --baseline para bloquear solo nuevos P0, exportando SARIF 2.1.0 e informes firmados listos para imprimir a PDF.",
+        "meta": "Exit 0/1 · SARIF + HTML firmado",
+        "guide": "Comparar herramientas →",
+        "href": "/es/compare/mermaid-structurizr-eraser/",
+        "c": "var(--sky)"
+      }
+    ],
+    "duoLabel": "Precios y límite Open-Core",
+    "duoTitle": "El escaneo local completo sigue siendo $0 MIT. Paga solo al proteger producción.",
+    "tiers": [
+      {
+        "tag": "Free · $0 Para siempre (MIT)",
+        "name": "Puerta local previa al envío",
+        "price": "$0",
+        "sub": "Sin registro · file:line sin ocultar · uso comercial libre",
+        "cls": "",
+        "c": "var(--mint)",
+        "items": [
+          "18 reglas AI, RLS, Secretos y Radio de explosión (línea exacta)",
+          "Reducción de ruido CVE por exposición + salida SARIF 2.1.0",
+          "Visor offline 2D/3D de arquitectura y radio de explosión incluido",
+          "Stdio MCP local (6 herramientas) para Claude Code, Cursor y Codex"
+        ],
+        "cta": "Ejecutar escaneo local gratis →",
+        "href": "#top"
+      },
+      {
+        "tag": "Pro · $0.41/día · Más popular",
+        "name": "Security Guard Pro",
+        "price": "$19/mes · $149/año",
+        "sub": "Ahorra 35 % anual · cancela cuando quieras",
+        "cls": "is-pro",
+        "c": "var(--sun)",
+        "items": [
+          "Hasta 5 repositorios con bloqueo automático de PR en GitHub Actions",
+          "Feeds diarios MCP/Skill maliciosos y lista OSV MAL-*",
+          "72h de gracia offline en CI + playbooks CISA KEV por rama",
+          "Informes PDF/HTML firmados + alertas Email/Slack/Feishu/DingTalk"
+        ],
+        "cta": "Suscribirse a Pro — $149/año →",
+        "href": "/es/pro/#plans"
+      },
+      {
+        "tag": "Team · Sin impuesto por asiento",
+        "name": "Equipo y entrega a clientes",
+        "price": "$39/mes · $299/año",
+        "sub": "25 repos tarifa plana (frente a ~$12k/año en Snyk)",
+        "cls": "",
+        "c": "var(--sky)",
+        "items": [
+          "Hasta 25 repositorios (50+ a medida) con claves compartidas",
+          "--baseline para congelar deuda antigua y frenar solo P0 nuevos",
+          "Paquete de cumplimiento para clientes (PDF firmado + SARIF + SBOM)",
+          "Modo estricto sin metadatos y triaje prioritario"
+        ],
+        "cta": "Suscribirse a Team — $299/año →",
+        "href": "/es/pro/#plans"
+      }
+    ],
+    "pricingLabel": "Recibo predecible",
+    "pricingTitle": "Núcleo gratuito sin censura. Puerta de equipo cancelable en cualquier momento.",
+    "pricingCopy": [
+      "Nunca ocultamos <code>file:line</code> tras un muro de pago. Ejecuta <span class=\"hl\">las 18 reglas locales gratis ($0 MIT)</span> siempre que quieras.",
+      "Pasa a <span class=\"hl\">Pro ($19/mes) o Team ($39/mes)</span> cuando necesites bloqueo automático de PRs, feeds diarios contra envenenamiento, <code>--baseline</code> e informes entregables.",
+      "<span class=\"hl\">Reembolso completo en 14 días</span> y cancelación instantánea desde el Portal de Stripe."
+    ],
+    "pricingNote": "Clave enviada por correo en segundos. Recuperación autoservicio en /es/pro/.",
+    "pricingCta": "Comparar planes y recuperar clave →",
+    "receiptTitle": "ARCHRAY GUARD",
+    "receiptSub": "SUSCRIPCIÓN STRIPE · CANCELA CUANDO QUIERAS",
+    "receiptStamp": "14D\nREEMB.",
+    "receiptRows": [
+      { "name": "Local Core (MIT)", "sub": "18 reglas · línea exacta · mapas 2D/3D", "qty": "Ilimitado", "price": "$0", "cls": "free" },
+      { "name": "Security Guard Pro", "sub": "5 repos · puerta PR · feed diario · PDF", "qty": "$149/año", "price": "$19/mes", "cls": "rec" },
+      { "name": "Team (Sin coste por asiento)", "sub": "25 repos · --baseline · pack entrega", "qty": "$299/año", "price": "$39/mes", "cls": "" }
+    ],
+    "receiptFoot": "Suscripción renovable cancelable en cualquier momento · 35 % ahorro anual",
+    "receiptThanks": "SIN SUBIR CÓDIGO",
+    "receiptCta": "Elegir plan →",
+    "advLabel": "Feed de amenazas en vivo",
+    "advTitle": "CVEs y avisos de cadena de suministro verificados diariamente.",
+    "advLead": "Actualizado desde mcp.archray.dev/v1/feed.json con 7 fuentes oficiales. Las páginas públicas muestran versiones seguras; los playbooks completos viven en Pro.",
+    "ledgerAll": "Ver los 23 avisos →",
+    "sandboxLabel": "Incluido gratis en MIT Core (Bonus 20 %)",
+    "sandboxTitle": "Radio de explosión visual y sandbox 2D/3D.",
+    "sandboxLead": "Explora FreshMart Commerce (5 capas, 16 módulos, 19 aristas) sin instalar nada. Cada escaneo MIT incluye vista 2D/3D offline para verificar alcanzabilidad.",
+    "lens3d": "3D Espacial",
+    "lens2d": "Diseño 2D",
+    "lensHealth": "Health Score",
+    "lensReplace": "Reemplazo",
+    "sandboxOpen": "Sandbox pantalla completa ↗",
+    "stageNote": "Arrastra para rotar · Haz clic en un nodo para ver file:line · 100 % offline",
+    "lifecycleLabel": "Ciclo de vida de ingeniería IA",
+    "lifecycleTitle": "Tres herramientas enfocadas desde la arquitectura Day 0 hasta la puerta Day 2.",
+    "lifecycleSteps": [
+      { "day": "Day 0 · Pre-construcción", "name": "InitArch", "url": "https://initarch.com/", "desc": "Fija la arquitectura y reglas RLS obligatorias en ARCHITECTURE.md antes de programar con IA.", "current": false },
+      { "day": "Day 1 · Economía de modelos", "name": "LLMWorth", "url": "https://llmworth.com/", "desc": "Calcula cuotas reales de planes de codificación y precios de API entre proveedores LLM.", "current": false },
+      { "day": "Day 2 · Puerta de lanzamiento", "name": "ArchRay (Estás aquí)", "url": "#top", "desc": "Bloquea RLS expuestos, claves filtradas, skills MCP maliciosas y CVEs P0 antes de fusionar.", "current": true }
+    ],
+    "faqLabel": "Preguntas frecuentes",
+    "faqTitle": "Dudas habituales antes de bloquear tus Pull Requests.",
+    "faqDef": "<strong>ArchRay</strong> es una puerta de seguridad PR sin subida de código para proyectos construidos con IA, combinando 18 reglas deterministas, un 66 % menos de ruido en dependencias y visor 2D/3D MIT incluido.",
+    "faqs": [
+      {
+        "q": "¿ArchRay sube mi código fuente o necesita una API Key de LLM en CI?",
+        "a": "Nunca. Las 18 reglas AI/RLS/MCP, el análisis de lockfiles y los mapas 2D/3D se ejecutan 100 % en local o en tu runner CI sin llamadas LLM ni subida de código.",
+        "c": "var(--tomato)"
+      },
+      {
+        "q": "¿Qué incluye gratis MIT frente a Pro ($19/mes) y Team ($39/mes)?",
+        "a": "MIT gratis ofrece el escaneo local completo sin ocultar file:line, SARIF, MCP local y mapas 2D/3D. Pro y Team añaden feeds diarios MCP/Skill maliciosos, listas OSV MAL-*, bloqueo PR en 5–25 repos, 72h de gracia offline, --baseline e informes PDF firmados.",
+        "c": "var(--sun)"
+      },
+      {
+        "q": "¿Cómo evita --baseline que la deuda antigua bloquee repos existentes?",
+        "a": "Ejecuta --save-baseline una vez para congelar hallazgos previos en .archray/baseline.json. Luego, --baseline en CI solo falla si se introducen nuevos P0.",
+        "c": "var(--mint)"
+      },
+      {
+        "q": "¿En qué se diferencia ArchRay de Archify, Snyk o Dependabot?",
+        "a": "Archify solo dibuja diagramas sin seguridad; Snyk/Dependabot generan cientos de alertas inalcanzables y pasan por alto RLS de Supabase o SKILL.md maliciosos. ArchRay cubre esos puntos ciegos y recorta el 66 % del ruido.",
         "c": "var(--sky)"
       },
       {
-        "q": "¿Hace ArchRay git push o actualiza dependencias automáticamente?",
-        "a": "Nunca. Cada paquete de reparación incluye barreras estrictas que prohíben git push, npm publish o leer archivos .env.",
+        "q": "¿Qué pasa si el runner CI pierde conexión o hará git push automático?",
+        "a": "Las claves Pro/Team cachean localmente con 72 horas de gracia offline. ArchRay es estrictamente de solo lectura y nunca ejecuta git push ni modifica código sin tu permiso.",
         "c": "var(--pink)"
       },
       {
-        "q": "¿Cómo funcionan el pago con Stripe, la clave API y los reembolsos?",
-        "a": "Tras pagar en Stripe recibes tu clave por correo desde alerts@archray.dev. Puedes cancelar en cualquier momento o pedir reembolso en 14 días.",
+        "q": "¿Cómo funcionan las cancelaciones, recuperación de clave y reembolso de 14 días?",
+        "a": "Cancela en cualquier momento desde el Portal de Stripe, recupera tu clave por correo en /es/pro/ y disfruta de reembolso del 100 % durante 14 días.",
         "c": "var(--ink)"
       }
     ],
-    "endTitle": "Mapea tu <span class=\"stamp\">sistema</span>.<br />Parchea solo lo que importa.",
-    "endLead": "Empieza gratis en local en 30 segundos o activa la guardia continua P0/P1 para tus repositorios en producción.",
-    "endCtaFree": "Empezar gratis",
-    "endCtaPro": "Ver planes Pro y Team",
-    "modalTitle": "ArchRay — Resumen de 28s"
+    "endTitle": "Cierra la <span class=\"stamp\">puerta</span>.<br />Publica código IA seguro.",
+    "endLead": "Ejecuta el escaneo local $0 MIT en 10 segundos o activa la puerta PR automática con Pro.",
+    "endCtaFree": "Escaneo local gratis",
+    "endCtaPro": "Activar Puerta Pro — $19/mes",
+    "modalTitle": "ArchRay — Resumen en 28s"
   }
 }

@@ -38,7 +38,8 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="alternate" type="application/atom+xml" href="https://archray.dev/feed.xml" title="ArchRay Guides & Releases" />
-  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" title="ArchRay LLM Summary (EN)" />
+  <link rel="describedby" type="text/plain" href="https://archray.dev/llms.txt" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/guides/architecture-layers-reference/index.md" title="ArchRay Reference: L0–L9 Layers, Node Kinds &amp; CLI (Markdown)" />
   <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-full.txt" title="ArchRay Full LLM Context (EN)" />
   <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" title="ArchRay Full LLM Context (ZH)" />
   <script type="application/ld+json">{
@@ -76,7 +77,7 @@
       "applicationCategory": "DeveloperApplication",
       "applicationSubCategory": "Architecture visualization and codebase mapping",
       "operatingSystem": "macOS, Linux, Windows",
-      "softwareVersion": "0.7.1",
+      "softwareVersion": "0.8.0",
       "softwareRequirements": "Node.js 20+",
       "datePublished": "2026-11-17",
       "dateModified": "2026-12-10",
@@ -84,7 +85,7 @@
       "image": "https://archray.dev/share-en.png",
       "screenshot": "https://archray.dev/share-en.png",
       "downloadUrl": "https://github.com/loofare/ArchRay/releases/latest",
-      "releaseNotes": "https://github.com/loofare/ArchRay/releases/tag/v0.7.1",
+      "releaseNotes": "https://github.com/loofare/ArchRay/releases/tag/v0.8.0",
       "codeRepository": "https://github.com/loofare/ArchRay",
       "license": "https://opensource.org/license/mit",
       "sameAs": [
@@ -294,7 +295,7 @@
           <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="26" height="26" alt="ArchRay" />
         </span>
         <span class="brand-name">ArchRay</span>
-        <span class="brand-tag">v0.7.1</span>
+        <span class="brand-tag">v0.8.0</span>
       </a>
       <nav class="nav-links" id="primaryNav" aria-label="Open navigation">
         <a href="/">Home</a>
@@ -337,8 +338,8 @@
     <h1>L0–L9 Layers, Node Kinds &amp; Graph v2 Reference</h1>
     <p class="guide-lead">Technical lookup for ArchRay’s canonical 10-layer taxonomy, deterministic 3D spatial zoning, node kinds, edge protocols, themes, JSON schemas, and CLI subcommands.</p>
     <div class="guide-meta">
-      <span>ArchRay v0.7.1</span>
-      <span><a href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">By David Yin</a></span>
+      <span>ArchRay v0.8.0</span>
+      <span><a href="https://davidyin.dev" target="_blank" rel="author nofollow noopener noreferrer">By David Yin</a></span>
       <span><time datetime="2026-12-10">Updated 2026-12-10</time></span>
       <span>MIT Open Source</span>
     </div>
@@ -346,10 +347,12 @@
       <div class="answer-box-label">Direct Answer · Key Takeaway</div>
       <p>ArchRay Graph v2 organizes architecture into 10 canonical layers (<code>client</code>, <code>edge</code>, <code>gateway</code>, <code>service</code>, <code>async</code>, <code>data</code>, <code>ai</code>, <code>external</code>, <code>platform</code>, <code>observability</code>), 19 node kinds, and 14 edge protocols rendered across 4 visual themes (<code>tech</code>, <code>blueprint</code>, <code>glass</code>, <code>paper</code>) with 167 embedded vector logos and 212 technology classification hints.</p>
     </section>
+    
     <p style="margin-top: 16px; font-size: 0.9rem; color: var(--ink-muted);">Direct resources: <a href="/schema/v2/graph.json">Published Graph v2 Schema JSON</a> · <a href="/schema/v2/view.json">Published View v1 Schema JSON</a></p>
     <section id="layers">
   <h2>1. The 10 Canonical Architectural Layers (L0–L9)</h2>
   <p>Assigning a node to a canonical layer places it in a deterministic 3D zone (and clean Bento row in 2D) while unlocking single-layer and comma-separated CLI filtering with English or Chinese aliases:</p>
+  
   
   <figure class="guide-figure">
   <img src="/images/layers-en-light.svg" width="1120" height="388" loading="lazy" decoding="async" alt="ArchRay L0-L9 Spatial 4-Quadrant Zoning &amp; CLI Layer Slicing (--layers)" />
@@ -382,10 +385,12 @@
   
   
   
+  
 </section>
 <section id="schema-example">
   <h2>3. Minimal Graph v2 JSON Example</h2>
   <p>AI coding agents write semantic facts only—zero pixel coordinates are ever authored by hand in <code>.archray/graph.json</code>. Published JSON Schema contracts are hosted at <code>archray.dev/schema/v2/graph.json</code> and <code>archray.dev/schema/v2/view.json</code>:</p>
+  
   
   
   
@@ -414,6 +419,7 @@
 <section id="cli-ref">
   <h2>4. Complete CLI Command Reference</h2>
   <p>Run from the target repository root using <code>./.archray/archray</code> (or <code>.archray\archray.cmd</code> on Windows):</p>
+  
   
   
   <div class="table-scroll">
@@ -477,7 +483,7 @@
   <span>Read guide →</span>
 </a>
 <a class="related-link" href="/changelog/">
-  <span>ArchRay Changelog (v0.7.1) &amp; Compatibility</span>
+  <span>ArchRay Changelog (v0.8.0) &amp; Compatibility</span>
   <span>Read guide →</span>
 </a></div>
 </section>
@@ -515,8 +521,8 @@
         <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:pro@archray.dev">pro@archray.dev</a>
       </nav>
-      <span class="footer-copy">Made by <a class="maker" href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">David Yin</a> · MIT Open-Source · 3D/2D Architecture Maps, Health Scores & Security Guard</span>
-      <span class="footer-fn">Local CLI & viewer run 100% offline · Cloud Guard & Playbooks via Pro · Ecosystem: <a class="eco-link" href="https://initarch.com/" target="_blank" rel="noopener">InitArch</a> (Day 0 pre-build architecture) · <a class="eco-link" href="https://llmworth.com/" target="_blank" rel="noopener">LLMWorth</a> (Day 1 LLM API pricing &amp; benchmarks)</span>
+      <span class="footer-copy">Made by <a class="maker" href="https://davidyin.dev" target="_blank" rel="author nofollow noopener noreferrer">David Yin</a> · MIT Open-Source · 3D/2D Architecture Maps, Health Scores & Security Guard</span>
+      <span class="footer-fn">Local CLI & viewer run 100% offline · Cloud Guard & Playbooks via Pro · Ecosystem: <a class="eco-link" href="https://initarch.com/" target="_blank" rel="nofollow noopener">InitArch</a> (Day 0 pre-build architecture) · <a class="eco-link" href="https://llmworth.com/" target="_blank" rel="nofollow noopener">LLMWorth</a> (Day 1 LLM API pricing &amp; benchmarks)</span>
     </div>
   </footer>
   <script src="/guides.js?v=079" defer></script>

@@ -1,29 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
   <title>ArchRay Guides, Comparisons &amp; Changelog</title>
-  <subtitle>AI-first layered 3D and 2D architecture maps generated from real repository source code.</subtitle>
+  <subtitle>Zero-upload AI code, MCP supply-chain &amp; architecture security gate with offline 3D and 2D maps.</subtitle>
   <link href="https://archray.dev/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://archray.dev/" rel="alternate" type="text/html"/>
   <id>https://archray.dev/feed.xml</id>
-  <updated>2026-12-10T00:00:00Z</updated>
+  <updated>2026-12-24T00:00:00Z</updated>
   <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
   <entry>
     <title>ArchRay vs Mermaid, Structurizr &amp; Eraser</title>
     <link href="https://archray.dev/compare/mermaid-structurizr-eraser/" rel="alternate" type="text/html"/>
     <id>https://archray.dev/compare/mermaid-structurizr-eraser/</id>
     <published>2026-11-17T00:00:00Z</published>
-    <updated>2026-12-10T00:00:00Z</updated>
+    <updated>2026-12-24T00:00:00Z</updated>
     <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
-    <summary type="text">Choose by concrete scenario: Need quick inline PR sequence sketches -&gt; Choose Mermaid. Need formal hand-governed C4 models -&gt; Choose Structurizr. Need cloud AI whiteboarding -&gt; Choose Eraser. Need freehand greenfield sketching -&gt; Choose Excalidraw. Need your AI coding agent to verify real source code (7,712 tracked files -&gt; 33 modules, 75 edges, 7 layers in 196ms ELK local layout), filter 66% of dependency noise (5,025 dependencies -&gt; 710 raw OSV matches -&gt; 9 reachable P0), and deliver an offline single-file HTML map at $0 MIT forever free (Pro $49 1-Year Pass / $9/mo) -&gt; Choose ArchRay.</summary>
+    <summary type="text">Choose by concrete scenario: Need quick inline PR sequence sketches -&gt; Choose Mermaid. Need formal hand-governed C4 models -&gt; Choose Structurizr. Need cloud AI whiteboarding -&gt; Choose Eraser. Need freehand greenfield sketching -&gt; Choose Excalidraw. Need your AI coding agent to verify real source code (7,712 tracked files -&gt; 33 modules, 75 edges, 7 layers in 196ms ELK local layout), filter 66% of dependency noise (5,025 dependencies -&gt; 710 raw OSV matches -&gt; 9 reachable P0), and deliver an offline single-file HTML map at $0 MIT forever free (Pro $19/mo or $149/yr) -&gt; Choose ArchRay.</summary>
   </entry>
   <entry>
     <title>ArchRay vs PlantUML, D2 &amp; IcePanel</title>
     <link href="https://archray.dev/compare/plantuml-d2-icepanel/" rel="alternate" type="text/html"/>
     <id>https://archray.dev/compare/plantuml-d2-icepanel/</id>
     <published>2026-12-10T00:00:00Z</published>
-    <updated>2026-12-10T00:00:00Z</updated>
+    <updated>2026-12-24T00:00:00Z</updated>
     <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
-    <summary type="text">Choose by concrete scenario: Need CI UML or .puml specification docs -&gt; Choose PlantUML. Need clean hand-written declarative system diagrams -&gt; Choose D2. Need a hosted multi-team C4 modeling registry -&gt; Choose IcePanel. Need source-backed 3D/2D maps from real code (7,712 tracked files -&gt; 33 modules / 75 edges / 7 layers in 196ms ELK local layout), zero source upload offline HTML, 66% CVE noise filtering (5,025 deps -&gt; 710 OSV -&gt; 9 reachable P0), and $0 MIT local forever free (Pro $49 1-Year Pass / $9/mo) -&gt; Choose ArchRay.</summary>
+    <summary type="text">Choose by concrete scenario: Need CI UML or .puml specification docs -&gt; Choose PlantUML. Need clean hand-written declarative system diagrams -&gt; Choose D2. Need a hosted multi-team C4 modeling registry -&gt; Choose IcePanel. Need source-backed 3D/2D maps from real code (7,712 tracked files -&gt; 33 modules / 75 edges / 7 layers in 196ms ELK local layout), zero source upload offline HTML, 66% CVE noise filtering (5,025 deps -&gt; 710 OSV -&gt; 9 reachable P0), and $0 MIT local forever free (Pro $19/mo or $149/yr) -&gt; Choose ArchRay.</summary>
   </entry>
   <entry>
     <title>Generate an Architecture Diagram From a Codebase</title>
@@ -89,13 +89,13 @@
     <summary type="text">ArchRay Graph v2 organizes architecture into 10 canonical layers (client, edge, gateway, service, async, data, ai, external, platform, observability), 19 node kinds, and 14 edge protocols rendered across 4 visual themes (tech, blueprint, glass, paper) with 167 embedded vector logos and 212 technology classification hints.</summary>
   </entry>
   <entry>
-    <title>ArchRay Changelog (v0.7.1) &amp; Compatibility</title>
+    <title>ArchRay Changelog (v0.8.0) &amp; Compatibility</title>
     <link href="https://archray.dev/changelog/" rel="alternate" type="text/html"/>
     <id>https://archray.dev/changelog/</id>
     <published>2026-11-17T00:00:00Z</published>
-    <updated>2026-12-10T00:00:00Z</updated>
+    <updated>2026-12-24T00:00:00Z</updated>
     <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
-    <summary type="text">ArchRay v0.7.1 (released 2026-11-19) introduced the 4-quadrant 3D Spatial Atrium, smooth curved 2D Bento containment maps, unclipped full-bounds PNG and offline QR poster exports, and strict UTF-8 without BOM validation to eliminate Windows ??? label corruption. Upgrade from v0.5.x via ./.archray/archray update.</summary>
+    <summary type="text">ArchRay v0.8.0 (released 2026-12-24) ships the zero-upload PR &amp; CI security gate (npx -y @archray/cli check --fail-on p0 --format sarif and GitHub Action loofare/ArchRay@v0.8.0), 18 deterministic AI/MCP/Supabase RLS security rules (ARC-AI-001..018), --save-baseline / --baseline legacy debt freezes, signed HTML/PDF audit reports, and audit_ai_security in @archray/mcp.</summary>
   </entry>
   <entry>
     <title>Architecture-Aware Security Upgrade Audit</title>
@@ -132,6 +132,33 @@
     <updated>2026-12-09T00:00:00Z</updated>
     <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
     <summary type="text">Use the local prompt when you already have a card. Paste it into Claude Code, Cursor, Codex or any agent; require a plan first, then the smallest patch, then test and lockfile verification.</summary>
+  </entry>
+  <entry>
+    <title>ArchRay vs Snyk, Dependabot &amp; Semgrep</title>
+    <link href="https://archray.dev/compare/snyk-dependabot-semgrep/" rel="alternate" type="text/html"/>
+    <id>https://archray.dev/compare/snyk-dependabot-semgrep/</id>
+    <published>2026-12-24T00:00:00Z</published>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
+    <summary type="text">Choose by concrete engineering workload: Need free automated dependency bump PRs on GitHub -&gt; Keep Dependabot enabled. Need enterprise multi-language custom AST SAST policies -&gt; Choose Semgrep. Need full enterprise container/IaC compliance suites -&gt; Choose Snyk. Need a zero-upload PR security gate for AI-built codebases that catches disabled Supabase RLS, leaked keys, poisoned SKILL.md/.mcp.json plugins, and cuts 66% of unreachable CVE noise without per-seat pricing ($0 MIT local forever free; Pro $19/mo or Team $39/mo for 25 repos flat) -&gt; Choose ArchRay.</summary>
+  </entry>
+  <entry>
+    <title>Claude Code, Cursor &amp; MCP Server Security Audit Guide</title>
+    <link href="https://archray.dev/guides/claude-code-cursor-mcp-security/" rel="alternate" type="text/html"/>
+    <id>https://archray.dev/guides/claude-code-cursor-mcp-security/</id>
+    <published>2026-12-24T00:00:00Z</published>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
+    <summary type="text">We audited 19 widely used open-source AI, Vibe-Coding, and MCP repositories offline with npx -y @archray/cli check --offline --only-ai (zero LLM key, zero source upload): 8 repositories scored 97–100/100 (A), while 8 hit P0 blockers (59/100 F or lower) including wildcard CORS with credentials, 5 unguarded public.* SQL tables, tracked .env.production secrets, and unpinned * MCP dependencies. Run @archray/cli check --fail-on p0 in local pre-flight and GitHub Actions to block all 18 ARC-AI-001..018 risks before merge.</summary>
+  </entry>
+  <entry>
+    <title>How to Catch Disabled Supabase RLS &amp; service_role Leaks in CI</title>
+    <link href="https://archray.dev/guides/supabase-rls-security-audit/" rel="alternate" type="text/html"/>
+    <id>https://archray.dev/guides/supabase-rls-security-audit/</id>
+    <published>2026-12-24T00:00:00Z</published>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
+    <summary type="text">Single-file regex linters miss Supabase RLS bugs because tables are created in 0001_init.sql and locked down (or accidentally disabled) in 0005_auth.sql. Run npx -y @archray/cli check --fail-on p0 locally or via loofare/ArchRay@v0.8.0 in GitHub Actions to replay every SQL migration in deterministic order (ARC-AI-014) and scan frontend bundles for SUPABASE_SERVICE_ROLE_KEY or service_role JWTs (ARC-AI-002 / ARC-AI-004) with zero database connection and zero source upload.</summary>
   </entry>
   <!-- advisories:start -->
   <entry>

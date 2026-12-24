@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArchRay vs Snyk, Dependabot &amp; Semgrep: PR Security Gate</title>
+  <meta name="description" content="Compare Snyk, GitHub Dependabot, Semgrep, and ArchRay on reachable CVE noise filtering (66% cut), Supabase RLS checks, MCP skill poisoning, and pricing." />
+  <meta name="keywords" content="Snyk alternative, Dependabot alternative, Snyk vs Dependabot, Semgrep vs Snyk, AI code security gate, reachable vulnerabilities" />
+  <meta name="author" content="David Yin" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+  <meta name="theme-color" content="#FBF6EC" />
+  <meta property="og:title" content="ArchRay vs Snyk, Dependabot &amp; Semgrep: PR Security Gate" />
+  <meta property="og:description" content="Compare Snyk, GitHub Dependabot, Semgrep, and ArchRay on reachable CVE noise filtering (66% cut), Supabase RLS checks, MCP skill poisoning, and pricing." />
+  <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2026-12-24" />
+  <meta property="article:modified_time" content="2026-12-24" />
+  <meta property="article:author" content="David Yin" />
+  <meta property="article:section" content="Security Comparisons" />
+  <meta property="og:url" content="https://archray.dev/compare/snyk-dependabot-semgrep/" />
+  <meta property="og:site_name" content="ArchRay" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="og:image" content="https://archray.dev/share-en.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="ArchRay share card: a 3D architecture X-ray of your codebase" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ArchRay vs Snyk, Dependabot &amp; Semgrep: PR Security Gate" />
+  <meta name="twitter:description" content="Compare Snyk, GitHub Dependabot, Semgrep, and ArchRay on reachable CVE noise filtering (66% cut), Supabase RLS checks, MCP skill poisoning, and pricing." />
+  <meta name="twitter:image" content="https://archray.dev/share-en.png" />
+  <meta name="twitter:image:alt" content="ArchRay share card: a 3D architecture X-ray of your codebase" />
+  <link rel="canonical" href="https://archray.dev/compare/snyk-dependabot-semgrep/" />
+  <link rel="alternate" hreflang="en" href="https://archray.dev/compare/snyk-dependabot-semgrep/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/compare/snyk-dependabot-semgrep/" />
+  <link rel="alternate" hreflang="x-default" href="https://archray.dev/compare/snyk-dependabot-semgrep/" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" href="https://archray.dev/feed.xml" title="ArchRay Guides & Releases" />
+  <link rel="describedby" type="text/plain" href="https://archray.dev/llms.txt" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/compare/snyk-dependabot-semgrep/index.md" title="ArchRay vs Snyk, Dependabot &amp; Semgrep: PR Security Gate (Markdown)" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-full.txt" title="ArchRay Full LLM Context (EN)" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" title="ArchRay Full LLM Context (ZH)" />
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://archray.dev/#website",
+      "url": "https://archray.dev/",
+      "name": "ArchRay",
+      "description": "AI-first layered architecture visualiser that turns real repository source into offline 3D/2D single-file HTML maps with file-and-line evidence.",
+      "inLanguage": [
+        "en",
+        "zh-CN"
+      ],
+      "publisher": {
+        "@id": "https://davidyin.dev/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://davidyin.dev/#person",
+      "name": "David Yin",
+      "url": "https://davidyin.dev",
+      "email": "hello@archray.dev",
+      "sameAs": [
+        "https://github.com/loofare"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://archray.dev/#software",
+      "name": "ArchRay",
+      "description": "AI-first codebase architecture visualiser for Claude Code, Cursor, Antigravity, Pi, and Codex that builds offline single-file 3D/2D HTML architecture maps grounded in verified source paths.",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "Architecture visualization and codebase mapping",
+      "operatingSystem": "macOS, Linux, Windows",
+      "softwareVersion": "0.8.0",
+      "softwareRequirements": "Node.js 20+",
+      "datePublished": "2026-11-17",
+      "dateModified": "2026-12-24",
+      "url": "https://archray.dev/",
+      "image": "https://archray.dev/share-en.png",
+      "screenshot": "https://archray.dev/share-en.png",
+      "downloadUrl": "https://github.com/loofare/ArchRay/releases/latest",
+      "releaseNotes": "https://github.com/loofare/ArchRay/releases/tag/v0.8.0",
+      "codeRepository": "https://github.com/loofare/ArchRay",
+      "license": "https://opensource.org/license/mit",
+      "sameAs": [
+        "https://github.com/loofare/ArchRay"
+      ],
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@id": "https://davidyin.dev/#person"
+      },
+      "isRelatedTo": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "InitArch",
+          "url": "https://initarch.com/",
+          "applicationCategory": "DeveloperApplication",
+          "description": "Day 0 pre-build software architecture advisor and maintainability Cookbook MCP before AI writes code."
+        },
+        {
+          "@type": "WebApplication",
+          "name": "LLMWorth",
+          "url": "https://llmworth.com/",
+          "applicationCategory": "DeveloperApplication",
+          "description": "Day 1 LLM API pricing comparison, token cost calculator, and coding model benchmarks."
+        }
+      ],
+      "featureList": [
+        "L0-L9 layered 3D Spatial Atrium and 2D Bento architecture maps via deterministic ELK layout",
+        "Zero-upload offline single-file HTML (.archray/index.html)",
+        "Verified source paths and file:line evidence separating measured vs static estimates",
+        "Architecture health hotspots and replaceability migration prompts",
+        "Native integration for Claude Code, Cursor, Antigravity, Pi, and Codex",
+        "Offline embedded 167 vector brand logos and 212 tech classification hints",
+        "Unclipped full-bounds PNG export and offline QR share posters",
+        "Self-contained in-project SHA-256 update and clean uninstall"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://archray.dev/compare/snyk-dependabot-semgrep/#webpage",
+      "url": "https://archray.dev/compare/snyk-dependabot-semgrep/",
+      "name": "ArchRay vs Snyk, Dependabot & Semgrep: PR Security Gate",
+      "description": "Compare Snyk, GitHub Dependabot, Semgrep, and ArchRay on reachable CVE noise filtering (66% cut), Supabase RLS checks, MCP skill poisoning, and pricing.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "isPartOf": {
+        "@id": "https://archray.dev/#website"
+      },
+      "about": {
+        "@id": "https://archray.dev/#software"
+      },
+      "breadcrumb": {
+        "@id": "https://archray.dev/compare/snyk-dependabot-semgrep/#breadcrumb"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://archray.dev/share-en.png",
+        "width": 1200,
+        "height": 630
+      },
+      "mainEntity": {
+        "@id": "https://archray.dev/compare/snyk-dependabot-semgrep/#article"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://archray.dev/compare/snyk-dependabot-semgrep/#article",
+      "url": "https://archray.dev/compare/snyk-dependabot-semgrep/",
+      "headline": "ArchRay vs Snyk, Dependabot & Semgrep",
+      "name": "ArchRay vs Snyk, Dependabot & Semgrep: PR Security Gate",
+      "description": "Compare Snyk, GitHub Dependabot, Semgrep, and ArchRay on reachable CVE noise filtering (66% cut), Supabase RLS checks, MCP skill poisoning, and pricing.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@id": "https://davidyin.dev/#person"
+      },
+      "publisher": {
+        "@id": "https://davidyin.dev/#person"
+      },
+      "about": {
+        "@id": "https://archray.dev/#software"
+      },
+      "isPartOf": {
+        "@id": "https://archray.dev/#website"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://archray.dev/compare/snyk-dependabot-semgrep/#webpage"
+      },
+      "articleSection": "Security Comparisons",
+      "keywords": "Snyk alternative, Dependabot alternative, Snyk vs Dependabot, Semgrep vs Snyk, AI code security gate, reachable vulnerabilities",
+      "wordCount": 729,
+      "proficiencyLevel": "Beginner to Intermediate",
+      "dependencies": "Node.js 20+",
+      "image": [
+        {
+          "@type": "ImageObject",
+          "url": "https://archray.dev/share-en.png",
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          ".answer-box p",
+          ".guide-faq summary",
+          ".guide-faq p"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://archray.dev/compare/snyk-dependabot-semgrep/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://archray.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://archray.dev/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ArchRay vs Snyk, Dependabot & Semgrep",
+          "item": "https://archray.dev/compare/snyk-dependabot-semgrep/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://archray.dev/compare/snyk-dependabot-semgrep/#faq",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://archray.dev/compare/snyk-dependabot-semgrep/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does ArchRay upload my proprietary source code or require an OpenAI/Anthropic key in CI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Never. All 18 deterministic AI/MCP/RLS rules and lockfile reachability checks execute 100% locally inside your terminal or GitHub Actions runner with zero LLM API calls and zero source upload."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does ArchRay charge per repository cap ($19/mo for 5 repos, $39/mo for 25 repos) instead of per developer seat?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Per-seat security pricing punishes teams for adding contributors or using AI coding agents. Flat repository tiers let every developer and coding agent run unlimited checks without seat-count friction."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use the free MIT CLI forever without creating an account?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. @archray/cli and @archray/mcp are MIT-licensed with unredacted file:line output, 18 baseline rules, SARIF 2.1.0 export, and offline 3D/2D architecture maps at $0 forever."
+          }
+        }
+      ]
+    }
+  ]
+}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="/styles/tokens.css?v=079" />
+  <link rel="stylesheet" href="/styles/site.css?v=079" />
+  <link rel="stylesheet" href="/styles/guides.css?v=079" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="siteHeader">
+    <div class="wrap nav-bar">
+      <a class="brand-mark" href="/" aria-label="ArchRay home">
+        <span class="brand-box">
+          <img class="brand-logo brand-logo-light" src="/images/logo-mark-light.svg" width="26" height="26" alt="ArchRay" />
+          <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="26" height="26" alt="ArchRay" />
+        </span>
+        <span class="brand-name">ArchRay</span>
+        <span class="brand-tag">v0.8.0</span>
+      </a>
+      <nav class="nav-links" id="primaryNav" aria-label="Open navigation">
+        <a href="/">Home</a>
+        <a href="/guides/" class="is-active" aria-current="page">Guides</a>
+        <a href="/advisories/">Advisories</a>
+        <a href="/pro/">Pro</a>
+        <a href="/demo">Live Sandbox</a>
+      </nav>
+      <div class="nav-tools">
+        <div class="lang-menu" data-lang-menu>
+          <button type="button" class="pill-ctl lang-trigger" data-lang-trigger aria-label="Language" aria-haspopup="menu" aria-expanded="false">
+            <span data-lang-label>EN</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="lang-pop" data-lang-pop role="menu" hidden><a class="lang-item is-active" href="/compare/snyk-dependabot-semgrep/" hreflang="en" lang="en" role="menuitem" aria-current="true"><span>English</span><span class="lang-code">EN</span></a><a class="lang-item" href="/zh/compare/snyk-dependabot-semgrep/" hreflang="zh-CN" lang="zh-CN" role="menuitem"><span>简体中文</span><span class="lang-code">ZH</span></a><a class="lang-item" href="/ja/" hreflang="ja" lang="ja" role="menuitem"><span>日本語</span><span class="lang-code">JA</span></a><a class="lang-item" href="/ko/" hreflang="ko" lang="ko" role="menuitem"><span>한국어</span><span class="lang-code">KO</span></a><a class="lang-item" href="/de/" hreflang="de" lang="de" role="menuitem"><span>Deutsch</span><span class="lang-code">DE</span></a><a class="lang-item" href="/es/" hreflang="es" lang="es" role="menuitem"><span>Español</span><span class="lang-code">ES</span></a></div>
+        </div>
+        <button type="button" class="pill-ctl" id="themeToggle" aria-label="Switch color theme">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
+          <span class="hide-xs" data-theme-label>Dark</span>
+        </button>
+        <button type="button" class="pill-ctl share-ctl" id="shareToggle" aria-label="Share" aria-haspopup="dialog" aria-controls="pageShareDialog" title="Share">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" /></svg>
+          <span class="hide-xs">Share</span>
+        </button>
+        <a class="pill-ctl nav-github" href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer" aria-label="ArchRay GitHub repository">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-1.93c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" /></svg>
+          <span>GitHub</span>
+        </a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primaryNav">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" /></svg>
+        </button>
+      </div>
+      <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap guide-main">
+    <nav class="guide-crumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="guide-crumb-sep" aria-hidden="true">/</span><a href="/guides/">Guides</a><span class="guide-crumb-sep" aria-hidden="true">/</span><span aria-current="page">ArchRay vs Snyk, Dependabot &amp; Semgrep</span></nav>
+    <div class="guide-shell">
+  <article class="guide-article">
+    <h1>ArchRay vs Snyk, Dependabot &amp; Semgrep</h1>
+    <p class="guide-lead">Traditional dependency and SAST tools were built before AI coding agents began writing SQL migrations, bundling frontend secrets, and installing community MCP servers and SKILL.md rules.</p>
+    <div class="guide-meta">
+      <span>ArchRay v0.8.0</span>
+      <span><a href="https://davidyin.dev" target="_blank" rel="author nofollow noopener noreferrer">By David Yin</a></span>
+      <span><time datetime="2026-12-24">Updated 2026-12-24</time></span>
+      <span>MIT Open Source</span>
+    </div>
+    <section class="answer-box" aria-label="Direct Answer · Key Takeaway">
+      <div class="answer-box-label">Direct Answer · Key Takeaway</div>
+      <p>Choose by concrete engineering workload: Need free automated dependency bump PRs on GitHub -&gt; Keep Dependabot enabled. Need enterprise multi-language custom AST SAST policies -&gt; Choose Semgrep. Need full enterprise container/IaC compliance suites -&gt; Choose Snyk. Need a zero-upload PR security gate for AI-built codebases that catches disabled Supabase RLS, leaked keys, poisoned <code>SKILL.md</code>/<code>.mcp.json</code> plugins, and cuts 66% of unreachable CVE noise without per-seat pricing ($0 MIT local forever free; Pro $19/mo or Team $39/mo for 25 repos flat) -&gt; Choose ArchRay.</p>
+    </section>
+    <div class="top-quick-cta">
+  <div class="top-quick-cmd"><span>0-upload local check:</span><code>npx -y @archray/cli check --fail-on p0</code></div>
+  <div class="top-quick-actions"><a class="btn-solid" href="/pro/">Enable PR Gate ($19/mo) →</a></div>
+</div>
+    
+    <section id="matrix">
+  <h2>1. Capability &amp; Pricing Matrix (2027 Verified)</h2>
+  <p>Dependabot and Snyk excel at matching lockfiles against public CVE feeds, while Semgrep excels at language-specific AST patterns. ArchRay closes the three blind spots that break AI-generated repositories right before launch: cross-migration Supabase RLS gaps, MCP/Skill prompt-injection supply-chain poisoning, and alert fatigue from unreachable build-time CVEs.</p>
+  
+  
+  
+  <div class="table-scroll">
+  <table class="spec-table">
+    <caption>Objective feature and pricing matrix comparing ArchRay v0.8.0, Snyk, GitHub Dependabot, and Semgrep.</caption>
+    <thead><tr><th scope="col">Dimension</th><th scope="col">ArchRay (v0.8.0)</th><th scope="col">Snyk Open Source / Code</th><th scope="col">GitHub Dependabot</th><th scope="col">Semgrep</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Source Code Residency</th><td class="is-strong">100% local / CI runner (zero source upload)</td><td>Cloud SaaS analysis by default</td><td>GitHub-hosted manifest scan</td><td>Local CLI + Cloud rules/dashboard</td></tr>
+      <tr><th scope="row">CVE Noise Filtering</th><td class="is-strong">66% noise cut via L0–L9 exposure &amp; prod reachability (5,025 deps -&gt; 710 OSV -&gt; 9 P0)</td><td>Reachability on paid tiers</td><td>Flat lockfile matching (high volume)</td><td>Supply Chain reachability (paid)</td></tr>
+      <tr><th scope="row">Supabase Cross-Migration RLS</th><td class="is-strong">Built-in SQL replay (<code>ARC-AI-014</code> catches disabled RLS &amp; <code>USING (true)</code>)</td><td>Not covered</td><td>Not covered</td><td>Custom SQL regex only (no cross-file replay)</td></tr>
+      <tr><th scope="row">MCP &amp; Agent Skill Poisoning</th><td class="is-strong">Built-in (<code>ARC-AI-006..015</code>: <code>SKILL.md</code> stego, <code>.mcp.json</code> creds, unpinned <code>*</code>)</td><td>Separate experimental scripts</td><td>Not covered</td><td>Requires custom community rules</td></tr>
+      <tr><th scope="row">Legacy Debt Freeze (<code>--baseline</code>)</th><td class="is-strong">1 command (<code>--save-baseline</code> blocks only new PR regressions)</td><td>Ignore rules in cloud UI</td><td>Dismiss per alert in GitHub UI</td><td>Baseline branch diffing</td></tr>
+      <tr><th scope="row">Deliverable Audit Reports</th><td class="is-strong">Signed self-contained HTML/PDF + SARIF 2.1.0</td><td>Enterprise PDF/dashboard reports</td><td>GitHub Security tab only</td><td>Cloud dashboard + SARIF</td></tr>
+      <tr><th scope="row">Team Pricing (10 devs / 25 repos)</th><td class="is-strong">$0 MIT local · Pro $19/mo (5 repos) · Team $39/mo ($299/yr flat, no seat tax)</td><td>Per-contributing-developer seat pricing</td><td>$0 for public &amp; basic Dependabot; GHAS per committer</td><td>Free OSS CLI; paid per-contributor cloud</td></tr>
+    </tbody>
+  </table>
+</div>
+  
+</section>
+<section id="scenario-routing">
+  <h2>2. When to Keep Snyk, Dependabot, or Semgrep (and How to Pair Them)</h2>
+  <p>Security gates work best when layered without overlapping seat taxes or noisy duplicate PR comments:</p>
+  <ul><li>Keep GitHub Dependabot turned on for automated patch PR generation, and let <code>loofare/ArchRay@v0.8.0</code> triage which CVEs actually sit on a public L0–L3 entrypoint.</li><li>Choose Semgrep when a dedicated AppSec team writes custom intra-procedural AST taint rules across Java, Go, or Python services.</li><li>Choose Snyk when enterprise procurement requires a single vendor covering container base images, Terraform IaC, and FedRAMP/SOC2 governance dashboards.</li><li>Add ArchRay when shipping fast with Claude Code, Cursor, or Codex and you need a zero-LLM-key PR gate that blocks exposed Supabase tables, leaked <code>NEXT_PUBLIC_</code> / <code>service_role</code> secrets, and poisoned <code>.mcp.json</code> / <code>SKILL.md</code> configs at a flat repo price.</li></ul>
+  
+  
+  
+  
+</section>
+<section id="setup-steps">
+  <h2>3. Replace Alert Fatigue With a 4-Step Zero-Upload PR Gate</h2>
+  <p>Adopting ArchRay on an existing repository takes under two minutes without stalling active feature branches on year-old technical debt:</p>
+  
+  <ol class="guide-steps"><li>Run <code>npx -y @archray/cli check --fail-on p0</code> locally once to inspect unredacted <code>file:line</code> blockers across all 18 AI/MCP/RLS rules and lockfile advisories.</li><li>If legacy findings cannot be fixed today, run <code>npx -y @archray/cli check --save-baseline</code> and commit <code>.archray/baseline.json</code> so CI only blocks newly introduced regressions.</li><li>Add <code>.github/workflows/archray.yml</code> using <code>loofare/ArchRay@v0.8.0</code> with <code>fail-on: p0</code> and upload <code>archray-results.sarif</code> to GitHub Code Scanning.</li><li>Optional: attach <code>ARCHRAY_API_KEY</code> (Pro $19/mo or Team $39/mo) to unlock daily live MCP/Skill poison feeds, OSV <code>MAL-*</code> malicious package blocklists, 72h offline CI grace, and signed HTML/PDF audit reports.</li></ol>
+  
+  
+  <div class="code-block">
+  <div class="code-head"><span>.github/workflows/archray.yml (Zero LLM API key · SARIF + HTML report)</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div>
+  <pre><code>name: ArchRay PR Security Gate
+on: [pull_request]
+jobs:
+  security-gate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: loofare/ArchRay@v0.8.0
+        with:
+          mode: check
+          fail-on: p0
+          baseline-file: .archray/baseline.json
+          sarif-file: archray-results.sarif
+          report-file: archray-report.html
+          api-key: ${{ secrets.ARCHRAY_API_KEY }}</code></pre>
+</div>
+</section>
+    <section id="faq">
+  <h2>Frequently Asked Questions</h2>
+  <div class="guide-faq">
+    <details class="faq-item" open>
+  <summary>Does ArchRay upload my proprietary source code or require an OpenAI/Anthropic key in CI?</summary>
+  <p>Never. All 18 deterministic AI/MCP/RLS rules and lockfile reachability checks execute 100% locally inside your terminal or GitHub Actions runner with zero LLM API calls and zero source upload.</p>
+</details>
+<details class="faq-item">
+  <summary>Why does ArchRay charge per repository cap ($19/mo for 5 repos, $39/mo for 25 repos) instead of per developer seat?</summary>
+  <p>Per-seat security pricing punishes teams for adding contributors or using AI coding agents. Flat repository tiers let every developer and coding agent run unlimited checks without seat-count friction.</p>
+</details>
+<details class="faq-item">
+  <summary>Can I use the free MIT CLI forever without creating an account?</summary>
+  <p>Yes. <code>@archray/cli</code> and <code>@archray/mcp</code> are MIT-licensed with unredacted <code>file:line</code> output, 18 baseline rules, SARIF 2.1.0 export, and offline 3D/2D architecture maps at $0 forever.</p>
+</details>
+  </div>
+</section>
+    <div class="guide-cta-band">
+  <div>
+    <h2>Try ArchRay on your repository in 30 seconds</h2>
+    <p>100% local CLI and single-file offline HTML across Claude Code, Cursor, Antigravity, Pi, and Codex.</p>
+  </div>
+  <div class="guide-cta-actions">
+    <a class="btn-ink" href="/#how">Install ArchRay <span class="arrow-amber" aria-hidden="true">→</span></a>
+    <a class="btn-outline" href="/demo">Open Live Sandbox</a>
+  </div>
+</div>
+    <section style="margin-top: 44px;">
+  <h2>Related Guides &amp; Reference</h2>
+  <div class="related-list"><a class="related-link" href="/guides/claude-code-cursor-mcp-security/">
+  <span>Claude Code, Cursor &amp; MCP Server Security Audit Guide</span>
+  <span>Read guide →</span>
+</a>
+<a class="related-link" href="/guides/supabase-rls-security-audit/">
+  <span>How to Catch Disabled Supabase RLS &amp; service_role Leaks in CI</span>
+  <span>Read guide →</span>
+</a>
+<a class="related-link" href="/guides/architecture-aware-security-upgrade/">
+  <span>Architecture-Aware Security Upgrade Audit</span>
+  <span>Read guide →</span>
+</a>
+<a class="related-link" href="/guides/ci-sbom-continuous-guard/">
+  <span>5-Line CI SBOM Continuous Guard</span>
+  <span>Read guide →</span>
+</a></div>
+</section>
+  </article>
+  <aside class="guide-toc" aria-label="On this page">
+  <div class="guide-toc-title">On this page</div>
+  <ul><li><a href="#matrix">1. Capability &amp; Pricing Matrix (2027 Verified)</a></li><li><a href="#scenario-routing">2. When to Keep Snyk, Dependabot, or Semgrep (and How to Pair Them)</a></li><li><a href="#setup-steps">3. Replace Alert Fatigue With a 4-Step Zero-Upload PR Gate</a></li><li><a href="#faq">FAQ</a></li></ul>
+</aside>
+</div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand-mark footer-brand" href="/" aria-label="ArchRay home">
+        <span class="brand-box is-sm">
+          <img class="brand-logo brand-logo-light" src="/images/logo-mark-light.svg" width="22" height="22" alt="ArchRay" />
+          <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="22" height="22" alt="ArchRay" />
+        </span>
+        <span class="brand-name">ArchRay</span>
+      </a>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="/">Home</a>
+        <a href="/guides/">Guides</a>
+        <a href="/compare/mermaid-structurizr-eraser/">Compare</a>
+        <a href="/changelog/">Changelog</a>
+        <a href="/advisories/">Advisories</a>
+        <a href="/pro/">Pro</a>
+        <a href="/demo">Live Demo</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/feed.xml">Feed</a>
+        <a href="/legal/terms/">Terms</a>
+        <a href="/legal/privacy/">Privacy</a>
+        <a href="/legal/refund/">Refunds</a>
+        <a href="https://billing.stripe.com/p/login/14A4gAg8e1qR3Ur43Ib7y00" target="_blank" rel="noopener noreferrer">Manage Billing</a>
+        <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:pro@archray.dev">pro@archray.dev</a>
+      </nav>
+      <span class="footer-copy">Made by <a class="maker" href="https://davidyin.dev" target="_blank" rel="author nofollow noopener noreferrer">David Yin</a> · MIT Open-Source · 3D/2D Architecture Maps, Health Scores & Security Guard</span>
+      <span class="footer-fn">Local CLI & viewer run 100% offline · Cloud Guard & Playbooks via Pro · Ecosystem: <a class="eco-link" href="https://initarch.com/" target="_blank" rel="nofollow noopener">InitArch</a> (Day 0 pre-build architecture) · <a class="eco-link" href="https://llmworth.com/" target="_blank" rel="nofollow noopener">LLMWorth</a> (Day 1 LLM API pricing &amp; benchmarks)</span>
+    </div>
+  </footer>
+  <script src="/guides.js?v=079" defer></script>
+</body>
+</html>

@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Guías ArchRay — Mapas 3D/2D, Hosts IA, Comparativas y Seguridad</title>
-  <meta name="description" content="Guías oficiales de ArchRay: mapas 3D/2D desde código real, configuración en Claude Code, Cursor y Codex, comparativas frente a Mermaid y auditorías de seguridad." />
+  <meta name="description" content="Guías oficiales de ArchRay: puerta de seguridad PR para Claude Code, Cursor y MCP, auditoría Supabase RLS, comparativa Snyk y mapas 3D/2D offline." />
   <meta name="keywords" content="" />
   <meta name="author" content="David Yin" />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
   <meta name="theme-color" content="#FBF6EC" />
   <meta property="og:title" content="Guías ArchRay — Mapas 3D/2D, Hosts IA, Comparativas y Seguridad" />
-  <meta property="og:description" content="Guías oficiales de ArchRay: mapas 3D/2D desde código real, configuración en Claude Code, Cursor y Codex, comparativas frente a Mermaid y auditorías de seguridad." />
+  <meta property="og:description" content="Guías oficiales de ArchRay: puerta de seguridad PR para Claude Code, Cursor y MCP, auditoría Supabase RLS, comparativa Snyk y mapas 3D/2D offline." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://archray.dev/es/guides/" />
   <meta property="og:site_name" content="ArchRay" />
@@ -26,7 +26,7 @@
   <meta property="og:image:alt" content="ArchRay share card: a 3D architecture X-ray of your codebase" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Guías ArchRay — Mapas 3D/2D, Hosts IA, Comparativas y Seguridad" />
-  <meta name="twitter:description" content="Guías oficiales de ArchRay: mapas 3D/2D desde código real, configuración en Claude Code, Cursor y Codex, comparativas frente a Mermaid y auditorías de seguridad." />
+  <meta name="twitter:description" content="Guías oficiales de ArchRay: puerta de seguridad PR para Claude Code, Cursor y MCP, auditoría Supabase RLS, comparativa Snyk y mapas 3D/2D offline." />
   <meta name="twitter:image" content="https://archray.dev/share-en.png" />
   <meta name="twitter:image:alt" content="ArchRay share card: a 3D architecture X-ray of your codebase" />
   <link rel="canonical" href="https://archray.dev/es/guides/" />
@@ -42,7 +42,8 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="alternate" type="application/atom+xml" href="https://archray.dev/feed.xml" title="ArchRay Guides & Releases" />
-  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" title="ArchRay LLM Summary (EN)" />
+  <link rel="describedby" type="text/plain" href="https://archray.dev/llms.txt" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/es/guides/index.md" title="Guías ArchRay — Mapas 3D/2D, Hosts IA, Comparativas y Seguridad (Markdown)" />
   <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-full.txt" title="ArchRay Full LLM Context (EN)" />
   <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" title="ArchRay Full LLM Context (ZH)" />
   <script type="application/ld+json">{
@@ -80,15 +81,15 @@
       "applicationCategory": "DeveloperApplication",
       "applicationSubCategory": "Architecture visualization and codebase mapping",
       "operatingSystem": "macOS, Linux, Windows",
-      "softwareVersion": "0.7.1",
+      "softwareVersion": "0.8.0",
       "softwareRequirements": "Node.js 20+",
       "datePublished": "2026-11-17",
-      "dateModified": "2026-12-10",
+      "dateModified": "2026-12-24",
       "url": "https://archray.dev/",
       "image": "https://archray.dev/share-en.png",
       "screenshot": "https://archray.dev/share-en.png",
       "downloadUrl": "https://github.com/loofare/ArchRay/releases/latest",
-      "releaseNotes": "https://github.com/loofare/ArchRay/releases/tag/v0.7.1",
+      "releaseNotes": "https://github.com/loofare/ArchRay/releases/tag/v0.8.0",
       "codeRepository": "https://github.com/loofare/ArchRay",
       "license": "https://opensource.org/license/mit",
       "sameAs": [
@@ -136,10 +137,10 @@
       "url": "https://archray.dev/es/guides/",
       "name": "Guías ArchRay — Mapas 3D/2D, Hosts IA, Comparativas y Seguridad",
       "headline": "Guías y Referencia Técnica de ArchRay",
-      "description": "Guías oficiales de ArchRay: mapas 3D/2D desde código real, configuración en Claude Code, Cursor y Codex, comparativas frente a Mermaid y auditorías de seguridad.",
+      "description": "Guías oficiales de ArchRay: puerta de seguridad PR para Claude Code, Cursor y MCP, auditoría Supabase RLS, comparativa Snyk y mapas 3D/2D offline.",
       "inLanguage": "es",
       "datePublished": "2026-11-17",
-      "dateModified": "2026-12-10",
+      "dateModified": "2026-12-24",
       "isPartOf": {
         "@id": "https://archray.dev/#website"
       },
@@ -169,7 +170,7 @@
       "@type": "ItemList",
       "@id": "https://archray.dev/es/guides/#itemlist",
       "name": "Guías y Referencia Técnica de ArchRay",
-      "numberOfItems": 14,
+      "numberOfItems": 17,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -195,76 +196,97 @@
         {
           "@type": "ListItem",
           "position": 4,
+          "name": "ArchRay vs Snyk, Dependabot y Semgrep (Puerta PR para Código IA)",
+          "description": "66 % menos ruido CVE, detección de Supabase RLS y MCP envenenados sin subir código.",
+          "url": "https://archray.dev/compare/snyk-dependabot-semgrep/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
           "name": "ArchRay vs Mermaid, Structurizr, Eraser y Draw.io",
           "description": "Comparativa de evidencia en código, layout ELK determinista y modo offline.",
           "url": "https://archray.dev/es/compare/mermaid-structurizr-eraser/"
         },
         {
           "@type": "ListItem",
-          "position": 5,
+          "position": 6,
           "name": "ArchRay vs PlantUML, D2 e IcePanel",
           "description": "Cuándo elegir DSL de texto, C4 en la nube o extracción con agentes IA.",
           "url": "https://archray.dev/compare/plantuml-d2-icepanel/"
         },
         {
           "@type": "ListItem",
-          "position": 6,
+          "position": 7,
           "name": "Guía de diagramas en Claude Code (/archray)",
           "description": "Instala el skill /archray y filtra capas L0–L9 en segundos.",
           "url": "https://archray.dev/guides/claude-code-architecture-diagram/"
         },
         {
           "@type": "ListItem",
-          "position": 7,
+          "position": 8,
           "name": "Visualización de código en Cursor (/archray)",
           "description": "Reglas MDC y comandos slash para entender repositorios grandes.",
           "url": "https://archray.dev/guides/cursor-codebase-visualization/"
         },
         {
           "@type": "ListItem",
-          "position": 8,
+          "position": 9,
           "name": "Integración con Codex, Pi y Antigravity",
           "description": "Mismo esquema Graph v2 y validación en los cinco hosts compatibles.",
           "url": "https://archray.dev/guides/codex-pi-antigravity/"
         },
         {
           "@type": "ListItem",
-          "position": 9,
+          "position": 10,
           "name": "Capas canónicas (L0–L9), 19 tipos de nodo y Graph v2",
           "description": "Referencia completa de taxonomía, 14 protocolos y 4 estilos visuales.",
           "url": "https://archray.dev/guides/architecture-layers-reference/"
         },
         {
           "@type": "ListItem",
-          "position": 10,
-          "name": "Historial de cambios (v0.7.1) y compatibilidad",
-          "description": "Registro en Official MCP Registry, validación UTF-8 y últimas mejoras.",
+          "position": 11,
+          "name": "Historial de cambios (v0.8.0) y compatibilidad",
+          "description": "Puerta PR CLI (18 reglas AI/MCP/RLS), SARIF 2.1.0 y validación estricta UTF-8.",
           "url": "https://archray.dev/changelog/"
         },
         {
           "@type": "ListItem",
-          "position": 11,
+          "position": 12,
+          "name": "Auditoría de Seguridad Claude Code, Cursor y MCP (19 repos OSS medidos)",
+          "description": "Bloquea inyección en SKILL.md, paquetes MCP sin fijar y claves filtradas en CI.",
+          "url": "https://archray.dev/guides/claude-code-cursor-mcp-security/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "Detectar tablas Supabase sin RLS y fugas service_role en CI",
+          "description": "Reproduce migraciones SQL localmente antes de fusionar un Pull Request.",
+          "url": "https://archray.dev/guides/supabase-rls-security-audit/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
           "name": "Auditoría de actualizaciones con contexto de arquitectura",
           "description": "Reduce 66 % de falsos positivos y fija versiones mínimas seguras.",
           "url": "https://archray.dev/guides/architecture-aware-security-upgrade/"
         },
         {
           "@type": "ListItem",
-          "position": 12,
+          "position": 15,
           "name": "Configuración de Local Stdio y Remote HTTP MCP",
           "description": "Conecta @archray/mcp en local y mcp.archray.dev para Pro/Team.",
           "url": "https://archray.dev/guides/local-remote-mcp-setup/"
         },
         {
           "@type": "ListItem",
-          "position": 13,
+          "position": 16,
           "name": "Guardia continua SBOM en 5 líneas de GitHub Action",
           "description": "Alertas P0 al instante y resúmenes semanales sin subir código fuente.",
           "url": "https://archray.dev/guides/ci-sbom-continuous-guard/"
         },
         {
           "@type": "ListItem",
-          "position": 14,
+          "position": 17,
           "name": "Barreras IA para actualizar dependencias sin riesgos",
           "description": "Prompts acotados que prohíben git push, npm publish y acceso a secretos.",
           "url": "https://archray.dev/guides/ai-dependency-upgrade-guardrails/"
@@ -309,7 +331,7 @@
           <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="26" height="26" alt="ArchRay" />
         </span>
         <span class="brand-name">ArchRay</span>
-        <span class="brand-tag">v0.7.1</span>
+        <span class="brand-tag">v0.8.0</span>
       </a>
       <nav class="nav-links" id="primaryNav" aria-label="Abrir navegación">
         <a href="/es/">Inicio</a>
@@ -351,16 +373,16 @@
   <article class="guide-article">
     <span class="eyebrow">Documentación y Guías</span>
     <h1>Guías y Referencia Técnica de ArchRay</h1>
-    <p class="guide-lead">Guías prácticas para generar mapas 3D/2D offline desde código real, integrar cinco asistentes de programación IA, comparar herramientas y auditar dependencias.</p>
+    <p class="guide-lead">Guías prácticas para bloquear brechas en código IA y servidores MCP, auditar Supabase RLS, comparar herramientas y generar mapas 3D/2D offline.</p>
     <div class="guide-meta">
-      <span>ArchRay v0.7.1</span>
-      <span><a href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">Por David Yin</a></span>
-      <span><time datetime="2026-12-10">Actualizado 2026-12-10</time></span>
+      <span>ArchRay v0.8.0</span>
+      <span><a href="https://davidyin.dev" target="_blank" rel="author nofollow noopener noreferrer">Por David Yin</a></span>
+      <span><time datetime="2026-12-24">Actualizado 2026-12-24</time></span>
       <span><a href="/demo">Abrir Sandbox 3D ↗</a></span>
     </div>
     <section class="answer-box" aria-label="Resumen Directo">
       <div class="answer-box-label">Resumen Directo</div>
-      <p>Las 14 guías clave en un solo lugar (los artículos extensos enlazan a la versión completa con etiqueta EN). Prueba la sandbox 3D o la CLI local en 30 segundos.</p>
+      <p>Las 17 guías clave en un solo lugar (los artículos extensos enlazan a la versión completa con etiqueta EN). Prueba npx -y @archray/cli check o la sandbox 3D en 30 segundos.</p>
     </section>
     <p style="margin-top: 16px; font-size: 0.9rem; color: var(--ink-muted);">Recursos directos: <a href="/demo">Sandbox 3D en vivo</a> · <a href="/es/advisories/">Avisos de seguridad</a> · <a href="/es/pro/">Planes Pro</a> · <a href="/schema/v2/graph.json">Graph v2 Schema</a></p>
     <div class="hub-filters" role="group" aria-label="Todos">
@@ -406,14 +428,24 @@
   </ul>
 </section>
 <section class="hub-section" data-category="comparison">
-  <h2>Comparativas de Herramientas</h2>
+  <h2>Comparativas de Seguridad y Diagramas</h2>
   <ul class="hub-list" style="list-style:none;margin:0;padding:0;">
     <li class="hub-row" data-category="comparison">
+  <a class="hub-row-link" href="/compare/snyk-dependabot-semgrep/">
+    <div>
+      <span class="hub-row-title">ArchRay vs Snyk, Dependabot y Semgrep (Puerta PR para Código IA)<span class="lang-tag-pill">EN</span></span>
+      <span class="hub-row-desc">66 % menos ruido CVE, detección de Supabase RLS y MCP envenenados sin subir código.</span>
+      <span class="hub-row-meta"><span>Comparativa</span><span>2026-12-24</span></span>
+    </div>
+    <span class="hub-row-arrow" aria-hidden="true">Leer →</span>
+  </a>
+</li>
+<li class="hub-row" data-category="comparison">
   <a class="hub-row-link" href="/es/compare/mermaid-structurizr-eraser/">
     <div>
       <span class="hub-row-title">ArchRay vs Mermaid, Structurizr, Eraser y Draw.io</span>
       <span class="hub-row-desc">Comparativa de evidencia en código, layout ELK determinista y modo offline.</span>
-      <span class="hub-row-meta"><span>Comparativa</span><span>2026-12-10</span></span>
+      <span class="hub-row-meta"><span>Comparativa</span><span>2026-12-24</span></span>
     </div>
     <span class="hub-row-arrow" aria-hidden="true">Leer →</span>
   </a>
@@ -423,7 +455,7 @@
     <div>
       <span class="hub-row-title">ArchRay vs PlantUML, D2 e IcePanel<span class="lang-tag-pill">EN</span></span>
       <span class="hub-row-desc">Cuándo elegir DSL de texto, C4 en la nube o extracción con agentes IA.</span>
-      <span class="hub-row-meta"><span>Comparativa</span><span>2026-12-10</span></span>
+      <span class="hub-row-meta"><span>Comparativa</span><span>2026-12-24</span></span>
     </div>
     <span class="hub-row-arrow" aria-hidden="true">Leer →</span>
   </a>
@@ -481,9 +513,9 @@
 <li class="hub-row" data-category="release">
   <a class="hub-row-link" href="/changelog/">
     <div>
-      <span class="hub-row-title">Historial de cambios (v0.7.1) y compatibilidad<span class="lang-tag-pill">EN</span></span>
-      <span class="hub-row-desc">Registro en Official MCP Registry, validación UTF-8 y últimas mejoras.</span>
-      <span class="hub-row-meta"><span>Specs y versiones</span><span>2026-12-10</span></span>
+      <span class="hub-row-title">Historial de cambios (v0.8.0) y compatibilidad<span class="lang-tag-pill">EN</span></span>
+      <span class="hub-row-desc">Puerta PR CLI (18 reglas AI/MCP/RLS), SARIF 2.1.0 y validación estricta UTF-8.</span>
+      <span class="hub-row-meta"><span>Specs y versiones</span><span>2026-12-24</span></span>
     </div>
     <span class="hub-row-arrow" aria-hidden="true">Leer →</span>
   </a>
@@ -494,6 +526,26 @@
   <h2>Seguridad, MCP y Guardia Continua</h2>
   <ul class="hub-list" style="list-style:none;margin:0;padding:0;">
     <li class="hub-row" data-category="security">
+  <a class="hub-row-link" href="/guides/claude-code-cursor-mcp-security/">
+    <div>
+      <span class="hub-row-title">Auditoría de Seguridad Claude Code, Cursor y MCP (19 repos OSS medidos)<span class="lang-tag-pill">EN</span></span>
+      <span class="hub-row-desc">Bloquea inyección en SKILL.md, paquetes MCP sin fijar y claves filtradas en CI.</span>
+      <span class="hub-row-meta"><span>Seguridad</span><span>2026-12-24</span></span>
+    </div>
+    <span class="hub-row-arrow" aria-hidden="true">Leer →</span>
+  </a>
+</li>
+<li class="hub-row" data-category="security">
+  <a class="hub-row-link" href="/guides/supabase-rls-security-audit/">
+    <div>
+      <span class="hub-row-title">Detectar tablas Supabase sin RLS y fugas service_role en CI<span class="lang-tag-pill">EN</span></span>
+      <span class="hub-row-desc">Reproduce migraciones SQL localmente antes de fusionar un Pull Request.</span>
+      <span class="hub-row-meta"><span>Seguridad</span><span>2026-12-24</span></span>
+    </div>
+    <span class="hub-row-arrow" aria-hidden="true">Leer →</span>
+  </a>
+</li>
+<li class="hub-row" data-category="security">
   <a class="hub-row-link" href="/guides/architecture-aware-security-upgrade/">
     <div>
       <span class="hub-row-title">Auditoría de actualizaciones con contexto de arquitectura<span class="lang-tag-pill">EN</span></span>
@@ -568,8 +620,8 @@
         <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:pro@archray.dev">pro@archray.dev</a>
       </nav>
-      <span class="footer-copy">Creado por <a class="maker" href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">David Yin</a> · MIT Código Abierto · Mapas 3D/2D, Health Score y Guardia de Dependencias</span>
-      <span class="footer-fn">La CLI local funciona 100 % offline · Vigilancia continua vía Pro · Ecosistema: <a class="eco-link" href="https://initarch.com/" target="_blank" rel="noopener">InitArch</a> (arquitectura Day 0 antes de programar) · <a class="eco-link" href="https://llmworth.com/" target="_blank" rel="noopener">LLMWorth</a> (precios y benchmarks de API LLM Day 1)</span>
+      <span class="footer-copy">Creado por <a class="maker" href="https://davidyin.dev" target="_blank" rel="author nofollow noopener noreferrer">David Yin</a> · MIT Código Abierto · Mapas 3D/2D, Health Score y Guardia de Dependencias</span>
+      <span class="footer-fn">La CLI local funciona 100 % offline · Vigilancia continua vía Pro · Ecosistema: <a class="eco-link" href="https://initarch.com/" target="_blank" rel="nofollow noopener">InitArch</a> (arquitectura Day 0 antes de programar) · <a class="eco-link" href="https://llmworth.com/" target="_blank" rel="nofollow noopener">LLMWorth</a> (precios y benchmarks de API LLM Day 1)</span>
     </div>
   </footer>
   <script src="/guides.js?v=079" defer></script>

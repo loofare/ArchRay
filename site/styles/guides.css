@@ -180,6 +180,41 @@ html[lang="zh-CN"] .guide-main h1 {
   line-height: 1.65;
 }
 
+.top-quick-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin: 12px 0 24px;
+  padding: 12px 16px;
+  min-height: 52px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--r-md, 12px);
+  background: var(--paper-2);
+}
+
+.top-quick-cmd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink-strong);
+}
+
+.top-quick-cmd code {
+  font-weight: 600;
+}
+
+.top-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
 .answer-box .ver-badge {
   background: #FFFFFF;
   color: #17130C;

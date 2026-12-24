@@ -41,7 +41,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="alternate" type="application/atom+xml" href="https://archray.dev/feed.xml" title="ArchRay Guides & Releases" />
-  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" title="ArchRay LLM Summary (EN)" />
+  <link rel="describedby" type="text/plain" href="https://archray.dev/llms.txt" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/advisories/index.md" title="Security upgrade advisories — minimum safe versions and signals — ArchRay (Markdown)" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-full.txt" title="ArchRay Full LLM Context (EN)" />
   <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" title="ArchRay Full LLM Context (ZH)" />
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -301,7 +303,7 @@
           <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="26" height="26" alt="ArchRay" />
         </span>
         <span class="brand-name">ArchRay</span>
-        <span class="brand-tag">v0.7.1</span>
+        <span class="brand-tag">v0.8.0</span>
       </a>
       <nav class="nav-links" id="primaryNav" aria-label="Open navigation">
         <a href="/">Home</a>
@@ -658,9 +660,9 @@
       </li></ul>
     <p class="adv-empty" id="advEmpty" hidden>No matching advisories. Clear the search or switch filters.</p>
     <section class="adv-cta-card">
-      <h2>From advisory to architecture-aware fix</h2>
-      <p>Public pages expose the decision layer only. Full upgrade playbooks and AI repair prompts are available through ArchRay Pro Remote MCP.</p>
-      <div class="adv-cta-actions"><a class="btn-solid" href="/pro/">See Pro & enterprise plans</a></div>
+      <h2>1-line CLI local scan → Pro/Team PR security gate</h2>
+      <p>Run npx -y @archray/cli check --fail-on p0 locally with zero source upload and zero LLM API key, or subscribe to Pro ($19/mo) / Team ($39/mo) for PR blocking and fresh cloud intel.</p>
+      <div class="adv-cta-actions"><a class="btn-solid" href="/pro/">Enable Pro/Team CI Gate</a></div>
     </section>
   </main>
   <script src="/advisories-live.js?v=079" defer></script>
@@ -691,8 +693,8 @@
         <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:pro@archray.dev">pro@archray.dev</a>
       </nav>
-      <span class="footer-copy">Made by <a class="maker" href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">David Yin</a> · MIT Open-Source · 3D/2D Architecture Maps, Health Scores & Security Guard</span>
-      <span class="footer-fn">Local CLI & viewer run 100% offline · Cloud Guard & Playbooks via Pro · Ecosystem: <a class="eco-link" href="https://initarch.com/" target="_blank" rel="noopener">InitArch</a> (Day 0 pre-build architecture) · <a class="eco-link" href="https://llmworth.com/" target="_blank" rel="noopener">LLMWorth</a> (Day 1 LLM API pricing &amp; benchmarks)</span>
+      <span class="footer-copy">Made by <a class="maker" href="https://davidyin.dev" target="_blank" rel="author nofollow noopener noreferrer">David Yin</a> · MIT Open-Source · 3D/2D Architecture Maps, Health Scores & Security Guard</span>
+      <span class="footer-fn">Local CLI & viewer run 100% offline · Cloud Guard & Playbooks via Pro · Ecosystem: <a class="eco-link" href="https://initarch.com/" target="_blank" rel="nofollow noopener">InitArch</a> (Day 0 pre-build architecture) · <a class="eco-link" href="https://llmworth.com/" target="_blank" rel="nofollow noopener">LLMWorth</a> (Day 1 LLM API pricing &amp; benchmarks)</span>
     </div>
   </footer>
   <script src="/guides.js?v=079" defer></script>

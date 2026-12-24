@@ -94,7 +94,7 @@ function faqSection(items, langKeyOrZh) {
 function estimateWordCount(page) {
   const parts = [page.h1, page.lead, page.tldr];
   for (const b of page.blocks || []) {
-    parts.push(b.heading, ...(b.paragraphs || []), ...(b.bullets || []));
+    parts.push(b.heading, ...(b.paragraphs || []), ...(b.bullets || []), ...(b.steps || []));
     if (b.table) {
       for (const row of b.table.rows) {
         for (const cell of row) parts.push(typeof cell === 'object' ? cell.text : cell);
@@ -212,7 +212,7 @@ function renderHtml(page) {
     <p class="guide-lead">${inlineMarkup(page.lead)}</p>
     <div class="guide-meta">
       <span>ArchRay v${VERSION}</span>
-      <span><a href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">${esc(hubUi.by)}</a></span>
+      <span><a href="https://davidyin.dev" target="_blank" rel="author nofollow noopener noreferrer">${esc(hubUi.by)}</a></span>
       <span><time datetime="${dateModified}">${esc(hubUi.updated)} ${dateModified}</time></span>
       <span><a href="${esc(demoHref)}">${esc(hubUi.sandbox)}</a></span>
     </div>
@@ -243,6 +243,9 @@ function renderHtml(page) {
       const ul = b.bullets
         ? `<ul>${b.bullets.map((li) => `<li>${inlineMarkup(li)}</li>`).join('')}</ul>`
         : '';
+      const ol = b.steps
+        ? `<ol class="guide-steps">${b.steps.map((li) => `<li>${inlineMarkup(li)}</li>`).join('')}</ol>`
+        : '';
       const fig = b.figure ? figureBlock(b.figure) : '';
       const tbl = b.table ? tableBlock(b.table.headers, b.table.rows, b.table.caption) : '';
       const cd = b.code ? codeBlock(b.code.label, b.code.body, langKey) : '';
@@ -250,6 +253,7 @@ function renderHtml(page) {
   <h2>${inlineMarkup(b.heading)}</h2>
   ${ps}
   ${ul}
+  ${ol}
   ${fig}
   ${tbl}
   ${cd}
@@ -289,13 +293,33 @@ function renderHtml(page) {
 </section>`
       : '';
 
+    const showTopQuickCta = Boolean(
+      page.topQuickCta ||
+      (page.pairKey && (page.pairKey.startsWith('compare') || /security|rls|sbom|mcp-setup|guardrails/.test(page.pairKey)))
+    );
+    const proHref = `${LANGS[langKey].prefix || ''}/pro/`;
+    const topQuickLabels = {
+      en: { pro: 'Enable PR Gate ($19/mo) →', tag: '0-upload local check:' },
+      zh: { pro: '开启 PR 自动门禁 ($19/月) →', tag: '零上传本地秒查：' },
+      ja: { pro: 'PR 自動ゲート ($19/月) →', tag: 'ローカル即時検査:' },
+      ko: { pro: 'PR 자동 게이트 ($19/월) →', tag: '로컬 즉시 검사:' },
+      de: { pro: 'PR-Gate aktivieren ($19/Mo) →', tag: 'Lokaler Check:' },
+      es: { pro: 'Activar Puerta PR ($19/mes) →', tag: 'Chequeo local:' },
+    }[langKey] || { pro: 'Enable PR Gate ($19/mo) →', tag: '0-upload local check:' };
+    const topQuickCtaHtml = showTopQuickCta
+      ? `<div class="top-quick-cta">
+  <div class="top-quick-cmd"><span>${esc(topQuickLabels.tag)}</span><code>npx -y @archray/cli check --fail-on p0</code></div>
+  <div class="top-quick-actions"><a class="btn-solid" href="${esc(proHref)}">${esc(topQuickLabels.pro)}</a></div>
+</div>`
+      : '';
+
     bodyInner = `<div class="guide-shell">
   <article class="guide-article">
     <h1>${esc(page.h1)}</h1>
     <p class="guide-lead">${inlineMarkup(page.lead)}</p>
     <div class="guide-meta">
       <span>ArchRay v${VERSION}</span>
-      <span><a href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">${esc(artUi.by)}</a></span>
+      <span><a href="https://davidyin.dev" target="_blank" rel="author nofollow noopener noreferrer">${esc(artUi.by)}</a></span>
       <span><time datetime="${dateModified}">${esc(artUi.updated)} ${dateModified}</time></span>
       <span>MIT Open Source</span>
     </div>
@@ -303,6 +327,7 @@ function renderHtml(page) {
       <div class="answer-box-label">${esc(artUi.answerLabel)}</div>
       <p>${inlineMarkup(page.tldr)}</p>
     </section>
+    ${topQuickCtaHtml}
     ${extraLinksHtml}
     ${blocksHtml}
     ${faqSection(page.faqs, langKey)}
@@ -353,7 +378,8 @@ ${(isSixLocale ? LANG_ORDER.filter((k) => k !== langKey) : [isZh ? 'en' : 'zh'])
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="alternate" type="application/atom+xml" href="${feedHref}" title="${isZh ? 'ArchRay 中文指南与更新' : 'ArchRay Guides & Releases'}" />
-  <link rel="alternate" type="text/markdown" href="${ORIGIN}/llms.txt" title="ArchRay LLM Summary (EN)" />
+  <link rel="describedby" type="text/plain" href="${ORIGIN}/llms.txt" />
+  <link rel="alternate" type="text/markdown" href="${canonicalUrl}index.md" title="${esc(page.title)} (Markdown)" />
   <link rel="alternate" type="text/markdown" href="${ORIGIN}/llms-full.txt" title="ArchRay Full LLM Context (EN)" />
   <link rel="alternate" type="text/markdown" href="${ORIGIN}/llms-zh.txt" title="${isZh ? 'ArchRay 中文 LLM 完整文档' : 'ArchRay Full LLM Context (ZH)'}" />
   <script type="application/ld+json">${JSON.stringify(jsonLdObj, null, 2)}</script>
@@ -476,6 +502,7 @@ function buildAtomFeed(lang) {
   const feedUrl = isZh ? `${ORIGIN}/zh/feed.xml` : `${ORIGIN}/feed.xml`;
   const siteUrl = isZh ? `${ORIGIN}/zh/` : `${ORIGIN}/`;
   const items = PAGES.filter((p) => p.lang === lang && p.kind === 'article');
+  const latestDate = items.reduce((mx, p) => ((p.dateModified || LASTMOD) > mx ? (p.dateModified || LASTMOD) : mx), LASTMOD);
 
   const entriesXml = items.map((p) => {
     const pair = PAIR_BY_KEY[p.pairKey];
@@ -496,11 +523,11 @@ function buildAtomFeed(lang) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="${lang}">
   <title>${isZh ? 'ArchRay 中文指南、对比与更新日志' : 'ArchRay Guides, Comparisons &amp; Changelog'}</title>
-  <subtitle>${isZh ? '从真实仓库源码生成可分层、可交互、100% 离线分享的 3D 与 2D 空间架构图。' : 'AI-first layered 3D and 2D architecture maps generated from real repository source code.'}</subtitle>
+  <subtitle>${isZh ? '零源码上传的 AI 代码、MCP 供应链与架构安全门禁，附离线 3D/2D 空间架构图。' : 'Zero-upload AI code, MCP supply-chain &amp; architecture security gate with offline 3D and 2D maps.'}</subtitle>
   <link href="${feedUrl}" rel="self" type="application/atom+xml"/>
   <link href="${siteUrl}" rel="alternate" type="text/html"/>
   <id>${feedUrl}</id>
-  <updated>${LASTMOD}T00:00:00Z</updated>
+  <updated>${latestDate}T00:00:00Z</updated>
   <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
 ${entriesXml}
 </feed>
@@ -516,12 +543,12 @@ function buildLlmsTxt() {
 
   return `# ArchRay
 
-> ArchRay is an open-source (MIT) AI-first architecture visualiser. Install it into a repository, run \`/archray\` inside an AI coding assistant, and turn real source code into an offline, single-file interactive 3D Spatial Atrium and 2D Bento architecture map with \`file:line\` evidence.
+> ArchRay is an open-source (MIT) zero-upload AI code, MCP supply-chain & architecture security gate and 3D/2D architecture visualiser. Run \`npx -y @archray/cli check --fail-on p0 --format sarif\` in local terminals or CI to catch exposed Supabase RLS, leaked secrets, poisoned \`SKILL.md\`/\`.mcp.json\` plugins, and reachable CVEs (cutting 66% dependency noise), or run \`/archray\` inside an AI coding assistant to render an offline single-file 3D Spatial Atrium and 2D Bento architecture map with \`file:line\` evidence.
 
 ## Core Pages
 
-- [Homepage (English, default)](${ORIGIN}/): Overview, live 3D/Health/Replaceability split preview, L0-L9 layer composer, benchmarks, and 30-second installer.
-- [Homepage (简体中文)](${ORIGIN}/zh/): 中文主站，包含交互沙盒、命令生成器、真实大仓基准与安装入口。
+- [Homepage (English, default)](${ORIGIN}/): Overview, PR security gate, 18 AI/MCP/RLS rules, transparent pricing ($0 MIT / $19 Pro / $39 Team), and 3D sandbox.
+- [Homepage (简体中文)](${ORIGIN}/zh/): 中文主站，包含零上传 PR 安全门禁、18 条 AI/MCP/RLS 规则、透明价格对比与交互沙盒。
 - [Live 3D Sandbox (FreshMart Commerce)](${ORIGIN}/demo): Interactive FreshMart single-file demo (5 layers, 16 modules, 19 edges, Checkout flow, Passport -> Clerk replaceability scenario).
 
 ## Guides, Comparisons & Releases
@@ -537,17 +564,18 @@ ${guideLines}
 ## Key Facts (v${VERSION})
 
 - **Creator**: David Yin ([davidyin.dev](https://davidyin.dev))
-- **Developer Ecosystem (Day 0 -> Day 1 -> Day 2)**: [InitArch](https://initarch.com/) (Day 0 pre-build software architecture advisor & maintainability Cookbook MCP before AI writes code) · [LLMWorth](https://llmworth.com/) (Day 1 LLM API pricing comparison, token cost calculator & coding model benchmarks) · ArchRay (Day 2 zero-upload local 3D/2D maps, health scores, and security guard via \`npx -y @archray/mcp\`)
+- **Developer Ecosystem (Day 0 -> Day 1 -> Day 2)**: [InitArch](https://initarch.com/) (Day 0 pre-build software architecture advisor & maintainability Cookbook MCP before AI writes code) · [LLMWorth](https://llmworth.com/) (Day 1 LLM API pricing comparison, token cost calculator & coding model benchmarks) · ArchRay (Day 2 zero-upload AI code/MCP/RLS security gate via \`npx -y @archray/cli check\`, local 3D/2D maps, and MCP tools via \`npx -y @archray/mcp\`)
 - **Repository**: [github.com/loofare/ArchRay](https://github.com/loofare/ArchRay)
-- **License**: MIT (free, zero telemetry, zero cookies)
+- **License**: MIT (free local CLI, 18 deterministic AI/MCP/RLS rules with unredacted \`file:line\`, SARIF 2.1.0, 3D/2D viewer, zero telemetry, zero cookies); optional Pro ($19/mo or $149/yr, up to 5 repos) and Team ($39/mo or $299/yr, up to 25 repos flat) cloud threat intel & PR blocking
 - **Requirements**: Node.js 20+, \`curl\`, \`tar\` (Git Bash / WSL supported on Windows)
-- **Supported AI Coding Hosts**: Claude Code (\`/archray\`), Cursor (\`/archray\`), Antigravity (\`/archray\` / Skill), Pi (\`/archray\`, \`/skill:archray\`), Codex (\`$archray\` / \`/skills\`)
-- **Outputs**: \`.archray/graph.json\` (schema v2, zero manual coordinates) + offline self-contained \`.archray/index.html\` with ${BRAND_ICON_COUNT} embedded vector logos and ${TECH_HINT_COUNT} technology hints
-- **Honest Boundaries**: Not runtime APM monitoring, not an unattended static AST scanner; health findings and alternatives are static input-graph assessments backed by cited \`sourcePaths\`
+- **Supported AI Coding Hosts & CI**: Claude Code (\`/archray\`), Cursor (\`/archray\`), Antigravity (\`/archray\` / Skill), Pi (\`/archray\`, \`/skill:archray\`), Codex (\`$archray\` / \`/skills\`), and GitHub Actions (\`loofare/ArchRay@v${VERSION}\`)
+- **Outputs**: Deterministic PR security gate (\`--format text|json|sarif\`, \`--save-baseline\` / \`--baseline\`, \`--report archray-report.html\`), \`.archray/graph.json\` (schema v2), and offline self-contained \`.archray/index.html\` with ${BRAND_ICON_COUNT} embedded vector logos and ${TECH_HINT_COUNT} technology hints
+- **Honest Boundaries**: Not runtime APM monitoring, not an auto-committing bot; all 18 security rules and lockfile triage run 100% locally with zero LLM API key and zero source upload
 
-## Quick Install
+## Quick Install & CI Gate
 
 \`\`\`sh
+npx -y @archray/cli check --fail-on p0 --format sarif
 ${INSTALL_CMD_BASE}all
 \`\`\`
 
@@ -568,7 +596,7 @@ function buildLlmsFullTxt() {
 
   return `# ArchRay — Full Technical Context for Generative Engines
 
-ArchRay (${ORIGIN}/) is an open-source (MIT) AI-first software architecture visualiser created by David Yin (https://davidyin.dev). When installed into any source repository, an AI coding assistant inspects real source code and writes semantic facts into \`.archray/graph.json\` (schema v2). ArchRay's deterministic TypeScript + ELK engine then validates the graph and builds a zero-dependency, offline, single-file interactive \`.archray/index.html\` supporting 3D Spatial Atrium, Isometric Flat, and 2D Bento views.
+ArchRay (${ORIGIN}/) is an open-source (MIT) zero-upload AI code, MCP supply-chain & architecture security gate and 3D/2D software architecture visualiser created by David Yin (https://davidyin.dev). Run \`npx -y @archray/cli check --fail-on p0 --format sarif\` locally or in CI (zero LLM API key, zero source upload) to block exposed Supabase RLS, leaked keys, poisoned \`SKILL.md\`/\`.mcp.json\` plugins, and reachable CVEs (cutting 66% dependency noise), or use \`/archray\` inside an AI coding assistant to render a zero-dependency offline single-file \`.archray/index.html\` supporting 3D Spatial Atrium, Isometric Flat, and 2D Bento views.
 
 ---
 
@@ -576,9 +604,9 @@ ArchRay (${ORIGIN}/) is an open-source (MIT) AI-first software architecture visu
 
 - **Name**: ArchRay
 - **Current Release**: v${VERSION}
-- **License**: MIT Open Source
-- **Author**: David Yin (\`hello@archray.dev\`, \`https://davidyin.dev\`)
-- **Developer Ecosystem (Day 0 -> Day 1 -> Day 2)**: [InitArch](https://initarch.com/) (Day 0 pre-build software architecture advisor & maintainability Cookbook MCP before AI writes code) · [LLMWorth](https://llmworth.com/) (Day 1 LLM API pricing comparison, token cost calculator & coding model benchmarks) · ArchRay (Day 2 zero-upload local 3D/2D maps, health scores, and dependency security audits via \`npx -y @archray/mcp\`).
+- **License & Plans**: MIT Open Source ($0 forever for unredacted \`file:line\` CLI check across 18 baseline rules, SARIF 2.1.0, local Stdio MCP, and offline 3D/2D maps); optional cancel-anytime Stripe subscriptions for Pro ($19/mo or $149/yr, up to 5 repos) and Team ($39/mo or $299/yr, up to 25 repos flat) adding live cloud threat intel, PR merge blocking, \`--baseline\` debt freezes, 72h offline CI grace, and signed HTML/PDF audit reports
+- **Author**: David Yin (\`hello@archray.dev\`, \`pro@archray.dev\`, \`https://davidyin.dev\`)
+- **Developer Ecosystem (Day 0 -> Day 1 -> Day 2)**: [InitArch](https://initarch.com/) (Day 0 pre-build software architecture advisor & maintainability Cookbook MCP before AI writes code) · [LLMWorth](https://llmworth.com/) (Day 1 LLM API pricing comparison, token cost calculator & coding model benchmarks) · ArchRay (Day 2 zero-upload AI code/MCP/RLS security gate via \`npx -y @archray/cli check\`, local 3D/2D maps, and MCP tools via \`npx -y @archray/mcp\`).
 - **Official Website**: ${ORIGIN}/ (English default) · ${ORIGIN}/zh/ (Simplified Chinese)
 - **Live Sandbox**: ${ORIGIN}/demo
 - **Published JSON Schemas**: ${ORIGIN}/schema/v2/graph.json · ${ORIGIN}/schema/v2/view.json
@@ -590,14 +618,14 @@ ArchRay (${ORIGIN}/) is an open-source (MIT) AI-first software architecture visu
 
 ---
 
-## 2. How ArchRay Differs From Mermaid, Structurizr, PlantUML, D2, Eraser, IcePanel & Excalidraw
+## 2. How ArchRay Differs From Snyk, Dependabot, Semgrep, Mermaid, Structurizr & IcePanel
 
-Unlike generic AI diagram prompts that ask an LLM to emit Mermaid syntax or raw SVG coordinates directly, ArchRay strictly separates **semantic source extraction** (done by the coding agent) from **deterministic layout and projection** (done locally by ELK and the ArchRay viewer).
+Unlike noisy cloud CVE scanners or generic AI diagram prompts, ArchRay combines **18 deterministic AI/MCP/RLS pre-ship security rules** with **deterministic ELK codebase topology** in one zero-upload local tool.
 
 | Capability | ArchRay (v${VERSION}) | Mermaid | Structurizr DSL | PlantUML / D2 | Eraser / IcePanel |
 |---|---|---|---|---|---|
 | **Source Evidence** | Required \`sourcePaths\` & \`file:line\` context | None / prose only | Manual C4 DSL | Manual \`.puml\` / \`.d2\` | Prompt heuristics / manual links |
-| **Coding Agent Integration** | Native Skill & slash commands for 5 hosts | Plain text output | External scripting | CLI / docs plugins | Web SaaS / IDE extension |
+| **AI/MCP/RLS Gate** | 18 deterministic rules + 66% CVE noise cut | None | None | None | None |
 | **Scale Stability (>15 nodes)** | ELK deterministic routing + 4-quadrant 3D + \`+N\` child collapse | Flat DAG tangles quickly | Auto-layout + manual | dot / ELK / TALA | Cloud engine / manual canvas |
 | **Layer Filtering** | Interactive L0-L9 slices & comma combos w/ 1-hop context | Separate code blocks | DSL view definitions | Separate files / DSL layers | Separate boards / C4 zoom |
 | **Embedded Icons** | ${BRAND_ICON_COUNT} offline vector brand logos + 3D shapes | Flat boxes | Custom icon themes | Built-in / icon packs | Cloud icon library |
@@ -608,8 +636,8 @@ Unlike generic AI diagram prompts that ask an LLM to emit Mermaid syntax or raw 
 - Quick 5-step sequence diagrams embedded inline inside PR comments -> use Mermaid.
 - Hand-authored specification diagrams in UML or D2 docs pipelines -> use PlantUML or D2.
 - Strict manual enterprise C4 governance or multi-user SaaS C4 modeling -> use Structurizr DSL or IcePanel.
-- Freehand brainstorming before any source code exists -> use Excalidraw.
-- Live runtime telemetry / distributed request tracing -> use OpenTelemetry, Prometheus, Datadog, or Grafana. ArchRay inspects static repository source, not live production traffic.
+- Enterprise-wide multi-language custom AST SAST rule authoring -> pair Semgrep alongside ArchRay.
+- Live runtime telemetry / distributed request tracing -> use OpenTelemetry, Prometheus, Datadog, or Grafana.
 
 ---
 
@@ -629,8 +657,6 @@ ${INSTALL_CMD_BASE}<host>
 | **Codex** | \`codex\` | \`$archray\` or \`/skills\` | \`.agents/skills/archray/SKILL.md\` | Matches Codex \`.agents/skills\` spec |
 | **Antigravity** | \`antigravity\` | \`/archray\` or Skill trigger | \`.agent/skills/archray/\`, \`.agent/commands/\` | File layout verified (\`.agent/commands\` depends on host version) |
 
-Comma-separated lists (\`claude,cursor\`) and \`all\` are supported. All CLI assets and viewer bundles reside cleanly inside \`.archray/tool\` without modifying application source code.
-
 ---
 
 ## 4. Architecture Taxonomy: L0-L9 Layers, Node Kinds & Protocols
@@ -647,49 +673,32 @@ Comma-separated lists (\`claude,cursor\`) and \`all\` are supported. All CLI ass
 9. **L8 \`platform\`** (aliases: \`platform\`, \`infra\`, \`平台\`, \`运维\`) — Infra Base · Foundation Plate (Docker, Kubernetes, Terraform, GitHub Actions)
 10. **L9 \`observability\`** (aliases: \`observability\`, \`obs\`, \`可观测\`, \`监控\`) — Telemetry Base Plane (OpenTelemetry, Prometheus, Grafana, Sentry)
 
-### 19 Known Node Kinds
-\`client\`, \`cli\`, \`gateway\`, \`service\`, \`worker\`, \`function\`, \`library\`, \`module\`, \`database\`, \`cache\`, \`queue\`, \`storage\`, \`search\`, \`external-api\`, \`ai-model\`, \`config\`, \`group\`, \`saas\`, \`archive\` (open string also allowed).
+---
 
-### 14 Known Protocols
-\`http\`, \`grpc\`, \`graphql\`, \`ws\`, \`sse\`, \`amqp\`, \`kafka\`, \`sql\`, \`redis\`, \`ipc\`, \`import\`, \`fs\`, \`llm\`, \`event\`.
+## 5. Verified Engineering & Security Benchmarks
 
-### Visual Modes, Themes, Knowledge & Export Features
-- **Projections**: 3D Spatial Atrium, Isometric Flat, 2D Bento Map.
-- **Lenses**: Topology, Health Hotspots (separating \`measured\` vs \`estimated\` \`≈\` provenance), Replaceability (effort/risk comparison & copyable AI migration prompts).
-- **Styles (\`--style\`)**: \`tech\`, \`blueprint\`, \`glass\`, \`paper\`.
-- **Motion (\`--motion\`)**: \`full\`, \`calm\`, \`off\`.
-- **Icons & Hints**: ${TECH_HINT_COUNT} technology hints in \`knowledge/tech.json\` + ${BRAND_ICON_COUNT} offline embedded SVG brand logos.
-- **Exports**: Unclipped full-canvas world-bounds PNG export (up to 2x, 9000px cap), offline QR share poster, and \`view.json\` camera/filter state import/export.
+- **19 Public AI / MCP / Vibe-Coding Repos Audited Offline** (\`archray check --offline --only-ai\`, zero LLM key): \`supabase-community/supabase-mcp\` 100/100 (A), \`cline/cline\` 100/100 (A), \`microsoft/playwright-mcp\` 97/100 (A), \`github/github-mcp-server\` 97/100 (A), \`upstash/context7\` 97/100 (A); caught real P0/P1 blockers in \`vercel/ai-chatbot\` (57/100 F, 5 \`public.*\` tables missing Supabase RLS), \`firecrawl/firecrawl-mcp-server\` (59/100 F, wildcard CORS \`*\` + \`credentials: true\`), \`stackblitz-labs/bolt.diy\` (49/100 F, tracked \`.env.production\` secret + unauthenticated LLM endpoints), and \`modelcontextprotocol/servers\` (75/100 C, 4 unpinned \`*\` MCP dependencies).
+- **calcom/cal.com** (commit \`ae027bb\`): \`7,712\` tracked files mapped into \`33\` modules, \`75\` edges, \`3\` flows, and \`7\` layers in \`196ms\` ELK layout; 66% CVE noise cut (5,025 deps -> 710 raw OSV -> 9 reachable P0).
+- **FreshMart Commerce** (\`examples/freshmart.graph.json\`, powering ${ORIGIN}/demo): \`16\` modules, \`19\` edges, \`5\` layers, \`order.service.ts\` 6,200 LOC hotspot, and \`1\` Passport -> Clerk replaceability scenario.
 
 ---
 
-## 5. Verified Engineering Benchmarks
-
-- **calcom/cal.com** (commit \`ae027bb\`): \`7,712\` tracked files mapped into \`33\` architectural modules, \`75\` directed edges, \`3\` flows, and \`7\` layers; Node-side ELK \`computeLayout\` completed in \`196ms\` (240ms first scene, ~17.1MB JS heap, 60fps orbit) with auto-collapsed \`+N\` subpackages.
-- **FreshMart Commerce** (\`examples/freshmart.graph.json\`, powering ${ORIGIN}/demo): \`16\` modules, \`19\` edges, \`5\` layers (\`client\`, \`edge\`, \`service\`, \`async\`, \`data\`), \`1\` Checkout flow (6 steps), \`order.service.ts\` 6,200 LOC hotspot, and \`1\` Passport -> Clerk replaceability scenario.
-- **nextjs/saas-starter** (commit \`6e33e58\`): \`43\` source files -> \`13\` nodes, \`20\` edges, \`6\` layers, \`0.03s\` build (22KB graph, 2.1MB HTML).
-- **gothinkster/node-express-realworld-example-app** (commit \`30b68e1\`): \`49\` files -> \`10\` nodes, \`18\` edges, \`4\` layers, \`0.03s\` build; detects hardcoded \`JWT_SECRET\` fallback \`superSecret\`.
-- **sindresorhus/p-limit** (commit \`a8a6fbe\`): \`10\` nodes, \`14\` edges, \`3\` flows; \`0.03s\` validate, \`0.04s\` build.
-
----
-
-## 6. CLI Reference & v${VERSION} Reliability Guarantees
+## 6. CLI Security Gate Reference & v${VERSION} Capabilities
 
 \`\`\`sh
+npx -y @archray/cli check --fail-on p0 --format sarif
+npx -y @archray/cli check --save-baseline
+npx -y @archray/cli check --baseline --report archray-report.html
 ./.archray/archray doctor
 ./.archray/archray validate .archray/graph.json
 ./.archray/archray build .archray/graph.json --layers frontend,data --style blueprint --force --no-open
-./.archray/archray update --check
 ./.archray/archray update
-./.archray/archray uninstall --dry-run
-./.archray/archray uninstall
-./.archray/archray uninstall --purge
 \`\`\`
 
-**v${VERSION} Key Improvements**:
-- Strict **UTF-8 without BOM** enforcement for \`.archray/graph.json\`, lone \`?\` / \`U+FFFD\` replacement character corruption detection inside \`validate\`, and GB18030 / UTF-16 input decoding support (eliminating Windows CJK \`???\` corruption).
-- Smooth curved SVG edge routing across 3D/Isometric/2D modes matching the web sandbox geometry cleanly.
-- Improved 3D node-label occlusion/perspective sorting and wide-layer 2D Bento adaptive reflow.
+**v${VERSION} Key Capabilities**:
+- **Zero-Upload PR & CI Security Gate (\`@archray/cli\` + \`loofare/ArchRay@v${VERSION}\`)**: 18 deterministic AI & Vibe-Coding security rules (\`ARC-AI-001..018\` covering Supabase RLS, leaked keys, \`SKILL.md\`/\`.mcp.json\` poisoning, and blast radius) with SARIF 2.1.0, \`--baseline\` legacy-debt freeze, and signed HTML/PDF reports.
+- **Local + Remote MCP Parity (\`@archray/mcp\` + \`https://mcp.archray.dev/mcp\`)**: 6 read-only local tools (including \`audit_ai_security\`) paired with optional Pro/Team live threat intel feeds and 72h offline CI grace.
+- **Strict UTF-8 without BOM & Smooth 3D/2D Routing**: Retains v0.7.1 Windows CJK \`???\` corruption guards and unclipped world-bounds PNG export.
 
 ---
 
@@ -712,7 +721,7 @@ function buildLlmsZhTxt() {
 
   return `# ArchRay — 面向生成式 AI 搜索引擎的完整中文技术文档
 
-ArchRay（[${ORIGIN}/zh/](${ORIGIN}/zh/)）是一款 MIT 开源的 **AI 优先代码库架构可视化工具**，由独立开发者与架构师 David Yin（[https://davidyin.dev](https://davidyin.dev)）创建。将 ArchRay 装入任意项目仓库后，AI 编程助手会直接通读真实源码、把模块语义与源码路径证据写入 \`.archray/graph.json\`（v2 Schema），再由本地确定性 ELK 布局引擎构建出零网络依赖、可离线双击打开的单文件交互式 3D 与 2D Bento 架构图（\`.archray/index.html\`）。
+ArchRay（[${ORIGIN}/zh/](${ORIGIN}/zh/)）是一款 MIT 开源的**零源码上传 AI 代码、MCP 供应链与架构安全门禁及 3D/2D 架构可视化工具**，由独立开发者与架构师 David Yin（[https://davidyin.dev](https://davidyin.dev)）创建。一行 \`npx -y @archray/cli check --fail-on p0 --format sarif\` 即可在本地终端或 CI（无需任何大模型 API Key）拦截 Supabase RLS 裸奔、泄露密钥、投毒 \`SKILL.md\`/\`.mcp.json\` 插件并基于真实暴露拓扑过滤 66% 依赖假警报；同时可在 AI 编程助手中将真实源码构建为离线单文件交互式 3D 与 2D Bento 架构图（\`.archray/index.html\`）。
 
 ---
 
@@ -720,9 +729,9 @@ ArchRay（[${ORIGIN}/zh/](${ORIGIN}/zh/)）是一款 MIT 开源的 **AI 优先�
 
 - **产品名称**：ArchRay
 - **当前最新版本**：v${VERSION}
-- **开源协议**：MIT License（完全免费、零遥测、零 Cookie）
-- **作者**：David Yin（联系邮箱：\`hello@archray.dev\` / \`loofare@gmail.com\`）
-- **同系列开发工具生态（Day 0 → Day 1 → Day 2 闭环）**：[InitArch](https://initarch.com/)（Day 0 编码前软件架构顾问与可维护性守则 MCP）· [LLMWorth](https://llmworth.com/)（Day 1 大模型 API 价格对比、Token 成本核算与编程模型评测）· ArchRay（Day 2 零源码上传的本地 3D/2D 架构可视化、健康度评分与安全卫士 \`npx -y @archray/mcp\`）
+- **开源协议与方案**：MIT License（本地 CLI 18 条安全规则完整行号不打码、SARIF 2.1.0、本地 3D/2D 视图与 Stdio MCP 永久 $0、零遥测、零 Cookie）；可选 Pro（$19/月或 $149/年，5 仓）与 Team（$39/月或 $299/年，25 仓扁平配额）解锁实时云端威胁情报、PR 自动阻断、\`--baseline\` 老债冻结与签名级 HTML/PDF 审计报告
+- **作者**：David Yin（联系邮箱：\`hello@archray.dev\` / \`pro@archray.dev\`）
+- **同系列开发工具生态（Day 0 → Day 1 → Day 2 闭环）**：[InitArch](https://initarch.com/)（Day 0 编码前软件架构顾问与可维护性守则 MCP）· [LLMWorth](https://llmworth.com/)（Day 1 大模型 API 价格对比、Token 成本核算与编程模型评测）· ArchRay（Day 2 零源码上传 AI 代码/MCP 安全门禁 \`npx -y @archray/cli check\`、本地 3D/2D 架构图与安全 MCP \`npx -y @archray/mcp\`）
 - **官方网站**：[${ORIGIN}/zh/](${ORIGIN}/zh/)（中文） · [${ORIGIN}/](${ORIGIN}/)（英文主站）
 - **在线实机 3D 沙盒**：${ORIGIN}/demo?locale=zh-CN
 - **已发布 JSON Schema**：${ORIGIN}/schema/v2/graph.json · ${ORIGIN}/schema/v2/view.json
@@ -731,97 +740,41 @@ ArchRay（[${ORIGIN}/zh/](${ORIGIN}/zh/)）是一款 MIT 开源的 **AI 优先�
 
 ---
 
-## 2. ArchRay 与 Mermaid、Structurizr、PlantUML、D2、Eraser、IcePanel 的本质区别
-
-传统 AI 画图工具让大模型“既懂代码又手工算坐标/写 Mermaid 文本”，项目稍微大一点就会穿线缠绕或出现凭目录名臆测的假框。ArchRay 严格遵循**语义事实与确定性排版解耦**：
+## 2. ArchRay 与 Snyk、Dependabot、Semgrep、Mermaid、Structurizr 的本质区别
 
 | 能力维度 | ArchRay (v${VERSION}) | Mermaid | Structurizr DSL | PlantUML / D2 | Eraser / IcePanel |
 |---|---|---|---|---|---|
 | **源码证据绑定** | 强制记录 \`sourcePaths\` 与文件行号依据 | 无源码校验 | 需人工维护 DSL | 需人工写超链接 | 依赖云端推断 / 手动链接 |
-| **AI 助手集成** | 原生适配 5 大宿主（\`/archray\` 与 \`$archray\`） | 通用文本输出 | 需外写转换脚本 | CLI / 文档插件 | 网页 SaaS / 插件 |
+| **AI/MCP/RLS 门禁** | 18 条确定性安全规则 + 66% 依赖误报降噪 | 无 | 无 | 无 | 无 |
 | **复杂仓库不乱线** | ELK 端口确定性路由 + 三维四象限 + 子模块 \`+N\` 折叠 | 超过 15 节点极易十字乱线 | 自动排版或手调 | dot / ELK / TALA | 云端引擎 / 手工画布 |
 | **分层切片组合** | 支持 L0–L9 单层与逗号组合，保留一跳上下文 | 需维护多份文本 | 需编写多个 View | 需多文件或 DSL 层 | 需多画板 / C4 缩放 |
 | **技术栈识图** | 离线内嵌 ${BRAND_ICON_COUNT} 枚矢量徽标 + 3D 语义体块 | 单调白框 | 需另配主题图标 | 内置 / 图标包 | 依赖在线图标库 |
-| **架构健康与平替** | 热点定位、区分实测与 \`≈\` 估算、输出迁移 Prompt | 无 | 无 | 无 | 仅状态标签 |
 | **离线安全交付** | 100% 本地构建单文件 HTML（\`file://\` 打开） | 依赖预览器或 CLI | 依赖本地容器或云服务 | Java/Graphviz 或 Go CLI | 需传数据到云端 SaaS |
 
-**适用边界（诚实声明）**：
-- 若只需在 GitHub PR 或文档里插 5 步小流程图，直接使用 Mermaid 更轻便；
-- 若团队已在文档流水线用手工 DSL 维护 UML 或设计草图，PlantUML / D2 依然成熟；
-- 若企业坚持多人云端 C4 建模或手工 C4 治理，IcePanel / Structurizr 更合适；
-- 若代码尚未编写、处于纯脑暴草图期，使用 Excalidraw 更自由；
-- ArchRay 不是线上 APM 性能监控探针，不抓取生产 QPS 或实时分布式链路日志。
+---
+
+## 3. 19 个知名开源 AI / MCP 仓库实测基准与大仓性能
+
+- **19 个公开 AI / MCP 仓库离线实测**（\`archray check --offline --only-ai\`，零大模型 Key）：\`supabase-community/supabase-mcp\` 100/100 (A)、\`cline/cline\` 100/100 (A)、\`microsoft/playwright-mcp\` 97/100 (A)、\`github/github-mcp-server\` 97/100 (A)、\`upstash/context7\` 97/100 (A)；真实捕获 \`vercel/ai-chatbot\`（57/100 F，5 张 \`public.*\` 表漏开 RLS）、\`firecrawl-mcp-server\`（59/100 F，\`CORS *\` + \`credentials: true\`）、\`bolt.diy\`（49/100 F，跟踪 \`.env.production\` 密钥与未鉴权 LLM 路由）、\`modelcontextprotocol/servers\`（75/100 C，4 处未锁 \`*\` 依赖）。
+- **calcom/cal.com**（commit \`ae027bb\`）：\`7,712\` 个跟踪文件收敛为 \`33\` 个模块、\`75\` 条边与 \`7\` 个架构层，ELK 布局仅 \`196ms\`，按架构暴露面过滤 66% 依赖假警报（5,025 依赖 -> 710 OSV -> 9 条公网可达 P0）。
 
 ---
 
-## 3. 五大 AI 编程助手集成与验证口径
-
-在目标项目根目录执行一次：
+## 4. CLI 安全门禁命令与 v${VERSION} 核心升级
 
 \`\`\`sh
-${INSTALL_CMD_BASE}all
-\`\`\`
-
-可替换 \`all\` 为单一宿主或逗号拼接列表：
-
-| AI 宿主 | 安装参数 | 会话触发指令 | 写入宿主配置文件 | 实测口径 |
-|---|---|---|---|---|
-| **Pi** | \`pi\` | \`/archray\`、\`/archray-frontend\`、\`/skill:archray\` | \`.agents/skills/archray/\`、\`.pi/prompts/\` | 实机验证：\`pi --mode rpc get_commands\` 列出 7 个 prompt 与 skill |
-| **Claude Code** | \`claude\` | \`/archray\`、\`/archray:frontend\`、\`/archray:backend\`、\`/archray:data\` | \`.claude/skills/archray/\`、\`.claude/commands/\` | 文件布局与命令格式已验 |
-| **Cursor** | \`cursor\` | \`/archray\`、\`/archray-frontend\`、\`/archray-backend\`、\`/archray-data\` | \`.cursor/rules/archray.mdc\`、\`.cursor/commands/\` | 文件布局与规则格式已验 |
-| **Codex** | \`codex\` | \`$archray\` 或 \`/skills\` | \`.agents/skills/archray/SKILL.md\` | 对齐 Codex \`.agents/skills\` 规范 |
-| **Antigravity** | \`antigravity\` | \`/archray\` 或自动 Skill 匹配 | \`.agent/skills/archray/\`、\`.agent/commands/\` | 文件布局已验（命令目录取决于宿主版本） |
-
----
-
-## 4. L0–L9 十层标准架构与 3D 空间分区
-
-- **L0 \`client\`**（别名：\`frontend\`, \`client\`, \`前端\`, \`客户端\`）— 3D 顶层入口 · 倾斜屏幕薄板（Next.js, Vue 3, React Native, Electron）
-- **L1 \`edge\`**（别名：\`network\`, \`edge\`, \`网络\`, \`边缘\`）— 3D 上层缓冲 · 宽幅接入层板（Cloudflare, Nginx, Envoy, Traefik）
-- **L2 \`gateway\`**（别名：\`security\`, \`gateway\`, \`网关\`, \`鉴权\`）— 3D 鉴权枢纽 · 网关分流棱台（Kong, Better Auth, Clerk, Keycloak）
-- **L3 \`service\`**（别名：\`service\`, \`backend\`, \`后端\`, \`服务\`）— 3D 中央主塔 · 圆角核心方台（NestJS, FastAPI, Spring Boot, Go）
-- **L4 \`async\`**（别名：\`async\`, \`worker\`, \`异步\`, \`队列\`）— 3D 左侧任务翼 (-X) · 胶囊任务体（Kafka, BullMQ, Socket.IO, Celery）
-- **L5 \`data\`**（别名：\`data\`, \`db\`, \`数据\`, \`存储\`）— 3D 核心底座 · 三段存储圆柱（PostgreSQL, Redis, Elasticsearch, S3）
-- **L6 \`ai\`**（别名：\`ai\`, \`model\`, \`AI\`, \`智能\`）— 3D 智能侧翼 (-X) · 推理核心体（Gemini, Claude, Qdrant, pgvector）
-- **L7 \`external\`**（别名：\`external\`, \`saas\`, \`外部\`, \`三方\`）— 3D 右侧独立轨 (+X) · 虚线外部卫星（Stripe, Resend, Twilio, OAuth SaaS）
-- **L8 \`platform\`**（别名：\`platform\`, \`infra\`, \`平台\`, \`运维\`）— 3D 底层地基 · 基础设施宽台（Docker, Kubernetes, Terraform, Actions）
-- **L9 \`observability\`**（别名：\`observability\`, \`obs\`, \`可观测\`, \`监控\`）— 3D 底层遥测面 · 遥测追踪平面（OpenTelemetry, Prometheus, Grafana, Sentry）
-
-内置 **19 种节点类型**（\`client\`, \`cli\`, \`gateway\`, \`service\`, \`worker\`, \`function\`, \`library\`, \`module\`, \`database\`, \`cache\`, \`queue\`, \`storage\`, \`search\`, \`external-api\`, \`ai-model\`, \`config\`, \`group\`, \`saas\`, \`archive\`）、**14 种已知连接协议**（\`http\`, \`grpc\`, \`graphql\`, \`ws\`, \`sse\`, \`amqp\`, \`kafka\`, \`sql\`, \`redis\`, \`ipc\`, \`import\`, \`fs\`, \`llm\`, \`event\`）、**4 套视觉皮肤**（\`tech\` / \`blueprint\` / \`glass\` / \`paper\`）、**${TECH_HINT_COUNT} 条技术分类提示** 与 **${BRAND_ICON_COUNT} 枚内嵌矢量徽标**。
-
----
-
-## 5. 真实仓库实测基准
-
-- **calcom/cal.com**（commit \`ae027bb\`）：\`7,712\` 个跟踪文件收敛为 \`33\` 个模块、\`75\` 条边、\`3\` 条链路与 \`7\` 个架构层；Node 侧 ELK \`computeLayout\` 布局仅 \`196ms\`（首屏 240ms、JS 堆约 17.1MB、60fps），默认 \`+N\` 折叠高密子包。
-- **FreshMart Commerce**（官网沙盒数据源 \`examples/freshmart.graph.json\`）：\`16\` 个模块、\`19\` 条边、\`5\` 层、\`1\` 条 6 步 Checkout 下单流程及 \`1\` 个 Passport → Clerk 可替代性迁移方案。
-- **nextjs/saas-starter**（\`6e33e58\`）：\`43\` 个源文件 -> \`13\` 节点、\`20\` 边、\`6\` 层，\`0.03s\` 构建（22KB 图谱，2.1MB HTML）。
-- **RealWorld Express API**（\`30b68e1\`）：\`49\` 个文件 -> \`10\` 节点、\`18\` 边、\`4\` 层，\`0.03s\` 构建并捕获硬编码 \`JWT_SECRET\` 回退风险。
-- **sindresorhus/p-limit**（\`a8a6fbe\`）：\`10\` 节点、\`14\` 边、\`3\` 链路，\`0.03s\` 校验、\`0.04s\` 构建。
-
----
-
-## 6. CLI 维护命令与 v${VERSION} Windows 编码保障
-
-\`\`\`sh
+npx -y @archray/cli check --fail-on p0 --format sarif
+npx -y @archray/cli check --save-baseline
+npx -y @archray/cli check --baseline --report archray-report.html
 ./.archray/archray doctor
 ./.archray/archray validate .archray/graph.json
 ./.archray/archray build .archray/graph.json --layers 前端,数据 --style blueprint --force --no-open
-./.archray/archray update --check
 ./.archray/archray update
-./.archray/archray uninstall --dry-run
-./.archray/archray uninstall
-./.archray/archray uninstall --purge
 \`\`\`
-
-**v${VERSION} 核心改进**：
-1. 彻底修复 Windows 环境下由于默认编码页写盘导致的中文变成 \`???\` 问题：\`validate\` 阶段自动拦截孤立问号占位与 \`\\uFFFD\` 乱码，读入支持自动解码 GB18030 / UTF-16，Skill 严格约束 UTF-8 无 BOM 写盘。
-2. 全面对齐网页演示版流畅弧线连线风格，消除生硬折角。
-3. 修复 3D 远近遮挡排序错误及超宽分层在 2D Bento 下的自适应折行换行，导出高清整图 PNG 自动按完整包围盒重投影不裁边（最高 2x / 9000px 上限）。
 
 ---
 
-## 7. 全站中文链接目录与订阅
+## 5. 全站中文链接目录与订阅
 
 - 中文首页：${ORIGIN}/zh/
 - 英文主站：${ORIGIN}/

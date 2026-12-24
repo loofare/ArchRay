@@ -91,8 +91,8 @@ describe('MCP protocol', () => {
     expect(ping?.result).toEqual({});
     const list = await handleMcpRequest({ jsonrpc: '2.0', id: 3, method: 'tools/list' });
     const tools = (list?.result as any).tools as any[];
-    expect(tools).toHaveLength(5);
-    expect(tools.map((t) => t.name).sort()).toEqual(['audit_dependencies', 'get_architecture', 'get_impact', 'list_structure_issues', 'render_diagram']);
+    expect(tools).toHaveLength(6);
+    expect(tools.map((t) => t.name).sort()).toEqual(['audit_ai_security', 'audit_dependencies', 'get_architecture', 'get_impact', 'list_structure_issues', 'render_diagram']);
     for (const tool of tools) {
       expect(tool.inputSchema.type).toBe('object');
       expect(tool.inputSchema.required).toContain('project_path');
@@ -199,6 +199,19 @@ describe('MCP tools', () => {
       if (!hasRealworld) rmSync(semDir, { recursive: true, force: true });
     }
   }, 60000);
+
+  it('audit_ai_security scans with Redaction-First and returns 0-100 Security Score', async () => {
+    const dir = tempProject();
+    try {
+      const fakeTok = ['sk', 'proj', 'AbCdEfGhIjKlMnOpQrStUvWxYz123456'].join('-');
+      writeFileSync(join(dir, 'src/leak.ts'), `export const k = "${fakeTok}";\n`);
+      const result = await callTool('audit_ai_security', { project_path: dir, offline: true }) as any;
+      expect(result.counts.p0).toBeGreaterThanOrEqual(1);
+      expect(result.security_score.total).toBeLessThanOrEqual(59);
+      expect(result.security_score.grade).toBe('F');
+      expect(JSON.stringify(result)).not.toContain(fakeTok);
+    } finally { rmSync(dir, { recursive: true, force: true }); }
+  });
 });
 
 describe('MCP stdio process', () => {
@@ -225,7 +238,7 @@ describe('MCP stdio process', () => {
       const parsed = lines.map((line) => JSON.parse(line));
       expect(parsed).toHaveLength(3);
       expect(parsed[0].result.serverInfo.name).toBe('archray');
-      expect(parsed[1].result.tools).toHaveLength(5);
+      expect(parsed[1].result.tools).toHaveLength(6);
       expect(parsed[2].result.structuredContent.module.id).toBe('auth');
       expect(parsed.every((m) => m.jsonrpc === '2.0')).toBe(true);
     } finally {

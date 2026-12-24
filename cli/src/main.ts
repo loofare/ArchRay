@@ -14,6 +14,10 @@ import { scanDependencies } from './scan/lockfiles';
 import { scanMiddleware } from './scan/middleware';
 import { buildSkeletonGraph, loadProjectGraph, mapScan } from './scan/mapper';
 import { auditProject } from './scan/audit';
+import { scanAiSecurity } from './scan/ai-security';
+import { runCheck, type FailOnLevel } from './scan/check';
+import { buildSarifReport } from './scan/sarif';
+import { renderHtmlReport, renderMarkdownReport } from './scan/report';
 import { watchProject, type WatchWebhook } from './scan/watch';
 import { startStdioServer } from './mcp/server';
 import {
@@ -31,10 +35,12 @@ Usage: archray <command> [options]
 
   validate [graph]          check a v2 graph (default .archray/graph.json)
   build [graph] [options]   build a single-file HTML view
-  scan [dir] [options]       deterministic dependency/middleware scan
-  audit [dir] [options]      architecture-aware security upgrade audit
-  watch [dir] [options]      sanitized SBOM registration/refresh for the hub guard
-  mcp                        start the local stdio MCP server (5 architecture tools)
+  check [dir] [options]     PR/CI security & supply-chain gate (18 AI rules + deps, zero LLM key)
+  vet <dir> [options]       offline local-dir / skill / MCP pre-flight security vet
+  scan [dir] [options]      deterministic dependency/middleware scan
+  audit [dir] [options]     architecture-aware security upgrade audit
+  watch [dir] [options]     sanitized SBOM registration/refresh for the hub guard
+  mcp                       start the local stdio MCP server (6 architecture & security tools)
   migrate <v1.json>         convert a v1 graph to v2 (original kept)
   schema [graph|view]       print a JSON schema
   init [options]            write .archray templates for your AI agent
@@ -96,6 +102,22 @@ audit options:
   --hub <url>               optional Phase 2B matching hub (ARCHRAY_HUB_URL)
   --advisory <ARC-id>       focus one advisory; with --prompt print the local AI repair package
   --prompt                  print only the copy-ready AI repair package (strict-mode local command)
+
+check / vet options:
+  --fail-on <p0|p1|p2|none> exit 1 when findings reach threshold (default p0)
+  --min-score <0-100>       exit 1 when security score falls below threshold
+  --format <text|json|sarif|markdown|html>  output format (default text)
+  --output <file>           write primary formatted output to file
+  --sarif <file>            additionally export SARIF v2.1.0 to file
+  --report <file>           additionally export deliverable .html or .md report
+  --only-ai                 run the 18 deterministic AI/MCP/RLS/Blast-Radius rules only
+  --include-tests           score test files as P1 instead of 0-deduction info
+  --save-baseline [file]    freeze existing findings (default .archray/baseline.json)
+  --baseline [file]         ignore baselined legacy findings; exit 1 only on new issues
+  --offline                 offline mode (uses 72h cached Pro intel or free baseline)
+  --api-key <key>           Pro/Team license key (or ARCHRAY_API_KEY)
+  --hub <url>               hub URL (default https://mcp.archray.dev)
+  --cache-dir <dir>         override cache directory
 
 watch options:
   --hub <url>               hub URL (ARCHRAY_HUB_URL)
@@ -637,8 +659,9 @@ async function cmdAudit(args: Args): Promise<void> {
     }
     enriched = [target];
   }
+  const ai = scanAiSecurity(dir);
   if (has(args, 'json')) {
-    process.stdout.write(json({ ...run.report, graph_source: run.graphSource, findings: enriched }));
+    process.stdout.write(json({ ...run.report, graph_source: run.graphSource, findings: enriched, ai_security: ai }));
     return;
   }
   const c = run.report.counts;
@@ -647,10 +670,110 @@ async function cmdAudit(args: Args): Promise<void> {
   console.log(`  graph: ${run.graphSource} · privacy: ${run.report.privacy_mode} · network: ${run.report.security_baseline.network ? 'yes' : 'offline'}`);
   console.log(`  baseline: ${run.report.security_baseline.packages_scanned} packages · ${run.report.security_baseline.osv_entries} OSV entries · cache ${run.report.security_baseline.cache}`);
   console.log(`  findings: P0 ${c.P0_URGENT} · P1 ${c.P1_IMPORTANT} · P2 ${c.P2_LOW} · total ${c.total}`);
+  console.log(`  ai-security: ${ai.security_score.total}/100 (${ai.security_score.grade}) · P0 ${ai.counts.p0} · P1 ${ai.counts.p1} · P2 ${ai.counts.p2}`);
   for (const f of top) {
     console.log(`  ${f.urgency.padEnd(11)} ${f.component.ecosystem}:${f.component.name}@${f.component.version} ${f.vuln_id}${f.minimal_safe_version ? ` -> ${f.minimal_safe_version}` : ''}${f.module_id ? ` @ ${f.module_id}` : ''}`);
   }
   if (run.report.warnings.length) console.error(`  warnings: ${run.report.warnings.length} (run with --json for details)`);
+}
+
+async function cmdCheck(args: Args, defaults: { onlyAi?: boolean; offline?: boolean } = {}): Promise<void> {
+  const dir = resolve(args.positional[0] ?? '.');
+  const failOnRaw = flag(args, 'fail-on', 'p0').toLowerCase();
+  if (failOnRaw !== 'p0' && failOnRaw !== 'p1' && failOnRaw !== 'p2' && failOnRaw !== 'none') {
+    throw new Error('--fail-on must be p0, p1, p2, or none.');
+  }
+  const formatRaw = has(args, 'json') ? 'json' : flag(args, 'format', 'text').toLowerCase();
+  if (!['text', 'json', 'sarif', 'markdown', 'md', 'html'].includes(formatRaw)) {
+    throw new Error('--format must be text, json, sarif, markdown, or html.');
+  }
+  const minScoreRaw = typeof args.flags['min-score'] === 'string' ? Number(args.flags['min-score']) : undefined;
+  if (minScoreRaw !== undefined && (!Number.isFinite(minScoreRaw) || minScoreRaw < 0 || minScoreRaw > 100)) {
+    throw new Error('--min-score must be a number between 0 and 100.');
+  }
+  const privacyRaw = flag(args, 'privacy', 'standard');
+  if (privacyRaw !== 'standard' && privacyRaw !== 'strict') throw new Error('--privacy must be standard or strict.');
+
+  const resolveBaselineArg = (key: string): string | undefined => {
+    const val = args.flags[key];
+    if (val === undefined) return undefined;
+    if (val === true) return '.archray/baseline.json';
+    const trimmed = String(val).trim();
+    if (!trimmed) return '.archray/baseline.json';
+    return trimmed;
+  };
+  const saveBaselinePath = resolveBaselineArg('save-baseline');
+  const baselinePath = resolveBaselineArg('baseline');
+
+  const result = await runCheck(dir, {
+    failOn: failOnRaw as FailOnLevel,
+    ...(minScoreRaw !== undefined ? { minScore: minScoreRaw } : {}),
+    offline: defaults.offline || has(args, 'offline'),
+    onlyAi: defaults.onlyAi || has(args, 'only-ai'),
+    includeDev: has(args, 'include-dev'),
+    includeTests: has(args, 'include-tests'),
+    privacy: privacyRaw,
+    ...(saveBaselinePath ? { saveBaselinePath } : {}),
+    ...(baselinePath ? { baselinePath } : {}),
+    ...(typeof args.flags.advisories === 'string' ? { advisories: args.flags.advisories } : {}),
+    ...(typeof args.flags.hub === 'string' ? { hubUrl: args.flags.hub } : {}),
+    ...(typeof args.flags['api-key'] === 'string' ? { apiKey: args.flags['api-key'] } : {}),
+    ...(typeof args.flags['cache-dir'] === 'string' ? { cacheDir: args.flags['cache-dir'] } : {}),
+  });
+
+  if (typeof args.flags.sarif === 'string' && args.flags.sarif.trim()) {
+    const sarifOut = resolve(args.flags.sarif.trim());
+    mkdirSync(dirname(sarifOut), { recursive: true });
+    writeFileSync(sarifOut, json(buildSarifReport(result)));
+  }
+  if (typeof args.flags.report === 'string' && args.flags.report.trim()) {
+    const repOut = resolve(args.flags.report.trim());
+    mkdirSync(dirname(repOut), { recursive: true });
+    const body = repOut.toLowerCase().endsWith('.md') || repOut.toLowerCase().endsWith('.markdown')
+      ? renderMarkdownReport(result)
+      : renderHtmlReport(result);
+    writeFileSync(repOut, body);
+  }
+
+  let primaryOut: string;
+  if (formatRaw === 'json') {
+    primaryOut = json(result);
+  } else if (formatRaw === 'sarif') {
+    primaryOut = json(buildSarifReport(result));
+  } else if (formatRaw === 'markdown' || formatRaw === 'md') {
+    primaryOut = renderMarkdownReport(result);
+  } else if (formatRaw === 'html') {
+    primaryOut = renderHtmlReport(result);
+  } else {
+    const s = result.security_score;
+    const lines = [
+      `ArchRay check · ${result.project}`,
+      `  verdict: ${result.gate.passed ? 'PASS' : 'BLOCKED'} (exit ${result.gate.exit_code}, fail-on ${result.gate.fail_on})`,
+      `  score:   ${s.total}/100 (${s.grade}) · Secrets ${s.dimensions.secrets_and_auth.score}/40 · MCP/Supply ${s.dimensions.mcp_and_agent_supply_chain.score}/35 · Blast/Deps ${s.dimensions.dependency_and_blast_radius.score}/25`,
+      `  counts:  P0 ${result.counts.p0} · P1 ${result.counts.p1} · P2 ${result.counts.p2} (${result.files_scanned} files, ${result.duration_ms}ms)`,
+      `  license: ${result.license.mode} (${result.license.tier})`,
+      ...(result.baseline ? [`  baseline: ${result.baseline.enabled ? `active (${result.baseline.path}) · exempted ${result.baseline.exempted_count}` : `saved (${result.baseline.path}, ${result.baseline.saved_entries ?? 0} entries)`}`] : []),
+    ];
+    for (const f of result.ai_findings.slice(0, 12)) {
+      lines.push(`  [${f.severity}] ${f.rule_id} ${f.file}:${f.line} — ${f.message}`);
+    }
+    for (const d of result.dependency_findings.slice(0, 6)) {
+      lines.push(`  [${d.urgency}] ${d.component.ecosystem}:${d.component.name}@${d.component.version} ${d.vuln_id}${d.minimal_safe_version ? ` -> ${d.minimal_safe_version}` : ''}`);
+    }
+    if (!result.gate.passed) {
+      lines.push(`  gate-reasons: ${result.gate.reasons.join(' | ')}`);
+    }
+    primaryOut = lines.join('\n') + '\n';
+  }
+
+  if (typeof args.flags.output === 'string' && args.flags.output.trim()) {
+    const outPath = resolve(args.flags.output.trim());
+    mkdirSync(dirname(outPath), { recursive: true });
+    writeFileSync(outPath, primaryOut);
+  } else {
+    process.stdout.write(primaryOut);
+  }
+  process.exitCode = result.gate.exit_code;
 }
 
 async function cmdWatch(args: Args): Promise<void> {
@@ -836,6 +959,12 @@ async function main(argv: string[]): Promise<void> {
       break;
     case 'audit':
       await cmdAudit(args);
+      break;
+    case 'check':
+      await cmdCheck(args);
+      break;
+    case 'vet':
+      await cmdCheck(args, { onlyAi: true, offline: true });
       break;
     case 'watch':
       await cmdWatch(args);

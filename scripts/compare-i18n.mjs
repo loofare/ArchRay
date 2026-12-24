@@ -64,6 +64,8 @@ export const COMPARE_I18N_UI = {
   },
 };
 
+const COMPARE_UPDATED = '2026-12-24';
+
 export const EXTRA_COMPARE_PAGES = [
   {
     langKey: 'ja',
@@ -74,12 +76,12 @@ export const EXTRA_COMPARE_PAGES = [
     section: 'ツール比較',
     keywords: 'ArchRay Mermaid 比較, Structurizr 比較, Eraser 比較, コードベース可視化ツール比較',
     datePublished: FIRST_PUBLISHED,
-    dateModified: LASTMOD,
+    dateModified: COMPARE_UPDATED,
     title: 'ArchRay vs Mermaid・Structurizr・Eraser 比較ガイド',
-    description: 'ArchRay・Mermaid・Structurizr・Eraser・Excalidrawを比較。7,712ファイル196msのELKレイアウト、66%脆弱性ノイズ削減、完全ローカル実行と$0 MIT/$49年額プラン。',
+    description: 'ArchRay・Mermaid・Structurizr・Eraser・Excalidrawを比較。7,712ファイル196msのELKレイアウト、66%脆弱性ノイズ削減、完全ローカル実行と$0 MIT / Pro $19月額プラン。',
     h1: 'ArchRay vs Mermaid・Structurizr・Eraser',
     lead: '設計図は用途によって適したツールが異なります。軽量なテキスト図、手動 C4 統治、ホワイトボード、そして実ソース検証済みマップの使い分けを整理します。',
-    tldr: 'エンジニアリング用途別の選択基準：PR 内の 5 ステップ図が必要 -> Mermaid を選択。厳格な手動 C4 DSL 統治が必要 -> Structurizr を選択。クラウド AI ホワイトボードが必要 -> Eraser を選択。コード前の自由手描きが必要 -> Excalidraw を選択。実ソースの検証（calcom/cal.com 7,712 ファイル -> 33 モジュール / 75 エッジ / 7 層を 196ms の決定的 ELK ローカルレイアウトで生成）、ソース送信ゼロの単一 HTML、依存脆弱性ノイズ 66% 削減（5,025 依存 -> 710 OSV 検出 -> 到達可能 P0 9 件）、Open-Core 価格（$0 MIT ローカル永続無料、Pro $49 1年パス / $9 月額）が必要 -> ArchRay を選択。',
+    tldr: 'エンジニアリング用途別の選択基準：PR 内の 5 ステップ図が必要 -> Mermaid を選択。厳格な手動 C4 DSL 統治が必要 -> Structurizr を選択。クラウド AI ホワイトボードが必要 -> Eraser を選択。コード前の自由手描きが必要 -> Excalidraw を選択。実ソースの検証（calcom/cal.com 7,712 ファイル -> 33 モジュール / 75 エッジ / 7 層を 196ms の決定的 ELK ローカルレイアウトで生成）、ソース送信ゼロの単一 HTML、依存脆弱性ノイズ 66% 削減（5,025 依存 -> 710 OSV 検出 -> 到達可能 P0 9 件）、Open-Core 価格（$0 MIT ローカル永続無料、Pro $19/月 または $149/年）が必要 -> ArchRay を選択。',
     crumbs: [
       { label: 'ホーム', href: '/ja/' },
       { label: 'ガイド', href: '/ja/guides/' },
@@ -103,7 +105,7 @@ export const EXTRA_COMPARE_PAGES = [
             ['レイヤー切替', { text: 'L0–L9 単層・複数組み合わせ＋1ホップ表示', strong: true }, '複数コードブロックに分割', 'DSL 内でスコープ事前定義', '単一平面キャンバス', '手動レイヤー分け'],
             ['依存脆弱性トリアージ', { text: '66% ノイズ削減：5,025 依存 -> 710 OSV -> 到達可能 P0 9 件', strong: true }, 'なし', 'なし', 'なし', 'なし'],
             ['オフライン性と機密', { text: 'ソース送信ゼロ · 単一 HTML (file:// 実行)', strong: true }, 'Markdown / CLI でローカル表示', 'ローカル Docker またはクラウド', 'SaaS サーバー必須', 'ローカルまたは Web 保存'],
-            ['価格とライセンス', { text: '$0 MIT ローカル永続無料 · Pro $49 1年パス / $9 月額', strong: true }, 'MIT オープンソース', 'Apache 2.0 DSL / クラウド有料', 'SaaS サブスク制', 'OSS / 有料プラン'],
+            ['価格とライセンス', { text: '$0 MIT ローカル永続無料 · Pro $19/月 ($149/年)', strong: true }, 'MIT オープンソース', 'Apache 2.0 DSL / クラウド有料', 'SaaS サブスク制', 'OSS / 有料プラン'],
           ],
         },
       },
@@ -119,7 +121,7 @@ export const EXTRA_COMPARE_PAGES = [
           'チームでクラウド上の AI ホワイトボード共有を行いたい -> Eraser を選択。',
           'ソースコードが存在しない初期構想を手描きしたい -> Excalidraw を選択。',
           'Java/CI で .puml や UML 仕様書を維持したい -> PlantUML を選択。宣言的なテキスト図を CLI で出力したい -> D2 を選択。長期運用用の SaaS C4 カタログが欲しい -> IcePanel を選択。',
-          '実コード検証済みマップ（calcom/cal.com 7,712 ファイル -> 33 モジュール / 75 エッジ / 7 層、196ms 決定的 ELK ローカルレイアウト）、ソース送信ゼロの単一オフライン HTML、依存脆弱性 66% ノイズ削減（5,025 依存 -> 710 OSV 検出 -> 到達可能 P0 9 件）、Open-Core 定価（$0 MIT ローカル永続無料、Pro $49 1年パス / $9 月額）が必要 -> ArchRay を選択。',
+          '実コード検証済みマップ（calcom/cal.com 7,712 ファイル -> 33 モジュール / 75 エッジ / 7 層、196ms 決定的 ELK ローカルレイアウト）、ソース送信ゼロの単一オフライン HTML、依存脆弱性 66% ノイズ削減（5,025 依存 -> 710 OSV 検出 -> 到達可能 P0 9 件）、Open-Core 定価（$0 MIT ローカル永続無料、Pro $19/月 または $149/年）が必要 -> ArchRay を選択。',
         ],
       },
       {
@@ -149,7 +151,7 @@ export const EXTRA_COMPARE_PAGES = [
       },
       {
         q: 'ArchRay の無料範囲と Pro の価格を教えてください。',
-        a: 'ローカル CLI、3D/2D ビューア、健全性評価、Stdio MCP は MIT ライセンスで社内商用も $0 永続無料です。クラウド脆弱性監視と AI 修復パックは Pro $49 1年パス（自動更新なし）または月額 $9 で利用できます。',
+        a: 'ローカル CLI（18 の AI/MCP/RLS ルール）、3D/2D ビューア、健全性評価、Stdio MCP は MIT ライセンスで社内商用も $0 永続無料です。PR 自動ゲート・最新クラウド脅威フィード・署名付き監査レポートは Pro $19/月（年額 $149・いつでも解約可）または Team $39/月（年額 $299・最大 25 リポ）で利用できます。',
       },
     ],
     relatedLinks: [
@@ -168,12 +170,12 @@ export const EXTRA_COMPARE_PAGES = [
     section: '도구 비교',
     keywords: 'ArchRay Mermaid 비교, Structurizr 비교, Eraser 비교, 아키텍처 다이어그램 도구 비교',
     datePublished: FIRST_PUBLISHED,
-    dateModified: LASTMOD,
+    dateModified: COMPARE_UPDATED,
     title: 'ArchRay vs Mermaid, Structurizr, Eraser 비교 가이드',
-    description: 'ArchRay, Mermaid, Structurizr, Eraser, Excalidraw 비교: 7,712개 파일 196ms ELK 레이아웃, 66% 오탐 필터링, 소스 무업로드 오프라인 HTML 및 $0 MIT / Pro $49 요금.',
+    description: 'ArchRay, Mermaid, Structurizr, Eraser, Excalidraw 비교: 7,712개 파일 196ms ELK 레이아웃, 66% 오탐 필터링, 소스 무업로드 오프라인 HTML 및 $0 MIT / Pro 월 $19 요금.',
     h1: 'ArchRay vs Mermaid, Structurizr & Eraser',
     lead: '다이어그램 도구는 용도에 따라 장점이 다릅니다. 가벼운 문서 흐름도, 수동 C4 거버넌스, 화이트보드, 그리고 실제 소스 기반 오프라인 맵의 명확한 기준을 정리합니다.',
-    tldr: '명확한 엔지니어링 시나리오별 선택: PR이나 README에 간단한 시퀀스 다이어그램이 필요 -> Mermaid 선택. 엄격한 수동 C4 DSL 거버넌스가 필요 -> Structurizr 선택. 클라우드 AI 화이트보드 협업이 필요 -> Eraser 선택. 코드 없이 자유 손그림 스케치가 필요 -> Excalidraw 선택. AI 코딩 에이전트가 실제 소스를 검증(calcom/cal.com 7,712개 추적 파일 -> 33개 모듈 / 75개 간선 / 7계층, 196ms 결정론적 ELK 로컬 레이아웃)하고, 소스 업로드 없는 오프라인 단일 HTML을 만들며, 의존성 취약점 오탐 66%를 걸러내고(5,025개 의존성 -> 710개 원본 OSV -> 도달 가능 P0 9건), Open-Core 요금($0 MIT 로컬 영구 무료, Pro $49 1년 패스 / 월 $9)을 원함 -> ArchRay 선택.',
+    tldr: '명확한 엔지니어링 시나리오별 선택: PR이나 README에 간단한 시퀀스 다이어그램이 필요 -> Mermaid 선택. 엄격한 수동 C4 DSL 거버넌스가 필요 -> Structurizr 선택. 클라우드 AI 화이트보드 협업이 필요 -> Eraser 선택. 코드 없이 자유 손그림 스케치가 필요 -> Excalidraw 선택. AI 코딩 에이전트가 실제 소스를 검증(calcom/cal.com 7,712개 추적 파일 -> 33개 모듈 / 75개 간선 / 7계층, 196ms 결정론적 ELK 로컬 레이아웃)하고, 소스 업로드 없는 오프라인 단일 HTML을 만들며, 의존성 취약점 오탐 66%를 걸러내고(5,025개 의존성 -> 710개 원본 OSV -> 도달 가능 P0 9건), Open-Core 요금($0 MIT 로컬 영구 무료, Pro 월 $19 / 연 $149)을 원함 -> ArchRay 선택.',
     crumbs: [
       { label: '홈', href: '/ko/' },
       { label: '가이드', href: '/ko/guides/' },
@@ -197,7 +199,7 @@ export const EXTRA_COMPARE_PAGES = [
             ['계층 필터링', { text: 'L0–L9 단일/조합 슬라이스 + 1홉 컨텍스트', strong: true }, '파일 분리 필요', 'DSL 뷰 스코프 정의', '단일 평면 캔버스', '수동 페이지/레이어'],
             ['취약점 노이즈 필터링', { text: '66% 오탐 제거: 5,025 의존성 -> 710 OSV -> 도달 가능 P0 9건', strong: true }, '없음', '없음', '없음', '없음'],
             ['오프라인 프라이버시', { text: '소스 업로드 제로 · 단일 HTML (file://)', strong: true }, 'Markdown / CLI 로컬 실행', '로컬 Docker 또는 클라우드', 'SaaS 서버 필수', '로컬 또는 웹 저장소'],
-            ['Open-Core 요금제', { text: '$0 MIT 로컬 영구 무료 · Pro $49 1년 패스 / 월 $9', strong: true }, 'MIT 오픈 소스', 'Apache 2.0 DSL / 클라우드 유료', '유료 SaaS 구독', '오픈 소스 / 부분 유료'],
+            ['Open-Core 요금제', { text: '$0 MIT 로컬 영구 무료 · Pro 월 $19 ($149/년)', strong: true }, 'MIT 오픈 소스', 'Apache 2.0 DSL / 클라우드 유료', '유료 SaaS 구독', '오픈 소스 / 부분 유료'],
           ],
         },
       },
@@ -213,7 +215,7 @@ export const EXTRA_COMPARE_PAGES = [
           '클라우드 AI 화이트보드 협업 세션이 필요 -> Eraser 선택.',
           '소스 코드가 없는 초기 아이디어 스케치가 필요 -> Excalidraw 선택.',
           'CI 문서 파이프라인에서 .puml UML 명세가 필요 -> PlantUML 선택. 선언형 텍스트 다이어그램 CLI 출력이 필요 -> D2 선택. 장기 관리형 SaaS C4 카탈로그가 필요 -> IcePanel 선택.',
-          '실제 저장소 소스 기반 3D/2D 맵(7,712개 추적 파일 -> 33개 모듈 / 75개 간선 / 7계층, 196ms 결정론적 ELK 로컬 레이아웃), 소스 업로드 없는 오프라인 단일 HTML, 의존성 오탐 66% 제거(5,025개 의존성 -> 710개 원본 OSV -> 도달 가능 P0 9건), Open-Core 요금($0 MIT 로컬 영구 무료, Pro $49 1년 패스 / 월 $9)이 필요 -> ArchRay 선택.',
+          '실제 저장소 소스 기반 3D/2D 맵(7,712개 추적 파일 -> 33개 모듈 / 75개 간선 / 7계층, 196ms 결정론적 ELK 로컬 레이아웃), 소스 업로드 없는 오프라인 단일 HTML, 의존성 오탐 66% 제거(5,025개 의존성 -> 710개 원본 OSV -> 도달 가능 P0 9건), Open-Core 요금($0 MIT 로컬 영구 무료, Pro 월 $19 / 연 $149)이 필요 -> ArchRay 선택.',
         ],
       },
       {
@@ -243,7 +245,7 @@ export const EXTRA_COMPARE_PAGES = [
       },
       {
         q: '무료 MIT 버전과 Pro 유료 플랜의 경계는 어떻게 되나요?',
-        a: '로컬 CLI, 3D/2D 뷰어, 헬스 점수, Stdio MCP는 MIT 라이선스로 기업 내부 상업적 사용이 $0 영구 무료입니다. 클라우드 지속 취약점 모니터링과 AI 패치 팩은 Pro $49 1년 패스(자동 갱신 없음) 또는 월 $9입니다.',
+        a: '로컬 CLI(18개 AI/MCP/RLS 규칙), 3D/2D 뷰어, 헬스 점수, Stdio MCP는 MIT 라이선스로 기업 내부 상업적 사용이 $0 영구 무료입니다. PR 자동 게이트, 최신 클라우드 위협 인텔 및 서명된 감사 보고서는 Pro 월 $19(연 $149, 언제든 해지 가능) 또는 Team 월 $39(연 $299, 최대 25개 저장소)입니다.',
       },
     ],
     relatedLinks: [
@@ -262,12 +264,12 @@ export const EXTRA_COMPARE_PAGES = [
     section: 'Tool-Vergleich',
     keywords: 'ArchRay vs Mermaid, Structurizr Vergleich, Eraser Alternative, Architekturdiagramm aus Code',
     datePublished: FIRST_PUBLISHED,
-    dateModified: LASTMOD,
+    dateModified: COMPARE_UPDATED,
     title: 'ArchRay vs Mermaid, Structurizr & Eraser (Vergleich)',
-    description: 'ArchRay vs Mermaid, Structurizr, Eraser & Excalidraw: 7.712 Dateien in 196ms ELK, 66 % CVE-Filterung, Offline-HTML ohne Upload und $0 MIT / Pro $49.',
+    description: 'ArchRay vs Mermaid, Structurizr, Eraser & Excalidraw: 7.712 Dateien in 196ms ELK, 66 % CVE-Filterung, Offline-HTML ohne Upload und $0 MIT / Pro $19/Mo.',
     h1: 'ArchRay vs Mermaid, Structurizr & Eraser',
     lead: 'Jedes Diagramm-Tool löst einen anderen Schritt im Engineering-Alltag: kompakte PR-Skizzen, formale C4-Governance, freies Whiteboarding oder quellcodegeprüfte Karten.',
-    tldr: 'Wählen Sie nach klarem Szenario: Kurze Inline-Sequenzdiagramme in PRs benötigt -> Mermaid wählen. Strenge manuelle C4-DSL-Governance benötigt -> Structurizr wählen. Cloud-Whiteboarding mit Team benötigt -> Eraser wählen. Freihand-Skizzen vor dem ersten Code benötigt -> Excalidraw wählen. Codegeprüfte 3D/2D-Karten direkt vom KI-Agenten (calcom/cal.com 7.712 Dateien -> 33 Module / 75 Kanten / 7 Layer in 196ms ELK lokal), Offline-HTML ohne Quellcode-Upload, 66 % weniger Dependency-Rauschen (5.025 Abhängigkeiten -> 710 OSV-Treffer -> 9 erreichbare P0) und Open-Core-Preise ($0 MIT lokal dauerhaft gratis, Pro $49 1-Jahres-Pass / $9/Mo) benötigt -> ArchRay wählen.',
+    tldr: 'Wählen Sie nach klarem Szenario: Kurze Inline-Sequenzdiagramme in PRs benötigt -> Mermaid wählen. Strenge manuelle C4-DSL-Governance benötigt -> Structurizr wählen. Cloud-Whiteboarding mit Team benötigt -> Eraser wählen. Freihand-Skizzen vor dem ersten Code benötigt -> Excalidraw wählen. Codegeprüfte 3D/2D-Karten direkt vom KI-Agenten (calcom/cal.com 7.712 Dateien -> 33 Module / 75 Kanten / 7 Layer in 196ms ELK lokal), Offline-HTML ohne Quellcode-Upload, 66 % weniger Dependency-Rauschen (5.025 Abhängigkeiten -> 710 OSV-Treffer -> 9 erreichbare P0) und Open-Core-Preise ($0 MIT lokal dauerhaft gratis, Pro $19/Mo oder $149/Jahr) benötigt -> ArchRay wählen.',
     crumbs: [
       { label: 'Start', href: '/de/' },
       { label: 'Leitfäden', href: '/de/guides/' },
@@ -291,7 +293,7 @@ export const EXTRA_COMPARE_PAGES = [
             ['Layer-Slicing', { text: 'L0–L9 Einzellayer & Kombis + 1-Hop-Kontext', strong: true }, 'Getrennte Codeblöcke', 'Explizite DSL-Views', 'Flache Leinwand', 'Manuelle Ebenen'],
             ['Dependency-Risikofilter', { text: '66 % Rauschen gefiltert: 5.025 -> 710 OSV -> 9 erreichbare P0', strong: true }, 'Keine', 'Keine', 'Keine', 'Keine'],
             ['Offline-Datenschutz', { text: 'Kein Quellcode-Upload · Offline-HTML (file://)', strong: true }, 'Lokal via Markdown / CLI', 'Lokaler Docker oder Cloud', 'SaaS-Server Pflicht', 'Lokal oder Web-Storage'],
-            ['Open-Core-Preise', { text: '$0 MIT lokal dauerhaft gratis · Pro $49 1-Jahres-Pass / $9/Mo', strong: true }, 'MIT Open Source', 'Apache 2.0 DSL / Cloud kostenpflichtig', 'Freemium SaaS-Abo', 'OSS / Freemium'],
+            ['Open-Core-Preise', { text: '$0 MIT lokal dauerhaft gratis · Pro $19/Mo ($149/Jahr)', strong: true }, 'MIT Open Source', 'Apache 2.0 DSL / Cloud kostenpflichtig', 'Freemium SaaS-Abo', 'OSS / Freemium'],
           ],
         },
       },
@@ -307,7 +309,7 @@ export const EXTRA_COMPARE_PAGES = [
           'Cloud-Whiteboarding im Browser benötigt -> Eraser wählen.',
           'Freie Ideenskizzen ohne existierenden Code benötigt -> Excalidraw wählen.',
           'Gepflegte .puml- oder UML-Spezifikationen in Java/CI-Pipelines benötigt -> PlantUML wählen. Deklarative Textdiagramme per Go-CLI benötigt -> D2 wählen. Gehostetes Multi-Team-C4-Portal benötigt -> IcePanel wählen.',
-          'Quellcodegeprüfte 3D/2D-Karten aus echten Repos (7.712 Dateien -> 33 Module / 75 Kanten / 7 Layer, 196ms deterministisches ELK-Layout), Offline-HTML ohne Upload, 66 % weniger Dependency-Fehlalarme (5.025 -> 710 OSV -> 9 erreichbare P0) und Open-Core-Preise ($0 MIT lokal dauerhaft gratis, Pro $49 1-Jahres-Pass / $9/Mo) benötigt -> ArchRay wählen.',
+          'Quellcodegeprüfte 3D/2D-Karten aus echten Repos (7.712 Dateien -> 33 Module / 75 Kanten / 7 Layer, 196ms deterministisches ELK-Layout), Offline-HTML ohne Upload, 66 % weniger Dependency-Fehlalarme (5.025 -> 710 OSV -> 9 erreichbare P0) und Open-Core-Preise ($0 MIT lokal dauerhaft gratis, Pro $19/Mo oder $149/Jahr) benötigt -> ArchRay wählen.',
         ],
       },
       {
@@ -337,7 +339,7 @@ export const EXTRA_COMPARE_PAGES = [
       },
       {
         q: 'Wie sieht das Open-Core-Preismodell genau aus?',
-        a: 'CLI, 3D/2D-Viewer, Health Score und lokales Stdio-MCP sind MIT-lizenziert und intern dauerhaft $0 gratis. Pro kostet $49 als 1-Jahres-Pass ohne Auto-Verlängerung oder $9 monatlich.',
+        a: 'CLI (18 KI/MCP/RLS-Regeln), 3D/2D-Viewer, Health Score und lokales Stdio-MCP sind MIT-lizenziert und intern dauerhaft $0 gratis. Pro kostet $19/Mo ($149/Jahr, jederzeit kündbar) und Team $39/Mo ($299/Jahr, bis 25 Repos).',
       },
     ],
     relatedLinks: [
@@ -356,12 +358,12 @@ export const EXTRA_COMPARE_PAGES = [
     section: 'Comparativas',
     keywords: 'ArchRay vs Mermaid, Structurizr comparación, Eraser alternativa, mapas de arquitectura desde código',
     datePublished: FIRST_PUBLISHED,
-    dateModified: LASTMOD,
+    dateModified: COMPARE_UPDATED,
     title: 'ArchRay vs Mermaid, Structurizr y Eraser (Comparativa)',
-    description: 'Compara ArchRay, Mermaid, Structurizr, Eraser y Excalidraw: 7.712 archivos en 196ms ELK, 66 % menos ruido CVE, HTML offline sin subidas y $0 MIT / Pro $49.',
+    description: 'Compara ArchRay, Mermaid, Structurizr, Eraser y Excalidraw: 7.712 archivos en 196ms ELK, 66 % menos ruido CVE, HTML offline sin subidas y $0 MIT / Pro $19/mes.',
     h1: 'ArchRay vs Mermaid, Structurizr y Eraser',
     lead: 'Cada herramienta destaca en una etapa distinta: bocetos rápidos en Markdown, gobernanza C4 manual, pizarras libres o mapas verificados desde código fuente real.',
-    tldr: 'Elige según tu escenario: Necesitas flujos de secuencia breves en PR o README -> Elige Mermaid. Necesitas modelos C4 formales mantenidos a mano -> Elige Structurizr. Necesitas pizarra IA en la nube -> Elige Eraser. Necesitas bocetos libres antes de escribir código -> Elige Excalidraw. Necesitas mapas 3D/2D verificados desde código real (calcom/cal.com 7.712 archivos rastreados -> 33 módulos / 75 aristas / 7 capas en 196ms layout ELK local), HTML offline sin subir código, filtrar 66 % del ruido de dependencias (5.025 dependencias -> 710 OSV brutos -> 9 P0 alcanzables) y precios Open-Core ($0 MIT local gratis para siempre, Pro $49 Pase 1 año / $9 al mes) -> Elige ArchRay.',
+    tldr: 'Elige según tu escenario: Necesitas flujos de secuencia breves en PR o README -> Elige Mermaid. Necesitas modelos C4 formales mantenidos a mano -> Elige Structurizr. Necesitas pizarra IA en la nube -> Elige Eraser. Necesitas bocetos libres antes de escribir código -> Elige Excalidraw. Necesitas mapas 3D/2D verificados desde código real (calcom/cal.com 7.712 archivos rastreados -> 33 módulos / 75 aristas / 7 capas en 196ms layout ELK local), HTML offline sin subir código, filtrar 66 % del ruido de dependencias (5.025 dependencias -> 710 OSV brutos -> 9 P0 alcanzables) y precios Open-Core ($0 MIT local gratis para siempre, Pro $19/mes o $149/año) -> Elige ArchRay.',
     crumbs: [
       { label: 'Inicio', href: '/es/' },
       { label: 'Guías', href: '/es/guides/' },
@@ -385,7 +387,7 @@ export const EXTRA_COMPARE_PAGES = [
             ['Filtro por capas', { text: 'L0–L9 y combinaciones + 1 salto', strong: true }, 'Archivos separados', 'Vistas explícitas en DSL', 'Lienzo plano único', 'Páginas manuales'],
             ['Triaje de dependencias', { text: '66 % menos ruido: 5.025 deps -> 710 OSV -> 9 P0 alcanzables', strong: true }, 'Ninguno', 'Ninguno', 'Ninguno', 'Ninguno'],
             ['Privacidad offline', { text: 'Sin subir código · HTML único offline (file://)', strong: true }, 'Local vía Markdown / CLI', 'Docker local o nube', 'Servidor SaaS obligatorio', 'Archivo local o nube'],
-            ['Precios Open-Core', { text: '$0 MIT local gratis siempre · Pro $49 Pase 1 año / $9/mes', strong: true }, 'MIT Open Source', 'Apache 2.0 DSL / Cloud de pago', 'Suscripción SaaS', 'OSS / freemium'],
+            ['Precios Open-Core', { text: '$0 MIT local gratis siempre · Pro $19/mes ($149/año)', strong: true }, 'MIT Open Source', 'Apache 2.0 DSL / Cloud de pago', 'Suscripción SaaS', 'OSS / freemium'],
           ],
         },
       },
@@ -401,7 +403,7 @@ export const EXTRA_COMPARE_PAGES = [
           'Necesitas sesiones de pizarra colaborativa en la nube -> Elige Eraser.',
           'Necesitas bocetar ideas a mano alzada cuando aún no hay código -> Elige Excalidraw.',
           'Necesitas diagramas .puml o UML en pipelines Java/CI -> Elige PlantUML. Necesitas diagramas declarativos escritos a mano por CLI -> Elige D2. Necesitas un catálogo C4 alojado para varios equipos -> Elige IcePanel.',
-          'Necesitas mapas 3D/2D verificados desde código real (7.712 archivos -> 33 módulos / 75 aristas / 7 capas, 196ms ELK determinista local), HTML único offline sin subir código, reducir 66 % de falsos positivos CVE (5.025 dependencias -> 710 OSV -> 9 P0 alcanzables) y precios Open-Core ($0 MIT local gratis siempre, Pro $49 Pase 1 año / $9 al mes) -> Elige ArchRay.',
+          'Necesitas mapas 3D/2D verificados desde código real (7.712 archivos -> 33 módulos / 75 aristas / 7 capas, 196ms ELK determinista local), HTML único offline sin subir código, reducir 66 % de falsos positivos CVE (5.025 dependencias -> 710 OSV -> 9 P0 alcanzables) y precios Open-Core ($0 MIT local gratis siempre, Pro $19/mes o $149/año) -> Elige ArchRay.',
         ],
       },
       {
@@ -431,7 +433,7 @@ export const EXTRA_COMPARE_PAGES = [
       },
       {
         q: '¿Cuál es el límite gratuito frente a Pro?',
-        a: 'La CLI, visor 3D/2D, Health Score y Stdio MCP tienen licencia MIT y son $0 gratis para uso comercial interno. Pro cuesta $49 Pase de 1 año (sin renovación automática) o $9 al mes.',
+        a: 'La CLI (18 reglas AI/MCP/RLS), visor 3D/2D, Health Score y Stdio MCP tienen licencia MIT y son $0 gratis para uso comercial interno. Pro cuesta $19/mes ($149/año, cancelable en cualquier momento) y Team $39/mes ($299/año, hasta 25 repos).',
       },
     ],
     relatedLinks: [

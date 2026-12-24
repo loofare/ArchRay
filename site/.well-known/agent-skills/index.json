@@ -6,7 +6,7 @@
       "type": "skill-md",
       "description": "Analyzes a repository's real source into an evidence-backed v2 architecture graph (.archray/graph.json) and builds it into an offline, interactive 3D/2D single-file HTML architecture diagram. Use for architecture understanding, codebase visualization, system architecture maps, dependency graphs, layer slicing, replacement/migration planning, or updating/uninstalling ArchRay (架构图, 代码可视化, 依赖关系图); it does not scan source by itself or monitor runtime.",
       "url": "https://archray.dev/skill.md",
-      "digest": "sha256:b12c596c8393bd7751ee30ff3430dbc2891e0f147540f2814e87cbc86ce4958d"
+      "digest": "sha256:779a01e19fa64cd338d6d04129230173de95c6c22987ef54c28b8d4b171043ce"
     }
   ]
 }

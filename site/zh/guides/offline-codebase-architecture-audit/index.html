@@ -38,7 +38,8 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="alternate" type="application/atom+xml" href="https://archray.dev/zh/feed.xml" title="ArchRay 中文指南与更新" />
-  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" title="ArchRay LLM Summary (EN)" />
+  <link rel="describedby" type="text/plain" href="https://archray.dev/llms.txt" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/zh/guides/offline-codebase-architecture-audit/index.md" title="大型 Monorepo 离线架构审计与实测基准（零源码外传） (Markdown)" />
   <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-full.txt" title="ArchRay Full LLM Context (EN)" />
   <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" title="ArchRay 中文 LLM 完整文档" />
   <script type="application/ld+json">{
@@ -76,7 +77,7 @@
       "applicationCategory": "DeveloperApplication",
       "applicationSubCategory": "软件架构可视化与代码库分析",
       "operatingSystem": "macOS, Linux, Windows",
-      "softwareVersion": "0.7.1",
+      "softwareVersion": "0.8.0",
       "softwareRequirements": "Node.js 20+",
       "datePublished": "2026-11-17",
       "dateModified": "2026-12-10",
@@ -84,7 +85,7 @@
       "image": "https://archray.dev/share.png",
       "screenshot": "https://archray.dev/share.png",
       "downloadUrl": "https://github.com/loofare/ArchRay/releases/latest",
-      "releaseNotes": "https://github.com/loofare/ArchRay/releases/tag/v0.7.1",
+      "releaseNotes": "https://github.com/loofare/ArchRay/releases/tag/v0.8.0",
       "codeRepository": "https://github.com/loofare/ArchRay",
       "license": "https://opensource.org/license/mit",
       "sameAs": [
@@ -294,7 +295,7 @@
           <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="26" height="26" alt="ArchRay" />
         </span>
         <span class="brand-name">ArchRay</span>
-        <span class="brand-tag">架构透视</span>
+        <span class="brand-tag">安全门禁</span>
       </a>
       <nav class="nav-links" id="primaryNav" aria-label="打开导航">
         <a href="/zh/">首页</a>
@@ -337,8 +338,8 @@
     <h1>大型 Monorepo 离线架构审计与实测基准</h1>
     <p class="guide-lead">企业代码架构审查有两条底线：私有源码不能传给第三方画图 SaaS，面对几千个文件的 Monorepo 也不能铺成一团毫无层次的蜘蛛网。</p>
     <div class="guide-meta">
-      <span>ArchRay v0.7.1</span>
-      <span><a href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">作者：David Yin</a></span>
+      <span>ArchRay v0.8.0</span>
+      <span><a href="https://davidyin.dev" target="_blank" rel="author nofollow noopener noreferrer">作者：David Yin</a></span>
       <span><time datetime="2026-12-10">更新于 2026-12-10</time></span>
       <span>MIT Open Source</span>
     </div>
@@ -347,9 +348,11 @@
       <p>ArchRay 在 <code>.archray/tool</code> 内完全本地离线完成图谱校验与单文件 HTML 构建，零遥测、零服务器外传。在真实开源大仓 <code>calcom/cal.com</code>（7,712 个跟踪文件）实测中，ArchRay 将架构收敛为 33 个核心模块、75 条边与 7 层，ELK 确定性布局仅耗时 196ms，同时清晰标出实测值与 <code>≈</code> 静态估算值并强制 UTF-8 无 BOM 校验。</p>
     </section>
     
+    
     <section id="benchmarks">
   <h2>1. 真实工程仓库实测数据</h2>
   <p>以下基准均直接采集自真实工程仓库，而非拼接假图。高密子包在全景视角会自动折叠显示 <code>+N</code> 标记，需要时可单点或分层下钻：</p>
+  
   
   <figure class="guide-figure">
   <img src="/images/demo-health-zh.webp" width="1400" height="840" loading="lazy" decoding="async" alt="ArchRay 健康度热点透镜：高亮 order.service.ts 6,200 行严重热点并区分实测与静态估算值" />
@@ -376,11 +379,13 @@
   
   
   
+  
 </section>
 <section id="utf8-provenance">
   <h2>3. 实测与 ≈ 估算严格区隔 + v0.6.0 Windows 乱码防护</h2>
   <p>ArchRay 拒绝用大模型猜的数字冒充监控指标。Graph v2 规范要求指标必须标注 <code>origin: &quot;measured&quot;</code>（实测）或 <code>estimated</code>（前端以 <code>≈</code> 前缀高亮呈现），不虚构 QPS、延时或运行时调用统计。</p>
 <p>同时自 v0.6.0 起，针对 Windows 环境下容易出现的中文变 <code>???</code> 问题，CLI 在 <code>validate</code> 阶段新增“孤立问号占位与 U+FFFD 替换符”检测、支持自动解码 GB18030/UTF-16 编码文件，并在 Skill 规范中禁止用 PowerShell 默认编码重定向写入中文 JSON。</p>
+  
   
   
   
@@ -474,8 +479,8 @@
         <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:pro@archray.dev">pro@archray.dev</a>
       </nav>
-      <span class="footer-copy">作者 <a class="maker" href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">David Yin</a> · MIT 开源项目 · 3D/2D 架构可视化、健康度评分与第三方漏洞诊断</span>
-      <span class="footer-fn">本地 CLI 与视图 100% 离线运行 · 云端持续巡检与修复包由 Pro 提供 · 同系列生态：<a class="eco-link" href="https://initarch.com/" target="_blank" rel="noopener">InitArch</a>（Day 0 编码前架构设计） · <a class="eco-link" href="https://llmworth.com/" target="_blank" rel="noopener">LLMWorth</a>（Day 1 大模型 API 价格与选型）</span>
+      <span class="footer-copy">作者 <a class="maker" href="https://davidyin.dev" target="_blank" rel="author nofollow noopener noreferrer">David Yin</a> · MIT 开源项目 · 3D/2D 架构可视化、健康度评分与第三方漏洞诊断</span>
+      <span class="footer-fn">本地 CLI 与视图 100% 离线运行 · 云端持续巡检与修复包由 Pro 提供 · 同系列生态：<a class="eco-link" href="https://initarch.com/" target="_blank" rel="nofollow noopener">InitArch</a>（Day 0 编码前架构设计） · <a class="eco-link" href="https://llmworth.com/" target="_blank" rel="nofollow noopener">LLMWorth</a>（Day 1 大模型 API 价格与选型）</span>
     </div>
   </footer>
   <script src="/guides.js?v=079" defer></script>

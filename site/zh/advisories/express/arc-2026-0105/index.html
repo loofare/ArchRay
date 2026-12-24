@@ -33,7 +33,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="alternate" type="application/atom+xml" href="https://archray.dev/zh/feed.xml" title="ArchRay 中文指南与更新" />
-  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" title="ArchRay LLM Summary (EN)" />
+  <link rel="describedby" type="text/plain" href="https://archray.dev/llms.txt" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/zh/advisories/express/arc-2026-0105/index.md" title="express ARC-2026-0105 安全升级情报 — 最小安全版本与影响面 (Markdown)" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-full.txt" title="ArchRay Full LLM Context (EN)" />
   <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" title="ArchRay Full LLM Context (ZH)" />
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -181,7 +183,7 @@
           <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="26" height="26" alt="ArchRay" />
         </span>
         <span class="brand-name">ArchRay</span>
-        <span class="brand-tag">架构透视</span>
+        <span class="brand-tag">安全门禁</span>
       </a>
       <nav class="nav-links" id="primaryNav" aria-label="打开导航">
         <a href="/zh/">首页</a>
@@ -270,14 +272,14 @@
 <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-29041" rel="noopener noreferrer">https://nvd.nist.gov/vuln/detail/CVE-2024-29041</a></li></ul>
         </section>
         <section id="next" class="adv-cta-card">
-          <h2>把情报变成架构级修复</h2>
-          <p>在本地计算 direct / upstream / mustKeep / flows 爆炸半径，再让 Coding Agent 按最小范围升级；源码不上传。</p>
+          <h2>一行 CLI 本地扫描 → Pro/Team PR 级安全门禁</h2>
+          <p>零大模型 Key、零源码上传：在本地或 CI 一行检查本漏洞 + 18 条 AI/MCP/RLS/爆炸半径规则；接入 Pro ($19/月) 或 Team ($39/月) 解锁实时投毒情报与 PR 阻断门禁。</p>
           <div class="code-block">
-  <div class="code-head"><span>local-mcp</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div>
-  <pre><code>npx -y @archray/mcp</code></pre>
+  <div class="code-head"><span>cli-gate</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div>
+  <pre><code>npx -y @archray/cli check --fail-on p0</code></pre>
 </div>
           <div class="adv-cta-actions">
-            <a class="btn-solid" href="/zh/pro/">查看 Pro 与企业方案</a>
+            <a class="btn-solid" href="/zh/pro/">开启 Pro/Team CI 门禁</a>
             <a class="btn-outline" href="/zh/guides/">本地安装指南</a>
           </div>
         </section>
@@ -315,8 +317,8 @@
         <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:pro@archray.dev">pro@archray.dev</a>
       </nav>
-      <span class="footer-copy">Made by <a class="maker" href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">David Yin</a> · MIT Open-Source · 3D/2D Architecture Maps, Health Scores & Security Guard</span>
-      <span class="footer-fn">Local CLI & viewer run 100% offline · Cloud Guard & Playbooks via Pro · Ecosystem: <a class="eco-link" href="https://initarch.com/" target="_blank" rel="noopener">InitArch</a> (Day 0 pre-build architecture) · <a class="eco-link" href="https://llmworth.com/" target="_blank" rel="noopener">LLMWorth</a> (Day 1 LLM API pricing &amp; benchmarks)</span>
+      <span class="footer-copy">Made by <a class="maker" href="https://davidyin.dev" target="_blank" rel="author nofollow noopener noreferrer">David Yin</a> · MIT Open-Source · 3D/2D Architecture Maps, Health Scores & Security Guard</span>
+      <span class="footer-fn">Local CLI & viewer run 100% offline · Cloud Guard & Playbooks via Pro · Ecosystem: <a class="eco-link" href="https://initarch.com/" target="_blank" rel="nofollow noopener">InitArch</a> (Day 0 pre-build architecture) · <a class="eco-link" href="https://llmworth.com/" target="_blank" rel="nofollow noopener">LLMWorth</a> (Day 1 LLM API pricing &amp; benchmarks)</span>
     </div>
   </footer>
   <script src="/guides.js?v=079" defer></script>

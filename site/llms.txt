@@ -1,18 +1,21 @@
 # ArchRay
 
-> ArchRay is an open-source (MIT) AI-first architecture visualiser. Install it into a repository, run `/archray` inside an AI coding assistant, and turn real source code into an offline, single-file interactive 3D Spatial Atrium and 2D Bento architecture map with `file:line` evidence.
+> ArchRay is an open-source (MIT) zero-upload AI code, MCP supply-chain & architecture security gate and 3D/2D architecture visualiser. Run `npx -y @archray/cli check --fail-on p0 --format sarif` in local terminals or CI to catch exposed Supabase RLS, leaked secrets, poisoned `SKILL.md`/`.mcp.json` plugins, and reachable CVEs (cutting 66% dependency noise), or run `/archray` inside an AI coding assistant to render an offline single-file 3D Spatial Atrium and 2D Bento architecture map with `file:line` evidence.
 
 ## Core Pages
 
-- [Homepage (English, default)](https://archray.dev/): Overview, live 3D/Health/Replaceability split preview, L0-L9 layer composer, benchmarks, and 30-second installer.
-- [Homepage (简体中文)](https://archray.dev/zh/): 中文主站，包含交互沙盒、命令生成器、真实大仓基准与安装入口。
+- [Homepage (English, default)](https://archray.dev/): Overview, PR security gate, 18 AI/MCP/RLS rules, transparent pricing ($0 MIT / $19 Pro / $39 Team), and 3D sandbox.
+- [Homepage (简体中文)](https://archray.dev/zh/): 中文主站，包含零上传 PR 安全门禁、18 条 AI/MCP/RLS 规则、透明价格对比与交互沙盒。
 - [Live 3D Sandbox (FreshMart Commerce)](https://archray.dev/demo): Interactive FreshMart single-file demo (5 layers, 16 modules, 19 edges, Checkout flow, Passport -> Clerk replaceability scenario).
 
 ## Guides, Comparisons & Releases
 
 - [ArchRay Guides & Technical Reference (EN)](https://archray.dev/guides/) | [ArchRay 中文指南与技术参考 (ZH)](https://archray.dev/zh/guides/)
+- [ArchRay vs Snyk, Dependabot & Semgrep (EN)](https://archray.dev/compare/snyk-dependabot-semgrep/) | [ArchRay 对比 Snyk、Dependabot 与 Semgrep (ZH)](https://archray.dev/zh/compare/snyk-dependabot-semgrep/)
 - [ArchRay vs Mermaid, Structurizr & Eraser (EN)](https://archray.dev/compare/mermaid-structurizr-eraser/) | [ArchRay 对比 Mermaid、Structurizr 与 Eraser (ZH)](https://archray.dev/zh/compare/mermaid-structurizr-eraser/)
 - [ArchRay vs PlantUML, D2 & IcePanel (EN)](https://archray.dev/compare/plantuml-d2-icepanel/) | [ArchRay 对比 PlantUML、D2 与 IcePanel (ZH)](https://archray.dev/zh/compare/plantuml-d2-icepanel/)
+- [Claude Code, Cursor & MCP Server Security Audit Guide (EN)](https://archray.dev/guides/claude-code-cursor-mcp-security/) | [Claude Code、Cursor 与 MCP 供应链安全门禁实战 (ZH)](https://archray.dev/zh/guides/claude-code-cursor-mcp-security/)
+- [How to Catch Disabled Supabase RLS & service_role Leaks in CI (EN)](https://archray.dev/guides/supabase-rls-security-audit/) | [如何在 CI 自动拦截 Supabase RLS 裸奔与 service_role 泄露 (ZH)](https://archray.dev/zh/guides/supabase-rls-security-audit/)
 - [Generate an Architecture Diagram From a Codebase (EN)](https://archray.dev/guides/generate-architecture-diagram-from-codebase/) | [如何从真实仓库源码自动生成 3D/2D 架构图 (ZH)](https://archray.dev/zh/guides/generate-architecture-diagram-from-codebase/)
 - [Codebase Onboarding, Health Hotspots & Migration Planning (EN)](https://archray.dev/guides/codebase-onboarding-health-migration/) | [接手陌生代码库：健康度热点与平替规划指南 (ZH)](https://archray.dev/zh/guides/codebase-onboarding-health-migration/)
 - [Claude Code Architecture Diagram Guide (EN)](https://archray.dev/guides/claude-code-architecture-diagram/) | [Claude Code 生成 3D 架构图实战教程 (ZH)](https://archray.dev/zh/guides/claude-code-architecture-diagram/)
@@ -20,7 +23,7 @@
 - [Codex, Pi & Antigravity Integration Guide (EN)](https://archray.dev/guides/codex-pi-antigravity/) | [Codex、Pi 与 Antigravity 集成指南 (ZH)](https://archray.dev/zh/guides/codex-pi-antigravity/)
 - [Offline Codebase Architecture Audit & Real Benchmarks (EN)](https://archray.dev/guides/offline-codebase-architecture-audit/) | [大型 Monorepo 离线架构审计与实测基准 (ZH)](https://archray.dev/zh/guides/offline-codebase-architecture-audit/)
 - [L0–L9 Layers, Node Kinds & Graph v2 Reference (EN)](https://archray.dev/guides/architecture-layers-reference/) | [L0–L9 十层架构、节点类型与 CLI 技术参考 (ZH)](https://archray.dev/zh/guides/architecture-layers-reference/)
-- [ArchRay Changelog (v0.7.1) & Compatibility (EN)](https://archray.dev/changelog/) | [ArchRay 更新日志（v0.7.1）与宿主兼容性 (ZH)](https://archray.dev/zh/changelog/)
+- [ArchRay Changelog (v0.8.0) & Compatibility (EN)](https://archray.dev/changelog/) | [ArchRay 更新日志（v0.8.0）与宿主兼容性 (ZH)](https://archray.dev/zh/changelog/)
 - [Architecture-Aware Security Upgrade Audit (EN)](https://archray.dev/guides/architecture-aware-security-upgrade/) | [架构感知的安全升级审计 (ZH)](https://archray.dev/zh/guides/architecture-aware-security-upgrade/)
 - [Local and Remote MCP Setup (EN)](https://archray.dev/guides/local-remote-mcp-setup/) | [Local 与 Remote MCP 接入 (ZH)](https://archray.dev/zh/guides/local-remote-mcp-setup/)
 - [5-Line CI SBOM Continuous Guard (EN)](https://archray.dev/guides/ci-sbom-continuous-guard/) | [5 行 CI SBOM 持续守护 (ZH)](https://archray.dev/zh/guides/ci-sbom-continuous-guard/)
@@ -32,20 +35,21 @@
 - [View v1 JSON Schema](https://archray.dev/schema/v2/view.json)
 - [English Atom Feed](https://archray.dev/feed.xml) | [中文 Atom 订阅](https://archray.dev/zh/feed.xml)
 
-## Key Facts (v0.7.1)
+## Key Facts (v0.8.0)
 
 - **Creator**: David Yin ([davidyin.dev](https://davidyin.dev))
-- **Developer Ecosystem (Day 0 -> Day 1 -> Day 2)**: [InitArch](https://initarch.com/) (Day 0 pre-build software architecture advisor & maintainability Cookbook MCP before AI writes code) · [LLMWorth](https://llmworth.com/) (Day 1 LLM API pricing comparison, token cost calculator & coding model benchmarks) · ArchRay (Day 2 zero-upload local 3D/2D maps, health scores, and security guard via `npx -y @archray/mcp`)
+- **Developer Ecosystem (Day 0 -> Day 1 -> Day 2)**: [InitArch](https://initarch.com/) (Day 0 pre-build software architecture advisor & maintainability Cookbook MCP before AI writes code) · [LLMWorth](https://llmworth.com/) (Day 1 LLM API pricing comparison, token cost calculator & coding model benchmarks) · ArchRay (Day 2 zero-upload AI code/MCP/RLS security gate via `npx -y @archray/cli check`, local 3D/2D maps, and MCP tools via `npx -y @archray/mcp`)
 - **Repository**: [github.com/loofare/ArchRay](https://github.com/loofare/ArchRay)
-- **License**: MIT (free, zero telemetry, zero cookies)
+- **License**: MIT (free local CLI, 18 deterministic AI/MCP/RLS rules with unredacted `file:line`, SARIF 2.1.0, 3D/2D viewer, zero telemetry, zero cookies); optional Pro ($19/mo or $149/yr, up to 5 repos) and Team ($39/mo or $299/yr, up to 25 repos flat) cloud threat intel & PR blocking
 - **Requirements**: Node.js 20+, `curl`, `tar` (Git Bash / WSL supported on Windows)
-- **Supported AI Coding Hosts**: Claude Code (`/archray`), Cursor (`/archray`), Antigravity (`/archray` / Skill), Pi (`/archray`, `/skill:archray`), Codex (`$archray` / `/skills`)
-- **Outputs**: `.archray/graph.json` (schema v2, zero manual coordinates) + offline self-contained `.archray/index.html` with 167 embedded vector logos and 212 technology hints
-- **Honest Boundaries**: Not runtime APM monitoring, not an unattended static AST scanner; health findings and alternatives are static input-graph assessments backed by cited `sourcePaths`
+- **Supported AI Coding Hosts & CI**: Claude Code (`/archray`), Cursor (`/archray`), Antigravity (`/archray` / Skill), Pi (`/archray`, `/skill:archray`), Codex (`$archray` / `/skills`), and GitHub Actions (`loofare/ArchRay@v0.8.0`)
+- **Outputs**: Deterministic PR security gate (`--format text|json|sarif`, `--save-baseline` / `--baseline`, `--report archray-report.html`), `.archray/graph.json` (schema v2), and offline self-contained `.archray/index.html` with 167 embedded vector logos and 212 technology hints
+- **Honest Boundaries**: Not runtime APM monitoring, not an auto-committing bot; all 18 security rules and lockfile triage run 100% locally with zero LLM API key and zero source upload
 
-## Quick Install
+## Quick Install & CI Gate
 
 ```sh
+npx -y @archray/cli check --fail-on p0 --format sarif
 curl -fsSL https://github.com/loofare/ArchRay/releases/latest/download/install.sh | sh -s -- . all
 ```
 
@@ -55,6 +59,19 @@ Replace `all` with `claude`, `cursor`, `antigravity`, `pi`, `codex`, or a comma-
 
 - [Full English LLM Context](https://archray.dev/llms-full.txt)
 - [完整中文 LLM 文档](https://archray.dev/llms-zh.txt)
+
+<!-- pro:start -->
+## Pro and Team plans
+
+Pre-launch & PR-level AI security/supply-chain gate, fresh threat intel & deliverable audit reports (Pro $19/mo or $149/yr; Team $39/mo or $299/yr), cancel anytime.
+
+- https://archray.dev/pro/
+- https://archray.dev/zh/pro/
+- https://archray.dev/ja/pro/
+- https://archray.dev/ko/pro/
+- https://archray.dev/de/pro/
+- https://archray.dev/es/pro/
+<!-- pro:end -->
 
 <!-- advisories:start -->
 ## Security upgrade advisories
@@ -114,16 +131,3 @@ Verified branch-level minimum safe versions and vulnerability signals for npm, P
 - https://archray.dev/advisories/astro/arc-2026-0123/
 - https://archray.dev/zh/advisories/astro/arc-2026-0123/
 <!-- advisories:end -->
-
-<!-- pro:start -->
-## Pro and Team plans
-
-Private upgrade intelligence hub, continuous per-project guard (Pro $49/yr Early Bird or $9/mo; Team $249/yr or $29/mo), Remote MCP and enterprise partnership.
-
-- https://archray.dev/pro/
-- https://archray.dev/zh/pro/
-- https://archray.dev/ja/pro/
-- https://archray.dev/ko/pro/
-- https://archray.dev/de/pro/
-- https://archray.dev/es/pro/
-<!-- pro:end -->

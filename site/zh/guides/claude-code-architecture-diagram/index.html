@@ -38,7 +38,8 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="alternate" type="application/atom+xml" href="https://archray.dev/zh/feed.xml" title="ArchRay 中文指南与更新" />
-  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" title="ArchRay LLM Summary (EN)" />
+  <link rel="describedby" type="text/plain" href="https://archray.dev/llms.txt" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/zh/guides/claude-code-architecture-diagram/index.md" title="Claude Code 生成 3D 架构图实战教程（/archray） (Markdown)" />
   <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-full.txt" title="ArchRay Full LLM Context (EN)" />
   <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" title="ArchRay 中文 LLM 完整文档" />
   <script type="application/ld+json">{
@@ -76,7 +77,7 @@
       "applicationCategory": "DeveloperApplication",
       "applicationSubCategory": "软件架构可视化与代码库分析",
       "operatingSystem": "macOS, Linux, Windows",
-      "softwareVersion": "0.7.1",
+      "softwareVersion": "0.8.0",
       "softwareRequirements": "Node.js 20+",
       "datePublished": "2026-11-17",
       "dateModified": "2026-12-10",
@@ -84,7 +85,7 @@
       "image": "https://archray.dev/share.png",
       "screenshot": "https://archray.dev/share.png",
       "downloadUrl": "https://github.com/loofare/ArchRay/releases/latest",
-      "releaseNotes": "https://github.com/loofare/ArchRay/releases/tag/v0.7.1",
+      "releaseNotes": "https://github.com/loofare/ArchRay/releases/tag/v0.8.0",
       "codeRepository": "https://github.com/loofare/ArchRay",
       "license": "https://opensource.org/license/mit",
       "sameAs": [
@@ -321,7 +322,7 @@
           <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="26" height="26" alt="ArchRay" />
         </span>
         <span class="brand-name">ArchRay</span>
-        <span class="brand-tag">架构透视</span>
+        <span class="brand-tag">安全门禁</span>
       </a>
       <nav class="nav-links" id="primaryNav" aria-label="打开导航">
         <a href="/zh/">首页</a>
@@ -364,8 +365,8 @@
     <h1>Claude Code 生成 3D 架构图实战教程</h1>
     <p class="guide-lead">在仓库根目录安装一次 ArchRay，让 Claude Code 从纯文本问答升级为“先读真实源码证据、再生成可旋转立体架构图”的工程助手。</p>
     <div class="guide-meta">
-      <span>ArchRay v0.7.1</span>
-      <span><a href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">作者：David Yin</a></span>
+      <span>ArchRay v0.8.0</span>
+      <span><a href="https://davidyin.dev" target="_blank" rel="author nofollow noopener noreferrer">作者：David Yin</a></span>
       <span><time datetime="2026-12-10">更新于 2026-12-10</time></span>
       <span>MIT Open Source</span>
     </div>
@@ -374,9 +375,11 @@
       <p>在项目根目录运行针对 <code>claude</code> 的 <code>install.sh</code> 安装脚本后，重开一次 Claude Code 会话输入 <code>/archray</code>，Claude 会核查仓库代码、写入带源码证据的 <code>.archray/graph.json</code>，再由确定性引擎构建零依赖的 <code>.archray/index.html</code> 单文件视图。后续可通过 <code>/archray:frontend</code> 或 <code>/archray frontend,data</code> 秒级按层切片。</p>
     </section>
     
+    
     <section id="install">
   <h2>1. 一键安装到 Claude Code 仓库目录</h2>
   <p>在目标仓库根目录执行下方命令（需 Node.js 20+、<code>curl</code> 与 <code>tar</code>；Windows 用户建议在 Git Bash 或 WSL 内执行）。整个过程完全隔离在 <code>.archray/</code> 与 <code>.claude/</code> 目录，不会修改一行应用业务源码。</p>
+  
   
   <figure class="guide-figure">
   <img src="/images/pipeline-zh-light.svg" width="1120" height="242" loading="lazy" decoding="async" alt="ArchRay 四阶段工作流：真实仓库源码 -&gt; AI 编程助手 (/archray) -&gt; 确定性 ELK 布局 -&gt; 离线单文件 HTML" />
@@ -404,6 +407,7 @@
   <p>安装完毕请重启或新开一个 Claude Code 会话以确保命令清单被加载。首次全库分析只需跑一次 <code>/archray</code>，后续切层无需浪费 Token 重新扫描整库。</p>
   
   
+  
   <div class="table-scroll">
   <table class="spec-table">
     <caption>Claude Code 预置斜杠命令与对应的 L0–L9 架构层范围。</caption>
@@ -425,6 +429,7 @@
   <h2>3. 工程最佳实践与无损升级</h2>
   <p>为了确保生成质量与团队协作效率，推荐搭配以下命令习惯：</p>
   <ul><li>零 Token 切换视觉皮肤：已在本地生成 <code>graph.json</code> 后，可直接执行 <code>./.archray/archray build .archray/graph.json --style blueprint --lang zh-CN --force</code> 秒换蓝图、极光玻璃或纸质风格。</li><li>排查问号乱码问题（v0.6.0+）：Windows 用户已内置 UTF-8 无 BOM 强制校验与 GB18030/UTF-16 解码兜底，避免旧版 PowerShell 重定向导致的中文变成 <code>???</code>。</li><li>保留成果安全升级：执行 <code>./.archray/archray update</code> 会通过 SHA-256 校验更新工具链，完整保留你原有的 <code>graph.json</code>、<code>view.json</code> 与导出页面。</li></ul>
+  
   
   
   
@@ -513,8 +518,8 @@
         <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:pro@archray.dev">pro@archray.dev</a>
       </nav>
-      <span class="footer-copy">作者 <a class="maker" href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">David Yin</a> · MIT 开源项目 · 3D/2D 架构可视化、健康度评分与第三方漏洞诊断</span>
-      <span class="footer-fn">本地 CLI 与视图 100% 离线运行 · 云端持续巡检与修复包由 Pro 提供 · 同系列生态：<a class="eco-link" href="https://initarch.com/" target="_blank" rel="noopener">InitArch</a>（Day 0 编码前架构设计） · <a class="eco-link" href="https://llmworth.com/" target="_blank" rel="noopener">LLMWorth</a>（Day 1 大模型 API 价格与选型）</span>
+      <span class="footer-copy">作者 <a class="maker" href="https://davidyin.dev" target="_blank" rel="author nofollow noopener noreferrer">David Yin</a> · MIT 开源项目 · 3D/2D 架构可视化、健康度评分与第三方漏洞诊断</span>
+      <span class="footer-fn">本地 CLI 与视图 100% 离线运行 · 云端持续巡检与修复包由 Pro 提供 · 同系列生态：<a class="eco-link" href="https://initarch.com/" target="_blank" rel="nofollow noopener">InitArch</a>（Day 0 编码前架构设计） · <a class="eco-link" href="https://llmworth.com/" target="_blank" rel="nofollow noopener">LLMWorth</a>（Day 1 大模型 API 价格与选型）</span>
     </div>
   </footer>
   <script src="/guides.js?v=079" defer></script>

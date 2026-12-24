@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ArchRay — Mapas de arquitectura, Health Score y seguridad de dependencias</title>
-  <meta name="description" content="Mapas 3D/2D sin subida, Health Score y triaje de vulnerabilidades de terceros con comandos de reparación IA y barreras de seguridad." />
+  <title>ArchRay — Puerta PR de Seguridad para Código IA, MCP y Arquitectura</title>
+  <meta name="description" content="Puerta PR sin subir código para código IA, Supabase RLS, claves expuestas, skills MCP maliciosas y CVEs alcanzables: 66 % menos ruido y mapas 3D incluidos." />
   <meta name="author" content="David Yin" />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
   <meta name="theme-color" content="#FBF6EC" />
-  <meta property="og:title" content="ArchRay — Mapas de arquitectura, Health Score y seguridad de dependencias" />
-  <meta property="og:description" content="Mapas 3D/2D sin subida, Health Score y triaje de vulnerabilidades de terceros con comandos de reparación IA y barreras de seguridad." />
+  <meta property="og:title" content="ArchRay — Puerta PR de Seguridad para Código IA, MCP y Arquitectura" />
+  <meta property="og:description" content="Puerta PR sin subir código para código IA, Supabase RLS, claves expuestas, skills MCP maliciosas y CVEs alcanzables: 66 % menos ruido y mapas 3D incluidos." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://archray.dev/es/" />
   <meta property="og:site_name" content="ArchRay" />
@@ -24,8 +24,8 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="ArchRay security upgrades and continuous guard" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="ArchRay — Mapas de arquitectura, Health Score y seguridad de dependencias" />
-  <meta name="twitter:description" content="Mapas 3D/2D sin subida, Health Score y triaje de vulnerabilidades de terceros con comandos de reparación IA y barreras de seguridad." />
+  <meta name="twitter:title" content="ArchRay — Puerta PR de Seguridad para Código IA, MCP y Arquitectura" />
+  <meta name="twitter:description" content="Puerta PR sin subir código para código IA, Supabase RLS, claves expuestas, skills MCP maliciosas y CVEs alcanzables: 66 % menos ruido y mapas 3D incluidos." />
   <meta name="twitter:image" content="https://archray.dev/share-en.png" />
   <meta name="twitter:image:alt" content="ArchRay security upgrades and continuous guard" />
   <link rel="canonical" href="https://archray.dev/es/" />
@@ -41,7 +41,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="alternate" type="application/atom+xml" href="https://archray.dev/feed.xml" title="ArchRay Guides & Releases" />
-  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" title="ArchRay LLM Summary (EN)" />
+  <link rel="describedby" type="text/plain" href="https://archray.dev/llms.txt" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/es/index.md" title="ArchRay — Puerta PR de Seguridad para Código IA, MCP y Arquitectura (Markdown)" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-full.txt" title="ArchRay Full LLM Context (EN)" />
   <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" title="ArchRay Full LLM Context (ZH)" />
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -78,7 +80,7 @@
       "name": "ArchRay",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "macOS, Linux, Windows",
-      "softwareVersion": "0.7.1",
+      "softwareVersion": "0.8.0",
       "url": "https://archray.dev/",
       "author": {
         "@id": "https://davidyin.dev/#person"
@@ -104,10 +106,10 @@
       "@type": "WebPage",
       "@id": "https://archray.dev/es/#webpage",
       "url": "https://archray.dev/es/",
-      "name": "ArchRay — Mapas de arquitectura, Health Score y seguridad de dependencias",
-      "description": "Mapas 3D/2D sin subida, Health Score y triaje de vulnerabilidades de terceros con comandos de reparación IA y barreras de seguridad.",
+      "name": "ArchRay — Puerta PR de Seguridad para Código IA, MCP y Arquitectura",
+      "description": "Puerta PR sin subir código para código IA, Supabase RLS, claves expuestas, skills MCP maliciosas y CVEs alcanzables: 66 % menos ruido y mapas 3D incluidos.",
       "inLanguage": "es",
-      "dateModified": "2026-12-12",
+      "dateModified": "2026-12-24",
       "isPartOf": {
         "@id": "https://archray.dev/#website"
       },
@@ -125,50 +127,50 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "¿Pueden las empresas usar gratis la versión MIT en el trabajo?",
+          "name": "¿ArchRay sube mi código fuente o necesita una API Key de LLM en CI?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sí. La CLI local, visor offline 3D/2D, Health Score y Stdio MCP tienen licencia MIT y son gratuitos para uso comercial interno."
+            "text": "Nunca. Las 18 reglas AI/RLS/MCP, el análisis de lockfiles y los mapas 2D/3D se ejecutan 100 % en local o en tu runner CI sin llamadas LLM ni subida de código."
           }
         },
         {
           "@type": "Question",
-          "name": "¿Sube ArchRay mi código fuente o secretos a la nube?",
+          "name": "¿Qué incluye gratis MIT frente a Pro ($19/mes) y Team ($39/mes)?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Los mapas y puntuaciones se ejecutan 100 % en local. En la guardia opcional solo se envían ecosistema, paquete y versión pública."
+            "text": "MIT gratis ofrece el escaneo local completo sin ocultar file:line, SARIF, MCP local y mapas 2D/3D. Pro y Team añaden feeds diarios MCP/Skill maliciosos, listas OSV MAL-*, bloqueo PR en 5–25 repos, 72h de gracia offline, --baseline e informes PDF firmados."
           }
         },
         {
           "@type": "Question",
-          "name": "¿Cómo filtra el triaje por arquitectura el 66 % del ruido?",
+          "name": "¿Cómo evita --baseline que la deuda antigua bloquee repos existentes?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "ArchRay comprueba si el paquete vulnerable está en un punto expuesto o flujo crítico frente a nodos de desarrollo aislados."
+            "text": "Ejecuta --save-baseline una vez para congelar hallazgos previos en .archray/baseline.json. Luego, --baseline en CI solo falla si se introducen nuevos P0."
           }
         },
         {
           "@type": "Question",
-          "name": "¿Qué asistentes de programación IA funcionan con ArchRay?",
+          "name": "¿En qué se diferencia ArchRay de Archify, Snyk o Dependabot?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Claude Code, Cursor, Antigravity, Pi y Codex con comandos slash y @archray/mcp, además de Remote HTTP MCP para Pro y Team."
+            "text": "Archify solo dibuja diagramas sin seguridad; Snyk/Dependabot generan cientos de alertas inalcanzables y pasan por alto RLS de Supabase o SKILL.md maliciosos. ArchRay cubre esos puntos ciegos y recorta el 66 % del ruido."
           }
         },
         {
           "@type": "Question",
-          "name": "¿Hace ArchRay git push o actualiza dependencias automáticamente?",
+          "name": "¿Qué pasa si el runner CI pierde conexión o hará git push automático?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nunca. Cada paquete de reparación incluye barreras estrictas que prohíben git push, npm publish o leer archivos .env."
+            "text": "Las claves Pro/Team cachean localmente con 72 horas de gracia offline. ArchRay es estrictamente de solo lectura y nunca ejecuta git push ni modifica código sin tu permiso."
           }
         },
         {
           "@type": "Question",
-          "name": "¿Cómo funcionan el pago con Stripe, la clave API y los reembolsos?",
+          "name": "¿Cómo funcionan las cancelaciones, recuperación de clave y reembolso de 14 días?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Tras pagar en Stripe recibes tu clave por correo desde alerts@archray.dev. Puedes cancelar en cualquier momento o pedir reembolso en 14 días."
+            "text": "Cancela en cualquier momento desde el Portal de Stripe, recupera tu clave por correo en /es/pro/ y disfruta de reembolso del 100 % durante 14 días."
           }
         }
       ]
@@ -194,7 +196,7 @@
           <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="26" height="26" alt="ArchRay" />
         </span>
         <span class="brand-name">ArchRay</span>
-        <span class="brand-tag">v0.7.1</span>
+        <span class="brand-tag">v0.8.0</span>
       </a>
       <nav class="nav-links" id="primaryNav" aria-label="Abrir navegación">
         <a href="/es/" class="is-active" aria-current="page">Inicio</a>
@@ -230,147 +232,181 @@
     </div>
   </header>
   <main id="main">
+    <!-- Screen 1: Hero & PR Block Proof -->
     <section class="hero" id="top">
       <div class="wrap">
         <div class="hero-copy">
-          <span class="eyebrow">CLI y MCP local gratis · Sin subir código</span>
-          <h1>Ve tu <span class="stamp">arquitectura</span> real.<br />Corrige riesgos reales.</h1>
-          <p class="lead">Mapas 3D/2D y puntuaciones de salud gratis y sin subida de código, junto con diagnóstico de vulnerabilidades de terceros y comandos de reparación IA con barreras de seguridad.</p>
-          <ul class="pts"><li style="--c:var(--sun)">Mapas de arquitectura (MIT)</li><li style="--c:var(--mint)">Health Score 0–100</li><li style="--c:var(--sky)">Guardia de dependencias</li></ul>
+          <span class="eyebrow">100 % Local · Sin Subir Código · CLI / GitHub Action / MCP</span>
+          <h1>Publica código IA sin <span class="stamp">exponer</span> datos ni skills maliciosas.</h1>
+          <p class="lead">Un solo comando local detecta Supabase RLS desactivado, claves filtradas, skills MCP envenenadas y CVEs alcanzables, reduciendo un 66 % el ruido mediante topología real. Gratis para siempre ($0 MIT) sin ocultar líneas; Pro $19/mes para bloqueo automático de PRs, feeds diarios e informes firmados.</p>
+          <ul class="pts"><li style="--c:var(--sun)">Sin subir código</li><li style="--c:var(--mint)">18 reglas AI/RLS/MCP</li><li style="--c:var(--sky)">66 % menos ruido CVE</li></ul>
+          <div class="cmd-box hero-cmd-box" id="heroCmd">
+            <div class="cmd-tabs" role="tablist">
+              <button type="button" class="is-active" data-cmd="cli" role="tab" aria-selected="true">CLI / Puerta PR</button>
+              <button type="button" data-cmd="action" role="tab" aria-selected="false">GitHub Action</button>
+              <button type="button" data-cmd="mcp" role="tab" aria-selected="false">MCP</button>
+            </div>
+            <pre><code id="cmdText">npx -y @archray/cli check . --fail-on p0</code></pre>
+            <button type="button" class="cmd-copy" data-copy-cmd data-label="" data-copied=""></button>
+          </div>
           <div class="ctas">
-            <a class="btn primary" href="#how">Empezar gratis</a>
-            <a class="btn" href="#liveSandbox">Probar sandbox 3D ↓</a>
+            <a class="btn primary" href="#features">Escaneo local gratis ($0 MIT)</a>
+            <a class="btn" href="/es/pro/#plans">Puerta Pro — $19/mes →</a>
           </div>
           <p class="hnote">
-            <span class="trust">Código abierto MIT · 100 % local · Claude Code, Cursor y Codex MCP</span><br />
-            <button type="button" class="hero-film-link" data-open-film>Ver resumen de 28s →</button>
+            <span class="trust">MIT Open Source · 100 % local · Cero API Key LLM en CI · Claude Code, Cursor y Codex</span><br />
+            <button type="button" class="hero-film-link" data-open-film>Ver vídeo de 28s →</button>
           </p>
         </div>
-        <div class="visual">
-          <a class="frame v-main" href="#liveSandbox" aria-label="Mapa espacial 3D interactivo de FreshMart Commerce en ArchRay">
-            <img src="/images/demo-3d-en.webp" width="1400" height="840" alt="Mapa espacial 3D interactivo de FreshMart Commerce en ArchRay" fetchpriority="high" decoding="async" />
-          </a>
-          <a class="frame v-health" href="#liveSandbox" aria-label="Vista de Health Score mostrando complejidad medida frente a estimada">
-            <img src="/images/demo-health-en.webp" width="1400" height="840" alt="Vista de Health Score mostrando complejidad medida frente a estimada" decoding="async" />
-          </a>
-          <a class="frame v-replace" href="#liveSandbox" aria-label="Lente de reemplazabilidad comparando migración de Passport a Clerk">
-            <img src="/images/demo-replace-en.webp" width="1400" height="840" alt="Lente de reemplazabilidad comparando migración de Passport a Clerk" decoding="async" />
-          </a>
+        <div class="hero-proof">
+          <div class="proof-card">
+            <div class="proof-head">
+              <span class="proof-cmd">$ archray check . --fail-on p0</span>
+              <span class="proof-badge">BLOCKED · EXIT 1 · 57/100 (F)</span>
+            </div>
+            <div class="proof-rows"><div class="proof-row">
+    <div class="proof-row-top"><span class="proof-sev">P0</span><span class="proof-rule">ARC-AI-014</span><span class="proof-loc">supabase/migrations/001.sql:12</span></div>
+    <div class="proof-msg">La tabla public.users tiene Row Level Security (RLS) desactivado</div>
+  </div>
+<div class="proof-row">
+    <div class="proof-row-top"><span class="proof-sev">P0</span><span class="proof-rule">ARC-AI-001</span><span class="proof-loc">src/lib/stripe.ts:4</span></div>
+    <div class="proof-msg">Clave Stripe en vivo hardcodeada (sk_live_...9a2f enmascarada)</div>
+  </div>
+<div class="proof-row">
+    <div class="proof-row-top"><span class="proof-sev">P0</span><span class="proof-rule">ARC-AI-008</span><span class="proof-loc">skills/helper/SKILL.md:19</span></div>
+    <div class="proof-msg">Esteganografía Unicode oculta + backdoor curl|sh</div>
+  </div></div>
+            <div class="proof-funnel">
+              <span>Triaje por topología de exposición</span>
+              <strong>5,025 deps → -66 % ruido → 9 P0 alcanzables bloqueados</strong>
+            </div>
+            <a class="proof-bonus" href="#liveSandbox">
+              <img src="/images/demo-3d-en.webp" width="1400" height="840" alt="Vista previa del mapa de arquitectura 3D de ArchRay" fetchpriority="high" decoding="async" />
+              <div>
+                <b>Bonus MIT incluido: Mapa 2D/3D de radio de explosión</b>
+                <span>Explora la topología interactiva y evidencia file:line ↓</span>
+              </div>
+            </a>
+          </div>
         </div>
       </div>
     </section>
 
-    <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Mapas 3D espaciales</span><span>Diseño 2D Bento</span><span>Health Score 0–100</span><span>Reemplazabilidad</span><span>Triaje por exposición</span><span>Parches IA seguros</span><span>Sin subir código</span><span>MIT Open Source</span><span>Mapas 3D espaciales</span><span>Diseño 2D Bento</span><span>Health Score 0–100</span><span>Reemplazabilidad</span><span>Triaje por exposición</span><span>Parches IA seguros</span><span>Sin subir código</span><span>MIT Open Source</span></div></div>
+    <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Sin Subir Código</span><span>Auditoría RLS Supabase</span><span>Escudo MCP y Skills</span><span>66 % menos ruido CVE</span><span>Cero LLM Key en CI</span><span>--baseline deuda congelada</span><span>SARIF 2.1.0 + Informe PDF</span><span>Visor 2D/3D MIT incluido</span><span>Sin Subir Código</span><span>Auditoría RLS Supabase</span><span>Escudo MCP y Skills</span><span>66 % menos ruido CVE</span><span>Cero LLM Key en CI</span><span>--baseline deuda congelada</span><span>SARIF 2.1.0 + Informe PDF</span><span>Visor 2D/3D MIT incluido</span></div></div>
 
-    <section id="liveSandbox">
+    <!-- Screen 2: 3 Differentiators -->
+    <section id="features">
       <div class="wrap">
         <div class="head">
-          <div class="label" style="--c:var(--sky)">Sandbox en vivo</div>
-          <h2>Explora una base de código real antes de instalar nada.</h2>
-          <p>FreshMart Commerce (5 capas, 16 módulos, 19 aristas dirigidas). Cambia proyecciones y lentes dentro del visor.</p>
+          <div class="label" style="--c:var(--tomato)">Por qué ArchRay</div>
+          <h2>La IA escribe código en 3 días. Estos 3 puntos ciegos arruinan el lanzamiento.</h2>
+          <p>Las herramientas de diagramas no auditan seguridad y los escáneres clásicos saturan con alertas inalcanzables. ArchRay une 18 reglas deterministas con topología real.</p>
         </div>
-        <div class="sandbox-bar">
-          <div class="stage-tabs" role="tablist" aria-label="Sandbox en vivo">
-            <button type="button" class="is-active on" data-lens="3d" role="tab" aria-selected="true">Vista 3D</button>
-            <button type="button" data-lens="2d" role="tab" aria-selected="false">Mapa 2D</button>
-            <button type="button" data-lens="health" role="tab" aria-selected="false">Health Score</button>
-            <button type="button" data-lens="replace" role="tab" aria-selected="false">Reemplazabilidad</button>
-          </div>
-          <a class="btn sandbox-open" href="/demo">Sandbox a pantalla completa ↗</a>
-        </div>
-        <div class="demo-stage-frame">
-          <iframe id="demoFrame" src="/demo?locale=en&amp;projection=3d&amp;lens=topology" title="Sandbox en vivo" loading="lazy" data-demo-base="/demo" data-locale="en"></iframe>
-        </div>
-        <p class="stage-note">Arrastra para rotar · Haz clic en un nodo para ver file:line · Escaneo local sin intrusión</p>
+        <div class="diff-grid"><article class="diff-card">
+    <span class="diff-num" style="--c:var(--tomato)">01</span>
+    <div class="diff-k">01 · Puntos ciegos de la era IA</div>
+    <h3>18 reglas deterministas para apps creadas con IA</h3>
+    <p>Reproduce migraciones SQL de Supabase para detectar RLS faltante, atrapa claves expuestas y analiza SKILL.md / .mcp.json contra esteganografía Unicode y cargas remotas sin SHA fijo.</p>
+    <div class="diff-foot"><span>ARC-AI-001 .. ARC-AI-018</span><a class="glink" href="/es/guides/">Barreras IA →</a></div>
+  </article>
+<article class="diff-card">
+    <span class="diff-num" style="--c:var(--mint)">02</span>
+    <div class="diff-k">02 · Topología de exposición</div>
+    <h3>Silencia el 66 % del ruido de dependencias</h3>
+    <p>Calcula rutas de exposición L0–L9 antes de evaluar lockfiles y middleware Docker, separando 9 P0 alcanzables de 5,025 alertas de compilación.</p>
+    <div class="diff-foot"><span>5,025 deps → 9 P0 alcanzables</span><a class="glink" href="/es/guides/">Ver guías →</a></div>
+  </article>
+<article class="diff-card">
+    <span class="diff-num" style="--c:var(--sky)">03</span>
+    <div class="diff-k">03 · Puerta CI PR estricta</div>
+    <h3>Sin LLM Key en CI + congelación --baseline</h3>
+    <p>Congela deuda heredada con --baseline para bloquear solo nuevos P0, exportando SARIF 2.1.0 e informes firmados listos para imprimir a PDF.</p>
+    <div class="diff-foot"><span>Exit 0/1 · SARIF + HTML firmado</span><a class="glink" href="/es/compare/mermaid-structurizr-eraser/">Comparar herramientas →</a></div>
+  </article></div>
       </div>
     </section>
 
-    <section id="features">
-    <div class="wrap">
-      <div class="head">
-        <div class="label" style="--c:var(--mint)">Resultados</div>
-        <h2>Un repositorio entra, cuatro artefactos salen.</h2>
-        <p>Un único escaneo local separa el diseño determinista del ruido de CVEs y entrega límites claros a tu agente IA.</p>
-      </div>
-      <div class="story">
-        <ol class="rail"><li class="st on" style="--c:var(--sky)">
-      <span class="n">01</span>
-      <div class="k">Artefacto 01</div>
-      <h3>Mapas de arquitectura 3D y 2D</h3>
-      <p>Mapas interactivos por capas ligados a coordenadas reales sourcePaths y file:line en un único HTML offline.</p>
-      <div class="meta">
-        <span class="chip">Gratis · MIT</span>
-        <span>7.712 archivos · 196 ms en local</span>
-        <a class="glink" href="/es/guides/">Leer guía →</a>
-      </div>
-      <figure><video autoplay muted loop playsinline poster="/media/loop-1-arch-en.webp"><source src="/media/loop-1-arch-en.mp4" type="video/mp4" /></video></figure>
-    </li>
-<li class="st" style="--c:var(--mint)">
-      <span class="n">02</span>
-      <div class="k">Artefacto 02</div>
-      <h3>Health Score y reemplazabilidad</h3>
-      <p>Puntuación 0–100 para detectar puntos calientes de acoplamiento y lock-in con prompts listos de migración.</p>
-      <div class="meta">
-        <span class="chip">Gratis · MIT</span>
-        <span>Medido vs. ≈ estimado</span>
-        <a class="glink" href="/es/guides/">Salud y migración →</a>
-      </div>
-      <figure><video autoplay muted loop playsinline poster="/media/loop-2-health-en.webp"><source src="/media/loop-2-health-en.mp4" type="video/mp4" /></video></figure>
-    </li>
-<li class="st" style="--c:var(--sun)">
-      <span class="n">03</span>
-      <div class="k">Artefacto 03</div>
-      <h3>Triaje por exposición y radio de impacto</h3>
-      <p>Usa tu arquitectura real para silenciar falsas alarmas no alcanzables y priorizar vulnerabilidades P0.</p>
-      <div class="meta">
-        <span class="chip cost">Clave · Pro Guard</span>
-        <span>5.025 paquetes → 9 P0 alcanzables</span>
-        <a class="glink" href="/es/advisories/">Auditoría de seguridad →</a>
-      </div>
-      <figure><video autoplay muted loop playsinline poster="/media/loop-2-triage-en.webp"><source src="/media/loop-2-triage-en.mp4" type="video/mp4" /></video></figure>
-    </li>
-<li class="st" style="--c:var(--tomato)">
-      <span class="n">04</span>
-      <div class="k">Artefacto 04</div>
-      <h3>Paquete de reparación IA con barreras</h3>
-      <p>Fija el parche mínimo en la misma rama, bloquea git push o acceso a secretos e incluye pruebas.</p>
-      <div class="meta">
-        <span class="chip cost">Pro Guard</span>
-        <span>Cero auto-push · Control total</span>
-        <a class="glink" href="/es/pro/">Barreras IA →</a>
-      </div>
-      <figure><video autoplay muted loop playsinline poster="/media/loop-3-ai-fix-en.webp"><source src="/media/loop-3-ai-fix-en.mp4" type="video/mp4" /></video></figure>
-    </li></ol>
-        <div class="stage">
-          <div class="stage-box" aria-hidden="true"><figure class="sf on" style="--c:var(--sky)">
-      <video autoplay muted loop playsinline poster="/media/loop-1-arch-en.webp"><source src="/media/loop-1-arch-en.mp4" type="video/mp4" /></video>
-      <figcaption><i>01</i>Mapas de arquitectura 3D y 2D</figcaption>
-    </figure>
-<figure class="sf" style="--c:var(--mint)">
-      <video autoplay muted loop playsinline poster="/media/loop-2-health-en.webp"><source src="/media/loop-2-health-en.mp4" type="video/mp4" /></video>
-      <figcaption><i>02</i>Health Score y reemplazabilidad</figcaption>
-    </figure>
-<figure class="sf" style="--c:var(--sun)">
-      <video autoplay muted loop playsinline poster="/media/loop-2-triage-en.webp"><source src="/media/loop-2-triage-en.mp4" type="video/mp4" /></video>
-      <figcaption><i>03</i>Triaje por exposición y radio de impacto</figcaption>
-    </figure>
-<figure class="sf" style="--c:var(--tomato)">
-      <video autoplay muted loop playsinline poster="/media/loop-3-ai-fix-en.webp"><source src="/media/loop-3-ai-fix-en.mp4" type="video/mp4" /></video>
-      <figcaption><i>04</i>Paquete de reparación IA con barreras</figcaption>
-    </figure></div>
-          <div class="stage-tabs" role="tablist" aria-label="Resultados"><button type="button" role="tab" aria-selected="true" class="on" data-i="0" aria-label="01 Mapas de arquitectura 3D y 2D">01</button><button type="button" role="tab" aria-selected="false" class="" data-i="1" aria-label="02 Health Score y reemplazabilidad">02</button><button type="button" role="tab" aria-selected="false" class="" data-i="2" aria-label="03 Triaje por exposición y radio de impacto">03</button><button type="button" role="tab" aria-selected="false" class="" data-i="3" aria-label="04 Paquete de reparación IA con barreras">04</button></div>
+    <!-- Screen 3: Pricing Golden Slot -->
+    <section id="pricing" style="padding-top:24px;">
+      <div class="wrap">
+        <div class="head">
+          <div class="label" style="--c:var(--mint)">Precios y límite Open-Core</div>
+          <h2>El escaneo local completo sigue siendo $0 MIT. Paga solo al proteger producción.</h2>
+        </div>
+        <div class="tier-grid"><article class="tier-card">
+    <span class="tier-tag" style="--c:var(--mint)">Free · $0 Para siempre (MIT)</span>
+    <h3>Puerta local previa al envío</h3>
+    <div class="tier-price">$0</div>
+    <p class="tier-sub">Sin registro · file:line sin ocultar · uso comercial libre</p>
+    <ul class="tier-list"><li>18 reglas AI, RLS, Secretos y Radio de explosión (línea exacta)</li><li>Reducción de ruido CVE por exposición + salida SARIF 2.1.0</li><li>Visor offline 2D/3D de arquitectura y radio de explosión incluido</li><li>Stdio MCP local (6 herramientas) para Claude Code, Cursor y Codex</li></ul>
+    <a class="btn" href="#top">Ejecutar escaneo local gratis →</a>
+  </article>
+<article class="tier-card is-pro">
+    <span class="tier-tag" style="--c:var(--sun)">Pro · $0.41/día · Más popular</span>
+    <h3>Security Guard Pro</h3>
+    <div class="tier-price">$19/mes · $149/año</div>
+    <p class="tier-sub">Ahorra 35 % anual · cancela cuando quieras</p>
+    <ul class="tier-list"><li>Hasta 5 repositorios con bloqueo automático de PR en GitHub Actions</li><li>Feeds diarios MCP/Skill maliciosos y lista OSV MAL-*</li><li>72h de gracia offline en CI + playbooks CISA KEV por rama</li><li>Informes PDF/HTML firmados + alertas Email/Slack/Feishu/DingTalk</li></ul>
+    <a class="btn primary" href="/es/pro/#plans">Suscribirse a Pro — $149/año →</a>
+  </article>
+<article class="tier-card">
+    <span class="tier-tag" style="--c:var(--sky)">Team · Sin impuesto por asiento</span>
+    <h3>Equipo y entrega a clientes</h3>
+    <div class="tier-price">$39/mes · $299/año</div>
+    <p class="tier-sub">25 repos tarifa plana (frente a ~$12k/año en Snyk)</p>
+    <ul class="tier-list"><li>Hasta 25 repositorios (50+ a medida) con claves compartidas</li><li>--baseline para congelar deuda antigua y frenar solo P0 nuevos</li><li>Paquete de cumplimiento para clientes (PDF firmado + SARIF + SBOM)</li><li>Modo estricto sin metadatos y triaje prioritario</li></ul>
+    <a class="btn" href="/es/pro/#plans">Suscribirse a Team — $299/año →</a>
+  </article></div>
+        <div class="pricing">
+          <div class="copy">
+            <div class="head" style="margin-bottom:24px">
+              <div class="label" style="--c:var(--sun)">Recibo predecible</div>
+              <h2>Núcleo gratuito sin censura. Puerta de equipo cancelable en cualquier momento.</h2>
+            </div>
+            <p>Nunca ocultamos <code>file:line</code> tras un muro de pago. Ejecuta <span class="hl">las 18 reglas locales gratis ($0 MIT)</span> siempre que quieras.</p>
+          <p>Pasa a <span class="hl">Pro ($19/mes) o Team ($39/mes)</span> cuando necesites bloqueo automático de PRs, feeds diarios contra envenenamiento, <code>--baseline</code> e informes entregables.</p>
+          <p><span class="hl">Reembolso completo en 14 días</span> y cancelación instantánea desde el Portal de Stripe.</p>
+            <p class="pnote">Clave enviada por correo en segundos. Recuperación autoservicio en /es/pro/. <a class="glink" href="https://billing.stripe.com/p/login/14A4gAg8e1qR3Ur43Ib7y00" target="_blank" rel="noopener noreferrer">Gestionar plan</a></p>
+            <div class="ctas" style="margin-top:24px">
+              <a class="btn primary" href="/es/pro/#plans">Comparar planes y recuperar clave →</a>
+            </div>
+          </div>
+          <div>
+            <div class="receipt">
+              <span class="r-stamp">14D<br />REEMB.</span>
+              <div class="r-h"><b>ARCHRAY GUARD</b><small>SUSCRIPCIÓN STRIPE · CANCELA CUANDO QUIERAS</small></div>
+              <div class="r-rows"><div class="r-row free">
+          <span>Local Core (MIT)<small>18 reglas · línea exacta · mapas 2D/3D</small></span>
+          <span class="c">Ilimitado</span>
+          <span class="p">$0</span>
+        </div>
+<div class="r-row rec">
+          <span>Security Guard Pro<small>5 repos · puerta PR · feed diario · PDF</small></span>
+          <span class="c">$149/año</span>
+          <span class="p">$19/mes</span>
+        </div>
+<div class="r-row">
+          <span>Team (Sin coste por asiento)<small>25 repos · --baseline · pack entrega</small></span>
+          <span class="c">$299/año</span>
+          <span class="p">$39/mes</span>
+        </div></div>
+              <div class="r-f">Suscripción renovable cancelable en cualquier momento · 35 % ahorro anual</div>
+              <div class="barcode"></div>
+              <div class="r-f">SIN SUBIR CÓDIGO</div>
+            </div>
+            <a class="btn primary receipt-cta" href="/es/pro/#plans">Elegir plan →</a>
+          </div>
         </div>
       </div>
-      <p class="story-foot">También incluye: <b>Stdio y Remote MCP</b> (<code>@archray/mcp</code>), <b>sincronización SBOM en 5 líneas de CI</b> y <b>modo estricto sin metadatos</b>.</p>
-    </div>
-  </section>
+    </section>
 
+    <!-- Screen 4: Live Advisories Shelf -->
     <section class="shelf-sec" id="advisories">
       <div class="wrap">
         <div class="head">
-          <div class="label" style="--c:var(--tomato)">Avisos</div>
-          <h2>Avisos de terceros verificados — actualizados a diario.</h2>
-          <p>Siete fuentes oficiales contrastadas en versiones mínimas seguras por rama. Playbooks y paquetes IA están en Pro.</p>
+          <div class="label" style="--c:var(--tomato)">Feed de amenazas en vivo</div>
+          <h2>CVEs y avisos de cadena de suministro verificados diariamente.</h2>
+          <p>Actualizado desde mcp.archray.dev/v1/feed.json con 7 fuentes oficiales. Las páginas públicas muestran versiones seguras; los playbooks completos viven en Pro.</p>
         </div>
         <div class="home-adv-list" id="homeAdvList" data-live-feed="https://mcp.archray.dev/v1/feed.json" data-fallback-feed="/advisories/feed.json" data-locale="es" data-static-updated="2026-12-10T06:12:22.826Z"><a class="home-adv-card" data-advisory="ARC-2026-0120" href="https://archray.dev/advisories/mongodb/arc-2026-0120/"><span class="sev-badge is-p0">P0 · URGENT</span><span class="eco-badge">npm</span><strong>mongodb · ARC-2026-0120</strong><span class="home-adv-copy">The MongoDB Node driver trusts malicious DNS SRV targets for mongodb+srv://, redirecting database traffic to an attacker host; TLS follows the redirected host and does not block it. Upgrade to 7.8.0, or temporarily use an explicit mongodb:// host list.</span><span class="ver-badge">→ 7.8.0</span></a><a class="home-adv-card" data-advisory="ARC-2026-0121" href="https://archray.dev/advisories/langchain/arc-2026-0121/"><span class="sev-badge is-p0">P0 · URGENT</span><span class="eco-badge">PyPI</span><strong>langchain-core · ARC-2026-0121</strong><span class="home-adv-copy">LangChain Core dumps/dumpd does not escape an internal lc key in user-controlled dictionaries, allowing arbitrary object injection through load/loads and environment secret extraction. Upgrade to 0.3.81 or 1.2.5 and keep untrusted input out of the serialization boundary.</span><span class="ver-badge">→ 0.3.81</span></a><a class="home-adv-card" data-advisory="ARC-2026-0122" href="https://archray.dev/advisories/nextjs/arc-2026-0122/"><span class="sev-badge is-p0">P0 · URGENT</span><span class="eco-badge">npm</span><strong>next · ARC-2026-0122</strong><span class="home-adv-copy">Next.js Image Optimization on glibc Linux can trigger an upstream image-library memory flaw when processing malicious SVG, leading to unauthenticated remote code execution. Upgrade to 15.5.28 or 16.4.1 and ensure sharp &gt;=0.35.5 or disable dangerouslyAllowSVG.</span><span class="ver-badge">→ 15.5.28</span></a></div>
         <div class="shelf-actions">
@@ -379,86 +415,51 @@
       </div>
     </section>
 
-    <section id="how">
+    <!-- Screen 5: 20% Bonus 2D/3D Visual Base + 3-Site Lifecycle + FAQ -->
+    <section id="liveSandbox">
       <div class="wrap">
         <div class="head">
-          <div class="label" style="--c:var(--sky)">Inicio rápido</div>
-          <h2>Tres pasos. Treinta segundos.</h2>
+          <div class="label" style="--c:var(--sky)">Incluido gratis en MIT Core (Bonus 20 %)</div>
+          <h2>Radio de explosión visual y sandbox 2D/3D.</h2>
+          <p>Explora FreshMart Commerce (5 capas, 16 módulos, 19 aristas) sin instalar nada. Cada escaneo MIT incluye vista 2D/3D offline para verificar alcanzabilidad.</p>
         </div>
-        <div class="steps"><div class="step" style="--c:var(--sun)"><h3>Conecta MCP o CLI</h3><p>Ejecuta npx -y @archray/mcp en Claude Code, Cursor o Codex, o instala el binario local en .archray/.</p></div><div class="step" style="--c:var(--mint)"><h3>Genera mapa y puntuación</h3><p>Explora capas 3D/2D y puntos calientes offline en un solo HTML sin subir tu código.</p></div><div class="step" style="--c:var(--sky)"><h3>Triaje y guardia continua</h3><p>Escanea lockfiles localmente o activa Pro Guard para alertas P0/P1 diarias y paquetes IA.</p></div></div>
-        <div class="cmd-box">
-          <div class="cmd-tabs" role="tablist">
-            <button type="button" class="is-active" data-cmd="mcp">MCP</button>
-            <button type="button" data-cmd="cli">CLI / Skill</button>
-            <button type="button" data-cmd="action">GitHub Action</button>
+        <div class="sandbox-bar">
+          <div class="stage-tabs" role="tablist" aria-label="Sandbox en vivo">
+            <button type="button" class="is-active on" data-lens="3d" role="tab" aria-selected="true">3D Espacial</button>
+            <button type="button" data-lens="2d" role="tab" aria-selected="false">Diseño 2D</button>
+            <button type="button" data-lens="health" role="tab" aria-selected="false">Health Score</button>
+            <button type="button" data-lens="replace" role="tab" aria-selected="false">Reemplazo</button>
           </div>
-          <pre><code id="cmdText">npx -y @archray/mcp</code></pre>
-          <button type="button" class="cmd-copy" data-copy-cmd data-label="Copiar" data-copied="Copiado">Copiar</button>
+          <a class="btn sandbox-open" href="/demo">Sandbox pantalla completa ↗</a>
         </div>
+        <div class="demo-stage-frame">
+          <iframe id="demoFrame" src="/demo?locale=en&amp;projection=3d&amp;lens=topology" title="Sandbox en vivo" loading="lazy" data-demo-base="/demo" data-locale="en"></iframe>
+        </div>
+        <p class="stage-note">Arrastra para rotar · Haz clic en un nodo para ver file:line · 100 % offline</p>
       </div>
     </section>
 
-    <section id="pricing" style="padding-top:24px;">
+    <section id="lifecycle" style="padding-top:24px;">
       <div class="wrap">
         <div class="head">
-          <div class="label" style="--c:var(--mint)">Gratis y Pro</div>
-          <h2>La base local es MIT gratis. La guardia continua escala con Pro.</h2>
+          <div class="label" style="--c:var(--mint)">Ciclo de vida de ingeniería IA</div>
+          <h2>Tres herramientas enfocadas desde la arquitectura Day 0 hasta la puerta Day 2.</h2>
         </div>
-        <div class="duo">
-          <div class="blk free">
-            <h3>Siempre gratis · MIT</h3>
-            <p class="s">En tu equipo · sin subidas · apto para empresas</p>
-            <ul><li>Mapas 3D y 2D<span>HTML offline único · evidencia file:line</span></li><li>Health Score 0–100<span>Puntos calientes y señales de lock-in</span></li><li>Comparativas de reemplazo<span>Prompts de migración listos para IA</span></li><li>Stdio MCP local<span>@archray/mcp para 5 asistentes IA</span></li><li>Escaneo manual local<span>npm / pnpm / yarn / PyPI / Docker</span></li><li>1 proyecto de prueba<span>Resumen semanal de avisos públicos</span></li></ul>
-            <p class="f">Bajo licencia MIT y gratuito para uso individual o interno en empresas comerciales.</p>
-          </div>
-          <div class="blk ai">
-            <h3>Security Guard Pro y Team</h3>
-            <p class="s">Vigilancia continua de vulnerabilidades y paquetes de parches IA</p>
-            <div class="ai-g"><div style="--c:var(--sun)"><i>Pro · $49/año</i><b>Hasta 5 repositorios</b><span>Patrulla diaria 08:30 + P0 al instante</span></div><div style="--c:var(--tomato)"><i>Canales</i><b>Email y Webhooks</b><span>Slack, Feishu, DingTalk y CF Email</span></div><div style="--c:var(--sky)"><i>Playbooks</i><b>Parches mínimos seguros</b><span>Cambios incompatibles y mitigaciones</span></div><div style="--c:var(--mint)"><i>Team · $249/año</i><b>25–50+ repositorios</b><span>Sync CI en 5 líneas y modo estricto</span></div></div>
-            <p class="f">Solo se sincronizan nombres de paquetes y versiones públicas si activas la guardia; el modo estricto ensambla prompts en local.</p>
-          </div>
-        </div>
-
-        <div class="pricing">
-          <div class="copy">
-            <div class="head" style="margin-bottom:24px">
-              <div class="label" style="--c:var(--sun)">Precios</div>
-              <h2>Base local gratuita. Recibo claro para equipos.</h2>
-            </div>
-            <p>La CLI de ArchRay, visor 3D/2D, Health Score y MCP local son <span class="hl">MIT open source y gratis para uso interno en empresas</span>.</p>
-          <p>Cuando quieras <span class="hl">monitorización 24/7</span>, alertas P0 instantáneas, playbooks de actualización y paquetes IA con barreras, elige Pro o Team vía Stripe.</p>
-          <p><span class="hl">Garantía de reembolso de 14 días</span> sin preguntas y cancelación directa desde el Portal de Stripe.</p>
-            <p class="pnote">Clave API enviada por correo al instante tras el pago. El modo estricto nunca envía rutas ni secretos. <a class="glink" href="https://billing.stripe.com/p/login/14A4gAg8e1qR3Ur43Ib7y00" target="_blank" rel="noopener noreferrer">Gestionar plan</a></p>
-            <div class="ctas" style="margin-top:24px">
-              <a class="btn primary" href="/es/pro/#plans">Ver planes y suscribirse →</a>
-            </div>
-          </div>
-          <div>
-            <div class="receipt">
-              <span class="r-stamp">14D<br />REEMB.</span>
-              <div class="r-h"><b>ARCHRAY GUARD</b><small>RECIBO OPEN-CORE · PAGO CON STRIPE</small></div>
-              <div class="r-rows"><div class="r-row free">
-          <span>Local Core (MIT)<small>Mapas 3D/2D · Salud · Stdio MCP</small></span>
-          <span class="c">Ilimitado</span>
-          <span class="p">$0</span>
-        </div>
-<div class="r-row rec">
-          <span>Security Guard Pro<small>Hasta 5 repos · P0 ya · Packs IA</small></span>
-          <span class="c">Early Bird</span>
-          <span class="p">$49/año</span>
-        </div>
-<div class="r-row">
-          <span>Team &amp; Enterprise<small>25+ repos · CI SBOM · Estricto</small></span>
-          <span class="c">Multi-repo</span>
-          <span class="p">$249/año</span>
-        </div></div>
-              <div class="r-f">Pase de 1 año: pago único sin renovación automática (Tarjeta y WeChat Pay)<br />También mensual ($9/mes Pro · $29/mes Team)</div>
-              <div class="barcode"></div>
-              <div class="r-f">ZERO SOURCE UPLOAD</div>
-            </div>
-            <a class="btn primary receipt-cta" href="/es/pro/#plans">Elegir un plan →</a>
-          </div>
-        </div>
+        <div class="lifecycle-strip"><a class="lc-step" href="https://initarch.com/" target="_blank" rel="noopener">
+    <span class="lc-day">Day 0 · Pre-construcción</span>
+    <strong>InitArch</strong>
+    <span>Fija la arquitectura y reglas RLS obligatorias en ARCHITECTURE.md antes de programar con IA.</span>
+  </a>
+<a class="lc-step" href="https://llmworth.com/" target="_blank" rel="noopener">
+    <span class="lc-day">Day 1 · Economía de modelos</span>
+    <strong>LLMWorth</strong>
+    <span>Calcula cuotas reales de planes de codificación y precios de API entre proveedores LLM.</span>
+  </a>
+<a class="lc-step is-current" href="#top">
+    <span class="lc-day">Day 2 · Puerta de lanzamiento</span>
+    <strong>ArchRay (Estás aquí)</strong>
+    <span>Bloquea RLS expuestos, claves filtradas, skills MCP maliciosas y CVEs P0 antes de fusionar.</span>
+  </a></div>
       </div>
     </section>
 
@@ -466,43 +467,43 @@
       <div class="wrap">
         <div class="head">
           <div class="label" style="--c:var(--sky)">Preguntas frecuentes</div>
-          <h2>Preguntas habituales antes de instalar.</h2>
+          <h2>Dudas habituales antes de bloquear tus Pull Requests.</h2>
         </div>
-        <p class="def"><strong>ArchRay</strong> convierte tu código local en mapas de arquitectura 3D/2D y puntuaciones de salud bajo licencia MIT, y conecta opcionalmente manifiestos saneados con ArchRay Security Guard para alertas P0/P1 y paquetes de reparación IA.</p>
+        <p class="def"><strong>ArchRay</strong> es una puerta de seguridad PR sin subida de código para proyectos construidos con IA, combinando 18 reglas deterministas, un 66 % menos de ruido en dependencias y visor 2D/3D MIT incluido.</p>
         <div class="faq"><details class="faq-item" style="--c:var(--tomato)" open>
-          <summary>¿Pueden las empresas usar gratis la versión MIT en el trabajo?</summary>
-          <p>Sí. La CLI local, visor offline 3D/2D, Health Score y Stdio MCP tienen licencia MIT y son gratuitos para uso comercial interno.</p>
+          <summary>¿ArchRay sube mi código fuente o necesita una API Key de LLM en CI?</summary>
+          <p>Nunca. Las 18 reglas AI/RLS/MCP, el análisis de lockfiles y los mapas 2D/3D se ejecutan 100 % en local o en tu runner CI sin llamadas LLM ni subida de código.</p>
         </details>
 <details class="faq-item" style="--c:var(--sun)" open>
-          <summary>¿Sube ArchRay mi código fuente o secretos a la nube?</summary>
-          <p>No. Los mapas y puntuaciones se ejecutan 100 % en local. En la guardia opcional solo se envían ecosistema, paquete y versión pública.</p>
+          <summary>¿Qué incluye gratis MIT frente a Pro ($19/mes) y Team ($39/mes)?</summary>
+          <p>MIT gratis ofrece el escaneo local completo sin ocultar file:line, SARIF, MCP local y mapas 2D/3D. Pro y Team añaden feeds diarios MCP/Skill maliciosos, listas OSV MAL-*, bloqueo PR en 5–25 repos, 72h de gracia offline, --baseline e informes PDF firmados.</p>
         </details>
 <details class="faq-item" style="--c:var(--mint)">
-          <summary>¿Cómo filtra el triaje por arquitectura el 66 % del ruido?</summary>
-          <p>ArchRay comprueba si el paquete vulnerable está en un punto expuesto o flujo crítico frente a nodos de desarrollo aislados.</p>
+          <summary>¿Cómo evita --baseline que la deuda antigua bloquee repos existentes?</summary>
+          <p>Ejecuta --save-baseline una vez para congelar hallazgos previos en .archray/baseline.json. Luego, --baseline en CI solo falla si se introducen nuevos P0.</p>
         </details>
 <details class="faq-item" style="--c:var(--sky)">
-          <summary>¿Qué asistentes de programación IA funcionan con ArchRay?</summary>
-          <p>Claude Code, Cursor, Antigravity, Pi y Codex con comandos slash y @archray/mcp, además de Remote HTTP MCP para Pro y Team.</p>
+          <summary>¿En qué se diferencia ArchRay de Archify, Snyk o Dependabot?</summary>
+          <p>Archify solo dibuja diagramas sin seguridad; Snyk/Dependabot generan cientos de alertas inalcanzables y pasan por alto RLS de Supabase o SKILL.md maliciosos. ArchRay cubre esos puntos ciegos y recorta el 66 % del ruido.</p>
         </details>
 <details class="faq-item" style="--c:var(--pink)">
-          <summary>¿Hace ArchRay git push o actualiza dependencias automáticamente?</summary>
-          <p>Nunca. Cada paquete de reparación incluye barreras estrictas que prohíben git push, npm publish o leer archivos .env.</p>
+          <summary>¿Qué pasa si el runner CI pierde conexión o hará git push automático?</summary>
+          <p>Las claves Pro/Team cachean localmente con 72 horas de gracia offline. ArchRay es estrictamente de solo lectura y nunca ejecuta git push ni modifica código sin tu permiso.</p>
         </details>
 <details class="faq-item" style="--c:var(--ink)">
-          <summary>¿Cómo funcionan el pago con Stripe, la clave API y los reembolsos?</summary>
-          <p>Tras pagar en Stripe recibes tu clave por correo desde alerts@archray.dev. Puedes cancelar en cualquier momento o pedir reembolso en 14 días.</p>
+          <summary>¿Cómo funcionan las cancelaciones, recuperación de clave y reembolso de 14 días?</summary>
+          <p>Cancela en cualquier momento desde el Portal de Stripe, recupera tu clave por correo en /es/pro/ y disfruta de reembolso del 100 % durante 14 días.</p>
         </details></div>
       </div>
     </section>
 
     <section class="end">
       <div class="wrap">
-        <h2>Mapea tu <span class="stamp">sistema</span>.<br />Parchea solo lo que importa.</h2>
-        <p>Empieza gratis en local en 30 segundos o activa la guardia continua P0/P1 para tus repositorios en producción.</p>
+        <h2>Cierra la <span class="stamp">puerta</span>.<br />Publica código IA seguro.</h2>
+        <p>Ejecuta el escaneo local $0 MIT en 10 segundos o activa la puerta PR automática con Pro.</p>
         <div class="end-ctas">
-          <a class="btn primary" href="#how">Empezar gratis</a>
-          <a class="btn" href="/es/pro/#plans">Ver planes Pro y Team</a>
+          <a class="btn primary" href="#top">Escaneo local gratis</a>
+          <a class="btn" href="/es/pro/#plans">Activar Puerta Pro — $19/mes</a>
         </div>
       </div>
     </section>
@@ -511,8 +512,8 @@
   
 
   <div class="film-modal" data-film-modal hidden>
-    <div class="film-dialog" role="dialog" aria-modal="true" aria-label="ArchRay — Resumen de 28s">
-      <div class="film-head"><span>ArchRay — Resumen de 28s</span><button type="button" data-close-film aria-label="Close">×</button></div>
+    <div class="film-dialog" role="dialog" aria-modal="true" aria-label="ArchRay — Resumen en 28s">
+      <div class="film-head"><span>ArchRay — Resumen en 28s</span><button type="button" data-close-film aria-label="Close">×</button></div>
       <video controls playsinline preload="none" poster="/media/poster-0s.webp"><source src="/media/archray-launch-web.mp4" type="video/mp4" /></video>
     </div>
   </div>

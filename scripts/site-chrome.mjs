@@ -213,12 +213,19 @@ function chevronIcon() {
   return `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
 }
 
-export function head({ isZh, lang, title, description, url, pair, ogImage, ogAlt, graph, type = 'website', extraCss = [] }) {
+export function head({ isZh, lang, title, description, url, pair, ogImage, ogAlt, graph, type = 'website', extraCss = [], noindex = false }) {
   const meta = langMeta({ isZh, lang });
   const image = ogImage ?? (meta.key === 'zh' ? `${ORIGIN}/share.png` : `${ORIGIN}/share-en.png`);
   const alt = ogAlt ?? (meta.key === 'zh' ? 'ArchRay 安全升级与持续守护' : 'ArchRay security upgrades and continuous guard');
   const keys = pairKeys(pair);
-  const alternates = keys.filter((k) => k !== meta.key).map((k) => `${LANGS[k].og}`);
+  const alternates = noindex ? [] : keys.filter((k) => k !== meta.key).map((k) => `${LANGS[k].og}`);
+  const robotsContent = noindex
+    ? 'noindex, follow'
+    : 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1';
+  const localeAlternatesHtml = alternates.length
+    ? `\n${alternates.map((locale) => `  <meta property="og:locale:alternate" content="${locale}" />`).join('\n')}`
+    : '';
+  const hreflangHtml = noindex ? '' : `\n  ${alternateLinks(pair)}`;
   const css = extraCss.map((href) => `<link rel="stylesheet" href="${esc(href)}?v=${ASSET_VER}" />`).join('\n  ');
   return `<!doctype html>
 <html lang="${meta.code}" data-theme="light">
@@ -228,15 +235,14 @@ export function head({ isZh, lang, title, description, url, pair, ogImage, ogAlt
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}" />
   <meta name="author" content="David Yin" />
-  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+  <meta name="robots" content="${robotsContent}" />
   <meta name="theme-color" content="#FBF6EC" />
   <meta property="og:title" content="${esc(title)}" />
   <meta property="og:description" content="${esc(description)}" />
   <meta property="og:type" content="${type}" />
   <meta property="og:url" content="${esc(url)}" />
   <meta property="og:site_name" content="ArchRay" />
-  <meta property="og:locale" content="${meta.og}" />
-${alternates.map((locale) => `  <meta property="og:locale:alternate" content="${locale}" />`).join('\n')}
+  <meta property="og:locale" content="${meta.og}" />${localeAlternatesHtml}
   <meta property="og:image" content="${image}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -246,14 +252,14 @@ ${alternates.map((locale) => `  <meta property="og:locale:alternate" content="${
   <meta name="twitter:description" content="${esc(description)}" />
   <meta name="twitter:image" content="${image}" />
   <meta name="twitter:image:alt" content="${esc(alt)}" />
-  <link rel="canonical" href="${esc(url)}" />
-  ${alternateLinks(pair)}
+  <link rel="canonical" href="${esc(url)}" />${hreflangHtml}
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="alternate" type="application/atom+xml" href="${ORIGIN}/${meta.key === 'zh' ? 'zh/feed.xml' : 'feed.xml'}" title="${meta.key === 'zh' ? 'ArchRay 中文指南与更新' : 'ArchRay Guides & Releases'}" />
-  <link rel="alternate" type="text/markdown" href="${ORIGIN}/llms.txt" title="ArchRay LLM Summary (EN)" />
+  <link rel="describedby" type="text/plain" href="${ORIGIN}/llms.txt" />${!noindex && url && url.endsWith('/') ? `\n  <link rel="alternate" type="text/markdown" href="${esc(url)}index.md" title="${esc(title)} (Markdown)" />` : ''}
+  <link rel="alternate" type="text/markdown" href="${ORIGIN}/llms-full.txt" title="ArchRay Full LLM Context (EN)" />
   <link rel="alternate" type="text/markdown" href="${ORIGIN}/llms-zh.txt" title="ArchRay Full LLM Context (ZH)" />
   <script type="application/ld+json">${jsonLd(graph)}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -290,7 +296,7 @@ export function header(value = {}) {
           <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="26" height="26" alt="ArchRay" />
         </span>
         <span class="brand-name">ArchRay</span>
-        <span class="brand-tag">${meta.key === 'zh' ? '架构透视' : 'v0.7.1'}</span>
+        <span class="brand-tag">${meta.key === 'zh' ? '安全门禁' : 'v0.8.0'}</span>
       </a>
       <nav class="nav-links" id="primaryNav" aria-label="${esc(meta.menu)}">
         ${link('home')}
@@ -332,6 +338,9 @@ export function footer(value = {}) {
   const p = meta.prefix;
   const isZh = meta.key === 'zh';
   const legalPrefix = isZh ? '/zh/legal' : '/legal';
+  const dofollowEco = typeof value === 'object' && value !== null && Boolean(value.dofollowEco);
+  const makerRel = dofollowEco ? 'author noopener noreferrer' : 'author nofollow noopener noreferrer';
+  const ecoRel = dofollowEco ? 'noopener' : 'nofollow noopener';
   return `  <footer class="site-footer">
     <div class="wrap footer-inner">
       <a class="brand-mark footer-brand" href="${p || ''}/" aria-label="${esc(meta.homeAria)}">
@@ -358,8 +367,8 @@ export function footer(value = {}) {
         <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:pro@archray.dev">pro@archray.dev</a>
       </nav>
-      <span class="footer-copy">${meta.madeBy} <a class="maker" href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">David Yin</a> · ${meta.footer}</span>
-      <span class="footer-fn">${meta.footerSub} · ${meta.ecoPrefix}<a class="eco-link" href="https://initarch.com/" target="_blank" rel="noopener">InitArch</a>${meta.ecoInitArch} · <a class="eco-link" href="https://llmworth.com/" target="_blank" rel="noopener">LLMWorth</a>${meta.ecoLLMWorth}</span>
+      <span class="footer-copy">${meta.madeBy} <a class="maker" href="https://davidyin.dev" target="_blank" rel="${makerRel}">David Yin</a> · ${meta.footer}</span>
+      <span class="footer-fn">${meta.footerSub} · ${meta.ecoPrefix}<a class="eco-link" href="https://initarch.com/" target="_blank" rel="${ecoRel}">InitArch</a>${meta.ecoInitArch} · <a class="eco-link" href="https://llmworth.com/" target="_blank" rel="${ecoRel}">LLMWorth</a>${meta.ecoLLMWorth}</span>
     </div>
   </footer>
   <script src="/guides.js?v=${ASSET_VER}" defer></script>

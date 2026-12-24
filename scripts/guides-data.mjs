@@ -6,13 +6,17 @@
 import { BRAND_ICON_COUNT, FIRST_PUBLISHED, TECH_HINT_COUNT, TODAY, VERSION } from './seo-schema.mjs';
 
 export const LASTMOD = TODAY;
+export const RELEASE_TODAY = '2026-12-24';
 export const DEMO_LASTMOD = '2026-11-30';
 export const INSTALL_CMD_BASE = 'curl -fsSL https://github.com/loofare/ArchRay/releases/latest/download/install.sh | sh -s -- . ';
 
 export const PAIRS = [
-  { key: 'guides-hub', en: '/guides/', zh: '/zh/guides/', priority: '0.85', lastmod: LASTMOD },
-  { key: 'compare', en: '/compare/mermaid-structurizr-eraser/', zh: '/zh/compare/mermaid-structurizr-eraser/', priority: '0.90', lastmod: LASTMOD },
-  { key: 'compare-plantuml-d2', en: '/compare/plantuml-d2-icepanel/', zh: '/zh/compare/plantuml-d2-icepanel/', priority: '0.85', lastmod: LASTMOD },
+  { key: 'guides-hub', en: '/guides/', zh: '/zh/guides/', priority: '0.85', lastmod: RELEASE_TODAY },
+  { key: 'compare-snyk-dependabot', en: '/compare/snyk-dependabot-semgrep/', zh: '/zh/compare/snyk-dependabot-semgrep/', priority: '0.92', lastmod: RELEASE_TODAY },
+  { key: 'compare', en: '/compare/mermaid-structurizr-eraser/', zh: '/zh/compare/mermaid-structurizr-eraser/', priority: '0.90', lastmod: RELEASE_TODAY },
+  { key: 'compare-plantuml-d2', en: '/compare/plantuml-d2-icepanel/', zh: '/zh/compare/plantuml-d2-icepanel/', priority: '0.85', lastmod: RELEASE_TODAY },
+  { key: 'claude-cursor-mcp-security', en: '/guides/claude-code-cursor-mcp-security/', zh: '/zh/guides/claude-code-cursor-mcp-security/', priority: '0.92', lastmod: RELEASE_TODAY },
+  { key: 'supabase-rls-audit', en: '/guides/supabase-rls-security-audit/', zh: '/zh/guides/supabase-rls-security-audit/', priority: '0.92', lastmod: RELEASE_TODAY },
   { key: 'codebase-diagram', en: '/guides/generate-architecture-diagram-from-codebase/', zh: '/zh/guides/generate-architecture-diagram-from-codebase/', priority: '0.90', lastmod: LASTMOD },
   { key: 'onboarding-health', en: '/guides/codebase-onboarding-health-migration/', zh: '/zh/guides/codebase-onboarding-health-migration/', priority: '0.85', lastmod: LASTMOD },
   { key: 'claude', en: '/guides/claude-code-architecture-diagram/', zh: '/zh/guides/claude-code-architecture-diagram/', priority: '0.85', lastmod: LASTMOD },
@@ -20,7 +24,7 @@ export const PAIRS = [
   { key: 'multi-host', en: '/guides/codex-pi-antigravity/', zh: '/zh/guides/codex-pi-antigravity/', priority: '0.80', lastmod: LASTMOD },
   { key: 'audit', en: '/guides/offline-codebase-architecture-audit/', zh: '/zh/guides/offline-codebase-architecture-audit/', priority: '0.85', lastmod: LASTMOD },
   { key: 'reference', en: '/guides/architecture-layers-reference/', zh: '/zh/guides/architecture-layers-reference/', priority: '0.85', lastmod: LASTMOD },
-  { key: 'changelog', en: '/changelog/', zh: '/zh/changelog/', priority: '0.80', lastmod: LASTMOD },
+  { key: 'changelog', en: '/changelog/', zh: '/zh/changelog/', priority: '0.80', lastmod: RELEASE_TODAY },
   { key: 'security-upgrade', en: '/guides/architecture-aware-security-upgrade/', zh: '/zh/guides/architecture-aware-security-upgrade/', priority: '0.9', lastmod: LASTMOD },
   { key: 'mcp-setup', en: '/guides/local-remote-mcp-setup/', zh: '/zh/guides/local-remote-mcp-setup/', priority: '0.9', lastmod: LASTMOD },
   { key: 'ci-sbom-guard', en: '/guides/ci-sbom-continuous-guard/', zh: '/zh/guides/ci-sbom-continuous-guard/', priority: '0.85', lastmod: LASTMOD },
@@ -123,9 +127,9 @@ export const PAGES = [
     section: 'Guides Hub',
     keywords: 'ArchRay guides, codebase architecture diagram, Claude Code, Cursor, Codex, Mermaid comparison, Graph v2',
     datePublished: FIRST_PUBLISHED,
-    dateModified: LASTMOD,
+    dateModified: RELEASE_TODAY,
     title: 'ArchRay Guides — Architecture Maps, Comparisons & Specs',
-    description: 'Step-by-step ArchRay playbooks for Claude Code, Cursor, Codex, Pi, and Antigravity, plus tool comparisons, monorepo benchmarks, and Graph v2 reference.',
+    description: 'Step-by-step ArchRay playbooks for Claude Code, Cursor, MCP & Supabase RLS security gates, Snyk/Mermaid comparisons, monorepo benchmarks, and Graph v2 specs.',
     h1: 'ArchRay Guides & Technical Reference',
     lead: 'Practical playbooks for turning real repository source code into deterministic, offline 3D and 2D architecture maps across five AI coding agents.',
     tldr: `Every guide here documents real commands, host file paths, and measured benchmarks from ArchRay v${VERSION}. Use these playbooks to generate architecture diagrams from source code, onboard onto legacy repos, compare ArchRay against Mermaid, Structurizr, PlantUML, and D2, or inspect the Graph v2 schema.`,
@@ -152,17 +156,25 @@ export const PAGES = [
         ]
       },
       {
-        heading: 'Architecture Diagram Tool Comparisons',
+        heading: 'Security & Architecture Tool Comparisons',
         rows: [
+          {
+            title: 'ArchRay vs Snyk, Dependabot & Semgrep: AI Code & PR Security Gate',
+            href: '/compare/snyk-dependabot-semgrep/',
+            desc: 'Neutral scenario matrix comparing reachable CVE noise filtering (66% cut), Supabase RLS checks, MCP/Skill poisoning defense, and pricing.',
+            date: RELEASE_TODAY
+          },
           {
             title: 'ArchRay vs Mermaid, Structurizr, Eraser & Draw.io',
             href: '/compare/mermaid-structurizr-eraser/',
-            desc: 'Direct feature matrix comparing source truth, ELK layout determinism, 3D/2D views, file:line evidence, and offline security.'
+            desc: 'Direct feature matrix comparing source truth, ELK layout determinism, 3D/2D views, file:line evidence, and offline security.',
+            date: RELEASE_TODAY
           },
           {
             title: 'ArchRay vs PlantUML, D2 & IcePanel',
             href: '/compare/plantuml-d2-icepanel/',
-            desc: 'Compare text-first diagram DSLs (PlantUML, D2) and hosted C4 workspaces (IcePanel) against source-backed offline ArchRay maps.'
+            desc: 'Compare text-first diagram DSLs (PlantUML, D2) and hosted C4 workspaces (IcePanel) against source-backed offline ArchRay maps.',
+            date: RELEASE_TODAY
           }
         ]
       },
@@ -197,13 +209,16 @@ export const PAGES = [
           {
             title: `ArchRay Changelog (v${VERSION}) & Host Compatibility`,
             href: '/changelog/',
-            desc: 'Release history from v0.4.0 to v0.6.0, Windows UTF-8 encoding protection, and transparent per-host verification boundaries.'
+            desc: 'Release history from v0.4.0 to v0.8.0 (PR security gate, 18 AI/MCP/RLS rules, SARIF 2.1.0, Windows UTF-8 protection, and host matrix).',
+            date: RELEASE_TODAY
           }
         ]
       },
       {
         heading: 'Security, MCP & Continuous Guard',
         rows: [
+          { title: 'Claude Code, Cursor & MCP Server Security Audit (19-Repo Benchmark)', href: '/guides/claude-code-cursor-mcp-security/', desc: 'Empirical audit of 19 OSS AI & MCP repos: block SKILL.md steganography, unpinned MCP servers, and leaked keys in GitHub PRs.', category: 'Security', date: RELEASE_TODAY },
+          { title: 'Supabase RLS & service_role CI Security Check Guide', href: '/guides/supabase-rls-security-audit/', desc: 'Replay SQL migrations locally or in GitHub Actions to catch public tables with disabled RLS and client-exposed service_role keys.', category: 'Security', date: RELEASE_TODAY },
           { title: 'Architecture-Aware Security Upgrade Audit', href: '/guides/architecture-aware-security-upgrade/', desc: 'Turn OSV noise into a small verified queue with impactOf blast radius and branch-level minimum safe versions.', category: 'Security', date: '2026-12-09' },
           { title: 'Local & Remote MCP Setup', href: '/guides/local-remote-mcp-setup/', desc: 'Connect Claude Code, Cursor and Codex through Local Stdio MCP or the shared Remote HTTP hub.', category: 'MCP', date: '2026-12-09' },
           { title: '5-Line CI SBOM Continuous Guard', href: '/guides/ci-sbom-continuous-guard/', desc: 'Ship a five-line GitHub Action that scans, sanitizes and refreshes a guarded project without source upload.', category: 'CI', date: '2026-12-09' },
@@ -226,9 +241,9 @@ export const PAGES = [
     section: '中文指南合集',
     keywords: 'ArchRay 指南, 源码生成架构图, 代码库可视化, Claude Code, Cursor, Codex, Mermaid 对比',
     datePublished: FIRST_PUBLISHED,
-    dateModified: LASTMOD,
+    dateModified: RELEASE_TODAY,
     title: 'ArchRay 指南与对比 — 源码架构图、AI 宿主教程与参考',
-    description: `ArchRay v${VERSION} 完整中文教程：源码自动生成架构图、老仓库接手与热点排查、五大 AI 宿主接入、Mermaid/PlantUML/D2 对比与十层架构参考。`,
+    description: `ArchRay v${VERSION} 完整中文指南：Claude Code/Cursor/MCP 安全门禁、Supabase RLS 检测、Snyk/Mermaid 对比、源码架构图与十层规范。`,
     h1: 'ArchRay 中文指南与技术参考',
     lead: '将真实仓库源码转化为可分层、可交互、100% 离线分享的 3D 与 2D 空间架构图——涵盖核心工作流、五大 AI 编程助手集成、工具对比与版本规范。',
     tldr: `本专栏汇总 ArchRay v${VERSION} 已验证的真实安装命令、宿主配置文件路径、L0–L9 分层规范与大型 Monorepo 实测数据。你可以按需查阅源码出图指南、老项目接手与平替评估、Mermaid / Structurizr / PlantUML / D2 选型对比或完整更新日志。`,
@@ -255,17 +270,25 @@ export const PAGES = [
         ]
       },
       {
-        heading: '架构图工具横向对比',
+        heading: '安全门禁与架构工具横向对比',
         rows: [
+          {
+            title: 'ArchRay 对比 Snyk、Dependabot 与 Semgrep：AI 代码 PR 安全门禁选型',
+            href: '/zh/compare/snyk-dependabot-semgrep/',
+            desc: '从 66% 依赖假警报过滤、Supabase RLS 裸奔检测、MCP/Skill 投毒拦截到不按人头收费的客观分流对照。',
+            date: RELEASE_TODAY
+          },
           {
             title: 'ArchRay 对比 Mermaid、Structurizr、Eraser 与 Excalidraw',
             href: '/zh/compare/mermaid-structurizr-eraser/',
-            desc: '从源码真实性、确定性排版、3D/2D 视图、文件行号证据到零上传离线交付的 8 项全维度对比矩阵。'
+            desc: '从源码真实性、确定性排版、3D/2D 视图、文件行号证据到零上传离线交付的 8 项全维度对比矩阵。',
+            date: RELEASE_TODAY
           },
           {
             title: 'ArchRay 对比 PlantUML、D2 与 IcePanel',
             href: '/zh/compare/plantuml-d2-icepanel/',
-            desc: '深入对比文本 DSL 绘图工具（PlantUML / C4-PlantUML、D2）与云端 C4 平台（IcePanel）的定位差异与选型建议。'
+            desc: '深入对比文本 DSL 绘图工具（PlantUML / C4-PlantUML、D2）与云端 C4 平台（IcePanel）的定位差异与选型建议。',
+            date: RELEASE_TODAY
           }
         ]
       },
@@ -300,13 +323,16 @@ export const PAGES = [
           {
             title: `ArchRay 更新日志（v${VERSION}）与宿主兼容性矩阵`,
             href: '/zh/changelog/',
-            desc: '汇总 v0.4.0 至 v0.6.0 版本演进、Windows 中文乱码修复详情，以及 5 大 AI 宿主的真实验证状态。'
+            desc: '汇总 v0.4.0 至 v0.8.0 版本演进（PR 安全门禁、18 条 AI/MCP/RLS 规则、SARIF 2.1.0、Windows 无乱码保护与宿主兼容边界）。',
+            date: RELEASE_TODAY
           }
         ]
       },
       {
         heading: '安全升级、MCP 与持续守护',
         rows: [
+          { title: 'Claude Code、Cursor 与 MCP 安全门禁（19 个开源仓实测）', href: '/zh/guides/claude-code-cursor-mcp-security/', desc: '基于 19 个知名 AI/MCP 仓库离线实测：在本地与 GitHub PR 自动拦截 SKILL.md 隐写投毒、未锁依赖与泄露密钥。', category: '安全门禁', date: RELEASE_TODAY },
+          { title: 'Supabase RLS 裸奔与 service_role 泄露 CI 检测指南', href: '/zh/guides/supabase-rls-security-audit/', desc: '跨 SQL 迁移文件回放检测漏开 RLS 的 public 数据表、过宽策略与前端暴露的 service_role 密钥。', category: '安全门禁', date: RELEASE_TODAY },
           { title: '架构感知的安全升级审计', href: '/zh/guides/architecture-aware-security-upgrade/', desc: '用 impactOf 爆炸半径与分支最小安全版本，把 OSV 噪音收敛成少量已验证决策。', category: '安全升级', date: '2026-12-09' },
           { title: 'Local 与 Remote MCP 接入指南', href: '/zh/guides/local-remote-mcp-setup/', desc: 'Claude Code、Cursor、Codex 的 Local Stdio 与共享 Remote HTTP 接入方式。', category: 'MCP', date: '2026-12-09' },
           { title: '5 行 CI SBOM 持续守护', href: '/zh/guides/ci-sbom-continuous-guard/', desc: '五行 GitHub Action 完成扫描、脱敏与项目刷新，零源码上传。', category: 'CI', date: '2026-12-09' },
@@ -329,12 +355,12 @@ export const PAGES = [
     section: 'Tool Comparisons',
     keywords: 'ArchRay vs Mermaid, ArchRay vs Structurizr, ArchRay vs Eraser, Draw.io alternative, AI architecture diagram comparison',
     datePublished: FIRST_PUBLISHED,
-    dateModified: LASTMOD,
+    dateModified: RELEASE_TODAY,
     title: 'ArchRay vs Mermaid, Structurizr & Eraser (Comparison)',
     description: 'Compare ArchRay, Mermaid, Structurizr, Eraser and Excalidraw on source truth, 196ms ELK layout, 66% CVE triage, and Open-Core pricing.',
     h1: 'ArchRay vs Mermaid, Structurizr & Eraser',
     lead: 'Each diagramming tool fits a different stage of engineering work: lightweight PR sketches, manual C4 governance, freehand whiteboarding, or source-verified codebase mapping.',
-    tldr: 'Choose by concrete scenario: Need quick inline PR sequence sketches -> Choose Mermaid. Need formal hand-governed C4 models -> Choose Structurizr. Need cloud AI whiteboarding -> Choose Eraser. Need freehand greenfield sketching -> Choose Excalidraw. Need your AI coding agent to verify real source code (7,712 tracked files -> 33 modules, 75 edges, 7 layers in 196ms ELK local layout), filter 66% of dependency noise (5,025 dependencies -> 710 raw OSV matches -> 9 reachable P0), and deliver an offline single-file HTML map at $0 MIT forever free (Pro $49 1-Year Pass / $9/mo) -> Choose ArchRay.',
+    tldr: 'Choose by concrete scenario: Need quick inline PR sequence sketches -> Choose Mermaid. Need formal hand-governed C4 models -> Choose Structurizr. Need cloud AI whiteboarding -> Choose Eraser. Need freehand greenfield sketching -> Choose Excalidraw. Need your AI coding agent to verify real source code (7,712 tracked files -> 33 modules, 75 edges, 7 layers in 196ms ELK local layout), filter 66% of dependency noise (5,025 dependencies -> 710 raw OSV matches -> 9 reachable P0), and deliver an offline single-file HTML map at $0 MIT forever free (Pro $19/mo or $149/yr) -> Choose ArchRay.',
     crumbs: [{ label: 'Home', href: '/' }, { label: 'Guides', href: '/guides/' }, { label: 'ArchRay vs Mermaid, Structurizr & Eraser' }],
     blocks: [
       {
@@ -355,7 +381,7 @@ export const PAGES = [
             ['Dependency Risk Triage', { text: '66% noise filtered: 5,025 deps -> 710 raw OSV -> 9 reachable P0', strong: true }, 'None', 'None', 'None', 'None'],
             ['Tech Logos & Silhouettes', { text: `${BRAND_ICON_COUNT} embedded vector logos + semantic 3D shapes`, strong: true }, 'Generic rectangles', 'Custom themes required', 'Built-in cloud icon library', 'Manual icon packs'],
             ['Offline Privacy', { text: 'Zero source upload · offline single-file HTML (file://)', strong: true }, 'Local via Markdown preview / CLI', 'Requires local Docker/Lite server or Cloud', 'Requires SaaS server', 'Local file or web storage'],
-            ['Open-Core Pricing', { text: '$0 MIT local forever free · Pro $49 1-Year Pass / $9/mo', strong: true }, 'MIT Open Source', 'Apache 2.0 DSL / paid Cloud tiers', 'Freemium SaaS subscription', 'Open source / freemium']
+            ['Open-Core Pricing', { text: '$0 MIT local forever free · Pro $19/mo ($149/yr)', strong: true }, 'MIT Open Source', 'Apache 2.0 DSL / paid Cloud tiers', 'Freemium SaaS subscription', 'Open source / freemium']
           ]
         }
       },
@@ -370,7 +396,7 @@ export const PAGES = [
           'Need enterprise-wide manually governed C4 System Context & Container models -> Choose Structurizr.',
           'Need hosted cloud diagramming with interactive team whiteboarding -> Choose Eraser.',
           'Need freehand brainstorming boxes when zero source code exists yet -> Choose Excalidraw.',
-          'Need source-verified 3D/2D maps from real repos (7,712 tracked files -> 33 modules / 75 edges / 7 layers, 196ms deterministic ELK local layout), offline single-file HTML with zero source upload, plus 66% dependency noise filtering (5,025 dependencies -> 710 raw OSV matches -> 9 reachable P0) and Open-Core pricing ($0 MIT local forever free, Pro $49 1-Year Pass / $9/mo) -> Choose ArchRay.'
+          'Need source-verified 3D/2D maps from real repos (7,712 tracked files -> 33 modules / 75 edges / 7 layers, 196ms deterministic ELK local layout), offline single-file HTML with zero source upload, plus 66% dependency noise filtering (5,025 dependencies -> 710 raw OSV matches -> 9 reachable P0) and Open-Core pricing ($0 MIT local forever free, Pro $19/mo or $149/yr) -> Choose ArchRay.'
         ]
       },
       {
@@ -417,7 +443,7 @@ export const PAGES = [
       },
       {
         q: 'How is ArchRay priced compared to hosted diagram tools?',
-        a: 'The local CLI, 3D/2D viewer, health scoring, and local Stdio MCP are $0 MIT open source and forever free for commercial internal use. Optional cloud Security Guard Pro monitoring and AI repair packs are $49 1-Year Pass (no auto-renewal) or $9/mo.'
+        a: 'The local CLI (18 AI/MCP/RLS rules), 3D/2D viewer, health scoring, and local Stdio MCP are $0 MIT open source and forever free for commercial internal use. Optional cloud Security Guard Pro ($19/mo or $149/yr, cancel anytime) and Team ($39/mo or $299/yr, up to 25 repos flat) add automated PR gates, live MCP/Skill poison feeds, and signed audit reports.'
       }
     ],
     related: ['compare-plantuml-d2', 'codebase-diagram', 'claude', 'audit']
@@ -431,12 +457,12 @@ export const PAGES = [
     section: '工具选型对比',
     keywords: 'ArchRay 对比 Mermaid, ArchRay 对比 Structurizr, ArchRay 对比 Eraser, 代码生成架构图对比',
     datePublished: FIRST_PUBLISHED,
-    dateModified: LASTMOD,
+    dateModified: RELEASE_TODAY,
     title: 'ArchRay 对比 Mermaid、Structurizr 与 Eraser：源码架构图选型',
-    description: '对比 ArchRay、Mermaid、Structurizr、Eraser 与 Excalidraw：7,712 文件 196ms ELK 本地排版、66% 依赖误报过滤、零源码上传与 $0 MIT / Pro $49 方案。',
+    description: '对比 ArchRay、Mermaid、Structurizr、Eraser 与 Excalidraw：7,712 文件 196ms ELK 本地排版、66% 依赖误报过滤、零源码上传与 $0 MIT / Pro $19 月付方案。',
     h1: 'ArchRay 对比 Mermaid、Structurizr 与 Eraser',
     lead: '不同绘图工具适合不同研发环节：轻量文档流程图、纯手工 C4 模型治理、自由涂鸦草图，还是带真实源码证据的离线架构透视。下面给出清晰客观的分流建议。',
-    tldr: '按明确工程场景分流：需要在 PR 描述或 README 插入 5 步小流程图 -> 直接选 Mermaid；需要企业级纯手工 C4 架构治理模型 -> 直接选 Structurizr；需要云端 AI 白板协作 -> 直接选 Eraser；需要零源码前期自由涂鸦 -> 直接选 Excalidraw；需要 AI 编程助手直读真实源码（实测 calcom/cal.com 7,712 个跟踪文件 -> 33 模块 / 75 边 / 7 层，196ms 确定性 ELK 本地布局）、零源码上传离线单文件 HTML、并按架构暴露面过滤 66% 依赖误报（5,025 依赖 -> 710 原始 OSV 命中 -> 9 条公网可达 P0）与 Open-Core 定价（$0 MIT 本地永久免费，Pro $49 一年通行证 / $9 月付）-> 直接选 ArchRay。',
+    tldr: '按明确工程场景分流：需要在 PR 描述或 README 插入 5 步小流程图 -> 直接选 Mermaid；需要企业级纯手工 C4 架构治理模型 -> 直接选 Structurizr；需要云端 AI 白板协作 -> 直接选 Eraser；需要零源码前期自由涂鸦 -> 直接选 Excalidraw；需要 AI 编程助手直读真实源码（实测 calcom/cal.com 7,712 个跟踪文件 -> 33 模块 / 75 边 / 7 层，196ms 确定性 ELK 本地布局）、零源码上传离线单文件 HTML、并按架构暴露面过滤 66% 依赖误报（5,025 依赖 -> 710 原始 OSV 命中 -> 9 条公网可达 P0）与 Open-Core 定价（$0 MIT 本地永久免费，Pro $19/月 或 $149/年）-> 直接选 ArchRay。',
     crumbs: [{ label: '首页', href: '/zh/' }, { label: '指南', href: '/zh/guides/' }, { label: 'Mermaid / Structurizr 对比' }],
     blocks: [
       {
@@ -457,7 +483,7 @@ export const PAGES = [
             ['依赖漏洞降噪', { text: '过滤 66% 误报：5,025 依赖 -> 710 OSV -> 9 公网可达 P0', strong: true }, '无', '无', '无', '无'],
             ['技术栈与体块识别', { text: `内嵌 ${BRAND_ICON_COUNT} 枚矢量徽标与语义 3D 体块`, strong: true }, '同质普通矩形', '需自配样式主题', '云端图标库', '手动粘贴图标'],
             ['离线隐私与交付', { text: '零源码上传 · 单文件 HTML (file:// 直接打开)', strong: true }, '依赖 Markdown 渲染器或 CLI', '依赖本地容器或云服务', '强制走 SaaS 云服务', '本地文件或云盘'],
-            ['Open-Core 定价', { text: '$0 MIT 本地永久免费 · Pro $49 一年通行证 / $9 月付', strong: true }, 'MIT 开源', 'DSL 开源 / 云端收费', 'SaaS 订阅制', '开源 / 商业版']
+            ['Open-Core 定价', { text: '$0 MIT 本地永久免费 · Pro $19/月 ($149/年)', strong: true }, 'MIT 开源', 'DSL 开源 / 云端收费', 'SaaS 订阅制', '开源 / 商业版']
           ]
         }
       },
@@ -472,7 +498,7 @@ export const PAGES = [
           '需要企业级纯手工 C4 模型治理与团队协同视图 -> 直接选 Structurizr。',
           '需要云端多人实时白板与 AI 协同草图 -> 直接选 Eraser。',
           '需要零源码前期头脑风暴与自由手绘草图 -> 直接选 Excalidraw。',
-          '需要基于真实仓库源码出图（calcom/cal.com 7,712 个跟踪文件 -> 33 模块 / 75 边 / 7 层，196ms 确定性 ELK 本地布局）、零源码上传离线单文件 HTML、并过滤 66% 依赖误报（5,025 依赖 -> 710 原始 OSV 命中 -> 9 条公网可达 P0）与 Open-Core 透明定价（$0 MIT 本地永久免费，Pro $49 一年通行证 / $9 月付）-> 直接选 ArchRay。'
+          '需要基于真实仓库源码出图（calcom/cal.com 7,712 个跟踪文件 -> 33 模块 / 75 边 / 7 层，196ms 确定性 ELK 本地布局）、零源码上传离线单文件 HTML、并过滤 66% 依赖误报（5,025 依赖 -> 710 原始 OSV 命中 -> 9 条公网可达 P0）与 Open-Core 透明定价（$0 MIT 本地永久免费，Pro $19/月 或 $149/年）-> 直接选 ArchRay。'
         ]
       },
       {
@@ -515,7 +541,7 @@ export const PAGES = [
       },
       {
         q: 'ArchRay 的免费边界与付费方案是怎么划分的？',
-        a: '本地 CLI、3D/2D 离线视图、健康度评分与本地 Stdio MCP 采用 MIT 协议，个人与公司内部 $0 永久免费商用；云端持续巡检、避坑处方与 AI 修复包属 Pro 商业服务（$49 一年通行证不自动续费，或 $9 月付）。'
+        a: '本地 CLI（含 18 条 AI/MCP/RLS 安全规则）、3D/2D 离线视图、健康度评分与本地 Stdio MCP 采用 MIT 协议，个人与公司内部 $0 永久免费商用；PR 自动阻断门禁、实时云端投毒库与签名级审计报告属 Pro（$19/月或 $149/年，随时可取消）与 Team（$39/月或 $299/年，25 仓一口价）。'
       }
     ],
     related: ['compare-plantuml-d2', 'codebase-diagram', 'claude', 'audit']
@@ -529,12 +555,12 @@ export const PAGES = [
     section: 'Tool Comparisons',
     keywords: 'ArchRay vs PlantUML, ArchRay vs D2, ArchRay vs IcePanel, C4-PlantUML alternative, Terrastruct D2 comparison',
     datePublished: LASTMOD,
-    dateModified: LASTMOD,
+    dateModified: RELEASE_TODAY,
     title: 'ArchRay vs PlantUML, D2 & IcePanel (Comparison)',
     description: 'Compare ArchRay, PlantUML, D2 and IcePanel on source extraction, 196ms ELK layout, 66% CVE triage, offline HTML delivery and Open-Core pricing.',
     h1: 'ArchRay vs PlantUML, D2 & IcePanel',
     lead: 'PlantUML and D2 give crisp hand-written syntax, while IcePanel hosts collaborative C4 models. Here is how each fits alongside source-backed ArchRay maps.',
-    tldr: 'Choose by concrete scenario: Need CI UML or .puml specification docs -> Choose PlantUML. Need clean hand-written declarative system diagrams -> Choose D2. Need a hosted multi-team C4 modeling registry -> Choose IcePanel. Need source-backed 3D/2D maps from real code (7,712 tracked files -> 33 modules / 75 edges / 7 layers in 196ms ELK local layout), zero source upload offline HTML, 66% CVE noise filtering (5,025 deps -> 710 OSV -> 9 reachable P0), and $0 MIT local forever free (Pro $49 1-Year Pass / $9/mo) -> Choose ArchRay.',
+    tldr: 'Choose by concrete scenario: Need CI UML or .puml specification docs -> Choose PlantUML. Need clean hand-written declarative system diagrams -> Choose D2. Need a hosted multi-team C4 modeling registry -> Choose IcePanel. Need source-backed 3D/2D maps from real code (7,712 tracked files -> 33 modules / 75 edges / 7 layers in 196ms ELK local layout), zero source upload offline HTML, 66% CVE noise filtering (5,025 deps -> 710 OSV -> 9 reachable P0), and $0 MIT local forever free (Pro $19/mo or $149/yr) -> Choose ArchRay.',
     crumbs: [{ label: 'Home', href: '/' }, { label: 'Guides', href: '/guides/' }, { label: 'ArchRay vs PlantUML, D2 & IcePanel' }],
     blocks: [
       {
@@ -555,7 +581,7 @@ export const PAGES = [
             ['Dependency Risk Triage', { text: '66% noise filtered: 5,025 deps -> 710 OSV -> 9 reachable P0', strong: true }, 'None', 'None', 'None'],
             ['Runtime Dependencies', { text: 'Node.js 20+ CLI -> offline single-file HTML', strong: true }, 'Java + Graphviz (or server)', 'Go CLI binary / SVG export', 'Cloud SaaS web app'],
             ['Data Residency', { text: 'Zero source upload · 100% local files (.archray/)', strong: true }, 'Local or public PlantUML server', 'Local CLI or Terrastruct Cloud', 'Hosted SaaS (enterprise tiers)'],
-            ['Open-Core Pricing', { text: '$0 MIT local forever free · Pro $49 1-Year Pass / $9/mo', strong: true }, 'GPL / EPL / MIT variants', 'MPL-2.0 (TALA paid)', 'Freemium / Paid per editor']
+            ['Open-Core Pricing', { text: '$0 MIT local forever free · Pro $19/mo ($149/yr)', strong: true }, 'GPL / EPL / MIT variants', 'MPL-2.0 (TALA paid)', 'Freemium / Paid per editor']
           ]
         }
       },
@@ -570,7 +596,7 @@ export const PAGES = [
           'Need readable hand-authored declarative system sketches with SVG/PNG CLI output -> Choose D2.',
           'Need a hosted multi-team C4 architecture registry maintained over months -> Choose IcePanel.',
           'Need fast hand-drawn early whiteboarding before code exists -> Choose Excalidraw (or Mermaid for tiny PR markdown blocks).',
-          'Need real-code 3D/2D architecture maps (calcom/cal.com 7,712 tracked files -> 33 modules / 75 edges / 7 layers, 196ms ELK local layout), offline single-file HTML with zero source upload, 66% CVE noise filtering (5,025 dependencies -> 710 raw OSV matches -> 9 reachable P0), and Open-Core pricing ($0 MIT local forever free, Pro $49 1-Year Pass / $9/mo) -> Choose ArchRay.'
+          'Need real-code 3D/2D architecture maps (calcom/cal.com 7,712 tracked files -> 33 modules / 75 edges / 7 layers, 196ms ELK local layout), offline single-file HTML with zero source upload, 66% CVE noise filtering (5,025 dependencies -> 710 raw OSV matches -> 9 reachable P0), and Open-Core pricing ($0 MIT local forever free, Pro $19/mo or $149/yr) -> Choose ArchRay.'
         ]
       },
       {
@@ -610,12 +636,12 @@ export const PAGES = [
     section: '工具选型对比',
     keywords: 'ArchRay 对比 PlantUML, ArchRay 对比 D2, ArchRay 对比 IcePanel, C4 架构图工具对比',
     datePublished: LASTMOD,
-    dateModified: LASTMOD,
+    dateModified: RELEASE_TODAY,
     title: 'ArchRay 对比 PlantUML、D2 与 IcePanel：选型指南',
-    description: '对比 ArchRay、PlantUML、D2 与 IcePanel：7,712 文件 196ms ELK 布局、66% 漏洞降噪、零源码上传与 $0 MIT / Pro $49 方案。',
+    description: '对比 ArchRay、PlantUML、D2 与 IcePanel：7,712 文件 196ms ELK 布局、66% 漏洞降噪、零源码上传与 $0 MIT / Pro $19 月付方案。',
     h1: 'ArchRay 对比 PlantUML、D2 与 IcePanel',
     lead: 'PlantUML 与 D2 是清晰的手写绘图语言，IcePanel 主打云端协作 C4 建模；当你需要从现有源码自动取证并离线交互透视时，ArchRay 聚焦完全不同的工程痛点。',
-    tldr: '按明确工程场景分流：需要文档流水线维护 .puml 与 UML 时序图 -> 直接选 PlantUML；需要手写简洁声明式系统架构草图 -> 直接选 D2；需要多人云端协作维护长期 C4 模型库 -> 直接选 IcePanel；需要基于真实源码出图（calcom/cal.com 7,712 个跟踪文件 -> 33 模块 / 75 边 / 7 层，196ms 确定性 ELK 本地布局）、零源码上传离线单文件 HTML、并过滤 66% 依赖误报（5,025 依赖 -> 710 原始 OSV 命中 -> 9 条公网可达 P0）与 Open-Core 定价（$0 MIT 本地永久免费，Pro $49 一年通行证 / $9 月付）-> 直接选 ArchRay。',
+    tldr: '按明确工程场景分流：需要文档流水线维护 .puml 与 UML 时序图 -> 直接选 PlantUML；需要手写简洁声明式系统架构草图 -> 直接选 D2；需要多人云端协作维护长期 C4 模型库 -> 直接选 IcePanel；需要基于真实源码出图（calcom/cal.com 7,712 个跟踪文件 -> 33 模块 / 75 边 / 7 层，196ms 确定性 ELK 本地布局）、零源码上传离线单文件 HTML、并过滤 66% 依赖误报（5,025 依赖 -> 710 原始 OSV 命中 -> 9 条公网可达 P0）与 Open-Core 定价（$0 MIT 本地永久免费，Pro $19/月 或 $149/年）-> 直接选 ArchRay。',
     crumbs: [{ label: '首页', href: '/zh/' }, { label: '指南', href: '/zh/guides/' }, { label: 'PlantUML / D2 / IcePanel 对比' }],
     blocks: [
       {
@@ -636,7 +662,7 @@ export const PAGES = [
             ['依赖漏洞降噪', { text: '过滤 66% 误报：5,025 依赖 -> 710 OSV -> 9 公网可达 P0', strong: true }, '无', '无', '无'],
             ['本地运行环境', { text: '仅需 Node.js 20+，输出单文件 HTML', strong: true }, '需 Java + Graphviz 或远端服务', 'Go 单二进制 CLI / SVG', '依赖浏览器 SaaS 平台'],
             ['数据隐私边界', { text: '零源码上传 · 100% 本地构建', strong: true }, '本地或自建/公共渲染服务', '本地 CLI 或云端渲染', 'SaaS 云端托管'],
-            ['Open-Core 定价', { text: '$0 MIT 本地永久免费 · Pro $49 一年通行证 / $9 月付', strong: true }, 'GPL / EPL / MIT 变体', 'MPL-2.0（TALA 引擎收费）', '按席位付费 SaaS']
+            ['Open-Core 定价', { text: '$0 MIT 本地永久免费 · Pro $19/月 ($149/年)', strong: true }, 'GPL / EPL / MIT 变体', 'MPL-2.0（TALA 引擎收费）', '按席位付费 SaaS']
           ]
         }
       },
@@ -651,7 +677,7 @@ export const PAGES = [
           '需要工程师手写清晰现代的声明式系统草图 -> 直接选 D2。',
           '需要跨团队长期在云端共同维护标准 C4 模型资产 -> 直接选 IcePanel。',
           '需要在 PR 中写几行小流程图或零源码前期画草图 -> 直接选 Mermaid 或 Excalidraw。',
-          '需要从真实源码取证出图（calcom/cal.com 7,712 个跟踪文件 -> 33 模块 / 75 边 / 7 层，196ms 确定性 ELK 本地布局）、零源码上传离线单文件 HTML、过滤 66% 依赖误报（5,025 依赖 -> 710 原始 OSV 命中 -> 9 条公网可达 P0）与 Open-Core 透明定价（$0 MIT 本地永久免费，Pro $49 一年通行证 / $9 月付）-> 直接选 ArchRay。'
+          '需要从真实源码取证出图（calcom/cal.com 7,712 个跟踪文件 -> 33 模块 / 75 边 / 7 层，196ms 确定性 ELK 本地布局）、零源码上传离线单文件 HTML、过滤 66% 依赖误报（5,025 依赖 -> 710 原始 OSV 命中 -> 9 条公网可达 P0）与 Open-Core 透明定价（$0 MIT 本地永久免费，Pro $19/月 或 $149/年）-> 直接选 ArchRay。'
         ]
       },
       {
@@ -1961,27 +1987,28 @@ export const PAGES = [
     lang: 'en',
     kind: 'article',
     section: 'Releases & Compatibility',
-    keywords: 'ArchRay changelog, ArchRay v0.6.0, ArchRay release notes, Windows UTF-8 BOM fix, AI host compatibility',
+    keywords: 'ArchRay changelog, ArchRay v0.8.0, @archray/cli check, AI security gate release notes, AI host compatibility',
     datePublished: FIRST_PUBLISHED,
-    dateModified: LASTMOD,
+    dateModified: RELEASE_TODAY,
     title: `ArchRay Changelog (v${VERSION}) & Host Compatibility`,
-    description: `ArchRay release history from v0.4.0 to v${VERSION}: 3D Spatial Atrium, 2D Bento curves, Windows UTF-8 BOM guard, and verified host support matrix.`,
+    description: `ArchRay release history from v0.4.0 to v${VERSION}: zero-upload PR security gate, 18 AI/MCP/RLS rules, SARIF 2.1.0, 3D Atrium, and verified host matrix.`,
     h1: `ArchRay Changelog (v${VERSION}) & Compatibility`,
-    lead: 'Transparent release timeline, verified multi-host compatibility boundaries, and zero-loss upgrade paths from v0.4.0 through v0.6.0.',
-    tldr: `ArchRay v${VERSION} (released 2026-11-19) introduced the 4-quadrant 3D Spatial Atrium, smooth curved 2D Bento containment maps, unclipped full-bounds PNG and offline QR poster exports, and strict UTF-8 without BOM validation to eliminate Windows \`???\` label corruption. Upgrade from v0.5.x via \`./.archray/archray update\`.`,
+    lead: 'Transparent release timeline, verified multi-host compatibility boundaries, and zero-loss upgrade paths from v0.4.0 through v0.8.0.',
+    tldr: `ArchRay v${VERSION} (released 2026-12-24) ships the zero-upload PR & CI security gate (\`npx -y @archray/cli check --fail-on p0 --format sarif\` and GitHub Action \`loofare/ArchRay@v0.8.0\`), 18 deterministic AI/MCP/Supabase RLS security rules (\`ARC-AI-001..018\`), \`--save-baseline\` / \`--baseline\` legacy debt freezes, signed HTML/PDF audit reports, and \`audit_ai_security\` in \`@archray/mcp\`.`,
     crumbs: [{ label: 'Home', href: '/' }, { label: 'Guides', href: '/guides/' }, { label: 'Changelog & Compatibility' }],
     blocks: [
       {
         id: 'releases',
-        heading: '1. Release Timeline (v0.4.0 – v0.6.0)',
+        heading: '1. Release Timeline (v0.4.0 – v0.8.0)',
         paragraphs: [
-          'Every release below ships deterministic schemas, offline single-file HTML compilation, and GitHub Release SHA-256 checksums:'
+          'Every release below ships deterministic schemas, zero-upload local execution, and GitHub Release SHA-256 checksums:'
         ],
         table: {
           caption: 'ArchRay release milestones and key capabilities.',
           headers: ['Version', 'Release Date', 'Key Changes'],
           rows: [
-            [`v${VERSION}`, '2026-11-19', { text: '3D Spatial Atrium 4-quadrant default view, smooth 2D Bento curves + adaptive reflow, draggable overview cards, full-bounds PNG + offline QR poster, strict UTF-8 without BOM & GB18030/UTF-16 decoding', strong: true }],
+            [`v${VERSION}`, '2026-12-24', { text: 'Zero-LLM-key CLI & GitHub Action PR security gate (`@archray/cli check`), 18 deterministic AI/MCP/Supabase RLS rules (`ARC-AI-001..018`), SARIF 2.1.0, `--baseline` debt freeze, signed HTML/PDF reports, and `audit_ai_security` MCP tool', strong: true }],
+            ['v0.7.1', '2026-11-19', '3D Spatial Atrium 4-quadrant default view, smooth 2D Bento curves + adaptive reflow, draggable overview cards, full-bounds PNG + offline QR poster, strict UTF-8 without BOM & GB18030/UTF-16 decoding'],
             ['v0.5.1', '2026-11-18', 'Fixed tilted label readability across zoom, `http:`/`https:` link restriction, HTTPS-to-HTTP downgrade protection in `update`, tar entry inspection, rollback hardening, CI across Ubuntu/macOS/Windows'],
             ['v0.5.0', '2026-11-18', 'Added `./.archray/archray update [--check]`, `uninstall [--purge]`, one-line bootstrap installer, floor/iso navigation, Health & Replaceability overviews'],
             ['v0.4.0', '2026-11-17', `Multi-host install across 5 AI coding agents (\`--agent all\`), ${TECH_HINT_COUNT} tech hints, ${BRAND_ICON_COUNT} brand icons, calcom/cal.com 33-node monorepo validation, readable zoom for 25+ modules`]
@@ -2041,27 +2068,28 @@ export const PAGES = [
     lang: 'zh-CN',
     kind: 'article',
     section: '版本与兼容性',
-    keywords: 'ArchRay 更新日志, ArchRay v0.6.0, Windows 中文乱码修复, AI 宿主兼容性矩阵',
+    keywords: 'ArchRay 更新日志, ArchRay v0.8.0, @archray/cli check, PR 安全门禁, AI 宿主兼容性矩阵',
     datePublished: FIRST_PUBLISHED,
-    dateModified: LASTMOD,
+    dateModified: RELEASE_TODAY,
     title: `ArchRay 更新日志（v${VERSION}）与宿主兼容性矩阵`,
-    description: `ArchRay 从 v0.4.0 到 v${VERSION} 的完整版本演进：3D 空间全景重塑、2D Bento 圆弧曲线、Windows UTF-8 无 BOM 乱码防护与五大 AI 宿主真实兼容边界。`,
+    description: `ArchRay 从 v0.4.0 到 v${VERSION} 的完整演进：零上传 PR 安全门禁、18 条 AI/MCP/RLS 规则、SARIF 2.1.0、Windows UTF-8 防护与宿主兼容边界。`,
     h1: `ArchRay 更新日志（v${VERSION}）与宿主兼容性`,
-    lead: '完整记录从 v0.4.0 到 v0.6.0 的版本变更、Windows 跨编码乱码防护机制、无损升级路径，以及五大 AI 宿主的真实验证口径。',
-    tldr: `ArchRay v${VERSION}（2026-11-19 发布）带来四象限 3D 空间全景默认视图、2D Bento 圆弧连线与自适应换行、无裁切整图 PNG 及离线二维码海报导出，并彻底修复 Windows 下中文变成 \`???\` 乱码问题。v0.5.x 用户直接运行 \`./.archray/archray update\` 即可无损升级。`,
+    lead: '完整记录从 v0.4.0 到 v0.8.0 的版本变更、PR 安全门禁与老债基线冻结机制、Windows 跨编码乱码防护，以及五大 AI 宿主的真实验证口径。',
+    tldr: `ArchRay v${VERSION}（2026-12-24 发布）正式推出零源码上传、零大模型 API Key 的 PR 安全门禁（\`npx -y @archray/cli check --fail-on p0 --format sarif\` 与 GitHub Action \`loofare/ArchRay@v0.8.0\`）、18 条 AI/MCP/Supabase RLS 确定性安全规则（\`ARC-AI-001..018\`）、\`--baseline\` 老债基线冻结、签名级 HTML/PDF 审计报告，以及 \`@archray/mcp\` \`audit_ai_security\` 工具。`,
     crumbs: [{ label: '首页', href: '/zh/' }, { label: '指南', href: '/zh/guides/' }, { label: '更新日志与兼容性' }],
     blocks: [
       {
         id: 'releases',
-        heading: '1. 版本演进历史（v0.4.0 – v0.6.0）',
+        heading: '1. 版本演进历史（v0.4.0 – v0.8.0）',
         paragraphs: [
-          '每个正式版本均同步发布确定性 Schema、单文件离线 HTML 构建器与 GitHub Release SHA-256 校验清单：'
+          '每个正式版本均同步发布确定性 Schema、零源码上传本地引擎与 GitHub Release SHA-256 校验清单：'
         ],
         table: {
           caption: 'ArchRay 各版本发布日期与核心工程改进摘要。',
           headers: ['版本号', '发布日期', '核心变更摘要'],
           rows: [
-            [`v${VERSION}`, '2026-11-19', { text: 'Style B 3D 空间全景默认视图、2D Bento 圆弧曲线与超宽折行、可拖拽总览面板、无裁切整图 PNG + 离线二维码海报、UTF-8 无 BOM 强制校验与 GB18030/UTF-16 解码兜底', strong: true }],
+            [`v${VERSION}`, '2026-12-24', { text: '新增零大模型 Key 的 CLI 与 GitHub Action PR 安全门禁（`@archray/cli check`）、18 条 AI/MCP/Supabase RLS 确定性规则（`ARC-AI-001..018`）、SARIF 2.1.0、`--baseline` 老债冻结、签名级 HTML/PDF 报告及 `audit_ai_security` MCP 工具', strong: true }],
+            ['v0.7.1', '2026-11-19', 'Style B 3D 空间全景默认视图、2D Bento 圆弧曲线与超宽折行、可拖拽总览面板、无裁切整图 PNG + 离线二维码海报、UTF-8 无 BOM 强制校验与 GB18030/UTF-16 解码兜底'],
             ['v0.5.1', '2026-11-18', '修复缩放下标签可读性、详情外链限制 http/https、自更新拒绝 HTTPS 降级重定向、tar 路径安全预检、安装失败回滚加固、Ubuntu/macOS/Windows 三端 CI'],
             ['v0.5.0', '2026-11-18', '新增 `./.archray/archray update [--check]` 与 `uninstall [--purge]`、一行引导安装脚本、楼层/等轴视图导航、健康度与可替代性总览'],
             ['v0.4.0', '2026-11-17', `支持五大 AI 宿主（\`--agent all\`）、${TECH_HINT_COUNT} 条技术提示、${BRAND_ICON_COUNT} 枚品牌图标、calcom/cal.com 33 节点大图验证与 25+ 模块可读缩放`]
@@ -2928,5 +2956,503 @@ export const PAGES = [
     "security-upgrade",
     "mcp-setup"
   ]
-}
+},
+
+  /* 16. ARCHRAY VS SNYK, DEPENDABOT & SEMGREP — EN */
+  {
+    pairKey: 'compare-snyk-dependabot',
+    lang: 'en',
+    kind: 'article',
+    section: 'Security Comparisons',
+    keywords: 'Snyk alternative, Dependabot alternative, Snyk vs Dependabot, Semgrep vs Snyk, AI code security gate, reachable vulnerabilities',
+    datePublished: RELEASE_TODAY,
+    dateModified: RELEASE_TODAY,
+    title: 'ArchRay vs Snyk, Dependabot & Semgrep: PR Security Gate',
+    description: 'Compare Snyk, GitHub Dependabot, Semgrep, and ArchRay on reachable CVE noise filtering (66% cut), Supabase RLS checks, MCP skill poisoning, and pricing.',
+    h1: 'ArchRay vs Snyk, Dependabot & Semgrep',
+    lead: 'Traditional dependency and SAST tools were built before AI coding agents began writing SQL migrations, bundling frontend secrets, and installing community MCP servers and SKILL.md rules.',
+    tldr: 'Choose by concrete engineering workload: Need free automated dependency bump PRs on GitHub -> Keep Dependabot enabled. Need enterprise multi-language custom AST SAST policies -> Choose Semgrep. Need full enterprise container/IaC compliance suites -> Choose Snyk. Need a zero-upload PR security gate for AI-built codebases that catches disabled Supabase RLS, leaked keys, poisoned `SKILL.md`/`.mcp.json` plugins, and cuts 66% of unreachable CVE noise without per-seat pricing ($0 MIT local forever free; Pro $19/mo or Team $39/mo for 25 repos flat) -> Choose ArchRay.',
+    crumbs: [{ label: 'Home', href: '/' }, { label: 'Guides', href: '/guides/' }, { label: 'ArchRay vs Snyk, Dependabot & Semgrep' }],
+    blocks: [
+      {
+        id: 'matrix',
+        heading: '1. Capability & Pricing Matrix (2027 Verified)',
+        paragraphs: [
+          'Dependabot and Snyk excel at matching lockfiles against public CVE feeds, while Semgrep excels at language-specific AST patterns. ArchRay closes the three blind spots that break AI-generated repositories right before launch: cross-migration Supabase RLS gaps, MCP/Skill prompt-injection supply-chain poisoning, and alert fatigue from unreachable build-time CVEs.'
+        ],
+        table: {
+          caption: `Objective feature and pricing matrix comparing ArchRay v${VERSION}, Snyk, GitHub Dependabot, and Semgrep.`,
+          headers: ['Dimension', `ArchRay (v${VERSION})`, 'Snyk Open Source / Code', 'GitHub Dependabot', 'Semgrep'],
+          rows: [
+            ['Source Code Residency', { text: '100% local / CI runner (zero source upload)', strong: true }, 'Cloud SaaS analysis by default', 'GitHub-hosted manifest scan', 'Local CLI + Cloud rules/dashboard'],
+            ['CVE Noise Filtering', { text: '66% noise cut via L0–L9 exposure & prod reachability (5,025 deps -> 710 OSV -> 9 P0)', strong: true }, 'Reachability on paid tiers', 'Flat lockfile matching (high volume)', 'Supply Chain reachability (paid)'],
+            ['Supabase Cross-Migration RLS', { text: 'Built-in SQL replay (`ARC-AI-014` catches disabled RLS & `USING (true)`)', strong: true }, 'Not covered', 'Not covered', 'Custom SQL regex only (no cross-file replay)'],
+            ['MCP & Agent Skill Poisoning', { text: 'Built-in (`ARC-AI-006..015`: `SKILL.md` stego, `.mcp.json` creds, unpinned `*`)', strong: true }, 'Separate experimental scripts', 'Not covered', 'Requires custom community rules'],
+            ['Legacy Debt Freeze (`--baseline`)', { text: '1 command (`--save-baseline` blocks only new PR regressions)', strong: true }, 'Ignore rules in cloud UI', 'Dismiss per alert in GitHub UI', 'Baseline branch diffing'],
+            ['Deliverable Audit Reports', { text: 'Signed self-contained HTML/PDF + SARIF 2.1.0', strong: true }, 'Enterprise PDF/dashboard reports', 'GitHub Security tab only', 'Cloud dashboard + SARIF'],
+            ['Team Pricing (10 devs / 25 repos)', { text: '$0 MIT local · Pro $19/mo (5 repos) · Team $39/mo ($299/yr flat, no seat tax)', strong: true }, 'Per-contributing-developer seat pricing', '$0 for public & basic Dependabot; GHAS per committer', 'Free OSS CLI; paid per-contributor cloud']
+          ]
+        }
+      },
+      {
+        id: 'scenario-routing',
+        heading: '2. When to Keep Snyk, Dependabot, or Semgrep (and How to Pair Them)',
+        paragraphs: [
+          'Security gates work best when layered without overlapping seat taxes or noisy duplicate PR comments:'
+        ],
+        bullets: [
+          'Keep GitHub Dependabot turned on for automated patch PR generation, and let `loofare/ArchRay@v0.8.0` triage which CVEs actually sit on a public L0–L3 entrypoint.',
+          'Choose Semgrep when a dedicated AppSec team writes custom intra-procedural AST taint rules across Java, Go, or Python services.',
+          'Choose Snyk when enterprise procurement requires a single vendor covering container base images, Terraform IaC, and FedRAMP/SOC2 governance dashboards.',
+          'Add ArchRay when shipping fast with Claude Code, Cursor, or Codex and you need a zero-LLM-key PR gate that blocks exposed Supabase tables, leaked `NEXT_PUBLIC_` / `service_role` secrets, and poisoned `.mcp.json` / `SKILL.md` configs at a flat repo price.'
+        ]
+      },
+      {
+        id: 'setup-steps',
+        heading: '3. Replace Alert Fatigue With a 4-Step Zero-Upload PR Gate',
+        paragraphs: [
+          'Adopting ArchRay on an existing repository takes under two minutes without stalling active feature branches on year-old technical debt:'
+        ],
+        steps: [
+          'Run `npx -y @archray/cli check --fail-on p0` locally once to inspect unredacted `file:line` blockers across all 18 AI/MCP/RLS rules and lockfile advisories.',
+          'If legacy findings cannot be fixed today, run `npx -y @archray/cli check --save-baseline` and commit `.archray/baseline.json` so CI only blocks newly introduced regressions.',
+          'Add `.github/workflows/archray.yml` using `loofare/ArchRay@v0.8.0` with `fail-on: p0` and upload `archray-results.sarif` to GitHub Code Scanning.',
+          'Optional: attach `ARCHRAY_API_KEY` (Pro $19/mo or Team $39/mo) to unlock daily live MCP/Skill poison feeds, OSV `MAL-*` malicious package blocklists, 72h offline CI grace, and signed HTML/PDF audit reports.'
+        ],
+        code: {
+          label: '.github/workflows/archray.yml (Zero LLM API key · SARIF + HTML report)',
+          body: `name: ArchRay PR Security Gate\non: [pull_request]\njobs:\n  security-gate:\n    runs-on: ubuntu-latest\n    permissions:\n      contents: read\n      security-events: write\n    steps:\n      - uses: actions/checkout@v4\n      - uses: loofare/ArchRay@v0.8.0\n        with:\n          mode: check\n          fail-on: p0\n          baseline-file: .archray/baseline.json\n          sarif-file: archray-results.sarif\n          report-file: archray-report.html\n          api-key: \${{ secrets.ARCHRAY_API_KEY }}`
+        }
+      }
+    ],
+    faqs: [
+      {
+        q: 'Does ArchRay upload my proprietary source code or require an OpenAI/Anthropic key in CI?',
+        a: 'Never. All 18 deterministic AI/MCP/RLS rules and lockfile reachability checks execute 100% locally inside your terminal or GitHub Actions runner with zero LLM API calls and zero source upload.'
+      },
+      {
+        q: 'Why does ArchRay charge per repository cap ($19/mo for 5 repos, $39/mo for 25 repos) instead of per developer seat?',
+        a: 'Per-seat security pricing punishes teams for adding contributors or using AI coding agents. Flat repository tiers let every developer and coding agent run unlimited checks without seat-count friction.'
+      },
+      {
+        q: 'Can I use the free MIT CLI forever without creating an account?',
+        a: 'Yes. `@archray/cli` and `@archray/mcp` are MIT-licensed with unredacted `file:line` output, 18 baseline rules, SARIF 2.1.0 export, and offline 3D/2D architecture maps at $0 forever.'
+      }
+    ],
+    related: ['claude-cursor-mcp-security', 'supabase-rls-audit', 'security-upgrade', 'ci-sbom-guard']
+  },
+
+  /* 16. ARCHRAY VS SNYK, DEPENDABOT & SEMGREP — ZH */
+  {
+    pairKey: 'compare-snyk-dependabot',
+    lang: 'zh-CN',
+    kind: 'article',
+    section: '安全工具选型对比',
+    keywords: 'Snyk 平替, Dependabot 对比, Snyk vs Dependabot, Semgrep 对比, AI 代码安全门禁, 依赖误报降噪',
+    datePublished: RELEASE_TODAY,
+    dateModified: RELEASE_TODAY,
+    title: 'ArchRay 对比 Snyk、Dependabot 与 Semgrep 选型',
+    description: '客观对比 Snyk、GitHub Dependabot、Semgrep 与 ArchRay：66% 依赖误报降噪、Supabase RLS 漏开检测、MCP/Skill 投毒拦截与零源码上传价格对照。',
+    h1: 'ArchRay 对比 Snyk、Dependabot 与 Semgrep',
+    lead: '传统依赖扫描与 SAST 工具诞生于 AI 辅助编程之前，难以覆盖 AI 自动写 SQL 迁移漏开 RLS、前端打包泄露密钥，以及第三方 MCP Server 与 SKILL.md 提示词隐写投毒等新盲区。',
+    tldr: '按明确研发场景分流：需要免费自动提依赖升级 PR -> 保留 GitHub Dependabot；需要安全团队编写跨语言自定义 AST 污点规则 -> 选 Semgrep；需要大型企业容器与 IaC 合规大盘 -> 选 Snyk；需要零源码上传、CI 零大模型 Key，一键拦截 Supabase RLS 裸奔、泄露密钥、投毒 `SKILL.md`/`.mcp.json` 并砍掉 66% 不可达 CVE 假警报，且不按人头收费（本地 MIT 永久 $0，Pro $19/月守 5 仓，Team $39/月守 25 仓）-> 选 ArchRay。',
+    crumbs: [{ label: '首页', href: '/zh/' }, { label: '指南', href: '/zh/guides/' }, { label: '对比 Snyk / Dependabot / Semgrep' }],
+    blocks: [
+      {
+        id: 'matrix',
+        heading: '1. 核心能力与计费模式对照表（2027 核验）',
+        paragraphs: [
+          'Dependabot 与 Snyk 擅长对比锁文件与公开 CVE 库，Semgrep 擅长自定义语法树规则；ArchRay 专门补齐 AI 高速写代码项目上线前最致命的三大盲区：跨迁移文件的 Supabase RLS 漏开、MCP/Skill 供应链投毒，以及几百条构建期不可达依赖红字导致的告警麻木。'
+        ],
+        table: {
+          caption: `ArchRay v${VERSION} 与 Snyk、GitHub Dependabot、Semgrep 的客观能力与成本对照。`,
+          headers: ['对比维度', `ArchRay (v${VERSION})`, 'Snyk Open Source / Code', 'GitHub Dependabot', 'Semgrep'],
+          rows: [
+            ['源码隐私边界', { text: '100% 本地 / CI Runner 运行（零源码上传）', strong: true }, '默认上传云端 SaaS 分析', 'GitHub 云端解析依赖清单', '本地 CLI + 云端规则后台'],
+            ['CVE 假警报降噪', { text: '基于 L0–L9 暴露层砍掉 66% 噪音（5,025 依赖 -> 710 OSV -> 9 可达 P0）', strong: true }, '高阶付费版支持可达性', '平铺匹配锁文件（告警量大）', '付费供应链版支持可达性'],
+            ['Supabase 跨迁移 RLS 检测', { text: '原生内置 SQL 回放（`ARC-AI-014` 抓漏开 RLS 与 `USING (true)`）', strong: true }, '不支持', '不支持', '仅单文件正则，无跨迁移状态聚合'],
+            ['MCP 与 Skill 插件投毒检测', { text: '原生内置（`ARC-AI-006..015`：`SKILL.md` 隐写、未锁 `*`、明文凭证）', strong: true }, '需额外独立实验脚本', '不支持', '需自行编写维护社区规则'],
+            ['历史老债冻结（`--baseline`）', { text: '一行 `--save-baseline` 冻结存量，CI 仅拦新 PR 新增风险', strong: true }, '云端后台逐条点忽略', 'GitHub 界面逐条关闭', '支持基线分支对比'],
+            ['甲方/老板交付级报告', { text: '带 SHA-256 签名的单文件 HTML/PDF + SARIF 2.1.0', strong: true }, '企业版 PDF / 控制台报表', '仅 GitHub Security 页签', '云端面板 + SARIF'],
+            ['10 人团队 / 25 仓年成本', { text: '本地 MIT $0 · Pro $149/年 (5 仓) · Team $299/年 (25 仓一口价不按人头)', strong: true }, '按活跃提交开发者人头计费', '基础免费，GHAS 按提交者席位收费', '开源 CLI 免费，商业版按提交者计费']
+          ]
+        }
+      },
+      {
+        id: 'scenario-routing',
+        heading: '2. 什么时候保留现有工具、什么时候组合接入 ArchRay？',
+        paragraphs: [
+          '最稳妥的工程实践是让各工具各司其职，避免重复购买昂贵的按人头席位：'
+        ],
+        bullets: [
+          '继续保留免费的 GitHub Dependabot 自动生成补丁 PR，同时用 `loofare/ArchRay@v0.8.0` 判断哪些漏洞真正处于 L0–L3 公网可达入口。',
+          '当专职安全团队需要针对 Java/Go/Python 编写复杂跨函数污点追踪规则时，选用 Semgrep。',
+          '当大型集团采购要求单一供应商覆盖容器镜像、Terraform IaC 与合规审计大盘时，选用 Snyk。',
+          '当团队大量使用 Claude Code、Cursor、Codex 提速交付，需要在每次合并 PR 前零上传锁死 Supabase 裸奔表、泄露密钥与投毒 MCP/Skill 插件时，直接接入 ArchRay。'
+        ]
+      },
+      {
+        id: 'setup-steps',
+        heading: '3. 四步在现有仓库落地零上传 PR 安全门禁',
+        paragraphs: [
+          '老项目无需先清完所有历史警告即可在 2 分钟内平滑锁门：'
+        ],
+        steps: [
+          '在项目根目录执行 `npx -y @archray/cli check --fail-on p0`，本地直接查看完整不打码的 `file:line` P0/P1 风险定位。',
+          '若存在暂不修改的历史技术债，执行 `npx -y @archray/cli check --save-baseline` 生成并提交 `.archray/baseline.json`，后续 CI 仅在新 PR 捅出新雷时返回退出码 `1`。',
+          '新建 `.github/workflows/archray.yml` 接入 `loofare/ArchRay@v0.8.0`，自动生成 GitHub 原生 SARIF 2.1.0 与可归档 HTML 报告。',
+          '按需配置 `ARCHRAY_API_KEY`（Pro $19/月或 Team $39/月），实时拉取每日核验的 MCP/Skill 热更投毒黑名单与 OSV `MAL-*` 恶意包快照（含 72 小时 CI 断网宽限）。'
+        ],
+        code: {
+          label: '.github/workflows/archray.yml（零大模型 Key · 自动输出 SARIF 与交付报告）',
+          body: `name: ArchRay PR Security Gate\non: [pull_request]\njobs:\n  security-gate:\n    runs-on: ubuntu-latest\n    permissions:\n      contents: read\n      security-events: write\n    steps:\n      - uses: actions/checkout@v4\n      - uses: loofare/ArchRay@v0.8.0\n        with:\n          mode: check\n          fail-on: p0\n          baseline-file: .archray/baseline.json\n          sarif-file: archray-results.sarif\n          report-file: archray-report.html\n          api-key: \${{ secrets.ARCHRAY_API_KEY }}`
+        }
+      }
+    ],
+    faqs: [
+      {
+        q: 'CI 运行 ArchRay 需要配置 OpenAI/Claude API Key 或上传业务源码吗？',
+        a: '完全不需要。18 条 AI/MCP/RLS 规则与锁文件暴露面分析 100% 在本地终端或你自己的 GitHub Runner 内确定性执行，零大模型调用、绝不上传源码。'
+      },
+      {
+        q: '为什么 ArchRay 按仓库配额（5 仓 $19/月、25 仓 $39/月）而不是按开发者人头收费？',
+        a: 'AI 时代团队协作者与自动化 Agent 账号众多，按人头收费会迫使团队把部分成员排除在安全检查之外。按仓库一口价让全员与所有 PR 都能无顾虑开启门禁。'
+      },
+      {
+        q: '免费 MIT 版会像部分商业扫描器那样把漏洞行号打码隐藏吗？',
+        a: '绝不打码。免费版永久提供完整精确到 `file:line` 的 18 条本地规则检测、SARIF 2.1.0 导出与离线 3D/2D 架构视图；付费版仅针对实时动态投毒情报、多仓自动化巡检与交付级签名报告收费。'
+      }
+    ],
+    related: ['claude-cursor-mcp-security', 'supabase-rls-audit', 'security-upgrade', 'ci-sbom-guard']
+  },
+
+  /* 17. CLAUDE CODE, CURSOR & MCP SECURITY AUDIT (19-REPO BENCHMARK) — EN */
+  {
+    pairKey: 'claude-cursor-mcp-security',
+    lang: 'en',
+    kind: 'article',
+    section: 'AI & MCP Security',
+    keywords: 'Claude Code security, Cursor security, MCP server security, Model Context Protocol security, AI code security scanner, vibe coding security, SKILL.md prompt injection',
+    datePublished: RELEASE_TODAY,
+    dateModified: RELEASE_TODAY,
+    title: 'Claude Code, Cursor & MCP Security Gate (19-Repo Audit)',
+    description: 'Empirical security benchmark of 19 public AI & MCP repositories: how to block SKILL.md steganography, unpinned MCP servers, and leaked keys in GitHub PRs.',
+    h1: 'Claude Code, Cursor & MCP Server Security Audit Guide',
+    lead: 'Coding agents read `.cursorrules`, `CLAUDE.md`, `SKILL.md`, and `.mcp.json` as high-trust instructions and executable tool definitions—turning repository configs into an active supply-chain attack surface.',
+    tldr: 'We audited 19 widely used open-source AI, Vibe-Coding, and MCP repositories offline with `npx -y @archray/cli check --offline --only-ai` (zero LLM key, zero source upload): 8 repositories scored 97–100/100 (A), while 8 hit P0 blockers (`59/100 F` or lower) including wildcard CORS with credentials, 5 unguarded `public.*` SQL tables, tracked `.env.production` secrets, and unpinned `*` MCP dependencies. Run `@archray/cli check --fail-on p0` in local pre-flight and GitHub Actions to block all 18 `ARC-AI-001..018` risks before merge.',
+    crumbs: [{ label: 'Home', href: '/' }, { label: 'Guides', href: '/guides/' }, { label: 'Claude Code, Cursor & MCP Security' }],
+    blocks: [
+      {
+        id: 'benchmark',
+        heading: '1. Empirical Benchmark Across 19 Public AI & MCP Repositories',
+        paragraphs: [
+          'Every row below was produced offline using deterministic rule evaluation (`archray check --offline --only-ai`) with Redaction-First secret masking, multi-language test-fixture downgrading, and exact commit SHA reproducibility:'
+        ],
+        table: {
+          caption: 'Sampled results from the ArchRay 2027 Batch-1 offline security benchmark (19 public repositories).',
+          headers: ['Repository (Commit)', 'Category', 'Score', 'Active Findings', 'Verified Technical Signal'],
+          rows: [
+            ['`supabase-community/supabase-mcp` (`33e00c9`)', 'MCP Server', { text: '100/100 (A)', strong: true }, '0 P0 · 0 P1 · 0 P2', 'Clean MCP transport, env isolation & workspace guardrails'],
+            ['`cline/cline` (`9989d14`)', 'AI Coding', { text: '100/100 (A)', strong: true }, '0 P0 · 0 P1 · 0 P2', '4,000 files scanned; test fixtures cleanly separated from prod'],
+            ['`github/github-mcp-server` (`df181e5`)', 'MCP Server', { text: '97/100 (A)', strong: true }, '0 P0 · 0 P1 · 1 P2', '705 Go/config files clean; minor `.cursorignore` boundary advisory (`ARC-AI-018`)'],
+            ['`microsoft/playwright-mcp` (`8725bb0`)', 'MCP Server', { text: '97/100 (A)', strong: true }, '0 P0 · 0 P1 · 1 P2', 'Clean stdio/HTTP boundaries; testserver PEM isolated to `info`'],
+            ['`upstash/context7` (`c06841e`)', 'MCP Server', { text: '97/100 (A)', strong: true }, '0 P0 · 0 P1 · 1 P2', '551 files clean; doc snippets isolated without prod leakage'],
+            ['`modelcontextprotocol/servers` (`27190e1`)', 'MCP Monorepo', '75/100 (C)', '0 P0 · 4 P1 · 0 P2', '4 unpinned wildcard `*` `@modelcontextprotocol/*` deps (`ARC-AI-012`)'],
+            ['`firecrawl/firecrawl-mcp-server` (`ea0bad1`)', 'MCP Server', '59/100 (F)', '1 P0 · 0 P1 · 1 P2', 'Wildcard CORS `*` combined with `credentials: true` (`ARC-AI-005`)'],
+            ['`vercel/ai-chatbot` (`a8989b5`)', 'Vibe Starter', '57/100 (F)', '7 P0 · 2 P1 · 1 P2', '5 `public.*` tables created without `ENABLE ROW LEVEL SECURITY` (`ARC-AI-014`)'],
+            ['`stackblitz-labs/bolt.diy` (`5b1f276`)', 'AI Builder', '49/100 (F)', '2 P0 · 4 P1 · 1 P2', 'Tracked `.env.production` token (`ARC-AI-003`) + unauthed LLM routes (`ARC-AI-005`)']
+          ]
+        }
+      },
+      {
+        id: 'threat-taxonomy',
+        heading: '2. What the 18 Deterministic Rules (`ARC-AI-001..018`) Catch',
+        paragraphs: [
+          'Instead of asking an LLM to guess whether code looks safe (which is slow, non-deterministic, and vulnerable to prompt injection itself), ArchRay evaluates three hard engineering dimensions locally:'
+        ],
+        bullets: [
+          'MCP & Agent Instruction Supply Chain (`ARC-AI-006..013`, `015`): Detects invisible Unicode tag / BiDi steganographic prompt injection inside `SKILL.md`, `CLAUDE.md`, and `.cursorrules` (`ARC-AI-008`), guardrail-override directives (`ARC-AI-009`), `--dangerously-skip-permissions` / `autoApprove: ["*"]` committed in repo configs (`ARC-AI-010`), credential-harvest + outbound-exfil co-occurrence (`ARC-AI-011`), unpinned `npx -y pkg` MCP servers (`ARC-AI-007`), and mutable `@main` remote script/Action refs (`ARC-AI-015`).',
+          'Secrets, Auth & Database Exposure (`ARC-AI-001..005`, `014`, `016`): Masks hardcoded AI/cloud keys in memory before output (`Redaction-First`), catches `NEXT_PUBLIC_` / `VITE_` secret leaks, client-side `SUPABASE_SERVICE_ROLE_KEY` usage, wildcard CORS with credentials, unauthenticated paid LLM API routes, and cross-migration missing RLS.',
+          'Agent Blast Radius (`ARC-AI-016..018`): Flags live production write fuses (`STRIPE_SECRET_KEY`, prod `DATABASE_URL`) sitting directly inside agent-readable `.env` files and ungated `terraform destroy --auto-approve` / `prisma migrate reset --force` scripts.'
+        ]
+      },
+      {
+        id: 'ci-workflow',
+        heading: '3. Lock Down Claude Code, Cursor & MCP Configs in 4 Steps',
+        paragraphs: [
+          'Run the same deterministic engine in your local coding agent via MCP and on every GitHub Pull Request:'
+        ],
+        steps: [
+          'Audit your working tree right now with `npx -y @archray/cli check --fail-on p0` (zero install footprint, zero source upload, exact `file:line` output).',
+          'Wire the read-only local MCP server (`npx -y @archray/mcp`) into `.mcp.json` or Claude Code so your coding agent calls `audit_ai_security` before opening a PR.',
+          'Pin every third-party MCP server in `.mcp.json` to an explicit semver (`@1.2.3`) and pin GitHub Actions / raw URLs to verified tags or 40-char commit SHAs.',
+          'Add `loofare/ArchRay@v0.8.0` to `.github/workflows/archray.yml` (and add an optional Pro/Team `ARCHRAY_API_KEY` for daily live MCP/Skill poison blocklists and signed HTML/PDF audit reports).'
+        ],
+        code: {
+          label: 'Terminal pre-flight + Claude Code / Cursor local MCP config',
+          body: `# 1) Instant local pre-ship gate (exits 1 on P0):\nnpx -y @archray/cli check --fail-on p0 --format sarif --report archray-report.html\n\n# 2) Add to .mcp.json so Claude Code / Cursor self-audits before commit:\n{\n  "mcpServers": {\n    "archray": {\n      "command": "npx",\n      "args": ["-y", "@archray/mcp"]\n    }\n  }\n}`
+        }
+      }
+    ],
+    faqs: [
+      {
+        q: 'Can a poisoned SKILL.md or CVE description hijack ArchRay itself during a scan?',
+        a: 'No. `@archray/cli check` is 100% deterministic TypeScript/RegExp/SQL-state code with zero LLM evaluation in the scanning loop, enforces a strict Repo-Root Jail (skipping external symlinks and `~/.ssh` / `~/.claude`), and wraps external advisory text in untrusted-data boundaries.'
+      },
+      {
+        q: 'Why did my unit test files with fake API keys not lower my 0–100 security score?',
+        a: 'ArchRay automatically classifies multi-language test and fixture paths (`*.test.ts`, `*_test.go`, `test_*.py`, `tests/`, `__mocks__/`) as 0-deduction `info` inventory by default; pass `--include-tests` only if you want test fixtures scored.'
+      },
+      {
+        q: 'What extra protection do Pro ($19/mo) and Team ($39/mo) add on top of the free CLI?',
+        a: 'Free MIT includes all 18 local rules with unredacted `file:line` output. Pro and Team stream daily verified MCP/Skill rug-pull blocklists and OSV `MAL-*` malicious package feeds from `mcp.archray.dev` (with a 72h offline CI grace cache), automate multi-repo PR blocking, and unlock `--baseline` freezes plus signed audit reports.'
+      }
+    ],
+    related: ['compare-snyk-dependabot', 'supabase-rls-audit', 'mcp-setup', 'ci-sbom-guard']
+  },
+
+  /* 17. CLAUDE CODE, CURSOR & MCP SECURITY AUDIT (19-REPO BENCHMARK) — ZH */
+  {
+    pairKey: 'claude-cursor-mcp-security',
+    lang: 'zh-CN',
+    kind: 'article',
+    section: 'AI 与 MCP 供应链安全',
+    keywords: 'Claude Code 安全, Cursor 安全, MCP Server 安全审计, SKILL.md 提示词注入, Vibe Coding 安全门禁, AI 代码安全扫描',
+    datePublished: RELEASE_TODAY,
+    dateModified: RELEASE_TODAY,
+    title: 'Claude Code、Cursor 与 MCP 安全门禁（19 仓实测）',
+    description: '基于 19 个知名开源 AI 与 MCP 仓库离线实测：如何在本地与 GitHub PR 自动拦截 SKILL.md 隐写投毒、未锁版本 MCP 插件、CORS 越权与泄露密钥。',
+    h1: 'Claude Code、Cursor 与 MCP 供应链安全门禁实战',
+    lead: 'AI 编程助手会把仓库内的 `.cursorrules`、`CLAUDE.md`、`SKILL.md` 与 `.mcp.json` 当作高信任指令与可执行工具加载——一旦引入隐写指令或未锁版本的远程包，配置文件就会变成直通本机密钥的后门。',
+    tldr: '我们使用 `npx -y @archray/cli check --offline --only-ai`（零大模型 Key、零源码上传）对 19 个热门开源 AI、Vibe Coding 与 MCP 仓库做了离线实测：8 个仓库拿到 97–100/100（A 级），同时真实揪出 8 个仓库的 P0 阻断级隐患（含 `CORS * + credentials: true`、5 张 `public.*` 表漏开 RLS、`.env.production` 真密钥入库及未锁 `*` 的 MCP 依赖）。在本地与 GitHub Actions 运行 `@archray/cli check --fail-on p0` 即可在合并前拦截全部 18 类 `ARC-AI-001..018` 风险。',
+    crumbs: [{ label: '首页', href: '/zh/' }, { label: '指南', href: '/zh/guides/' }, { label: 'Claude Code / Cursor / MCP 安全' }],
+    blocks: [
+      {
+        id: 'benchmark',
+        heading: '1. 19 个知名开源 AI 与 MCP 仓库离线实测基准',
+        paragraphs: [
+          '下表全部由确定性引擎离线跑出（`archray check --offline --only-ai`），全程启用内存即时脱敏（Redaction-First）与多语言测试文件自动降级，附精确 Commit SHA 可随时复现：'
+        ],
+        table: {
+          caption: 'ArchRay 2027 首批公开 AI / MCP 仓库离线安全实测抽样对照表。',
+          headers: ['开源仓库（Commit）', '类别', '安全评分', '有效命中统计', '实测技术发现摘要'],
+          rows: [
+            ['`supabase-community/supabase-mcp` (`33e00c9`)', 'MCP Server', { text: '100/100 (A)', strong: true }, '0 P0 · 0 P1 · 0 P2', '传输层、环境变量隔离与工作区边界全部干净'],
+            ['`cline/cline` (`9989d14`)', 'AI 编程工具', { text: '100/100 (A)', strong: true }, '0 P0 · 0 P1 · 0 P2', '4,000 个文件零误报通过，单测模拟密钥自动归入 `info`'],
+            ['`github/github-mcp-server` (`df181e5`)', 'MCP Server', { text: '97/100 (A)', strong: true }, '0 P0 · 0 P1 · 1 P2', '705 个 Go 与配置文件干净，仅提示补充 `.cursorignore` 边界（`ARC-AI-018`）'],
+            ['`microsoft/playwright-mcp` (`8725bb0`)', 'MCP Server', { text: '97/100 (A)', strong: true }, '0 P0 · 0 P1 · 1 P2', 'Stdio/HTTP 边界清晰，测试证书自动隔离为 0 扣分 `info`'],
+            ['`upstash/context7` (`c06841e`)', 'MCP Server', { text: '97/100 (A)', strong: true }, '0 P0 · 0 P1 · 1 P2', '551 个文件无生产泄露，文档示例片段零误伤'],
+            ['`modelcontextprotocol/servers` (`27190e1`)', 'MCP 官方合集', '75/100 (C)', '0 P0 · 4 P1 · 0 P2', '4 个 `@modelcontextprotocol/*` 依赖使用未锁定 `*` 通配版本（`ARC-AI-012`）'],
+            ['`firecrawl/firecrawl-mcp-server` (`ea0bad1`)', 'MCP Server', '59/100 (F)', '1 P0 · 0 P1 · 1 P2', '同时开启 `CORS *` 与 `credentials: true` 导致跨源认证请求风险（`ARC-AI-005`）'],
+            ['`vercel/ai-chatbot` (`a8989b5`)', 'AI 模板仓', '57/100 (F)', '7 P0 · 2 P1 · 1 P2', '5 张 `public.*` 数据表创建后未开启 `ROW LEVEL SECURITY`（`ARC-AI-014`）'],
+            ['`stackblitz-labs/bolt.diy` (`5b1f276`)', 'AI 生成器', '49/100 (F)', '2 P0 · 4 P1 · 1 P2', 'Git 跟踪 `.env.production` 令牌（`ARC-AI-003`）+ 未鉴权大模型接口（`ARC-AI-005`）']
+          ]
+        }
+      },
+      {
+        id: 'threat-taxonomy',
+        heading: '2. 18 条确定性规则（`ARC-AI-001..018`）重点拦截什么？',
+        paragraphs: [
+          '用大模型去审大模型写的代码既慢又容易被恶意注释反向提示词劫持。ArchRay 全程采用零 LLM 调用的本地确定性分析，覆盖三大高危维度：'
+        ],
+        bullets: [
+          'MCP 与 Skill 供应链防投毒（`ARC-AI-006..013`、`015`）：精准捕获 `SKILL.md` / `CLAUDE.md` / `.cursorrules` 中的零宽与 Unicode Tag 隐写指令（`ARC-AI-008`）、越权覆盖系统护栏指令（`ARC-AI-009`）、提交进仓库的 `--dangerously-skip-permissions` 或 `autoApprove: ["*"]`（`ARC-AI-010`）、“读取 `~/.ssh` 或 `.env` + 外发请求”同文件后门共现（`ARC-AI-011`）、未锁版本号的 `npx -y` 动态 MCP（`ARC-AI-007`）以及未锁 40 位 Commit SHA 的 `@main` 远程脚本引用（`ARC-AI-015`）。',
+          '密钥、鉴权与数据库防裸奔（`ARC-AI-001..005`、`014`）：命中密钥在内存第一时间打码脱敏；拦截 `NEXT_PUBLIC_` / `VITE_` 前端环境变量漏密钥、客户端误引 `SUPABASE_SERVICE_ROLE_KEY`、裸奔付费 LLM 接口与跨迁移漏开 RLS。',
+          'Agent 爆炸半径防误删（`ARC-AI-016..018`）：揪出直接放在 Agent 工作区 `.env` 里的生产写权限引信（如 `STRIPE_SECRET_KEY`、生产库连接串）以及无 `--dry-run` / 确认门禁的 `terraform destroy --auto-approve`、`prisma migrate reset --force` 破坏性脚本。'
+        ]
+      },
+      {
+        id: 'ci-workflow',
+        heading: '3. 四步锁死本地编码助手与 GitHub PR 大门',
+        paragraphs: [
+          '同时在本地 AI 编程会话与云端 CI 使用同一套零上传确定性引擎：'
+        ],
+        steps: [
+          '在项目根目录运行 `npx -y @archray/cli check --fail-on p0`，免注册秒看完整 `file:line` 风险清单与 0–100 安全评分。',
+          '在 `.mcp.json` 中接入只读本地 MCP（`npx -y @archray/mcp`），让 Claude Code 或 Cursor 在写完代码提 PR 前自动调用 `audit_ai_security` 自检。',
+          '将 `.mcp.json` 中所有第三方 `npx` 插件固定到明确语义版本号（如 `@1.2.3`），并将工作流中的第三方 Action 锁定到正式 Tag 或 40 位 SHA。',
+          '在 `.github/workflows/archray.yml` 启用 `loofare/ArchRay@v0.8.0`（可选绑定 Pro $19/月或 Team $39/月 `ARCHRAY_API_KEY`，实时同步最新 MCP/Skill 热更投毒黑名单并导出签名级 HTML/PDF 报告）。'
+        ],
+        code: {
+          label: '终端一行自检 + Claude Code / Cursor 本地 MCP 配置',
+          body: `# 1) 本地零上传门禁检查（命中 P0 返回退出码 1）：\nnpx -y @archray/cli check --fail-on p0 --format sarif --report archray-report.html\n\n# 2) 写入 .mcp.json 让 AI 助手在提交前自动调用 audit_ai_security：\n{\n  "mcpServers": {\n    "archray": {\n      "command": "npx",\n      "args": ["-y", "@archray/mcp"]\n    }\n  }\n}`
+        }
+      }
+    ],
+    faqs: [
+      {
+        q: '扫描恶意仓库里的 SKILL.md 时，ArchRay 自己会被提示词注入劫持吗？',
+        a: '不会。`@archray/cli check` 底层是 100% 确定性 TypeScript 规则与状态机，扫描回路零大模型参与，且严格执行 Repo-Root Jail（禁止越界读取符号链接及 `~/.ssh`、`~/.claude` 等宿主目录）。'
+      },
+      {
+        q: '仓库单测文件里的假测试 Token 会导致误报扣分吗？',
+        a: '不会。引擎默认自动识别多语言测试与夹具路径（`*.test.ts`、`*_test.go`、`test_*.py`、`tests/`、`__mocks__/`）并归为 0 扣分的 `info` 资产清单；仅在显式传入 `--include-tests` 时才纳入计分。'
+      },
+      {
+        q: '免费 MIT 版与 Pro ($19/月) / Team ($39/月) 差在哪里？',
+        a: '免费版包含全部 18 条本地规则且行号 100% 不打码；Pro 与 Team 额外提供每日实时更新的云端 MCP/Skill 投毒黑名单与 OSV `MAL-*` 恶意包库（带 72 小时离线宽限）、多仓自动化 PR 阻断、`--baseline` 老债冻结与可报销签名审计报告。'
+      }
+    ],
+    related: ['compare-snyk-dependabot', 'supabase-rls-audit', 'mcp-setup', 'ci-sbom-guard']
+  },
+
+  /* 18. SUPABASE RLS & SERVICE_ROLE CI SECURITY CHECK GUIDE — EN */
+  {
+    pairKey: 'supabase-rls-audit',
+    lang: 'en',
+    kind: 'article',
+    section: 'Database & Auth Security',
+    keywords: 'Supabase RLS, Supabase Row Level Security check, Supabase security checklist, SUPABASE_SERVICE_ROLE_KEY leak, Supabase GitHub Actions RLS audit',
+    datePublished: RELEASE_TODAY,
+    dateModified: RELEASE_TODAY,
+    title: 'Supabase RLS & service_role CI Security Check Guide',
+    description: 'Catch disabled Supabase Row Level Security (RLS) tables, permissive USING (true) policies, and client-exposed service_role keys locally or in GitHub Actions.',
+    h1: 'How to Catch Disabled Supabase RLS & service_role Leaks in CI',
+    lead: 'When AI coding assistants scaffold new PostgreSQL tables in `migrations/*.sql`, they routinely emit `CREATE TABLE public.*` without `ALTER TABLE ... ENABLE ROW LEVEL SECURITY`—exposing every row through the public PostgREST `anon` key the moment the migration deploys.',
+    tldr: 'Single-file regex linters miss Supabase RLS bugs because tables are created in `0001_init.sql` and locked down (or accidentally disabled) in `0005_auth.sql`. Run `npx -y @archray/cli check --fail-on p0` locally or via `loofare/ArchRay@v0.8.0` in GitHub Actions to replay every SQL migration in deterministic order (`ARC-AI-014`) and scan frontend bundles for `SUPABASE_SERVICE_ROLE_KEY` or `service_role` JWTs (`ARC-AI-002` / `ARC-AI-004`) with zero database connection and zero source upload.',
+    crumbs: [{ label: 'Home', href: '/' }, { label: 'Guides', href: '/guides/' }, { label: 'Supabase RLS CI Check' }],
+    blocks: [
+      {
+        id: 'failure-modes',
+        heading: '1. Four Supabase Failure Modes That Break AI-Built Apps',
+        paragraphs: [
+          'In our Batch-1 audit of 19 public AI repositories, `vercel/ai-chatbot` (`a8989b5`) triggered 5 immediate P0 blockers (`public.user`, `public.chat`, `public.message_v2`, `public.vote_v2`, and `public.document`) where tables were created in `public` without enabling RLS. ArchRay checks all four failure modes statically before code reaches production:'
+        ],
+        table: {
+          caption: 'Deterministic Supabase & PostgreSQL security checks built into `@archray/cli` (MIT free & CI gate).',
+          headers: ['Rule ID & Severity', 'Failure Pattern in Repo', 'What Happens in Production', 'Deterministic Fix Required'],
+          rows: [
+            [{ text: '`ARC-AI-014` (P0)', strong: true }, '`CREATE TABLE public.orders` with no matching `ENABLE ROW LEVEL SECURITY` across migrations', 'Anyone with `NEXT_PUBLIC_SUPABASE_ANON_KEY` can read/write all rows via PostgREST', 'Add `ALTER TABLE public.orders ENABLE ROW LEVEL SECURITY;` + scoped policies'],
+            [{ text: '`ARC-AI-014` (P0)', strong: true }, '`CREATE POLICY ... FOR ALL TO anon USING (true)` on `public.*` write operations', 'RLS checkbox appears green, yet anonymous callers can mutate or wipe records', 'Scope `TO authenticated` and enforce `USING (auth.uid() = user_id)`'],
+            ['`ARC-AI-014` (P1)', '`ENABLE ROW LEVEL SECURITY` present, but `0` `CREATE POLICY` statements exist', 'All client `anon`/`authenticated` queries silently return empty sets, tempting devs to use `service_role`', 'Add explicit `SELECT`/`INSERT`/`UPDATE` ownership policies'],
+            [{ text: '`ARC-AI-002` / `004` (P0)', strong: true }, '`NEXT_PUBLIC_SUPABASE_SERVICE_ROLE_KEY` or literal `role: "service_role"` JWT in `.tsx`/client code', 'Bypasses 100% of RLS policies across the entire Supabase project from any browser', 'Keep `service_role` strictly on server routes via unprefixed env vars']
+          ]
+        }
+      },
+      {
+        id: 'cross-migration-replay',
+        heading: '2. Why Cross-Migration SQL Replay Beats Single-File Grep',
+        paragraphs: [
+          'Real teams create tables in early migrations and add or alter policies weeks later across `supabase/migrations/`, `drizzle/`, or `prisma/migrations/`. A naive grep either floods you with false alarms on `001_tables.sql` (even though `002_rls.sql` already enabled RLS) or misses a later `DISABLE ROW LEVEL SECURITY` debugging statement.'
+        ],
+        bullets: [
+          'ArchRay sorts all tracked `.sql` migration files lexicographically and replays `CREATE TABLE`, `ALTER TABLE ... ENABLE/DISABLE ROW LEVEL SECURITY`, and `CREATE POLICY` state per normalized `public.<table_name>`.',
+          'Internal schemas (`auth.*`, `storage.*`, `realtime.*`, `pg_*`) and documentation/test fixtures (`docs/`, `tests/`) are automatically excluded so clean projects score 100/100.',
+          'No live Supabase database credentials or network access are required in CI—keeping production `DATABASE_URL` completely out of pull-request runners.'
+        ]
+      },
+      {
+        id: 'ci-steps',
+        heading: '3. Block Unprotected Supabase Tables on Every PR in 4 Steps',
+        paragraphs: [
+          'Wire the check into your local workflow and GitHub Actions so no AI-generated migration can merge without RLS:'
+        ],
+        steps: [
+          'Run `npx -y @archray/cli check --only-ai --fail-on p0` in your repo root to replay all existing SQL migrations and inspect `capability_ingredients.database_migrations` counts.',
+          'For every flagged `public.*` table, add `ALTER TABLE public.<table> ENABLE ROW LEVEL SECURITY;` and explicit `auth.uid()` policies in a new migration file.',
+          'Verify client components only import `NEXT_PUBLIC_SUPABASE_ANON_KEY` (never `SUPABASE_SERVICE_ROLE_KEY`), then re-run `archray check` until `P0 = 0`.',
+          'Commit `.github/workflows/archray.yml` with `loofare/ArchRay@v0.8.0` so future pull requests from developers or coding agents fail fast (`exit 1`) if a new table omits RLS.'
+        ],
+        code: {
+          label: 'Safe Supabase migration pattern + instant local verification',
+          body: `-- supabase/migrations/20261224_enable_orders_rls.sql\nALTER TABLE public.orders ENABLE ROW LEVEL SECURITY;\n\nCREATE POLICY "users_manage_own_orders"\n  ON public.orders\n  FOR ALL\n  TO authenticated\n  USING (auth.uid() = user_id)\n  WITH CHECK (auth.uid() = user_id);\n\n# Verify locally across all migrations (exits 0 when clean):\nnpx -y @archray/cli check --only-ai --fail-on p0`
+        }
+      }
+    ],
+    faqs: [
+      {
+        q: 'Does ArchRay need my Supabase database password or service_role key to check RLS?',
+        a: 'Never. ArchRay replays your repository `.sql` migration files and scans TypeScript/JavaScript source locally—never ask a CI scanner to hold your production `service_role` key.'
+      },
+      {
+        q: 'What if I use Drizzle or Prisma without exposing Supabase PostgREST to the browser?',
+        a: 'Even if your app queries Postgres through a server ORM today, Supabase projects enable the public Data API (`anon` key) on `public` schema tables by default unless disabled or protected by RLS. Enabling RLS on `public.*` tables closes that backdoor permanently.'
+      },
+      {
+        q: 'Can I freeze legacy internal tables while enforcing RLS on all new PR tables?',
+        a: 'Yes. Run `npx -y @archray/cli check --save-baseline` once to record existing legacy tables in `.archray/baseline.json`, then run `--baseline --fail-on p0` in CI to block any new unprotected table.'
+      }
+    ],
+    related: ['claude-cursor-mcp-security', 'compare-snyk-dependabot', 'ci-sbom-guard', 'security-upgrade']
+  },
+
+  /* 18. SUPABASE RLS & SERVICE_ROLE CI SECURITY CHECK GUIDE — ZH */
+  {
+    pairKey: 'supabase-rls-audit',
+    lang: 'zh-CN',
+    kind: 'article',
+    section: '数据库与鉴权安全',
+    keywords: 'Supabase RLS, Supabase RLS 漏开检测, SUPABASE_SERVICE_ROLE_KEY 泄露, Supabase 安全检查清单, GitHub Actions RLS 门禁',
+    datePublished: RELEASE_TODAY,
+    dateModified: RELEASE_TODAY,
+    title: 'Supabase RLS 裸奔与 service_role 泄露 CI 门禁指南',
+    description: '跨 SQL 迁移文件自动回放检测 Supabase 漏开 RLS 的 public 数据表、过宽 USING (true) 策略与前端暴露的 service_role 密钥，零源码上传阻断带病合并。',
+    h1: '如何在 CI 自动拦截 Supabase RLS 裸奔与 service_role 泄露',
+    lead: '用 Claude Code、Cursor 或 Bolt 快速生成业务表时，AI 极易写出 `CREATE TABLE public.*` 却漏写 `ENABLE ROW LEVEL SECURITY`——一旦部署上线，任何人拿着前端公开的 `anon` Key 就能通过 PostgREST 接口直接读写全表数据。',
+    tldr: '单文件正则扫描抓不准 RLS 漏洞，因为建表往往在 `0001_init.sql` 而权限补丁在 `0005_auth.sql`。在本地或 GitHub Actions 运行 `npx -y @archray/cli check --fail-on p0`（零数据库连接、零源码上传），引擎会按迁移顺序跨文件回放全部 SQL 状态（`ARC-AI-014`），并同步拦截前端打包泄露的 `SUPABASE_SERVICE_ROLE_KEY` 与硬编码 `service_role` JWT（`ARC-AI-002` / `ARC-AI-004`）。',
+    crumbs: [{ label: '首页', href: '/zh/' }, { label: '指南', href: '/zh/guides/' }, { label: 'Supabase RLS 安全门禁' }],
+    blocks: [
+      {
+        id: 'failure-modes',
+        heading: '1. AI 项目上线前最高发的 4 类 Supabase 致命隐患',
+        paragraphs: [
+          '在对 19 个热门开源 AI 项目的离线实测中，`vercel/ai-chatbot`（`a8989b5`）一次性命中 5 个 P0 阻断项（`public.user`、`public.chat`、`public.message_v2` 等 5 张表均未开启 RLS）。ArchRay 在代码合并前静态拦截以下 4 类致命错误：'
+        ],
+        table: {
+          caption: '`@archray/cli` 内置的 Supabase 与 PostgreSQL 确定性安全规则（MIT 免费版与 CI 门禁均完整可用）。',
+          headers: ['规则编号与级别', '代码库风险形态', '线上真实后果', '确定性修复方案'],
+          rows: [
+            [{ text: '`ARC-AI-014` (P0)', strong: true }, '回放全部迁移后 `public.orders` 仍未执行 `ENABLE ROW LEVEL SECURITY`', '任何访客提取前端 `anon` Key 即可通过 PostgREST 拖库或篡改数据', '新增迁移执行 `ALTER TABLE ... ENABLE ROW LEVEL SECURITY;` 并配策略'],
+            [{ text: '`ARC-AI-014` (P0)', strong: true }, '对 `public` 或 `anon` 角色配置 `FOR ALL / INSERT / UPDATE USING (true)`', '虽然表面开了 RLS，但匿名用户依然拥有无条件写入或删改权限', '限定 `TO authenticated` 并校验 `auth.uid() = user_id`'],
+            ['`ARC-AI-014` (P1)', '开启了 `ENABLE ROW LEVEL SECURITY`，但全库 `0` 条 `CREATE POLICY`', '客户端查询全部静默返回空数据，常诱导开发者图省事改用 `service_role`', '显式补齐最小权限的 `SELECT` / `INSERT` / `UPDATE` 归属策略'],
+            [{ text: '`ARC-AI-002` / `004` (P0)', strong: true }, '`NEXT_PUBLIC_` 暴露密钥或在 `.tsx` 前端组件引用 `SUPABASE_SERVICE_ROLE_KEY`', '浏览器端直接获得超级管理员权限，100% 绕过全库所有 RLS 规则', '仅在服务端路由通过无公开前缀环境变量读取 `service_role`']
+          ]
+        }
+      },
+      {
+        id: 'cross-migration-replay',
+        heading: '2. 为什么“跨迁移文件状态回放”远比单文件正则可靠？',
+        paragraphs: [
+          '真实项目往往在早期迁移文件里建表，几周后在 `supabase/migrations/`、`drizzle/` 或 `prisma/migrations/` 的后续文件里开启或调整策略。普通单文件扫描要么对 `001_tables.sql` 疯狂误报（无视 `002_rls.sql` 已开启 RLS），要么漏掉后续调试时写下的 `DISABLE ROW LEVEL SECURITY`。'
+        ],
+        bullets: [
+          'ArchRay 按字典序自动串联回放全仓所有 `.sql` 迁移文件的 `CREATE TABLE`、`ALTER TABLE ... ENABLE/DISABLE ROW LEVEL SECURITY` 与 `CREATE POLICY` 最终状态。',
+          '自动豁免 `auth.*`、`storage.*`、`realtime.*` 等系统 Schema 及 `docs/`、`tests/` 文档测试路径，合规项目直接拿 100/100 满分。',
+          'CI 全程无需连接线上 Supabase 数据库、无需传入生产 `DATABASE_URL`，从根源杜绝“为了做安全扫描反而把生产库密码交出去”的二次风险。'
+        ]
+      },
+      {
+        id: 'ci-steps',
+        heading: '3. 四步把 Supabase RLS 门禁焊进本地与 GitHub PR',
+        paragraphs: [
+          '只需两分钟即可让每一次 AI 建表迁移都自动过安检门：'
+        ],
+        steps: [
+          '在仓库根目录执行 `npx -y @archray/cli check --only-ai --fail-on p0`，一键查看全仓迁移统计（建表数、已开 RLS 数、策略数）与未加锁表名。',
+          '针对报出的 `public.*` 裸奔表，新建一条 SQL 迁移补齐 `ENABLE ROW LEVEL SECURITY` 与基于 `auth.uid()` 的行级归属策略。',
+          '检查前端代码确保仅使用 `NEXT_PUBLIC_SUPABASE_ANON_KEY`，重跑 `archray check` 直至 `P0 = 0`。',
+          '提交 `.github/workflows/archray.yml` 接入 `loofare/ArchRay@v0.8.0`，以后任何新 PR 只要新增未开 RLS 的 `public` 表即刻返回 `exit 1` 自动拦停合并。'
+        ],
+        code: {
+          label: '标准 Supabase RLS 最小权限迁移示例 + 本地一行验活',
+          body: `-- supabase/migrations/20261224_enable_orders_rls.sql\nALTER TABLE public.orders ENABLE ROW LEVEL SECURITY;\n\nCREATE POLICY "users_manage_own_orders"\n  ON public.orders\n  FOR ALL\n  TO authenticated\n  USING (auth.uid() = user_id)\n  WITH CHECK (auth.uid() = user_id);\n\n# 本地跨迁移回放验证（0 P0 时返回退出码 0）：\nnpx -y @archray/cli check --only-ai --fail-on p0`
+        }
+      }
+    ],
+    faqs: [
+      {
+        q: '运行 ArchRay 检查 RLS 需要填入 Supabase 数据库密码或 service_role Key 吗？',
+        a: '绝对不需要。ArchRay 直接在本地静态回放仓库内的 `.sql` 迁移文件并检查前后端源码，绝不连接你的生产数据库。'
+      },
+      {
+        q: '我后端用 Drizzle 或 Prisma 连库、前端不直连 Supabase，还需要开 RLS 吗？',
+        a: '强烈建议开启。Supabase 项目默认对 `public` Schema 开启 PostgREST Data API，只要前端或任何地方出现过项目的 URL 与 `anon` Key，未开启 RLS 的 `public` 表仍可能被绕过你的后端直接访问。'
+      },
+      {
+        q: '老项目有几张历史内部表暂时不想动，怎么只拦截以后新建的表？',
+        a: '执行一次 `npx -y @archray/cli check --save-baseline` 将现有存量记录冻结到 `.archray/baseline.json`，随后在 CI 使用 `--baseline --fail-on p0` 即可只拦截新 PR 新增的裸奔表。'
+      }
+    ],
+    related: ['claude-cursor-mcp-security', 'compare-snyk-dependabot', 'ci-sbom-guard', 'security-upgrade']
+  }
 ];

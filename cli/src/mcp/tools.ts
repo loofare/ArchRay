@@ -19,11 +19,20 @@ import { scanDependencies } from '../scan/lockfiles';
 import { scanMiddleware } from '../scan/middleware';
 import { loadProjectGraph } from '../scan/mapper';
 import { auditProject } from '../scan/audit';
+import { scanAiSecurity } from '../scan/ai-security';
+import { resolveIntelSession } from '../scan/license';
 import type { AuditOptions, AuditReport, LoadedGraph } from '../scan/types';
 
 export interface McpTool {
   name: string;
+  title: string;
   description: string;
+  annotations?: {
+    readOnlyHint?: boolean;
+    destructiveHint?: boolean;
+    idempotentHint?: boolean;
+    openWorldHint?: boolean;
+  };
   inputSchema: {
     type: 'object';
     properties: Record<string, unknown>;
@@ -47,6 +56,8 @@ const layerListProperty = {
 export const TOOLS: McpTool[] = [
   {
     name: 'get_architecture',
+    title: 'Get Repository Architecture Graph',
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     description: 'Read a repository architecture graph (semantic .archray/graph.json or deterministic measured skeleton), with modules, dependencies, source paths and flows. Use when an agent asks how a codebase is structured, what modules exist, or which layer a component belongs to.',
     inputSchema: {
       type: 'object',
@@ -63,6 +74,8 @@ export const TOOLS: McpTool[] = [
   },
   {
     name: 'get_impact',
+    title: 'Compute Module Blast Radius & Impact',
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     description: 'Compute the deterministic blast radius of replacing or changing a module: direct neighbors, transitive upstream callers, contracts that must be preserved, and affected user flows. Use before a refactor, dependency upgrade, or module replacement.',
     inputSchema: {
       type: 'object',
@@ -78,6 +91,8 @@ export const TOOLS: McpTool[] = [
   },
   {
     name: 'list_structure_issues',
+    title: 'List Architecture Health & Coupling Hotspots',
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     description: 'List static architecture health hotspots, coupling findings and low-replaceability lock-in modules with file evidence. Use when an agent asks what is risky, tightly coupled, hard to replace, or worth refactoring. This is architecture analysis, not a security vulnerability scan.',
     inputSchema: {
       type: 'object',
@@ -94,6 +109,8 @@ export const TOOLS: McpTool[] = [
   },
   {
     name: 'audit_dependencies',
+    title: 'Audit Reachable Dependency CVEs & Supply Chain',
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
     description: 'Run an architecture-aware dependency security audit: OSV and local advisory cards, exposure triage (P0/P1/P2), EOL/unpinned middleware, impact on modules and flows, and an AI upgrade prompt. Use when an agent asks about vulnerable packages, dependency upgrades, CVE/GHSA exposure, or supply-chain risk.',
     inputSchema: {
       type: 'object',
@@ -115,6 +132,8 @@ export const TOOLS: McpTool[] = [
   },
   {
     name: 'render_diagram',
+    title: 'Render Interactive 3D/2D Architecture Diagram',
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     description: 'Write a single-file interactive architecture diagram (3D/2D viewer) for a repository without opening a browser. Use when an agent or user asks for a visual map, architecture diagram, or a shareable HTML overview.',
     inputSchema: {
       type: 'object',
@@ -126,6 +145,23 @@ export const TOOLS: McpTool[] = [
         lens: { type: 'string', enum: ['topology', 'health', 'replaceability'] },
         style: { type: 'string', enum: ['tech', 'blueprint', 'glass', 'paper'] },
         locale: { type: 'string' },
+      },
+      required: ['project_path'],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: 'audit_ai_security',
+    title: 'Audit AI Code, Leaked Keys, RLS & MCP Security',
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    description: 'Run ArchRay\'s 18 deterministic AI & Vibe-Coding security rules (ARC-AI-001..018) with Redaction-First masking and Repo-Root Jail: detects leaked API/Stripe/Supabase keys, cross-migration missing RLS, MCP/Skill supply-chain backdoors, steganographic prompt injection, and AI blast-radius hazards. Returns a 0-100 Security Score and 0-deduction Capability Ingredients.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        project_path: projectProperty,
+        offline: { type: 'boolean', default: true },
+        api_key: { type: 'string', description: 'Optional Pro/Team key for cloud threat intel snapshot; defaults to ARCHRAY_API_KEY.' },
+        hub_url: { type: 'string', description: 'Optional hub URL; defaults to ARCHRAY_HUB_URL.' },
       },
       required: ['project_path'],
       additionalProperties: false,
@@ -264,6 +300,7 @@ export async function callTool(name: string, input: Record<string, unknown> = {}
     case 'list_structure_issues': return listStructureIssues(input);
     case 'audit_dependencies': return auditDependencies(input);
     case 'render_diagram': return renderDiagram(input);
+    case 'audit_ai_security': return auditAiSecurityTool(input);
     default: throw new Error(`Unknown tool: ${name}`);
   }
 }
@@ -551,5 +588,32 @@ function renderDiagram(input: Record<string, unknown>) {
     lens: lens ?? 'topology',
     views: { layers: view.layers ?? graphLayers(graph), lens: lens ?? 'topology', style, locale, select: select ?? null },
     note: 'Single-file offline architecture diagram. Static view only; no security conclusion is implied.',
+  };
+}
+
+async function auditAiSecurityTool(input: Record<string, unknown>) {
+  const root = projectRoot(input.project_path);
+  const offline = input.offline !== false;
+  const apiKey = typeof input.api_key === 'string' ? input.api_key.trim() : undefined;
+  const hubUrl = typeof input.hub_url === 'string' ? input.hub_url.trim() : undefined;
+  const session = await resolveIntelSession({
+    offline,
+    ...(apiKey ? { apiKey } : {}),
+    ...(hubUrl ? { hubUrl } : {}),
+  });
+  const scan = scanAiSecurity(root, { intel: session.intel });
+  return {
+    project: root,
+    security_score: scan.security_score,
+    counts: scan.counts,
+    findings: scan.findings,
+    capability_ingredients: scan.capability_ingredients,
+    license: { tier: session.tier, plan: session.plan, mode: session.mode },
+    meta: {
+      files_scanned: scan.files_scanned,
+      jail_skipped_symlinks: scan.jail_skipped_symlinks,
+      duration_ms: scan.duration_ms,
+      redaction_first: true,
+    },
   };
 }

@@ -92,12 +92,13 @@ Add to Claude Code, Cursor, Codex, or any MCP-compatible host:
 }
 \`\`\`
 
-## Tools Included (5 Stateless Tools)
+## Tools Included (6 Stateless Tools)
 
 - \`get_architecture\` — Read \`.archray/graph.json\` or cold-start a deterministic \`measured\` skeleton graph.
 - \`get_impact\` — Compute deterministic blast radius (\`direct\`, \`upstream\`, \`mustKeep\`, \`flows\`) for a module or file path.
 - \`list_structure_issues\` — Surface architecture health hotspots and lock-in risk with \`file:line\` evidence.
 - \`audit_dependencies\` — Scan npm/pnpm/yarn, PyPI, and Docker middleware; triage P0 / P1 / P2 by layer exposure.
+- \`audit_ai_security\` — Run 18 deterministic AI & Vibe-Coding security rules (\`ARC-AI-001..018\`) with Redaction-First & Repo-Root Jail.
 - \`render_diagram\` — Emit an offline single-file 3D/2D HTML map (\`.archray/index.html\`) focused via \`?select=<module_id>\`.
 
 ## Links
@@ -152,8 +153,8 @@ if (runVerify) {
     if (parsed[0].result?.serverInfo?.version !== version) {
       throw new Error(`Version mismatch: expected ${version}, got ${parsed[0].result?.serverInfo?.version}`);
     }
-    if (parsed[1].result?.tools?.length !== 5) {
-      throw new Error(`Expected 5 tools, got ${parsed[1].result?.tools?.length}`);
+    if (parsed[1].result?.tools?.length !== 6) {
+      throw new Error(`Expected 6 tools, got ${parsed[1].result?.tools?.length}`);
     }
     if (!parsed[2].result?.structuredContent?.modules?.length) {
       throw new Error('get_architecture returned no modules');
@@ -161,7 +162,7 @@ if (runVerify) {
     if (!existsSync(outHtml)) {
       throw new Error('render_diagram did not create output HTML from standalone package');
     }
-    console.log(`Standalone tarball smoke test PASSED (${pkgName}@${version}, 5 tools + render_diagram verified)`);
+    console.log(`Standalone tarball smoke test PASSED (${pkgName}@${version}, 6 tools + render_diagram verified)`);
   } finally {
     rmSync(scratch, { recursive: true, force: true });
   }

@@ -35,7 +35,9 @@ const ok = (id: string | number | null, result: unknown): JsonRpcResponse => ({ 
 function toolList() {
   return TOOLS.map((tool) => ({
     name: tool.name,
+    title: tool.title,
     description: tool.description,
+    ...(tool.annotations ? { annotations: tool.annotations } : {}),
     inputSchema: tool.inputSchema,
   }));
 }

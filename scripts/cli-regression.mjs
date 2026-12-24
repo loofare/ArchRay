@@ -225,4 +225,37 @@ assert.match(noFile.stderr, /needs a v1 graph file/);
 const schema = run(['schema', 'view']);
 assert.match(schema.stdout, /ArchRay View State/);
 
+/* --------------------------------------------------- check & vet CI gate */
+const gateDir = join(workdir, 'gate-demo');
+mkdirSync(join(gateDir, 'src'), { recursive: true });
+writeFileSync(join(gateDir, '.gitignore'), '.env*\n');
+writeFileSync(join(gateDir, '.cursorignore'), '.env*\n');
+writeFileSync(join(gateDir, 'src', 'app.ts'), 'export const hello = "world";\n');
+
+const cleanGate = run(['check', gateDir, '--offline', '--only-ai', '--fail-on', 'p0', '--format', 'json']);
+const cleanParsed = JSON.parse(cleanGate.stdout);
+assert.equal(cleanParsed.gate.passed, true);
+assert.equal(cleanParsed.security_score.grade, 'A');
+
+const fakeSecret = ['sk', 'proj', 'AbCdEfGhIjKlMnOpQrStUvWxYz123456'].join('-');
+writeFileSync(join(gateDir, 'src', 'leak.ts'), `export const k = "${fakeSecret}";\n`);
+const sarifOut = join(workdir, 'gate.sarif');
+const htmlOut = join(workdir, 'gate.html');
+const blockedGate = run(['check', gateDir, '--offline', '--only-ai', '--fail-on', 'p0', '--sarif', sarifOut, '--report', htmlOut], { ok: false });
+assert.match(blockedGate.stdout, /BLOCKED/);
+assert.ok(!blockedGate.stdout.includes(fakeSecret), 'stdout must redact matched secrets');
+const sarifDoc = JSON.parse(readText(sarifOut));
+assert.equal(sarifDoc.version, '2.1.0');
+assert.ok(sarifDoc.runs[0].results.some((r) => r.ruleId === 'ARC-AI-001'));
+assert.ok(!readText(sarifOut).includes(fakeSecret), 'SARIF must redact matched secrets');
+assert.ok(!readText(htmlOut).includes(fakeSecret), 'HTML report must redact matched secrets');
+
+const vetBlocked = run(['vet', gateDir, '--fail-on', 'p0'], { ok: false });
+assert.match(vetBlocked.stdout, /ARC-AI-001/);
+
+run(['check', gateDir, '--offline', '--only-ai', '--fail-on', 'none', '--save-baseline']);
+const baselinedPass = run(['check', gateDir, '--offline', '--only-ai', '--fail-on', 'p0', '--baseline']);
+assert.match(baselinedPass.stdout, /verdict: PASS/);
+assert.match(baselinedPass.stdout, /baseline: active/);
+
 console.log('CLI regression passed:', workdir);

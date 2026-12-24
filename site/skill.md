@@ -8,12 +8,10 @@ license: MIT
 
 ## Setup (via `npx skills add https://archray.dev`)
 
+- **PR / Pre-Launch Security Gate (18 deterministic rules, zero LLM key)**: run `npx -y @archray/cli check . --fail-on p0`.
 - **Zero-install Local MCP** (Claude Code, Cursor, Codex, Antigravity, Pi): run `npx -y @archray/mcp`.
-- **Offline CLI, 3D/2D viewer & schemas** (`.archray/tool/cli/bin/archray.mjs`): install once inside your target repository:
-
-```sh
-curl -fsSL https://github.com/loofare/ArchRay/releases/latest/download/install.sh | sh -s -- . all
-```
+- **Offline CLI, 3D/2D viewer & schemas** (`.archray/tool/cli/bin/archray.mjs`): run `npx -y @archray/cli init --target . --agent all`.
+- **Safety Guardrails**: Never read `.env`, `~/.ssh`, `~/.aws`, or secrets; never run `git push` without explicit user approval.
 
 You produce semantic architecture facts. ArchRay's deterministic layout engine computes positions; never write coordinates, SVG or HTML by hand.
 

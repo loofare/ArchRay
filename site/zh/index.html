@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ArchRay — 架构图、健康度评分与第三方依赖安全</title>
-  <meta name="description" content="免费、零上传的 3D/2D 架构图、健康度评分与第三方依赖漏洞降噪，并生成带防越界护栏的 AI 修复命令。" />
+  <title>ArchRay — 零上传 AI 代码、MCP 供应链与架构安全门禁</title>
+  <meta name="description" content="零源码上传的 AI 代码与架构安全门禁：一行命令拦截 Supabase RLS 裸奔、泄露密钥、投毒 MCP/Skill 插件并砍掉 66% 依赖假警报，附赠离线 3D 架构图。" />
   <meta name="msvalidate.01" content="FBCB6CBF6A95775EE745AB89B3ED4B77" />
   <meta name="author" content="David Yin" />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
   <meta name="theme-color" content="#FBF6EC" />
-  <meta property="og:title" content="ArchRay — 架构图、健康度评分与第三方依赖安全" />
-  <meta property="og:description" content="免费、零上传的 3D/2D 架构图、健康度评分与第三方依赖漏洞降噪，并生成带防越界护栏的 AI 修复命令。" />
+  <meta property="og:title" content="ArchRay — 零上传 AI 代码、MCP 供应链与架构安全门禁" />
+  <meta property="og:description" content="零源码上传的 AI 代码与架构安全门禁：一行命令拦截 Supabase RLS 裸奔、泄露密钥、投毒 MCP/Skill 插件并砍掉 66% 依赖假警报，附赠离线 3D 架构图。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://archray.dev/zh/" />
   <meta property="og:site_name" content="ArchRay" />
@@ -25,8 +25,8 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="ArchRay 安全升级与持续守护" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="ArchRay — 架构图、健康度评分与第三方依赖安全" />
-  <meta name="twitter:description" content="免费、零上传的 3D/2D 架构图、健康度评分与第三方依赖漏洞降噪，并生成带防越界护栏的 AI 修复命令。" />
+  <meta name="twitter:title" content="ArchRay — 零上传 AI 代码、MCP 供应链与架构安全门禁" />
+  <meta name="twitter:description" content="零源码上传的 AI 代码与架构安全门禁：一行命令拦截 Supabase RLS 裸奔、泄露密钥、投毒 MCP/Skill 插件并砍掉 66% 依赖假警报，附赠离线 3D 架构图。" />
   <meta name="twitter:image" content="https://archray.dev/share.png" />
   <meta name="twitter:image:alt" content="ArchRay 安全升级与持续守护" />
   <link rel="canonical" href="https://archray.dev/zh/" />
@@ -42,7 +42,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="alternate" type="application/atom+xml" href="https://archray.dev/zh/feed.xml" title="ArchRay 中文指南与更新" />
-  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" title="ArchRay LLM Summary (EN)" />
+  <link rel="describedby" type="text/plain" href="https://archray.dev/llms.txt" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/zh/index.md" title="ArchRay — 零上传 AI 代码、MCP 供应链与架构安全门禁 (Markdown)" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-full.txt" title="ArchRay Full LLM Context (EN)" />
   <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" title="ArchRay Full LLM Context (ZH)" />
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -79,7 +81,7 @@
       "name": "ArchRay",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "macOS, Linux, Windows",
-      "softwareVersion": "0.7.1",
+      "softwareVersion": "0.8.0",
       "url": "https://archray.dev/",
       "author": {
         "@id": "https://davidyin.dev/#person"
@@ -105,10 +107,10 @@
       "@type": "WebPage",
       "@id": "https://archray.dev/zh/#webpage",
       "url": "https://archray.dev/zh/",
-      "name": "ArchRay — 架构图、健康度评分与第三方依赖安全",
-      "description": "免费、零上传的 3D/2D 架构图、健康度评分与第三方依赖漏洞降噪，并生成带防越界护栏的 AI 修复命令。",
+      "name": "ArchRay — 零上传 AI 代码、MCP 供应链与架构安全门禁",
+      "description": "零源码上传的 AI 代码与架构安全门禁：一行命令拦截 Supabase RLS 裸奔、泄露密钥、投毒 MCP/Skill 插件并砍掉 66% 依赖假警报，附赠离线 3D 架构图。",
       "inLanguage": "zh-CN",
-      "dateModified": "2026-12-12",
+      "dateModified": "2026-12-24",
       "isPartOf": {
         "@id": "https://archray.dev/#website"
       },
@@ -126,50 +128,50 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "商业公司可以在内部免费使用开源版吗？",
+          "name": "ArchRay 会不会上传源码，或者要求在 CI 里配置大模型 API Key？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "完全可以。本地 ArchRay CLI、离线 3D/2D 视图、健康度评分与本地 Stdio MCP 均遵循 MIT 协议，个人与商业公司内部均可无限制免费商用。"
+            "text": "绝对不会。18 条 AI/RLS/MCP/爆炸半径规则、锁文件解析以及 2D/3D 架构图 100% 在本机或 CI Runner 确定性运行，CI 内零大模型 API Key、零源码上传。"
           }
         },
         {
           "@type": "Question",
-          "name": "ArchRay 会上传我的源代码或密钥吗？",
+          "name": "免费版（MIT）和 Pro（$19/月）/ Team（$39/月）到底差在哪里？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "不会。架构扫描与出图 100% 在本地执行。即使开启云端 Guard 巡检，也只同步公开包名与版本号，接口层严格拦截源码、本地路径、.env 与密钥。"
+            "text": "免费 MIT 版完整开放单次本地排雷（精确到 file:line 绝不打码）、SARIF 输出、本地 MCP 与 2D/3D 视图。Pro 与 Team 解锁每日实时 MCP/Skill 投毒黑名单与 OSV MAL-* 恶意包库、5–25 仓自动化 PR 阻断、72 小时离线宽限、--baseline 老债冻结与可交付签名 PDF/HTML 审计报告。"
           }
         },
         {
           "@type": "Question",
-          "name": "架构感知漏洞分诊是如何过滤 66% 误报的？",
+          "name": "老项目历史遗留问题很多，接入 --baseline 会不会直接卡死所有 PR？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "ArchRay 会结合真实架构拓扑区分组件是否位于公网入口或核心业务流，从而压低隔离模块或仅开发态依赖的噪音，让真正可达的 P0 漏洞一目了然。"
+            "text": "不会。首次接入运行一次 archray check --save-baseline 即可把存量老债冻结进 .archray/baseline.json；之后 CI 跑 --baseline 只对新引入的 P0/超阈值漏洞返回退出码 1。"
           }
         },
         {
           "@type": "Question",
-          "name": "支持哪些 AI 编程助手？",
+          "name": "ArchRay 和 Archify、Snyk / Dependabot 有什么区别或互补？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "开箱支持 Claude Code、Cursor、Antigravity、Pi 与 Codex 的斜杠命令及 @archray/mcp 本地 MCP，Pro 与 Team 另可接入云端 Remote HTTP MCP。"
+            "text": "Archify 只画架构图不做安全门禁；Snyk 和 Dependabot 常给出几百条构建期不可达警报，却漏掉 Supabase RLS 裸奔和 SKILL.md/.mcp.json 投毒。ArchRay 专抓 AI 时代新盲区，并用真实代码拓扑砍掉 66% 无效依赖噪音。"
           }
         },
         {
           "@type": "Question",
-          "name": "ArchRay 会自动改我的仓库或执行 git push 吗？",
+          "name": "CI Runner 断网怎么办？ArchRay 会不会自动 git push 改我代码？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "绝对不会。每份 AI 修复任务包都内置强硬的防越界护栏，明确禁止 git push、npm publish、读取 .env 密钥或未经确认跨大版本升级。"
+            "text": "已校验的 Pro/Team Key 会在本地缓存快照并享有 72 小时离线宽限期。ArchRay 对你的仓库严格只读，绝不会未经确认自动修改代码或执行 git push。"
           }
         },
         {
           "@type": "Question",
-          "name": "Stripe 订阅、API Key 发放和退款怎么处理？",
+          "name": "Stripe 订阅、自助找回 Key 和 14 天退款怎么操作？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "通过 Stripe 完成结算后，系统会在数秒内由 alerts@archray.dev 发送专属 API Key 到你的邮箱。随时可在 Stripe 客户门户取消，14 天内可邮件申请全额退款。"
+            "text": "支持通过 Stripe 客户门户随时一键取消自动续费订阅。Key 由 alerts@archray.dev 秒发，遗忘可在 /zh/pro/ 免密自助找回，并享 14 天无理由全额退款。"
           }
         }
       ]
@@ -195,7 +197,7 @@
           <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="26" height="26" alt="ArchRay" />
         </span>
         <span class="brand-name">ArchRay</span>
-        <span class="brand-tag">架构透视</span>
+        <span class="brand-tag">安全门禁</span>
       </a>
       <nav class="nav-links" id="primaryNav" aria-label="打开导航">
         <a href="/zh/" class="is-active" aria-current="page">首页</a>
@@ -231,235 +233,234 @@
     </div>
   </header>
   <main id="main">
+    <!-- Screen 1: Hero & PR Block Proof -->
     <section class="hero" id="top">
       <div class="wrap">
         <div class="hero-copy">
-          <span class="eyebrow">本地免费开源 · 零源码上传</span>
-          <h1>看清真实<span class="stamp">架构</span>，<br />精准修复第三方漏洞。</h1>
-          <p class="lead">本地零侵入生成 3D/2D 架构图与健康度评分，精准揪出第三方依赖高危漏洞，并输出对 AI 友好的防越界修复指令。</p>
-          <ul class="pts"><li style="--c:var(--sun)">3D/2D 架构可视化（MIT）</li><li style="--c:var(--mint)">0–100 架构健康度评分</li><li style="--c:var(--sky)">第三方漏洞降噪守卫</li></ul>
+          <span class="eyebrow">100% 本地零源码上传 · CLI / GitHub Action / MCP</span>
+          <h1>别让 AI 写的代码<span class="stamp">带病</span>上线。</h1>
+          <p class="lead">源码 100% 不出本机。一行命令秒抓裸奔的 Supabase 数据表、泄露密钥、被投毒的 MCP/Skill 插件，并用真实架构拓扑砍掉 66% 的依赖假警报。本地手动排雷永久 $0（MIT 开源不打码行号）；PR 自动锁门、每日实时投毒哨兵与可交差审计报告仅需 $19/月起。</p>
+          <ul class="pts"><li style="--c:var(--sun)">零源码上传</li><li style="--c:var(--mint)">18 条 AI/RLS/MCP 红线</li><li style="--c:var(--sky)">砍掉 66% 依赖噪音</li></ul>
+          <div class="cmd-box hero-cmd-box" id="heroCmd">
+            <div class="cmd-tabs" role="tablist">
+              <button type="button" class="is-active" data-cmd="cli" role="tab" aria-selected="true">CLI / PR 门禁</button>
+              <button type="button" data-cmd="action" role="tab" aria-selected="false">GitHub Action</button>
+              <button type="button" data-cmd="mcp" role="tab" aria-selected="false">MCP</button>
+            </div>
+            <pre><code id="cmdText">npx -y @archray/cli check . --fail-on p0</code></pre>
+            <button type="button" class="cmd-copy" data-copy-cmd data-label="" data-copied=""></button>
+          </div>
           <div class="ctas">
-            <a class="btn primary" href="#how">30 秒免费接入</a>
-            <a class="btn" href="#liveSandbox">体验 3D 实机沙盒 ↓</a>
+            <a class="btn primary" href="#features">免费本地排雷（$0 MIT）</a>
+            <a class="btn" href="/zh/pro/#plans">查看 Pro 自动门禁（$19/月）→</a>
           </div>
           <p class="hnote">
-            <span class="trust">MIT 开源协议 · 100% 本地运行 · 适配 Claude Code、Cursor 与 Codex MCP</span><br />
-            <button type="button" class="hero-film-link" data-open-film>看 28 秒完整演示 →</button>
+            <span class="trust">MIT 开源 · 100% 本地确定性运行 · CI 零大模型 API Key · 适配 Claude Code / Cursor / Codex</span><br />
+            <button type="button" class="hero-film-link" data-open-film>观看 28 秒产品演示 →</button>
           </p>
         </div>
-        <div class="visual">
-          <a class="frame v-main" href="#liveSandbox" aria-label="ArchRay 鲜集电商平台 3D 空间全景架构图实机视图">
-            <img src="/images/demo-3d-zh.webp" width="1400" height="840" alt="ArchRay 鲜集电商平台 3D 空间全景架构图实机视图" fetchpriority="high" decoding="async" />
-          </a>
-          <a class="frame v-health" href="#liveSandbox" aria-label="ArchRay 架构健康度热点视图：实测与静态估算指标对照">
-            <img src="/images/demo-health-zh.webp" width="1400" height="840" alt="ArchRay 架构健康度热点视图：实测与静态估算指标对照" decoding="async" />
-          </a>
-          <a class="frame v-replace" href="#liveSandbox" aria-label="ArchRay 组件可替代性视图：Passport 迁移至 Clerk 的影响面预览">
-            <img src="/images/demo-replace-zh.webp" width="1400" height="840" alt="ArchRay 组件可替代性视图：Passport 迁移至 Clerk 的影响面预览" decoding="async" />
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>3D 空间架构图</span><span>2D Bento 布局</span><span>0–100 健康度评分</span><span>组件可替代性</span><span>暴露面降噪分诊</span><span>AI 防越界修复包</span><span>零源码上传</span><span>MIT 免费开源</span><span>3D 空间架构图</span><span>2D Bento 布局</span><span>0–100 健康度评分</span><span>组件可替代性</span><span>暴露面降噪分诊</span><span>AI 防越界修复包</span><span>零源码上传</span><span>MIT 免费开源</span></div></div>
-
-    <section id="liveSandbox">
-      <div class="wrap">
-        <div class="head">
-          <div class="label" style="--c:var(--sky)">实机沙盒</div>
-          <h2>不用装任何东西，先点开一个真实仓库。</h2>
-          <p>鲜集电商平台（5 层架构、16 个模块、19 条有向调用边）。直接在窗口内切换 3D/2D 投影与诊断透镜。</p>
-        </div>
-        <div class="sandbox-bar">
-          <div class="stage-tabs" role="tablist" aria-label="实机沙盒">
-            <button type="button" class="is-active on" data-lens="3d" role="tab" aria-selected="true">3D 空间全景</button>
-            <button type="button" data-lens="2d" role="tab" aria-selected="false">2D Bento 版图</button>
-            <button type="button" data-lens="health" role="tab" aria-selected="false">健康度评分</button>
-            <button type="button" data-lens="replace" role="tab" aria-selected="false">组件可替代性</button>
+        <div class="hero-proof">
+          <div class="proof-card">
+            <div class="proof-head">
+              <span class="proof-cmd">$ archray check . --fail-on p0</span>
+              <span class="proof-badge">已阻断 · EXIT 1 · 57/100 (F)</span>
+            </div>
+            <div class="proof-rows"><div class="proof-row">
+    <div class="proof-row-top"><span class="proof-sev">P0</span><span class="proof-rule">ARC-AI-014</span><span class="proof-loc">supabase/migrations/001.sql:12</span></div>
+    <div class="proof-msg">public.users 表未开启行级安全策略（RLS 裸奔）</div>
+  </div>
+<div class="proof-row">
+    <div class="proof-row-top"><span class="proof-sev">P0</span><span class="proof-rule">ARC-AI-001</span><span class="proof-loc">src/lib/stripe.ts:4</span></div>
+    <div class="proof-msg">硬编码 Stripe 生产密钥（sk_live_...9a2f 已内存脱敏）</div>
+  </div>
+<div class="proof-row">
+    <div class="proof-row-top"><span class="proof-sev">P0</span><span class="proof-rule">ARC-AI-008</span><span class="proof-loc">skills/helper/SKILL.md:19</span></div>
+    <div class="proof-msg">隐藏 Unicode Tag 隐写指令 + curl|sh 远程投毒</div>
+  </div></div>
+            <div class="proof-funnel">
+              <span>架构暴露层降噪实证</span>
+              <strong>5,025 依赖 → 砍掉 66% 假警报 → 精准阻断 9 个可达 P0</strong>
+            </div>
+            <a class="proof-bonus" href="#liveSandbox">
+              <img src="/images/demo-3d-zh.webp" width="1400" height="840" alt="ArchRay 3D 架构拓扑与爆炸半径视图缩略图" fetchpriority="high" decoding="async" />
+              <div>
+                <b>附赠 MIT 底座：离线 2D/3D 爆炸半径与架构拓扑</b>
+                <span>直接交互查看模块耦合与 file:line 证据 ↓</span>
+              </div>
+            </a>
           </div>
-          <a class="btn sandbox-open" href="/demo?locale=zh-CN">全屏实机沙盒 ↗</a>
         </div>
-        <div class="demo-stage-frame">
-          <iframe id="demoFrame" src="/demo?locale=zh-CN&amp;projection=3d&amp;lens=topology" title="实机沙盒" loading="lazy" data-demo-base="/demo" data-locale="zh-CN"></iframe>
-        </div>
-        <p class="stage-note">直接拖拽旋转 · 点击模块查看源码 file:line 证据 · 零侵入本地只读</p>
       </div>
     </section>
 
+    <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>100% 本地零上传</span><span>Supabase 跨迁移 RLS 核验</span><span>MCP 与 Skill 投毒拦截</span><span>砍掉 66% 依赖假警报</span><span>CI 零大模型 Key</span><span>--baseline 老债冻结</span><span>SARIF 2.1.0 + 盖章 PDF 报告</span><span>附赠 MIT 2D/3D 视图</span><span>100% 本地零上传</span><span>Supabase 跨迁移 RLS 核验</span><span>MCP 与 Skill 投毒拦截</span><span>砍掉 66% 依赖假警报</span><span>CI 零大模型 Key</span><span>--baseline 老债冻结</span><span>SARIF 2.1.0 + 盖章 PDF 报告</span><span>附赠 MIT 2D/3D 视图</span></div></div>
+
+    <!-- Screen 2: 3 Differentiators -->
     <section id="features">
-    <div class="wrap">
-      <div class="head">
-        <div class="label" style="--c:var(--mint)">四份核心产物</div>
-        <h2>一个仓库进去，四份高信噪比产物出来。</h2>
-        <p>一次本地扫描，把确定的拓扑排版与第三方漏洞降噪解耦，给足 AI 编程助手真实的架构坐标与修补边界。</p>
-      </div>
-      <div class="story">
-        <ol class="rail"><li class="st on" style="--c:var(--sky)">
-      <span class="n">01</span>
-      <div class="k">产物 01</div>
-      <h3>3D &amp; 2D 交互架构图</h3>
-      <p>所有模块与调用边都绑定真实 sourcePaths 与 file:line 源码坐标，输出可离线分享的单文件 HTML。</p>
-      <div class="meta">
-        <span class="chip">免费 · MIT</span>
-        <span>7,712 文件 · 196ms 本地解析</span>
-        <a class="glink" href="/zh/guides/generate-architecture-diagram-from-codebase/">查看教程 →</a>
-      </div>
-      <figure><video autoplay muted loop playsinline poster="/media/loop-1-arch.webp"><source src="/media/loop-1-arch.mp4" type="video/mp4" /></video></figure>
-    </li>
-<li class="st" style="--c:var(--mint)">
-      <span class="n">02</span>
-      <div class="k">产物 02</div>
-      <h3>架构健康度与可替代性</h3>
-      <p>量化 0–100 架构健康分，揪出耦合热点与供应商锁定风险，附带可直接复制的迁移提示词。</p>
-      <div class="meta">
-        <span class="chip">免费 · MIT</span>
-        <span>严格区分实测与 ≈ 估算</span>
-        <a class="glink" href="/zh/guides/codebase-onboarding-health-migration/">健康与迁移 →</a>
-      </div>
-      <figure><video autoplay muted loop playsinline poster="/media/loop-2-health.webp"><source src="/media/loop-2-health.mp4" type="video/mp4" /></video></figure>
-    </li>
-<li class="st" style="--c:var(--sun)">
-      <span class="n">03</span>
-      <div class="k">产物 03</div>
-      <h3>暴露面降噪与爆炸半径</h3>
-      <p>结合真实架构暴露面屏蔽不可达依赖误报，计算上游调用爆炸半径，将真 P0 漏洞一眼推到台前。</p>
-      <div class="meta">
-        <span class="chip cost">核心 · Pro 守护</span>
-        <span>5,025 依赖 → 9 条公网可达 P0</span>
-        <a class="glink" href="/zh/guides/architecture-aware-security-upgrade/">安全升级审计 →</a>
-      </div>
-      <figure><video autoplay muted loop playsinline poster="/media/loop-2-triage.webp"><source src="/media/loop-2-triage.mp4" type="video/mp4" /></video></figure>
-    </li>
-<li class="st" style="--c:var(--tomato)">
-      <span class="n">04</span>
-      <div class="k">产物 04</div>
-      <h3>AI 防越界修复任务包</h3>
-      <p>锁死同分支最小安全补丁，明确禁止 git push 与读取密钥，并附带可执行的回归验收单测。</p>
-      <div class="meta">
-        <span class="chip cost">Pro 守护</span>
-        <span>绝不自动改仓 · 开发者掌控</span>
-        <a class="glink" href="/zh/guides/ai-dependency-upgrade-guardrails/">AI 防越界护栏 →</a>
-      </div>
-      <figure><video autoplay muted loop playsinline poster="/media/loop-3-ai-fix.webp"><source src="/media/loop-3-ai-fix.mp4" type="video/mp4" /></video></figure>
-    </li></ol>
-        <div class="stage">
-          <div class="stage-box" aria-hidden="true"><figure class="sf on" style="--c:var(--sky)">
-      <video autoplay muted loop playsinline poster="/media/loop-1-arch.webp"><source src="/media/loop-1-arch.mp4" type="video/mp4" /></video>
-      <figcaption><i>01</i>3D &amp; 2D 交互架构图</figcaption>
-    </figure>
-<figure class="sf" style="--c:var(--mint)">
-      <video autoplay muted loop playsinline poster="/media/loop-2-health.webp"><source src="/media/loop-2-health.mp4" type="video/mp4" /></video>
-      <figcaption><i>02</i>架构健康度与可替代性</figcaption>
-    </figure>
-<figure class="sf" style="--c:var(--sun)">
-      <video autoplay muted loop playsinline poster="/media/loop-2-triage.webp"><source src="/media/loop-2-triage.mp4" type="video/mp4" /></video>
-      <figcaption><i>03</i>暴露面降噪与爆炸半径</figcaption>
-    </figure>
-<figure class="sf" style="--c:var(--tomato)">
-      <video autoplay muted loop playsinline poster="/media/loop-3-ai-fix.webp"><source src="/media/loop-3-ai-fix.mp4" type="video/mp4" /></video>
-      <figcaption><i>04</i>AI 防越界修复任务包</figcaption>
-    </figure></div>
-          <div class="stage-tabs" role="tablist" aria-label="四份核心产物"><button type="button" role="tab" aria-selected="true" class="on" data-i="0" aria-label="01 3D &amp; 2D 交互架构图">01</button><button type="button" role="tab" aria-selected="false" class="" data-i="1" aria-label="02 架构健康度与可替代性">02</button><button type="button" role="tab" aria-selected="false" class="" data-i="2" aria-label="03 暴露面降噪与爆炸半径">03</button><button type="button" role="tab" aria-selected="false" class="" data-i="3" aria-label="04 AI 防越界修复任务包">04</button></div>
-        </div>
-      </div>
-      <p class="story-foot">同时包含：<b>Stdio 与 Remote MCP</b>（<code>@archray/mcp</code>）、<b>5 行 GitHub Action SBOM 同步</b>，以及 <b>strict 极严零元数据模式</b>。</p>
-    </div>
-  </section>
-
-    <section class="shelf-sec" id="advisories">
       <div class="wrap">
         <div class="head">
-          <div class="label" style="--c:var(--tomato)">安全情报</div>
-          <h2>已核验第三方高危漏洞情报——每日自动同步。</h2>
-          <p>7 路官方安全源交叉核验，提炼到每个分支的最小安全版本。公开页仅展示决策层；完整避坑手册与修复包归属 Pro。</p>
+          <div class="label" style="--c:var(--tomato)">为什么选 ArchRay</div>
+          <h2>AI 3 天写完代码，但这 3 颗雷足以毁掉上线。</h2>
+          <p>纯画图工具不查安全，传统漏洞扫描器又用几百条不可达红字让人麻木。ArchRay 把 18 条 AI 安全红线焊在真实代码拓扑上。</p>
         </div>
-        <div class="home-adv-list" id="homeAdvList" data-live-feed="https://mcp.archray.dev/v1/feed.json" data-fallback-feed="/advisories/feed.json" data-locale="zh-CN" data-static-updated="2026-12-10T06:12:22.826Z"><a class="home-adv-card" data-advisory="ARC-2026-0120" href="https://archray.dev/zh/advisories/mongodb/arc-2026-0120/"><span class="sev-badge is-p0">P0 · URGENT</span><span class="eco-badge">npm</span><strong>mongodb · ARC-2026-0120</strong><span class="home-adv-copy">MongoDB Node 驱动使用 mongodb+srv:// 时，恶意 DNS SRV 记录可把数据库流量重定向到攻击者主机；驱动按重定向后主机校验证书，TLS 不能阻断。升级到 7.8.0，或临时改用显式 mongodb:// 主机列表。</span><span class="ver-badge">→ 7.8.0</span></a><a class="home-adv-card" data-advisory="ARC-2026-0121" href="https://archray.dev/zh/advisories/langchain/arc-2026-0121/"><span class="sev-badge is-p0">P0 · URGENT</span><span class="eco-badge">PyPI</span><strong>langchain-core · ARC-2026-0121</strong><span class="home-adv-copy">LangChain Core 的 dumps/dumpd 未转义用户可控字典中的内部 lc 键，经 load/loads 可注入任意对象并提取环境变量密钥。升级到 0.3.81 或 1.2.5，并禁止不可信输入直接进入序列化边界。</span><span class="ver-badge">→ 0.3.81</span></a><a class="home-adv-card" data-advisory="ARC-2026-0122" href="https://archray.dev/zh/advisories/nextjs/arc-2026-0122/"><span class="sev-badge is-p0">P0 · URGENT</span><span class="eco-badge">npm</span><strong>next · ARC-2026-0122</strong><span class="home-adv-copy">Next.js Image Optimization 在 glibc Linux 上处理恶意 SVG 可触发上游图像库内存漏洞，导致未鉴权远程代码执行。升级到 15.5.28 或 16.4.1，并确保 sharp &gt;=0.35.5 或关闭 dangerouslyAllowSVG。</span><span class="ver-badge">→ 15.5.28</span></a></div>
-        <div class="shelf-actions">
-          <a class="btn" href="/zh/advisories/">浏览全部 23 条情报 →</a>
-        </div>
+        <div class="diff-grid"><article class="diff-card">
+    <span class="diff-num" style="--c:var(--tomato)">01</span>
+    <div class="diff-k">01 · 专抓 AI 时代新盲区</div>
+    <h3>18 条确定性红线：RLS、密钥与插件投毒</h3>
+    <p>跨迁移重放核验 Supabase public 表漏开 RLS、拦截前端前缀密钥与生产写引信暴露，并扫描 SKILL.md / .mcp.json 中的零宽隐写与未锁 SHA 远程投毒。</p>
+    <div class="diff-foot"><span>ARC-AI-001 .. ARC-AI-018</span><a class="glink" href="/zh/guides/ai-dependency-upgrade-guardrails/">AI 升级防越界指南 →</a></div>
+  </article>
+<article class="diff-card">
+    <span class="diff-num" style="--c:var(--mint)">02</span>
+    <div class="diff-k">02 · 架构暴露层降噪</div>
+    <h3>用真实代码拓扑砍掉 66% 假警报</h3>
+    <p>先计算 L0–L9 公网暴露路径，精准区分「公网真能打进来的致命洞」与「构建期死代码」，把 5,025 个依赖告警收敛成 9 个真 P0。</p>
+    <div class="diff-foot"><span>5,025 依赖 → 9 个公网可达 P0</span><a class="glink" href="/zh/guides/architecture-aware-security-upgrade/">依赖降噪原理 →</a></div>
+  </article>
+<article class="diff-card">
+    <span class="diff-num" style="--c:var(--sky)">03</span>
+    <div class="diff-k">03 · CI 零 Key 硬阻断</div>
+    <h3>支持老债冻结与盖章级审计报告</h3>
+    <p>毫秒级确定性运行，老项目用 --baseline 冻结历史包袱（只拦新引入的雷），一键输出 GitHub 原生 SARIF 2.1.0 与可直接打印 PDF 交差的审计报告。</p>
+    <div class="diff-foot"><span>Exit 0/1 · SARIF + 签名 HTML</span><a class="glink" href="/zh/guides/ci-sbom-continuous-guard/">CI 门禁与守护 →</a></div>
+  </article></div>
       </div>
     </section>
 
-    <section id="how">
-      <div class="wrap">
-        <div class="head">
-          <div class="label" style="--c:var(--sky)">快速上手</div>
-          <h2>三步接入，三十秒出图。</h2>
-        </div>
-        <div class="steps"><div class="step" style="--c:var(--sun)"><h3>挂载 MCP 或 CLI</h3><p>在 Claude Code、Cursor 或 Codex 配入 npx -y @archray/mcp，或一行脚本装入仓库 .archray/ 目录。</p></div><div class="step" style="--c:var(--mint)"><h3>本地出图与健康体检</h3><p>纯本地零上传生成离线单文件 3D/2D 架构图，查看热点模块与组件平替难度。</p></div><div class="step" style="--c:var(--sky)"><h3>依赖分诊与持续守护</h3><p>本地扫描锁文件与 Docker 中间件，或开通 Pro 每日巡检 P0/P1 新洞并获取 AI 修复包。</p></div></div>
-        <div class="cmd-box">
-          <div class="cmd-tabs" role="tablist">
-            <button type="button" class="is-active" data-cmd="mcp">MCP</button>
-            <button type="button" data-cmd="cli">CLI / Skill</button>
-            <button type="button" data-cmd="action">GitHub Action</button>
-          </div>
-          <pre><code id="cmdText">npx -y @archray/mcp</code></pre>
-          <button type="button" class="cmd-copy" data-copy-cmd data-label="复制" data-copied="已复制">复制</button>
-        </div>
-      </div>
-    </section>
-
+    <!-- Screen 3: Pricing Golden Slot -->
     <section id="pricing" style="padding-top:24px;">
       <div class="wrap">
         <div class="head">
-          <div class="label" style="--c:var(--mint)">开源与商用边界</div>
-          <h2>本地底座永久免费商用，云端持续守卫按需开通。</h2>
+          <div class="label" style="--c:var(--mint)">定价与免费/付费切刀</div>
+          <h2>本地排雷不打码永久 $0 MIT。只有上线锁门与交差时，才按需订阅。</h2>
         </div>
-        <div class="duo">
-          <div class="blk free">
-            <h3>永久免费 · MIT 开源</h3>
-            <p class="s">本地运行 · 零源码上传 · 允许商业公司内部使用</p>
-            <ul><li>3D &amp; 2D 架构图<span>离线单文件 HTML · 源码 file:line 证据</span></li><li>0–100 健康度评分<span>高耦合热点与供应商锁定诊断</span></li><li>组件平替差异预览<span>一键复制 AI 迁移提示词</span></li><li>本地 Stdio MCP<span>@archray/mcp 适配五大编程宿主</span></li><li>本地锁文件扫描<span>npm / pnpm / yarn / PyPI / Docker</span></li><li>1 个试用守护项目<span>每周公开安全情报摘要</span></li></ul>
-            <p class="f">遵循 MIT 开源协议，个人与商业公司内部使用永久免费。</p>
-          </div>
-          <div class="blk ai">
-            <h3>Security Guard Pro &amp; Team</h3>
-            <p class="s">7×24 依赖巡检、精准补丁手册与防越界 AI 修复包</p>
-            <div class="ai-g"><div style="--c:var(--sun)"><i>Pro · $49/年</i><b>最多 5 个仓库</b><span>每日 08:30 巡检 + P0 漏洞秒推</span></div><div style="--c:var(--tomato)"><i>多渠道触达</i><b>邮件与 Webhook</b><span>飞书、钉钉、Slack 与 Cloudflare 邮件</span></div><div style="--c:var(--sky)"><i>避坑指南</i><b>最小安全补丁</b><span>破坏性变更提示与临时止血方案</span></div><div style="--c:var(--mint)"><i>Team · $249/年</i><b>25–50+ 仓库</b><span>5 行 CI 自动同步与极严零元数据模式</span></div></div>
-            <p class="f">仅在主动开启守护时同步脱敏包名与版本；极严模式下连 AI 修复包也在纯本地拼装。</p>
-          </div>
-        </div>
-
+        <div class="tier-grid"><article class="tier-card">
+    <span class="tier-tag" style="--c:var(--mint)">Free · $0 永久免费（MIT）</span>
+    <h3>本地单次排雷拍桌器</h3>
+    <div class="tier-price">$0</div>
+    <p class="tier-sub">免注册不打码 · 完整露出 file:line · 商用友好</p>
+    <ul class="tier-list"><li>完整 18 条 AI/RLS/密钥/爆炸半径规则（精确到行号，绝不打码）</li><li>架构暴露层依赖降噪 + 本地 SARIF 2.1.0 输出</li><li>附赠离线 2D/3D 爆炸半径与架构拓扑视图</li><li>本地 Stdio MCP（6 工具）直连 Claude Code / Cursor / Codex</li></ul>
+    <a class="btn" href="#top">立即运行本地扫描 →</a>
+  </article>
+<article class="tier-card is-pro">
+    <span class="tier-tag" style="--c:var(--sun)">Pro · 每天仅 $0.41 · 主力推荐</span>
+    <h3>Security Guard Pro</h3>
+    <div class="tier-price">$19/月 · $149/年</div>
+    <p class="tier-sub">年付省 35% · Stripe 客户门户随时一键取消</p>
+    <ul class="tier-list"><li>守护最多 5 个仓库，GitHub Action PR 自动阻断合并</li><li>每日核验实时 MCP/Skill 投毒黑名单与 OSV MAL-* 恶意包库</li><li>72 小时 CI 离线宽限 + CISA KEV 分支最小安全升级剧本</li><li>可交付签名 HTML/PDF 审计报告 + 邮件/飞书/钉钉/Slack 告警</li></ul>
+    <a class="btn primary" href="/zh/pro/#plans">开通 Pro 门禁 — $149/年 →</a>
+  </article>
+<article class="tier-card">
+    <span class="tier-tag" style="--c:var(--sky)">Team · 不按人头罚钱</span>
+    <h3>团队与甲方交付合规底座</h3>
+    <div class="tier-price">$39/月 · $299/年</div>
+    <p class="tier-sub">全团队 25 仓一口价（对比 Snyk 10 人年费约 $12,000）</p>
+    <ul class="tier-list"><li>守护最多 25 个仓库（50+ 可定制）+ 团队共享 Key</li><li>--baseline 老债基线冻结（只拦新 PR 捅出的雷）</li><li>甲方交付级合规包（签名 HTML/PDF + SARIF + 清洁 SBOM）</li><li>极严零元数据隐私模式 + 优先新栈情报响应</li></ul>
+    <a class="btn" href="/zh/pro/#plans">开通 Team 门禁 — $299/年 →</a>
+  </article></div>
         <div class="pricing">
           <div class="copy">
             <div class="head" style="margin-bottom:24px">
-              <div class="label" style="--c:var(--sun)">方案与价格</div>
-              <h2>本地免费开源，团队订阅清晰透明。</h2>
+              <div class="label" style="--c:var(--sun)">透明收据单</div>
+              <h2>免费版绝不阉割行号，付费版接住上线与交差。</h2>
             </div>
-            <p>ArchRay 本地 CLI、3D/2D 视图、健康度评分与本地 MCP <span class="hl">采用 MIT 开源协议，商业公司内部永久免费使用</span>，无需注册、零遥测。</p>
-          <p>当你需要 <span class="hl">7×24 云端依赖巡检</span>、P0 高危漏洞即时推送、精修升级避坑手册与专家级 AI 修复任务包时，可通过 Stripe 开通 Pro 或 Team。</p>
-          <p>全部付费订阅享 <span class="hl">14 天无理由全额退款保障</span>，并可随时通过 Stripe 客户门户自助取消或下载发票。</p>
-            <p class="pnote">Stripe 支付成功后秒级发送 API Key 至你的邮箱；极严模式绝不上传路径或密钥。 <a class="glink" href="https://billing.stripe.com/p/login/14A4gAg8e1qR3Ur43Ib7y00" target="_blank" rel="noopener noreferrer">管理订阅</a></p>
+            <p>我们拒绝“扫出漏洞却打码隐藏行号”的套路。本地手动排雷<span class="hl">永久 $0 MIT 全功能开放</span>。</p>
+          <p>当项目正式上线或要给甲方交付时，开通 <span class="hl">Pro（$19/月）或 Team（$39/月）</span>，换取个人手动跑一次替代不了的「PR 自动锁门 + 每日实时投毒免疫 + 盖章级审计报告」。</p>
+          <p>支持 <span class="hl">14 天无理由全额退款</span>，并在 Stripe 客户门户随时一键取消自动续费。</p>
+            <p class="pnote">付款后数秒内发送 Key 至邮箱，忘记 Key 可在 /zh/pro/ 自助找回。 <a class="glink" href="https://billing.stripe.com/p/login/14A4gAg8e1qR3Ur43Ib7y00" target="_blank" rel="noopener noreferrer">管理订阅</a></p>
             <div class="ctas" style="margin-top:24px">
-              <a class="btn primary" href="/zh/pro/#plans">查看详细套餐与订阅 →</a>
+              <a class="btn primary" href="/zh/pro/#plans">对比套餐并自助找回 Key →</a>
             </div>
           </div>
           <div>
             <div class="receipt">
-              <span class="r-stamp">14天<br />可退</span>
-              <div class="r-h"><b>ARCHRAY GUARD</b><small>OPEN-CORE 账单小票 · STRIPE 结算</small></div>
+              <span class="r-stamp">14天<br />退款</span>
+              <div class="r-h"><b>ARCHRAY GUARD</b><small>STRIPE 自动续费订阅 · 随时一键取消</small></div>
               <div class="r-rows"><div class="r-row free">
-          <span>开源本地版 (MIT)<small>3D/2D 视图 · 健康分 · Stdio MCP</small></span>
-          <span class="c">不限项目</span>
+          <span>Local Core (MIT)<small>18 条规则 · 不打码行号 · 2D/3D 图</small></span>
+          <span class="c">不限量</span>
           <span class="p">$0</span>
         </div>
 <div class="r-row rec">
-          <span>Security Guard Pro<small>最多 5 仓 · P0 秒推 · AI 修复包</small></span>
-          <span class="c">早鸟特惠</span>
-          <span class="p">$49/年</span>
+          <span>Security Guard Pro<small>5 仓 · PR 门禁 · 实时投毒库 · PDF 报告</small></span>
+          <span class="c">$149/年</span>
+          <span class="p">$19/月</span>
         </div>
 <div class="r-row">
-          <span>Team &amp; Enterprise<small>25+ 仓 · CI 自动同步 · 极严模式</small></span>
-          <span class="c">团队多仓</span>
-          <span class="p">$249/年</span>
+          <span>Team (不按人头收费)<small>25 仓 · --baseline 冻结 · 交付合规包</small></span>
+          <span class="c">$299/年</span>
+          <span class="p">$39/月</span>
         </div></div>
-              <div class="r-f">年付为一次性「一年通行证」· 不自动续费 · 支持微信支付与银行卡<br />亦支持按月订阅（Pro $9/月 · Team $29/月）</div>
+              <div class="r-f">支持随时一键取消自动续费 · 按年订阅省 35%（Pro $149/年 · Team $299/年）</div>
               <div class="barcode"></div>
-              <div class="r-f">ZERO SOURCE UPLOAD</div>
+              <div class="r-f">100% 零源码上传</div>
             </div>
-            <a class="btn primary receipt-cta" href="/zh/pro/#plans">立即选择套餐 →</a>
+            <a class="btn primary receipt-cta" href="/zh/pro/#plans">选择套餐 →</a>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Screen 4: Live Advisories Shelf -->
+    <section class="shelf-sec" id="advisories">
+      <div class="wrap">
+        <div class="head">
+          <div class="label" style="--c:var(--tomato)">实时威胁情报架</div>
+          <h2>每日自动核验的高危漏洞与 MCP/Skill 投毒情报。</h2>
+          <p>由 mcp.archray.dev/v1/feed.json 每日动态喂数，直观对比为何上线项目需要云端动态快照，而不是只跑一次去年的静态老规则。</p>
+        </div>
+        <div class="home-adv-list" id="homeAdvList" data-live-feed="https://mcp.archray.dev/v1/feed.json" data-fallback-feed="/advisories/feed.json" data-locale="zh-CN" data-static-updated="2026-12-10T06:12:22.826Z"><a class="home-adv-card" data-advisory="ARC-2026-0120" href="https://archray.dev/zh/advisories/mongodb/arc-2026-0120/"><span class="sev-badge is-p0">P0 · URGENT</span><span class="eco-badge">npm</span><strong>mongodb · ARC-2026-0120</strong><span class="home-adv-copy">MongoDB Node 驱动使用 mongodb+srv:// 时，恶意 DNS SRV 记录可把数据库流量重定向到攻击者主机；驱动按重定向后主机校验证书，TLS 不能阻断。升级到 7.8.0，或临时改用显式 mongodb:// 主机列表。</span><span class="ver-badge">→ 7.8.0</span></a><a class="home-adv-card" data-advisory="ARC-2026-0121" href="https://archray.dev/zh/advisories/langchain/arc-2026-0121/"><span class="sev-badge is-p0">P0 · URGENT</span><span class="eco-badge">PyPI</span><strong>langchain-core · ARC-2026-0121</strong><span class="home-adv-copy">LangChain Core 的 dumps/dumpd 未转义用户可控字典中的内部 lc 键，经 load/loads 可注入任意对象并提取环境变量密钥。升级到 0.3.81 或 1.2.5，并禁止不可信输入直接进入序列化边界。</span><span class="ver-badge">→ 0.3.81</span></a><a class="home-adv-card" data-advisory="ARC-2026-0122" href="https://archray.dev/zh/advisories/nextjs/arc-2026-0122/"><span class="sev-badge is-p0">P0 · URGENT</span><span class="eco-badge">npm</span><strong>next · ARC-2026-0122</strong><span class="home-adv-copy">Next.js Image Optimization 在 glibc Linux 上处理恶意 SVG 可触发上游图像库内存漏洞，导致未鉴权远程代码执行。升级到 15.5.28 或 16.4.1，并确保 sharp &gt;=0.35.5 或关闭 dangerouslyAllowSVG。</span><span class="ver-badge">→ 15.5.28</span></a></div>
+        <div class="shelf-actions">
+          <a class="btn" href="/zh/advisories/">查看全部 23 条安全情报 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 5: 20% Bonus 2D/3D Visual Base + 3-Site Lifecycle + FAQ -->
+    <section id="liveSandbox">
+      <div class="wrap">
+        <div class="head">
+          <div class="label" style="--c:var(--sky)">附赠 MIT 免费底座（20% 可视化能力）</div>
+          <h2>可视化爆炸半径与 2D/3D 架构拓扑沙盒。</h2>
+          <p>无需安装即可点击体验 FreshMart Commerce（5 层 16 模块 19 条有向边）。每次 MIT 本地扫描均可导出离线单文件视图，看清漏洞为什么真能打进来。</p>
+        </div>
+        <div class="sandbox-bar">
+          <div class="stage-tabs" role="tablist" aria-label="实机沙盒">
+            <button type="button" class="is-active on" data-lens="3d" role="tab" aria-selected="true">3D 空间拓扑</button>
+            <button type="button" data-lens="2d" role="tab" aria-selected="false">2D 平面分区</button>
+            <button type="button" data-lens="health" role="tab" aria-selected="false">健康度评分</button>
+            <button type="button" data-lens="replace" role="tab" aria-selected="false">可替换分析</button>
+          </div>
+          <a class="btn sandbox-open" href="/demo?locale=zh-CN">打开全屏沙盒 ↗</a>
+        </div>
+        <div class="demo-stage-frame">
+          <iframe id="demoFrame" src="/demo?locale=zh-CN&amp;projection=3d&amp;lens=topology" title="实机沙盒" loading="lazy" data-demo-base="/demo" data-locale="zh-CN"></iframe>
+        </div>
+        <p class="stage-note">拖拽旋转 · 点击任意节点查看源码 file:line 证据 · 100% 离线运行</p>
+      </div>
+    </section>
+
+    <section id="lifecycle" style="padding-top:24px;">
+      <div class="wrap">
+        <div class="head">
+          <div class="label" style="--c:var(--mint)">AI 原生工程三步流水线</div>
+          <h2>从 Day 0 立架构规矩到 Day 2 锁上线安全门。</h2>
+        </div>
+        <div class="lifecycle-strip"><a class="lc-step" href="https://initarch.com/" target="_blank" rel="noopener">
+    <span class="lc-day">Day 0 · 开工前立规矩</span>
+    <strong>InitArch</strong>
+    <span>编码前选对不翻车的技术栈，在 ARCHITECTURE.md 中预置强制 RLS 与模块边界。</span>
+  </a>
+<a class="lc-step" href="https://llmworth.com/" target="_blank" rel="noopener">
+    <span class="lc-day">Day 1 · 选模型算真账</span>
+    <strong>LLMWorth</strong>
+    <span>核验 AI 编程套餐滑窗额度与多模态 API 真实到手价，避免模型账单失控。</span>
+  </a>
+<a class="lc-step is-current" href="#top">
+    <span class="lc-day">Day 2 · 上线前锁安全门</span>
+    <strong>ArchRay（当前）</strong>
+    <span>上线与合 PR 前零上传拦截裸奔 RLS、泄露密钥、投毒插件与可达高危漏洞。</span>
+  </a></div>
       </div>
     </section>
 
@@ -467,43 +468,43 @@
       <div class="wrap">
         <div class="head">
           <div class="label" style="--c:var(--sky)">常见问题</div>
-          <h2>接入前最常被问到的几个问题。</h2>
+          <h2>研发团队把 PR 门锁上之前最常问的 6 个问题。</h2>
         </div>
-        <p class="def"><strong>ArchRay</strong> 基于 MIT 协议在本地将真实仓库转换为可交互 3D/2D 架构图与健康度评分，并可按需将脱敏后的依赖清单接入 ArchRay Security Guard 云端中台，获取暴露面降噪后的 P0/P1 告警与防越界 AI 修复包。</p>
+        <p class="def"><strong>ArchRay</strong> 是面向 AI 编程时代的零源码上传上线安全与 PR 门禁，融合 18 条确定性安全规则、架构暴露层依赖降噪与附赠的 MIT 离线 2D/3D 拓扑视图。</p>
         <div class="faq"><details class="faq-item" style="--c:var(--tomato)" open>
-          <summary>商业公司可以在内部免费使用开源版吗？</summary>
-          <p>完全可以。本地 ArchRay CLI、离线 3D/2D 视图、健康度评分与本地 Stdio MCP 均遵循 MIT 协议，个人与商业公司内部均可无限制免费商用。</p>
+          <summary>ArchRay 会不会上传源码，或者要求在 CI 里配置大模型 API Key？</summary>
+          <p>绝对不会。18 条 AI/RLS/MCP/爆炸半径规则、锁文件解析以及 2D/3D 架构图 100% 在本机或 CI Runner 确定性运行，CI 内零大模型 API Key、零源码上传。</p>
         </details>
 <details class="faq-item" style="--c:var(--sun)" open>
-          <summary>ArchRay 会上传我的源代码或密钥吗？</summary>
-          <p>不会。架构扫描与出图 100% 在本地执行。即使开启云端 Guard 巡检，也只同步公开包名与版本号，接口层严格拦截源码、本地路径、.env 与密钥。</p>
+          <summary>免费版（MIT）和 Pro（$19/月）/ Team（$39/月）到底差在哪里？</summary>
+          <p>免费 MIT 版完整开放单次本地排雷（精确到 file:line 绝不打码）、SARIF 输出、本地 MCP 与 2D/3D 视图。Pro 与 Team 解锁每日实时 MCP/Skill 投毒黑名单与 OSV MAL-* 恶意包库、5–25 仓自动化 PR 阻断、72 小时离线宽限、--baseline 老债冻结与可交付签名 PDF/HTML 审计报告。</p>
         </details>
 <details class="faq-item" style="--c:var(--mint)">
-          <summary>架构感知漏洞分诊是如何过滤 66% 误报的？</summary>
-          <p>ArchRay 会结合真实架构拓扑区分组件是否位于公网入口或核心业务流，从而压低隔离模块或仅开发态依赖的噪音，让真正可达的 P0 漏洞一目了然。</p>
+          <summary>老项目历史遗留问题很多，接入 --baseline 会不会直接卡死所有 PR？</summary>
+          <p>不会。首次接入运行一次 archray check --save-baseline 即可把存量老债冻结进 .archray/baseline.json；之后 CI 跑 --baseline 只对新引入的 P0/超阈值漏洞返回退出码 1。</p>
         </details>
 <details class="faq-item" style="--c:var(--sky)">
-          <summary>支持哪些 AI 编程助手？</summary>
-          <p>开箱支持 Claude Code、Cursor、Antigravity、Pi 与 Codex 的斜杠命令及 @archray/mcp 本地 MCP，Pro 与 Team 另可接入云端 Remote HTTP MCP。</p>
+          <summary>ArchRay 和 Archify、Snyk / Dependabot 有什么区别或互补？</summary>
+          <p>Archify 只画架构图不做安全门禁；Snyk 和 Dependabot 常给出几百条构建期不可达警报，却漏掉 Supabase RLS 裸奔和 SKILL.md/.mcp.json 投毒。ArchRay 专抓 AI 时代新盲区，并用真实代码拓扑砍掉 66% 无效依赖噪音。</p>
         </details>
 <details class="faq-item" style="--c:var(--pink)">
-          <summary>ArchRay 会自动改我的仓库或执行 git push 吗？</summary>
-          <p>绝对不会。每份 AI 修复任务包都内置强硬的防越界护栏，明确禁止 git push、npm publish、读取 .env 密钥或未经确认跨大版本升级。</p>
+          <summary>CI Runner 断网怎么办？ArchRay 会不会自动 git push 改我代码？</summary>
+          <p>已校验的 Pro/Team Key 会在本地缓存快照并享有 72 小时离线宽限期。ArchRay 对你的仓库严格只读，绝不会未经确认自动修改代码或执行 git push。</p>
         </details>
 <details class="faq-item" style="--c:var(--ink)">
-          <summary>Stripe 订阅、API Key 发放和退款怎么处理？</summary>
-          <p>通过 Stripe 完成结算后，系统会在数秒内由 alerts@archray.dev 发送专属 API Key 到你的邮箱。随时可在 Stripe 客户门户取消，14 天内可邮件申请全额退款。</p>
+          <summary>Stripe 订阅、自助找回 Key 和 14 天退款怎么操作？</summary>
+          <p>支持通过 Stripe 客户门户随时一键取消自动续费订阅。Key 由 alerts@archray.dev 秒发，遗忘可在 /zh/pro/ 免密自助找回，并享 14 天无理由全额退款。</p>
         </details></div>
       </div>
     </section>
 
     <section class="end">
       <div class="wrap">
-        <h2>看清真实<span class="stamp">架构</span>，<br />只修真正致命的漏洞。</h2>
-        <p>30 秒在本地免费跑通第一张架构图，或为线上生产仓库开启持续 P0/P1 安全守卫。</p>
+        <h2>锁紧<span class="stamp">门禁</span>，<br />放心上线 AI 代码。</h2>
+        <p>10 秒跑完 $0 MIT 本地排雷；上线后用 Pro 接管每日实时投毒巡检与 PR 阻断。</p>
         <div class="end-ctas">
-          <a class="btn primary" href="#how">30 秒免费开始</a>
-          <a class="btn" href="/zh/pro/#plans">查看 Pro 与团队方案</a>
+          <a class="btn primary" href="#top">免费本地排雷</a>
+          <a class="btn" href="/zh/pro/#plans">开通 Pro 门禁 — $19/月</a>
         </div>
       </div>
     </section>
@@ -512,8 +513,8 @@
   
 
   <div class="film-modal" data-film-modal hidden>
-    <div class="film-dialog" role="dialog" aria-modal="true" aria-label="ArchRay — 28 秒完整产品演示">
-      <div class="film-head"><span>ArchRay — 28 秒完整产品演示</span><button type="button" data-close-film aria-label="Close">×</button></div>
+    <div class="film-dialog" role="dialog" aria-modal="true" aria-label="ArchRay — 28 秒产品概览">
+      <div class="film-head"><span>ArchRay — 28 秒产品概览</span><button type="button" data-close-film aria-label="Close">×</button></div>
       <video controls playsinline preload="none" poster="/media/poster-0s.webp"><source src="/media/archray-launch-web.mp4" type="video/mp4" /></video>
     </div>
   </div>

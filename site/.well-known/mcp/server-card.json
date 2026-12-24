@@ -3,7 +3,7 @@
   "name": "io.github.loofare/archray",
   "title": "ArchRay",
   "description": "Local-first 3D/2D codebase architecture visualiser, 0-100 health scorer, and exposure-aware dependency security guard for Claude Code, Cursor, Codex, Antigravity, and Pi. Runs locally with zero source upload and pairs with optional Remote HTTP MCP playbooks.",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "websiteUrl": "https://archray.dev/",
   "documentationUrl": "https://archray.dev/guides/local-remote-mcp-setup/",
   "icons": [
@@ -26,7 +26,7 @@
     {
       "registryType": "npm",
       "identifier": "@archray/mcp",
-      "version": "0.7.1",
+      "version": "0.8.0",
       "transport": {
         "type": "stdio"
       }
@@ -55,6 +55,10 @@
       {
         "name": "audit_dependencies",
         "description": "Run an architecture-aware dependency security audit combining lockfiles, exposure triage (P0/P1/P2), EOL middleware checks and bounded AI upgrade prompts."
+      },
+      {
+        "name": "audit_ai_security",
+        "description": "Run 18 deterministic AI & Vibe-Coding security rules (ARC-AI-001..018) with Redaction-First masking and Repo-Root Jail for secrets, RLS, MCP/Skill supply chain and blast radius."
       },
       {
         "name": "render_diagram",

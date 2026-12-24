@@ -177,11 +177,11 @@ ${header({ isZh, active: 'advisories', pair: { en: enUrl, zh: zhUrl } })}
           <ul class="source-list">${sources}</ul>
         </section>
         <section id="next" class="adv-cta-card">
-          <h2>${isZh ? '把情报变成架构级修复' : 'Turn the advisory into an architecture-aware fix'}</h2>
-          <p>${isZh ? '在本地计算 direct / upstream / mustKeep / flows 爆炸半径，再让 Coding Agent 按最小范围升级；源码不上传。' : 'Compute direct / upstream / mustKeep / flows locally, then let a coding agent make the smallest safe upgrade. No source upload.'}</p>
-          ${codeBlock('local-mcp', 'npx -y @archray/mcp', isZh)}
+          <h2>${isZh ? '一行 CLI 本地扫描 → Pro/Team PR 级安全门禁' : '1-line local CLI scan → Pro/Team PR security gate'}</h2>
+          <p>${isZh ? '零大模型 Key、零源码上传：在本地或 CI 一行检查本漏洞 + 18 条 AI/MCP/RLS/爆炸半径规则；接入 Pro ($19/月) 或 Team ($39/月) 解锁实时投毒情报与 PR 阻断门禁。' : 'Zero LLM API key, zero source upload: check this CVE plus 18 AI/MCP/RLS/Blast-Radius rules locally or in CI, then unlock fresh threat intel and PR blocking with Pro ($19/mo) or Team ($39/mo).'}</p>
+          ${codeBlock('cli-gate', 'npx -y @archray/cli check --fail-on p0', isZh)}
           <div class="adv-cta-actions">
-            <a class="btn-solid" href="${isZh ? '/zh/pro/' : '/pro/'}">${isZh ? '查看 Pro 与企业方案' : 'See Pro & enterprise plans'}</a>
+            <a class="btn-solid" href="${isZh ? '/zh/pro/' : '/pro/'}">${isZh ? '开启 Pro/Team CI 门禁' : 'Enable Pro/Team CI Gate'}</a>
             <a class="btn-outline" href="${isZh ? '/zh/guides/' : '/guides/'}">${isZh ? '本地安装指南' : 'Local setup guides'}</a>
           </div>
         </section>
@@ -202,9 +202,9 @@ const ADV_I18N = {
     fresh: '7 official sources sync daily at 08:30 · P0 urgent fast lane', updated: 'Updated',
     search: 'Search', placeholder: 'package / CVE / GHSA / ARC-ID', all: 'All',
     empty: 'No matching advisories. Clear the search or switch filters.',
-    ctaTitle: 'From advisory to architecture-aware fix',
-    ctaText: 'Public pages expose the decision layer only. Full upgrade playbooks and AI repair prompts are available through ArchRay Pro Remote MCP.',
-    ctaBtn: 'See Pro & enterprise plans', crumb: 'Security advisories',
+    ctaTitle: '1-line CLI local scan → Pro/Team PR security gate',
+    ctaText: 'Run npx -y @archray/cli check --fail-on p0 locally with zero source upload and zero LLM API key, or subscribe to Pro ($19/mo) / Team ($39/mo) for PR blocking and fresh cloud intel.',
+    ctaBtn: 'Enable Pro/Team CI Gate', crumb: 'Security advisories',
     view: 'View →', verifiedAt: 'Verified', sev: { P0_URGENT: 'URGENT', P1_IMPORTANT: 'IMPORTANT', P2_LOW: 'LOW' },
   },
   zh: {
@@ -216,9 +216,9 @@ const ADV_I18N = {
     fresh: '7 大官方源每日 08:30 自动同步 · P0 紧急快车道实时插播', updated: '最近更新',
     search: '搜索', placeholder: '包名 / CVE / GHSA / ARC-ID', all: '全部',
     empty: '没有匹配的情报，试试清除搜索或切换筛选。',
-    ctaTitle: '从情报到架构级修复',
-    ctaText: '公开页只展示决策层信息。完整升级 playbook 与 AI 修复提示词通过 ArchRay Pro Remote MCP 提供。',
-    ctaBtn: '查看 Pro 与企业方案', crumb: '安全升级情报',
+    ctaTitle: '一行 CLI 本地扫描 → Pro/Team PR 级安全门禁',
+    ctaText: '零源码上传、零大模型 Key，本地运行 npx -y @archray/cli check --fail-on p0 扫描依赖与 18 条 AI 安全规则；订阅 Pro ($19/月) 或 Team ($39/月) 解锁 PR 门禁与最新威胁情报。',
+    ctaBtn: '开启 Pro/Team CI 门禁', crumb: '安全升级情报',
     view: '查看 →', verifiedAt: '核验于', sev: { P0_URGENT: '紧急', P1_IMPORTANT: '重要', P2_LOW: '低' },
   },
   ja: {

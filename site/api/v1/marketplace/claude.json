@@ -15,7 +15,7 @@
         "sha": "3e6dcd432044089ddaa52f10d074e31654eb9a2d"
       },
       "description": "Analyzes a repository's real source into an evidence-backed v2 architecture graph (.archray/graph.json) and builds it into an offline, interactive 3D/2D single-file HTML architecture diagram. Use for architecture understanding, codebase visualization, system architecture maps, dependency graphs, layer slicing, replacement/migration planning, or updating/uninstalling ArchRay (架构图, 代码可视化, 依赖关系图); it does not scan source by itself or monitor runtime.",
-      "version": "0.7.1",
+      "version": "0.8.0",
       "author": {
         "name": "David Yin"
       },

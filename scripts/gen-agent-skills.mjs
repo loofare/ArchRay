@@ -89,12 +89,10 @@ if (!description) {
 const setupSection = [
   '## Setup (via `npx skills add https://archray.dev`)',
   '',
+  '- **PR / Pre-Launch Security Gate (18 deterministic rules, zero LLM key)**: run `npx -y @archray/cli check . --fail-on p0`.',
   '- **Zero-install Local MCP** (Claude Code, Cursor, Codex, Antigravity, Pi): run `npx -y @archray/mcp`.',
-  `- **Offline CLI, 3D/2D viewer & schemas** (\`${INSTALLED_CLI_PATH}\`): install once inside your target repository:`,
-  '',
-  '```sh',
-  'curl -fsSL https://github.com/loofare/ArchRay/releases/latest/download/install.sh | sh -s -- . all',
-  '```',
+  `- **Offline CLI, 3D/2D viewer & schemas** (\`${INSTALLED_CLI_PATH}\`): run \`npx -y @archray/cli init --target . --agent all\`.`,
+  '- **Safety Guardrails**: Never read `.env`, `~/.ssh`, `~/.aws`, or secrets; never run `git push` without explicit user approval.',
   ''
 ].join('\n');
 
@@ -160,6 +158,10 @@ const localTools = [
   {
     name: 'audit_dependencies',
     description: 'Run an architecture-aware dependency security audit combining lockfiles, exposure triage (P0/P1/P2), EOL middleware checks and bounded AI upgrade prompts.'
+  },
+  {
+    name: 'audit_ai_security',
+    description: 'Run 18 deterministic AI & Vibe-Coding security rules (ARC-AI-001..018) with Redaction-First masking and Repo-Root Jail for secrets, RLS, MCP/Skill supply chain and blast radius.'
   },
   {
     name: 'render_diagram',

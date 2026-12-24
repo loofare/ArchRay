@@ -38,7 +38,8 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="alternate" type="application/atom+xml" href="https://archray.dev/feed.xml" title="ArchRay Guides & Releases" />
-  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" title="ArchRay LLM Summary (EN)" />
+  <link rel="describedby" type="text/plain" href="https://archray.dev/llms.txt" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/guides/claude-code-architecture-diagram/index.md" title="Claude Code Architecture Diagram Guide (/archray Skill) (Markdown)" />
   <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-full.txt" title="ArchRay Full LLM Context (EN)" />
   <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" title="ArchRay Full LLM Context (ZH)" />
   <script type="application/ld+json">{
@@ -76,7 +77,7 @@
       "applicationCategory": "DeveloperApplication",
       "applicationSubCategory": "Architecture visualization and codebase mapping",
       "operatingSystem": "macOS, Linux, Windows",
-      "softwareVersion": "0.7.1",
+      "softwareVersion": "0.8.0",
       "softwareRequirements": "Node.js 20+",
       "datePublished": "2026-11-17",
       "dateModified": "2026-12-10",
@@ -84,7 +85,7 @@
       "image": "https://archray.dev/share-en.png",
       "screenshot": "https://archray.dev/share-en.png",
       "downloadUrl": "https://github.com/loofare/ArchRay/releases/latest",
-      "releaseNotes": "https://github.com/loofare/ArchRay/releases/tag/v0.7.1",
+      "releaseNotes": "https://github.com/loofare/ArchRay/releases/tag/v0.8.0",
       "codeRepository": "https://github.com/loofare/ArchRay",
       "license": "https://opensource.org/license/mit",
       "sameAs": [
@@ -321,7 +322,7 @@
           <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="26" height="26" alt="ArchRay" />
         </span>
         <span class="brand-name">ArchRay</span>
-        <span class="brand-tag">v0.7.1</span>
+        <span class="brand-tag">v0.8.0</span>
       </a>
       <nav class="nav-links" id="primaryNav" aria-label="Open navigation">
         <a href="/">Home</a>
@@ -364,8 +365,8 @@
     <h1>Claude Code Architecture Diagram Guide</h1>
     <p class="guide-lead">Turn Claude Code from a text-first coding assistant into an evidence-backed spatial architect with a single <code>/archray</code> slash command.</p>
     <div class="guide-meta">
-      <span>ArchRay v0.7.1</span>
-      <span><a href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">By David Yin</a></span>
+      <span>ArchRay v0.8.0</span>
+      <span><a href="https://davidyin.dev" target="_blank" rel="author nofollow noopener noreferrer">By David Yin</a></span>
       <span><time datetime="2026-12-10">Updated 2026-12-10</time></span>
       <span>MIT Open Source</span>
     </div>
@@ -374,9 +375,11 @@
       <p>Install ArchRay targeting Claude Code once in your repo root (<code>sh -s -- . claude</code>), start a fresh Claude Code session, and run <code>/archray</code>. Claude reads real source files into <code>.archray/graph.json</code>, runs deterministic validation and ELK layout, and emits a zero-dependency <code>.archray/index.html</code> you can slice by layer (<code>/archray:frontend</code>, <code>/archray backend,data</code>) without re-scanning.</p>
     </section>
     
+    
     <section id="install">
   <h2>1. Install ArchRay for Claude Code</h2>
   <p>Run the self-contained installer from the root directory of the repository you want to map. Node.js 20+, <code>curl</code>, and <code>tar</code> are required (on Windows, use Git Bash or WSL). Application source code is never modified.</p>
+  
   
   <figure class="guide-figure">
   <img src="/images/pipeline-en-light.svg" width="1120" height="242" loading="lazy" decoding="async" alt="ArchRay 4-stage pipeline: Real Source Repo -&gt; AI Coding Agent (/archray) -&gt; Deterministic ELK -&gt; Offline Single HTML" />
@@ -404,6 +407,7 @@
   <p>Open a new Claude Code session after installation so <code>.claude/commands/</code> is discovered cleanly. Type <code>/archray</code> for the full 10-layer map, or slice straight into specific subsystems once <code>.archray/graph.json</code> exists.</p>
   
   
+  
   <div class="table-scroll">
   <table class="spec-table">
     <caption>Claude Code slash commands and canonical L0–L9 layer mappings.</caption>
@@ -425,6 +429,7 @@
   <h2>3. Best Practices &amp; Windows UTF-8 Reliability</h2>
   <p>Because Claude Code inspects real files before generating <code>.archray/graph.json</code>, results improve significantly when you verify two habits:</p>
   <ul><li>Always verify with <code>./.archray/archray doctor</code> if Claude cannot find the CLI binary after moving folders.</li><li>On Windows PowerShell, avoid piping JSON through <code>Out-File</code> or <code>Set-Content</code> without UTF-8 encoding; ArchRay v0.6.0 guides Claude to use native UTF-8 file writes without BOM and automatically flags any accidental <code>?</code> placeholder corruption during <code>validate</code>.</li><li>Re-style offline at zero LLM token cost: run <code>./.archray/archray build .archray/graph.json --style blueprint --lang en --force</code> in your terminal to switch between <code>tech</code>, <code>blueprint</code>, <code>glass</code>, and <code>paper</code> themes.</li></ul>
+  
   
   
   
@@ -513,8 +518,8 @@
         <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:pro@archray.dev">pro@archray.dev</a>
       </nav>
-      <span class="footer-copy">Made by <a class="maker" href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">David Yin</a> · MIT Open-Source · 3D/2D Architecture Maps, Health Scores & Security Guard</span>
-      <span class="footer-fn">Local CLI & viewer run 100% offline · Cloud Guard & Playbooks via Pro · Ecosystem: <a class="eco-link" href="https://initarch.com/" target="_blank" rel="noopener">InitArch</a> (Day 0 pre-build architecture) · <a class="eco-link" href="https://llmworth.com/" target="_blank" rel="noopener">LLMWorth</a> (Day 1 LLM API pricing &amp; benchmarks)</span>
+      <span class="footer-copy">Made by <a class="maker" href="https://davidyin.dev" target="_blank" rel="author nofollow noopener noreferrer">David Yin</a> · MIT Open-Source · 3D/2D Architecture Maps, Health Scores & Security Guard</span>
+      <span class="footer-fn">Local CLI & viewer run 100% offline · Cloud Guard & Playbooks via Pro · Ecosystem: <a class="eco-link" href="https://initarch.com/" target="_blank" rel="nofollow noopener">InitArch</a> (Day 0 pre-build architecture) · <a class="eco-link" href="https://llmworth.com/" target="_blank" rel="nofollow noopener">LLMWorth</a> (Day 1 LLM API pricing &amp; benchmarks)</span>
     </div>
   </footer>
   <script src="/guides.js?v=079" defer></script>

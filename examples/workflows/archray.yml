@@ -1,0 +1,50 @@
+# Plug-and-play ArchRay PR Security & Supply-Chain Gate
+# - Zero LLM API key required in CI
+# - 100% local source & lockfile parsing (zero source code upload)
+# - Exits 1 on P0 blockers (leaked keys, missing Supabase RLS, MCP/Skill backdoors, destructive scripts)
+name: ArchRay Security Gate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  archray-gate:
+    name: ArchRay PR Security Gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run ArchRay deterministic security gate
+        env:
+          # Optional: set ARCHRAY_API_KEY in GitHub Secrets for Pro/Team fresh threat intel & MCP/Skill poison feeds
+          ARCHRAY_API_KEY: ${{ secrets.ARCHRAY_API_KEY }}
+        run: |
+          npx -y @archray/cli check . \
+            --fail-on p0 \
+            --format sarif \
+            --output archray-results.sarif \
+            --report archray-report.html
+            # Optional legacy-debt freeze (Team/monorepos): add --baseline .archray/baseline.json
+
+      - name: Upload SARIF to GitHub Security tab
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: archray-results.sarif
+
+      - name: Upload deliverable HTML audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: archray-audit-report
+          path: archray-report.html

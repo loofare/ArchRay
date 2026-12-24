@@ -38,7 +38,8 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="alternate" type="application/atom+xml" href="https://archray.dev/feed.xml" title="ArchRay Guides & Releases" />
-  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" title="ArchRay LLM Summary (EN)" />
+  <link rel="describedby" type="text/plain" href="https://archray.dev/llms.txt" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/guides/codebase-onboarding-health-migration/index.md" title="Codebase Onboarding, Health Hotspots &amp; Migration Guide (Markdown)" />
   <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-full.txt" title="ArchRay Full LLM Context (EN)" />
   <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" title="ArchRay Full LLM Context (ZH)" />
   <script type="application/ld+json">{
@@ -76,7 +77,7 @@
       "applicationCategory": "DeveloperApplication",
       "applicationSubCategory": "Architecture visualization and codebase mapping",
       "operatingSystem": "macOS, Linux, Windows",
-      "softwareVersion": "0.7.1",
+      "softwareVersion": "0.8.0",
       "softwareRequirements": "Node.js 20+",
       "datePublished": "2026-11-17",
       "dateModified": "2026-12-10",
@@ -84,7 +85,7 @@
       "image": "https://archray.dev/share-en.png",
       "screenshot": "https://archray.dev/share-en.png",
       "downloadUrl": "https://github.com/loofare/ArchRay/releases/latest",
-      "releaseNotes": "https://github.com/loofare/ArchRay/releases/tag/v0.7.1",
+      "releaseNotes": "https://github.com/loofare/ArchRay/releases/tag/v0.8.0",
       "codeRepository": "https://github.com/loofare/ArchRay",
       "license": "https://opensource.org/license/mit",
       "sameAs": [
@@ -320,7 +321,7 @@
           <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="26" height="26" alt="ArchRay" />
         </span>
         <span class="brand-name">ArchRay</span>
-        <span class="brand-tag">v0.7.1</span>
+        <span class="brand-tag">v0.8.0</span>
       </a>
       <nav class="nav-links" id="primaryNav" aria-label="Open navigation">
         <a href="/">Home</a>
@@ -363,8 +364,8 @@
     <h1>Codebase Onboarding, Health Hotspots &amp; Migration Planning</h1>
     <p class="guide-lead">Understanding a new or legacy repository requires more than boxes and arrows—you need to see execution flows, coupling hotspots with verified line counts, and realistic replacement paths.</p>
     <div class="guide-meta">
-      <span>ArchRay v0.7.1</span>
-      <span><a href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">By David Yin</a></span>
+      <span>ArchRay v0.8.0</span>
+      <span><a href="https://davidyin.dev" target="_blank" rel="author nofollow noopener noreferrer">By David Yin</a></span>
       <span><time datetime="2026-12-10">Updated 2026-12-10</time></span>
       <span>MIT Open Source</span>
     </div>
@@ -373,9 +374,11 @@
       <p>ArchRay equips one <code>.archray/graph.json</code> with three analytical lenses: **Topology** (L0–L9 layers and Flows), **Health Hotspots** (separating <code>measured</code> metrics from <code>≈</code> static estimates), and **Replaceability** (effort/risk diff preview plus copyable AI migration prompts). Inspect them interactively in <code>/demo</code> or on your own repo.</p>
     </section>
     
+    
     <section id="three-lenses">
   <h2>1. Three Diagnostic Lenses on One Verified Graph</h2>
   <p>When onboarding onto an unfamiliar codebase, engineers answer three questions in sequence: &quot;How does traffic flow?&quot;, &quot;Where is the tech debt or risk?&quot;, and &quot;What can we safely swap or modernize?&quot; ArchRay maps all three onto the exact same verified topology:</p>
+  
   
   <figure class="guide-figure">
   <img src="/images/demo-health-en.webp" width="1400" height="840" loading="lazy" decoding="async" alt="ArchRay Health Hotspots lens highlighting the 6,200 LOC order.service.ts critical hotspot and measured vs estimate provenance" />
@@ -401,10 +404,12 @@
   
   
   
+  
 </section>
 <section id="replaceability-migration">
   <h2>3. Previewing Migrations &amp; Handing Off Artifacts</h2>
   <p>Under the Replaceability lens, modules annotated with <code>alternatives</code> let architects compare <code>drop-in</code> OSS alternatives (e.g., Redis → Valkey/Dragonfly, Passport → Keycloak) against <code>managed</code> options (e.g., Passport → Clerk) before writing a line of refactor code:</p>
+  
   
   <figure class="guide-figure">
   <img src="/images/demo-replace-en.webp" width="1400" height="840" loading="lazy" decoding="async" alt="ArchRay Replaceability lens previewing Passport to Clerk migration diff and AI migration prompt" />
@@ -501,8 +506,8 @@ https://archray.dev/demo?projection=3d&amp;lens=replaceability
         <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:pro@archray.dev">pro@archray.dev</a>
       </nav>
-      <span class="footer-copy">Made by <a class="maker" href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">David Yin</a> · MIT Open-Source · 3D/2D Architecture Maps, Health Scores & Security Guard</span>
-      <span class="footer-fn">Local CLI & viewer run 100% offline · Cloud Guard & Playbooks via Pro · Ecosystem: <a class="eco-link" href="https://initarch.com/" target="_blank" rel="noopener">InitArch</a> (Day 0 pre-build architecture) · <a class="eco-link" href="https://llmworth.com/" target="_blank" rel="noopener">LLMWorth</a> (Day 1 LLM API pricing &amp; benchmarks)</span>
+      <span class="footer-copy">Made by <a class="maker" href="https://davidyin.dev" target="_blank" rel="author nofollow noopener noreferrer">David Yin</a> · MIT Open-Source · 3D/2D Architecture Maps, Health Scores & Security Guard</span>
+      <span class="footer-fn">Local CLI & viewer run 100% offline · Cloud Guard & Playbooks via Pro · Ecosystem: <a class="eco-link" href="https://initarch.com/" target="_blank" rel="nofollow noopener">InitArch</a> (Day 0 pre-build architecture) · <a class="eco-link" href="https://llmworth.com/" target="_blank" rel="nofollow noopener">LLMWorth</a> (Day 1 LLM API pricing &amp; benchmarks)</span>
     </div>
   </footer>
   <script src="/guides.js?v=079" defer></script>

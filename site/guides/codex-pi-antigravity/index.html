@@ -38,7 +38,8 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="alternate" type="application/atom+xml" href="https://archray.dev/feed.xml" title="ArchRay Guides & Releases" />
-  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" title="ArchRay LLM Summary (EN)" />
+  <link rel="describedby" type="text/plain" href="https://archray.dev/llms.txt" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/guides/codex-pi-antigravity/index.md" title="Codex, Pi &amp; Antigravity Architecture Guide (ArchRay) (Markdown)" />
   <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-full.txt" title="ArchRay Full LLM Context (EN)" />
   <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" title="ArchRay Full LLM Context (ZH)" />
   <script type="application/ld+json">{
@@ -76,7 +77,7 @@
       "applicationCategory": "DeveloperApplication",
       "applicationSubCategory": "Architecture visualization and codebase mapping",
       "operatingSystem": "macOS, Linux, Windows",
-      "softwareVersion": "0.7.1",
+      "softwareVersion": "0.8.0",
       "softwareRequirements": "Node.js 20+",
       "datePublished": "2026-11-17",
       "dateModified": "2026-12-10",
@@ -84,7 +85,7 @@
       "image": "https://archray.dev/share-en.png",
       "screenshot": "https://archray.dev/share-en.png",
       "downloadUrl": "https://github.com/loofare/ArchRay/releases/latest",
-      "releaseNotes": "https://github.com/loofare/ArchRay/releases/tag/v0.7.1",
+      "releaseNotes": "https://github.com/loofare/ArchRay/releases/tag/v0.8.0",
       "codeRepository": "https://github.com/loofare/ArchRay",
       "license": "https://opensource.org/license/mit",
       "sameAs": [
@@ -321,7 +322,7 @@
           <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="26" height="26" alt="ArchRay" />
         </span>
         <span class="brand-name">ArchRay</span>
-        <span class="brand-tag">v0.7.1</span>
+        <span class="brand-tag">v0.8.0</span>
       </a>
       <nav class="nav-links" id="primaryNav" aria-label="Open navigation">
         <a href="/">Home</a>
@@ -364,8 +365,8 @@
     <h1>Codex, Pi &amp; Antigravity Integration Guide</h1>
     <p class="guide-lead">Standardize codebase architecture maps across engineering teams using OpenAI Codex, Pi, Antigravity, Claude Code, and Cursor with one self-contained <code>.archray/</code> installation.</p>
     <div class="guide-meta">
-      <span>ArchRay v0.7.1</span>
-      <span><a href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">By David Yin</a></span>
+      <span>ArchRay v0.8.0</span>
+      <span><a href="https://davidyin.dev" target="_blank" rel="author nofollow noopener noreferrer">By David Yin</a></span>
       <span><time datetime="2026-12-10">Updated 2026-12-10</time></span>
       <span>MIT Open Source</span>
     </div>
@@ -374,9 +375,11 @@
       <p>Pass <code>codex</code>, <code>pi</code>, <code>antigravity</code>, or <code>all</code> to <code>install.sh</code>. ArchRay writes native host adapters (<code>.agents/skills/archray/SKILL.md</code> for Codex &amp; Pi, <code>.pi/prompts/</code> for Pi, and <code>.agent/skills/archray/</code> for Antigravity) while keeping <code>.archray/graph.json</code>, <code>doctor</code>, <code>update</code>, and <code>uninstall</code> identical across every tool.</p>
     </section>
     
+    
     <section id="hosts">
   <h2>1. Native Triggers &amp; File Paths Across 5 Hosts</h2>
   <p>Each AI coding environment expects skills and prompts in its own convention. ArchRay installs clean, non-overlapping files for whichever hosts your team specifies:</p>
+  
   
   <figure class="guide-figure">
   <img src="/images/pipeline-en-light.svg" width="1120" height="242" loading="lazy" decoding="async" alt="ArchRay 4-stage pipeline: Real Source Repo -&gt; AI Coding Agent (/archray) -&gt; Deterministic ELK -&gt; Offline Single HTML" />
@@ -403,6 +406,7 @@
   
   
   
+  
   <div class="code-block">
   <div class="code-head"><span>Install Codex, Pi, Antigravity, or all 5 hosts</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div>
   <pre><code># Install a specific subset:
@@ -416,6 +420,7 @@ curl -fsSL https://github.com/loofare/ArchRay/releases/latest/download/install.s
 <section id="maint">
   <h2>3. Self-Contained Maintenance: Doctor, Update &amp; Uninstall</h2>
   <p>Every ArchRay installation ships <code>.archray/archray</code> (and <code>.archray\archray.cmd</code> on Windows) so teams never pollute global npm bins:</p>
+  
   
   
   
@@ -476,7 +481,7 @@ curl -fsSL https://github.com/loofare/ArchRay/releases/latest/download/install.s
   <span>Read guide →</span>
 </a>
 <a class="related-link" href="/changelog/">
-  <span>ArchRay Changelog (v0.7.1) &amp; Compatibility</span>
+  <span>ArchRay Changelog (v0.8.0) &amp; Compatibility</span>
   <span>Read guide →</span>
 </a></div>
 </section>
@@ -514,8 +519,8 @@ curl -fsSL https://github.com/loofare/ArchRay/releases/latest/download/install.s
         <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:pro@archray.dev">pro@archray.dev</a>
       </nav>
-      <span class="footer-copy">Made by <a class="maker" href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">David Yin</a> · MIT Open-Source · 3D/2D Architecture Maps, Health Scores & Security Guard</span>
-      <span class="footer-fn">Local CLI & viewer run 100% offline · Cloud Guard & Playbooks via Pro · Ecosystem: <a class="eco-link" href="https://initarch.com/" target="_blank" rel="noopener">InitArch</a> (Day 0 pre-build architecture) · <a class="eco-link" href="https://llmworth.com/" target="_blank" rel="noopener">LLMWorth</a> (Day 1 LLM API pricing &amp; benchmarks)</span>
+      <span class="footer-copy">Made by <a class="maker" href="https://davidyin.dev" target="_blank" rel="author nofollow noopener noreferrer">David Yin</a> · MIT Open-Source · 3D/2D Architecture Maps, Health Scores & Security Guard</span>
+      <span class="footer-fn">Local CLI & viewer run 100% offline · Cloud Guard & Playbooks via Pro · Ecosystem: <a class="eco-link" href="https://initarch.com/" target="_blank" rel="nofollow noopener">InitArch</a> (Day 0 pre-build architecture) · <a class="eco-link" href="https://llmworth.com/" target="_blank" rel="nofollow noopener">LLMWorth</a> (Day 1 LLM API pricing &amp; benchmarks)</span>
     </div>
   </footer>
   <script src="/guides.js?v=079" defer></script>

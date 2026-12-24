@@ -33,7 +33,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="alternate" type="application/atom+xml" href="https://archray.dev/feed.xml" title="ArchRay Guides & Releases" />
-  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms.txt" title="ArchRay LLM Summary (EN)" />
+  <link rel="describedby" type="text/plain" href="https://archray.dev/llms.txt" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/advisories/axios/arc-2026-0106/index.md" title="axios ARC-2026-0106 upgrade advisory — minimum safe versions and impact (Markdown)" />
+  <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-full.txt" title="ArchRay Full LLM Context (EN)" />
   <link rel="alternate" type="text/markdown" href="https://archray.dev/llms-zh.txt" title="ArchRay Full LLM Context (ZH)" />
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -181,7 +183,7 @@
           <img class="brand-logo brand-logo-dark" src="/images/logo-mark-dark.svg" width="26" height="26" alt="ArchRay" />
         </span>
         <span class="brand-name">ArchRay</span>
-        <span class="brand-tag">v0.7.1</span>
+        <span class="brand-tag">v0.8.0</span>
       </a>
       <nav class="nav-links" id="primaryNav" aria-label="Open navigation">
         <a href="/">Home</a>
@@ -270,14 +272,14 @@
 <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-42041" rel="noopener noreferrer">https://nvd.nist.gov/vuln/detail/CVE-2026-42041</a></li></ul>
         </section>
         <section id="next" class="adv-cta-card">
-          <h2>Turn the advisory into an architecture-aware fix</h2>
-          <p>Compute direct / upstream / mustKeep / flows locally, then let a coding agent make the smallest safe upgrade. No source upload.</p>
+          <h2>1-line local CLI scan → Pro/Team PR security gate</h2>
+          <p>Zero LLM API key, zero source upload: check this CVE plus 18 AI/MCP/RLS/Blast-Radius rules locally or in CI, then unlock fresh threat intel and PR blocking with Pro ($19/mo) or Team ($39/mo).</p>
           <div class="code-block">
-  <div class="code-head"><span>local-mcp</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div>
-  <pre><code>npx -y @archray/mcp</code></pre>
+  <div class="code-head"><span>cli-gate</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div>
+  <pre><code>npx -y @archray/cli check --fail-on p0</code></pre>
 </div>
           <div class="adv-cta-actions">
-            <a class="btn-solid" href="/pro/">See Pro & enterprise plans</a>
+            <a class="btn-solid" href="/pro/">Enable Pro/Team CI Gate</a>
             <a class="btn-outline" href="/guides/">Local setup guides</a>
           </div>
         </section>
@@ -315,8 +317,8 @@
         <a href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:pro@archray.dev">pro@archray.dev</a>
       </nav>
-      <span class="footer-copy">Made by <a class="maker" href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">David Yin</a> · MIT Open-Source · 3D/2D Architecture Maps, Health Scores & Security Guard</span>
-      <span class="footer-fn">Local CLI & viewer run 100% offline · Cloud Guard & Playbooks via Pro · Ecosystem: <a class="eco-link" href="https://initarch.com/" target="_blank" rel="noopener">InitArch</a> (Day 0 pre-build architecture) · <a class="eco-link" href="https://llmworth.com/" target="_blank" rel="noopener">LLMWorth</a> (Day 1 LLM API pricing &amp; benchmarks)</span>
+      <span class="footer-copy">Made by <a class="maker" href="https://davidyin.dev" target="_blank" rel="author nofollow noopener noreferrer">David Yin</a> · MIT Open-Source · 3D/2D Architecture Maps, Health Scores & Security Guard</span>
+      <span class="footer-fn">Local CLI & viewer run 100% offline · Cloud Guard & Playbooks via Pro · Ecosystem: <a class="eco-link" href="https://initarch.com/" target="_blank" rel="nofollow noopener">InitArch</a> (Day 0 pre-build architecture) · <a class="eco-link" href="https://llmworth.com/" target="_blank" rel="nofollow noopener">LLMWorth</a> (Day 1 LLM API pricing &amp; benchmarks)</span>
     </div>
   </footer>
   <script src="/guides.js?v=079" defer></script>

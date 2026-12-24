@@ -162,15 +162,19 @@
     var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-cmd]'));
     if (!text) return;
     var commands = {
-      mcp: 'npx -y @archray/mcp',
-      cli: 'curl -fsSL https://archray.dev/install.sh | bash',
-      action: '- uses: loofare/ArchRay@v0.7.1\n  with:\n    api-key: ${{ secrets.ARCHRAY_API_KEY }}\n    project-name: ${{ github.repository }}'
+      cli: 'npx -y @archray/cli check . --fail-on p0',
+      action: '- uses: loofare/ArchRay@v0.8.0\n  with:\n    mode: check\n    fail-on: p0\n    report-file: archray-report.html\n    api-key: ${{ secrets.ARCHRAY_API_KEY }}',
+      mcp: 'npx -y @archray/mcp'
     };
     tabs.forEach(function (tab) {
       tab.addEventListener('click', function () {
         var key = tab.getAttribute('data-cmd');
-        tabs.forEach(function (t) { t.classList.toggle('is-active', t === tab); });
-        text.textContent = commands[key] || commands.mcp;
+        tabs.forEach(function (t) {
+          var active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        text.textContent = commands[key] || commands.cli;
         if (copy) copy.textContent = copy.getAttribute('data-label') || 'Copy';
       });
     });
