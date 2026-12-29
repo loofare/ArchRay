@@ -30,6 +30,7 @@ ArchRay 已核验的 npm、PyPI 与 Docker 安全升级情报：P0/P1/P2 紧急�
 - [P0 · 紧急 PyPI → 0.3.81 查看 → langchain-core · ARC-2026-0121 LangChain Core 的 dumps/dumpd 未转义用户可控字典中的内部 lc 键，经 load/loads 可注入任意对象并提取环境变量密钥。升级到 0.3.81 或 1.2.5，并禁止不可信输入直接进入序列化边界。 CVE-2025-68664 · GHSA-c67j-w6g6-q2cm核验于 2026-12-10](https://archray.dev/zh/advisories/langchain/arc-2026-0121/)
 - [P0 · 紧急 npm → 15.5.28 查看 → next · ARC-2026-0122 Next.js Image Optimization 在 glibc Linux 上处理恶意 SVG 可触发上游图像库内存漏洞，导致未鉴权远程代码执行。升级到 15.5.28 或 16.4.1，并确保 sharp >=0.35.5 或关闭 dangerouslyAllowSVG。 GHSA-2464-fhr4-w9xw核验于 2026-12-10](https://archray.dev/zh/advisories/nextjs/arc-2026-0122/)
 - [P0 · 紧急 npm → 7.2.8 查看 → astro · ARC-2026-0123 Astro 默认 Sharp 图像服务底层 libheif 优化恶意 AVIF 图片可触发远程代码执行，CVSS 9.8。升级到 7.2.8，并确保 sharp >=0.35.4 或关闭不可信远程图片优化。 GHSA-26w7-cxv4-gfx2核验于 2026-12-10](https://archray.dev/zh/advisories/astro/arc-2026-0123/)
+- [P1 · 重要 PyPI → 5.2.20 查看 → django · ARC-2026-0125 Django 的 range 与 in 查找在查询涉及包含百分号（%）的别名或键转换（且 __range 误传超过两个值或 __in 配合 bilateral transform）时存在 SQL 注入漏洞。受影响版本为 5.2（<5.2.20）、6.0（<6.0.11）和 6.1（<6.1.4）；更早的不受支持系列（5.1.x、5.0.x、4.2.x）未经评估，也可能受影响。请升级至对应分支的 5.2.20 / 6.0.11 / 6.1.4，并注意升级后 range 查询必须恰好传入两个边界值。 CVE-2026-132092 · GHSA-c7wh-8726-4mmj核验于 2026-12-29](https://archray.dev/zh/advisories/django/arc-2026-0125/)
 
 没有匹配的情报，试试清除搜索或切换筛选。
 

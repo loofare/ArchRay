@@ -322,5 +322,12 @@
     <updated>2026-12-10T00:00:00Z</updated>
     <summary>Astro&#39;s default Sharp image service can trigger remote code execution through libheif when optimizing a malicious AVIF image (CVSS 9.8). Upgrade to 7.2.8 and ensure sharp &gt;=0.35.4 or disable remote optimization for untrusted images.</summary>
   </entry>
+  <entry>
+    <title>django ARC-2026-0125</title>
+    <link href="https://archray.dev/advisories/django/arc-2026-0125/" />
+    <id>https://archray.dev/advisories/django/arc-2026-0125/</id>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>Django&#39;s range and in lookups are vulnerable to SQL injection in queries involving aliases or key transforms containing percent signs (requiring more than two RHS values for __range, or a bilateral transform for __in). Affected branches are 5.2 (&lt;5.2.20), 6.0 (&lt;6.0.11), and 6.1 (&lt;6.1.4); older unsupported series (5.1.x, 5.0.x, 4.2.x) were not evaluated and may also be affected. Upgrade to 5.2.20 / 6.0.11 / 6.1.4 and note that range lookups now strictly require exactly two boundary values.</summary>
+  </entry>
   <!-- advisories:end -->
 </feed>

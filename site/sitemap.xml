@@ -762,6 +762,8 @@
   <url><loc>https://archray.dev/zh/advisories/nextjs/arc-2026-0122/</loc></url>
   <url><loc>https://archray.dev/advisories/astro/arc-2026-0123/</loc></url>
   <url><loc>https://archray.dev/zh/advisories/astro/arc-2026-0123/</loc></url>
+  <url><loc>https://archray.dev/advisories/django/arc-2026-0125/</loc></url>
+  <url><loc>https://archray.dev/zh/advisories/django/arc-2026-0125/</loc></url>
   <url><loc>https://archray.dev/pro/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://archray.dev/zh/pro/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://archray.dev/ja/pro/</loc><lastmod>2026-12-24</lastmod></url>

@@ -139,7 +139,7 @@
     {
       "@type": "ItemList",
       "@id": "https://archray.dev/zh/advisories/#itemlist",
-      "numberOfItems": 23,
+      "numberOfItems": 24,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -278,6 +278,12 @@
           "position": 23,
           "name": "astro ARC-2026-0123",
           "url": "https://archray.dev/zh/advisories/astro/arc-2026-0123/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 24,
+          "name": "django ARC-2026-0125",
+          "url": "https://archray.dev/zh/advisories/django/arc-2026-0125/"
         }
       ]
     }
@@ -344,12 +350,12 @@
     <h1>安全升级情报</h1>
     <p class="guide-lead">ArchRay 已核验的 npm、PyPI 与 Docker 安全升级情报：P0/P1/P2 紧急度、分支最小安全版本、CVE/GHSA/KEV/EPSS 信号与官方来源。</p>
     <div class="adv-stats">
-      <div class="adv-stat"><strong>23</strong><span>已核验情报</span></div>
+      <div class="adv-stat"><strong>24</strong><span>已核验情报</span></div>
       <div class="adv-stat"><strong>9</strong><span>P0 紧急</span></div>
-      <div class="adv-stat"><strong>13</strong><span>P1 重要</span></div>
+      <div class="adv-stat"><strong>14</strong><span>P1 重要</span></div>
       <div class="adv-stat"><strong>3</strong><span>生态</span></div>
     </div>
-    <div class="adv-freshness"><span class="adv-live-dot" aria-hidden="true"></span>7 大官方源每日 08:30 自动同步 · P0 紧急快车道实时插播<span class="adv-freshness-date">最近更新 2026-12-10</span></div>
+    <div class="adv-freshness"><span class="adv-live-dot" aria-hidden="true"></span>7 大官方源每日 08:30 自动同步 · P0 紧急快车道实时插播<span class="adv-freshness-date">最近更新 2026-12-29</span></div>
     <label class="adv-search"><span>搜索</span><input id="advSearch" type="search" autocomplete="off" placeholder="包名 / CVE / GHSA / ARC-ID" /></label>
     <div class="adv-filters" role="group" aria-label="搜索">
       <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">全部</button>
@@ -359,7 +365,7 @@
       <button type="button" class="filter-btn" data-filter="pypi" aria-pressed="false">PyPI</button>
       <button type="button" class="filter-btn" data-filter="docker" aria-pressed="false">Docker</button>
     </div>
-    <ul class="adv-list" id="advList" data-live-feed="https://mcp.archray.dev/v1/feed.json" data-fallback-feed="/advisories/feed.json" data-locale="zh-CN" data-static-updated="2026-12-10"><li class="adv-item" data-advisory="ARC-2026-0101" data-urgency="p0" data-eco="npm">
+    <ul class="adv-list" id="advList" data-live-feed="https://mcp.archray.dev/v1/feed.json" data-fallback-feed="/advisories/feed.json" data-locale="zh-CN" data-static-updated="2026-12-29"><li class="adv-item" data-advisory="ARC-2026-0101" data-urgency="p0" data-eco="npm">
         <a href="/zh/advisories/nextjs/arc-2026-0101/" class="adv-row" aria-label="next ARC-2026-0101">
           <div class="adv-row-head">
             <span class="sev-badge is-p0">P0 · 紧急</span>
@@ -656,6 +662,19 @@
           <h2 class="adv-row-title">astro · ARC-2026-0123</h2>
           <p class="adv-row-summary">Astro 默认 Sharp 图像服务底层 libheif 优化恶意 AVIF 图片可触发远程代码执行，CVSS 9.8。升级到 7.2.8，并确保 sharp &gt;=0.35.4 或关闭不可信远程图片优化。</p>
           <div class="adv-row-meta"><span>GHSA-26w7-cxv4-gfx2</span><span>核验于 2026-12-10</span></div>
+        </a>
+      </li>
+<li class="adv-item" data-advisory="ARC-2026-0125" data-urgency="p1" data-eco="pypi">
+        <a href="/zh/advisories/django/arc-2026-0125/" class="adv-row" aria-label="django ARC-2026-0125">
+          <div class="adv-row-head">
+            <span class="sev-badge is-p1">P1 · 重要</span>
+            <span class="eco-badge">PyPI</span>
+            <span class="ver-badge">→ 5.2.20</span>
+            <span class="adv-row-arrow" aria-hidden="true">查看 →</span>
+          </div>
+          <h2 class="adv-row-title">django · ARC-2026-0125</h2>
+          <p class="adv-row-summary">Django 的 range 与 in 查找在查询涉及包含百分号（%）的别名或键转换（且 __range 误传超过两个值或 __in 配合 bilateral transform）时存在 SQL 注入漏洞。受影响版本为 5.2（&lt;5.2.20）、6.0（&lt;6.0.11）和 6.1（&lt;6.1.4）；更早的不受支持系列（5.1.x、5.0.x、4.2.x）未经评估，也可能受影响。请升级至对应分支的 5.2.20 / 6.0.11 / 6.1.4，并注意升级后 range 查询必须恰好传入两个边界值。</p>
+          <div class="adv-row-meta"><span>CVE-2026-132092 · GHSA-c7wh-8726-4mmj</span><span>核验于 2026-12-29</span></div>
         </a>
       </li></ul>
     <p class="adv-empty" id="advEmpty" hidden>没有匹配的情报，试试清除搜索或切换筛选。</p>

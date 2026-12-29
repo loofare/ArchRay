@@ -130,4 +130,6 @@ Verified branch-level minimum safe versions and vulnerability signals for npm, P
 - https://archray.dev/zh/advisories/nextjs/arc-2026-0122/
 - https://archray.dev/advisories/astro/arc-2026-0123/
 - https://archray.dev/zh/advisories/astro/arc-2026-0123/
+- https://archray.dev/advisories/django/arc-2026-0125/
+- https://archray.dev/zh/advisories/django/arc-2026-0125/
 <!-- advisories:end -->

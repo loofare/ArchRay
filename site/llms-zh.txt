@@ -149,4 +149,6 @@ AI 项目上线与 PR 级安全/供应链门禁、云端威胁情报快照与可
 - https://archray.dev/zh/advisories/nextjs/arc-2026-0122/
 - https://archray.dev/advisories/astro/arc-2026-0123/
 - https://archray.dev/zh/advisories/astro/arc-2026-0123/
+- https://archray.dev/advisories/django/arc-2026-0125/
+- https://archray.dev/zh/advisories/django/arc-2026-0125/
 <!-- advisories:end -->
