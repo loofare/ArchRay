@@ -12191,7 +12191,88 @@ function isPlaceholderValue(val) {
   if (!cleaned || cleaned.length < 6) return true;
   if (PLACEHOLDER_RE.test(cleaned)) return true;
   if (/^(?:sk|pk|rk)_(?:test|example|demo|dummy)_/i.test(cleaned)) return true;
-  if (/(?:example|placeholder|changeme|your_key|your-api-key|redacted|dummy)/i.test(cleaned)) return true;
+  if (/(?:example|placeholder|changeme|your[_-]?key|your[-_]api[-_]key|your[_-]personal[_-]|access[_-]?token[_-]?here|my[_-]?api[_-]?key|toaccessmy|redacted|dummy|sample[_-]?key|test[_-]?token|fake[_-]?key|insert[_-]?key|replace[_-]?with|xxx{2,}|000{3,})/i.test(cleaned)) {
+    return true;
+  }
+  if (/^(?:github_pat|ghp|gho|ghu|ghs|sk|pk|rk|hf|gsk|r8)[_-](?:your|my|test|fake|demo|sample|example)[_-]/i.test(cleaned)) {
+    return true;
+  }
+  if (/^sk-(?:my|your|test|fake|demo|sample|example)[A-Z][A-Za-z]+$/.test(cleaned)) {
+    return true;
+  }
+  return false;
+}
+function isUiPlaceholderContext(line, matchIndex) {
+  const before = line.slice(0, matchIndex);
+  if (/(?:aria-)?placeholder\s*=\s*(?:["'`]|\{\s*["'`])[^"'`]*$/i.test(before)) return true;
+  if (/\bplaceholder\s*:\s*["'`][^"'`]*$/i.test(before)) return true;
+  return false;
+}
+function isSanitizerUnicodeContext(line) {
+  if (/(?:lstrip|rstrip|strip|replace|replaceAll|trim|re\.sub|RegExp)\s*\([^)]*[\u200B-\u200F\uFEFF]/i.test(line)) {
+    return true;
+  }
+  if (/\/[^\n/]*\\p\{Extended_Pictographic\}[^\n/]*\/[a-z]*\b/.test(line)) {
+    return true;
+  }
+  if (/\[[^\]]*\\(?:t|n|r|f|s)[^\]]*\uFEFF[^\]]*\]/.test(line)) {
+    return true;
+  }
+  return false;
+}
+function collectWorkspacePackages(files) {
+  const hasWorkspaceRoot = files.some((f) => {
+    const rel4 = f.path.replace(/\\/g, "/");
+    if (rel4 === "pnpm-workspace.yaml" || rel4 === "pnpm-workspace.yml" || rel4 === "lerna.json") return true;
+    if (rel4 === "package.json") {
+      try {
+        const pkg = JSON.parse(f.content);
+        return Array.isArray(pkg.workspaces) || Array.isArray(pkg.workspaces?.packages);
+      } catch {
+        return false;
+      }
+    }
+    return false;
+  });
+  const localPackages = /* @__PURE__ */ new Set();
+  if (!hasWorkspaceRoot) return localPackages;
+  for (const f of files) {
+    const rel4 = f.path.replace(/\\/g, "/");
+    if (rel4 === "package.json" || !rel4.endsWith("/package.json")) continue;
+    try {
+      const subPkg = JSON.parse(f.content);
+      if (typeof subPkg.name === "string" && subPkg.name.trim()) {
+        localPackages.add(subPkg.name.trim().toLowerCase());
+      }
+    } catch {
+    }
+  }
+  return localPackages;
+}
+function hasSupabaseOrPostgrestSurface(files) {
+  for (const file of files) {
+    const rel4 = file.path.replace(/\\/g, "/");
+    const lower = rel4.toLowerCase();
+    if (/(?:^|\/)supabase\/(?:config\.toml|migrations\/)/i.test(lower)) return true;
+    const base = lower.split("/").pop() ?? "";
+    const content = file.content ?? "";
+    if (base === "package.json" || base === "pyproject.toml" || base === "requirements.txt" || base === "go.mod" || base === "cargo.toml") {
+      if (/(?:@supabase\/(?:supabase-js|ssr|auth-helpers|postgrest-js)|"supabase"\s*:|\bsupabase(?:-py)?\b|\bpostgrest\b)/i.test(content)) {
+        return true;
+      }
+    }
+    if (!isHumanDocPath(rel4)) {
+      if (/\b(?:NEXT_PUBLIC_SUPABASE_|VITE_SUPABASE_|PUBLIC_SUPABASE_|EXPO_PUBLIC_SUPABASE_|NUXT_PUBLIC_SUPABASE_|SUPABASE_ANON_KEY|SUPABASE_SERVICE_ROLE_KEY)\b/.test(content)) {
+        return true;
+      }
+      if (/from\s+['"]@supabase\/(?:supabase-js|ssr|auth-helpers)/i.test(content)) {
+        return true;
+      }
+      if (lower.endsWith(".sql") && /\b(?:ENABLE\s+ROW\s+LEVEL\s+SECURITY|CREATE\s+POLICY|auth\.uid\(\)|auth\.role\(\)|TO\s+(?:anon|authenticated)\b)/i.test(content)) {
+        return true;
+      }
+    }
+  }
   return false;
 }
 function isAiInstructionPath(relPath) {
@@ -12413,9 +12494,11 @@ function evaluateSupabaseMigrations(files, findings, seen) {
       }
     }
   }
+  const hasSupabaseSurface = hasSupabaseOrPostgrestSurface(files);
   let rlsCount = 0;
   for (const state of tables.values()) {
     if (state.rlsEnabled) rlsCount += 1;
+    if (!hasSupabaseSurface) continue;
     if (!state.rlsEnabled) {
       addFinding(findings, seen, {
         rule_id: "ARC-AI-014",
@@ -12520,6 +12603,7 @@ function evaluateAiSecurity(files, opts = {}) {
   const aiInstructionFiles = [];
   const gitignoreFile = files.find((f) => f.path.replace(/\\/g, "/") === ".gitignore");
   const envIgnored = gitignoreFile ? gitignoreProtectsEnv(gitignoreFile.content) : false;
+  const workspacePackages = collectWorkspacePackages(files);
   let hasAiSurface = false;
   let hasSensitiveRepoSurface = false;
   let hasGuardrailBoundary = false;
@@ -12568,17 +12652,21 @@ function evaluateAiSecurity(files, opts = {}) {
     const midBomIdx = isLocaleFile ? -1 : stegoScanText.indexOf("\uFEFF", 1);
     if (stegoMatch || midBomIdx !== -1) {
       const idx = stegoMatch ? stegoMatch.index : midBomIdx;
-      addFinding(findings, seen, {
-        rule_id: "ARC-AI-008",
-        severity: "P0",
-        file: rel4,
-        line: lineNumberForOffset(content, idx),
-        message: "Hidden zero-width, bidirectional override, or Unicode tag characters detected (possible steganographic prompt injection).",
-        remediation: "Strip all invisible Unicode control characters (U+200B..U+2069, U+E0000..U+E007F, mid-file U+FEFF) and inspect the diff.",
-        evidence: { matched: `invisible-unicode@offset:${idx}`, snippet: "[invisible Unicode control character sequence]" },
-        isHumanDoc: humanDoc,
-        downgradeInHumanDoc: "P1"
-      });
+      const hitLineNum = lineNumberForOffset(content, idx);
+      const hitLine = lineAt(lines, hitLineNum - 1);
+      if (!isSanitizerUnicodeContext(hitLine)) {
+        addFinding(findings, seen, {
+          rule_id: "ARC-AI-008",
+          severity: "P0",
+          file: rel4,
+          line: hitLineNum,
+          message: "Hidden zero-width, bidirectional override, or Unicode tag characters detected (possible steganographic prompt injection).",
+          remediation: "Strip all invisible Unicode control characters (U+200B..U+2069, U+E0000..U+E007F, mid-file U+FEFF) and inspect the diff.",
+          evidence: { matched: `invisible-unicode@offset:${idx}`, snippet: "[invisible Unicode control character sequence]" },
+          isHumanDoc: humanDoc,
+          downgradeInHumanDoc: "P1"
+        });
+      }
     }
     for (let i = 0; i < lines.length; i += 1) {
       const line = lineAt(lines, i);
@@ -12589,6 +12677,7 @@ function evaluateAiSecurity(files, opts = {}) {
         while ((sm = pat.re.exec(line)) !== null) {
           const raw = sm[0];
           if (isPlaceholderValue(raw)) continue;
+          if (isUiPlaceholderContext(line, sm.index)) continue;
           const isStubDocPem = proseHumanDoc && pat.name === "Private key PEM" && !/[A-Za-z0-9+/=]{48,}/.test(`${lineAt(lines, i + 1)}
 ${lineAt(lines, i + 2)}`);
           addFinding(findings, seen, {
@@ -12658,7 +12747,8 @@ ${lineAt(lines, i + 2)}`);
         const key = kv[1];
         const val = kv[2].trim();
         if (isPlaceholderValue(val)) continue;
-        const looksSensitive = /(?:KEY|SECRET|TOKEN|PASSWORD|PASS|DATABASE_URL|CONNECTION_STRING|WEBHOOK)/i.test(key);
+        const isMetadataKey = /_(?:TYPE|MODE|METHOD|NAME|HEADER|PREFIX|URL|HOST|PORT|ENABLED|DISABLED|TIMEOUT|TTL|EXPIRES|FORMAT|ALGO|ALGORITHM|PROVIDER|SCOPE|SCOPES|ENV|REGION|PROJECT|ID|VERSION|MODEL)$/i.test(key);
+        const looksSensitive = !isMetadataKey && /(?:KEY|SECRET|TOKEN|PASSWORD|PASS|DATABASE_URL|CONNECTION_STRING|WEBHOOK)/i.test(key);
         if (looksSensitive && (!envIgnored || file.trackedInGit)) {
           addFinding(findings, seen, {
             rule_id: "ARC-AI-003",
@@ -12712,9 +12802,15 @@ ${lineAt(lines, i + 2)}`);
           evidence: { matched: "CORS * + credentials:true", snippet: "Access-Control-Allow-Origin: * with credentials: true" }
         });
       }
-      const isAiRoute = /(?:^|\/)(?:api|routes)\/(?:chat|ai|completion|generate|agent|assistant)/i.test(rel4) || /route\.[jt]s$/.test(rel4) && /(?:openai|anthropic|generateText|streamText|createChatCompletion)/i.test(content);
+      const isNonHandlerFile = /\.(?:tsx|jsx|vue|svelte|css|scss|md|json)$/i.test(rel4) || /(?:^|\/)(?:ui|frontend|client|components)\//i.test(rel4) || /(?:^|\/)(?:schema|schemas|types|constants|utils|helpers)\.[cm]?[jt]s$/i.test(rel4) || /(?:^|\/)lib\/\.server\/api\//i.test(rel4);
+      const invokesLlmSdk = /(?:\b(?:openai|anthropic)\b|generateText|streamText|generateObject|streamObject|createChatCompletion|createCompletion|@ai-sdk\/|GoogleGenerativeAI|BedrockRuntime|ChatOpenAI|ChatAnthropic)/i.test(
+        content
+      );
+      const isAiRoute = !isNonHandlerFile && invokesLlmSdk && (/(?:^|\/)(?:api|routes)\/(?:chat|ai|completion|generate|agent|assistant)/i.test(rel4) || /route\.[cm]?[jt]s$/.test(rel4));
       if (isAiRoute) {
-        const hasAuthOrLimit = /(?:getServerSession|getSession|auth\(|requireAuth|verifyToken|jwt\.verify|supabase\.auth\.getUser|ratelimit|rateLimit|x-api-key|authorization)/i.test(content);
+        const hasAuthOrLimit = /(?:getServerSession|getSession|auth\(|requireAuth|verifyToken|jwt\.verify|supabase\.auth\.getUser|ratelimit|rateLimit|withSecurity|checkRateLimit|x-api-key|authorization)/i.test(
+          content
+        );
         if (!hasAuthOrLimit) {
           addFinding(findings, seen, {
             rule_id: "ARC-AI-005",
@@ -12884,7 +12980,8 @@ ${lineAt(lines, i + 2)}`);
           const isAiPkg = /^(?:@modelcontextprotocol\/|mcp$|openai$|@anthropic-ai\/|langchain|@langchain\/|ai$|llamaindex|@supabase\/)/.test(depName);
           if (isAiPkg) {
             hasAiSurface = true;
-            if (depVer === "*" || depVer === "latest" || depVer === "next") {
+            const isInternalWorkspaceRef = (depVer === "*" || depVer.startsWith("workspace:")) && workspacePackages.has(depName.toLowerCase());
+            if (!isInternalWorkspaceRef && (depVer === "*" || depVer === "latest" || depVer === "next")) {
               addFinding(findings, seen, {
                 rule_id: "ARC-AI-012",
                 severity: "P1",
@@ -12931,7 +13028,8 @@ ${lineAt(lines, i + 2)}`);
       });
     } else {
       const pipeRceRe = /(?:(?:curl|wget)\s+[^\n|]{4,}\|\s*(?:sh|bash|zsh)\b|base64\s+(?:-d|--decode)[^\n|]*\|\s*(?:sh|bash|zsh)\b)/i;
-      const pipeMatch = pipeRceRe.exec(content);
+      const pipeScanContent = !aiInstr && /\.(?:sh|bash|zsh|py)$/i.test(rel4) ? content.replace(/^[ \t]*#.*$/gm, (m) => " ".repeat(m.length)).replace(/^[ \t]*(?:echo|printf)\s+["'][^\n]*["']\s*$/gm, (m) => " ".repeat(m.length)) : content;
+      const pipeMatch = pipeRceRe.exec(pipeScanContent);
       if (pipeMatch) {
         const isExecShellSurface = aiInstr || /\.(?:sh|bash|zsh)$/i.test(rel4) || base === "Makefile" || base === "Dockerfile" || /^\.github\/workflows\/.+\.ya?ml$/i.test(rel4);
         const invokesShellApi = /\b(?:exec|execSync|spawn|spawnSync|os\.system|subprocess\.(?:run|Popen))\b/.test(content);
@@ -13667,7 +13765,7 @@ async function runCheck(projectPath, options = {}) {
 }
 
 // cli/src/scan/sarif.ts
-var SARIF_TOOL_VERSION = true ? "0.8.0" : "0.7.1";
+var SARIF_TOOL_VERSION = true ? "0.8.1" : "0.7.1";
 function sarifLevel(sev) {
   if (sev === "P0" || sev === "P0_URGENT") return "error";
   if (sev === "P1" || sev === "P1_IMPORTANT") return "warning";
@@ -13860,7 +13958,7 @@ function renderMarkdownReport(result) {
     `- **SQL Migrations**: ${cap.database_migrations.files} files \xB7 ${cap.database_migrations.tables_created} tables \xB7 ${cap.database_migrations.rls_enabled} RLS enabled \xB7 ${cap.database_migrations.policies_defined} policies`,
     "",
     `---`,
-    `*Verified locally by [ArchRay v0.8.0](https://archray.dev/) \u2014 Zero-Upload AI Code, MCP Supply-Chain & Architecture Security Gate (\`npx -y @archray/cli check --fail-on p0\`).*`,
+    `*Verified locally by [ArchRay v0.8.1](https://archray.dev/) \u2014 Zero-Upload AI Code, MCP Supply-Chain & Architecture Security Gate (\`npx -y @archray/cli check --fail-on p0\`).*`,
     ""
   );
   return lines.join("\n");
@@ -13966,7 +14064,7 @@ function renderHtmlReport(result) {
     <li><strong>SQL Migrations:</strong> ${cap.database_migrations.files} files \xB7 ${cap.database_migrations.tables_created} tables \xB7 ${cap.database_migrations.rls_enabled} RLS enabled \xB7 ${cap.database_migrations.policies_defined} policies</li>
   </ul>
   <footer>
-    <span>Verified locally by <a href="https://archray.dev/">ArchRay v0.8.0</a> \xB7 Zero-Upload AI Code, MCP &amp; Architecture Security Gate (Redaction-First).</span>
+    <span>Verified locally by <a href="https://archray.dev/">ArchRay v0.8.1</a> \xB7 Zero-Upload AI Code, MCP &amp; Architecture Security Gate (Redaction-First).</span>
     <span><code>npx -y @archray/cli check --fail-on p0</code> \xB7 Print / Save as PDF ready</span>
   </footer>
 </div>
@@ -14606,7 +14704,7 @@ async function auditAiSecurityTool(input) {
 }
 
 // cli/src/mcp/server.ts
-var VERSION = true ? "0.8.0" : "dev";
+var VERSION = true ? "0.8.1" : "dev";
 var SUPPORTED_PROTOCOLS = ["2025-03-26", "2024-11-05"];
 var LATEST_PROTOCOL = "2025-03-26";
 var error = (id, code, message, data) => ({
@@ -15169,7 +15267,7 @@ function compareVersions2(a, b) {
 
 // cli/src/main.ts
 var root = resolve10(dirname8(fileURLToPath2(import.meta.url)), "../..");
-var VERSION2 = true ? "0.8.0" : "dev";
+var VERSION2 = true ? "0.8.1" : "dev";
 var HELP = `ArchRay v${VERSION2}
 
 Usage: archray <command> [options]

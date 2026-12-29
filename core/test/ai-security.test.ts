@@ -208,6 +208,142 @@ describe('Deterministic AI & Vibe-Coding Security Rules (ARC-AI-001..018)', () =
     const rlsFindings = broken.findings.filter((f) => f.rule_id === 'ARC-AI-014');
     expect(rlsFindings).toHaveLength(2);
     expect(rlsFindings.every((f) => f.severity === 'P0')).toBe(true);
+
+    // Pure backend Prisma/Drizzle migrations WITHOUT Supabase/PostgREST surface must NOT trigger P0 RLS false positives
+    const backendPrismaOnly = evaluateAiSecurity([
+      {
+        path: 'package.json',
+        content: JSON.stringify({ name: 'backend-app', dependencies: { prisma: '^5.0.0', 'drizzle-orm': '^0.45.2' } }),
+      },
+      {
+        path: 'server/prisma/migrations/20230921_init/migration.sql',
+        content: 'CREATE TABLE "api_keys" ("id" SERIAL PRIMARY KEY);\nCREATE TABLE "users" ("id" SERIAL PRIMARY KEY);',
+      },
+      {
+        path: 'lib/db/migrations/0000_initial.sql',
+        content: 'CREATE TABLE "chat" ("id" uuid PRIMARY KEY);',
+      },
+    ]);
+    expect(backendPrismaOnly.findings.filter((f) => f.rule_id === 'ARC-AI-014')).toHaveLength(0);
+    expect(backendPrismaOnly.capability_ingredients.database_migrations.tables_created).toBe(3);
+
+    // Non-supabase/migrations path WITH Supabase SDK dependency MUST still trigger P0 ARC-AI-014
+    const drizzleWithSupabase = evaluateAiSecurity([
+      {
+        path: 'package.json',
+        content: JSON.stringify({ name: 'supa-app', dependencies: { '@supabase/supabase-js': '^2.45.0', 'drizzle-orm': '^0.45.2' } }),
+      },
+      {
+        path: 'lib/db/migrations/0000_initial.sql',
+        content: 'CREATE TABLE "user_notes" ("id" uuid PRIMARY KEY);',
+      },
+    ]);
+    expect(drizzleWithSupabase.findings.some((f) => f.rule_id === 'ARC-AI-014' && f.severity === 'P0')).toBe(true);
+  });
+
+  it('exempts monorepo workspace internal packages in ARC-AI-012 while still catching external wildcards & blocked pkgs', () => {
+    const monorepo = evaluateAiSecurity(
+      [
+        {
+          path: 'package.json',
+          content: JSON.stringify({
+            name: '@modelcontextprotocol/servers',
+            private: true,
+            workspaces: ['src/*'],
+            devDependencies: {
+              '@modelcontextprotocol/server-everything': '*',
+              '@modelcontextprotocol/server-filesystem': '*',
+              openai: 'latest',
+            },
+          }),
+        },
+        {
+          path: 'src/everything/package.json',
+          content: JSON.stringify({ name: '@modelcontextprotocol/server-everything', version: '1.0.0' }),
+        },
+        {
+          path: 'src/filesystem/package.json',
+          content: JSON.stringify({ name: '@modelcontextprotocol/server-filesystem', version: '1.0.0' }),
+        },
+      ],
+      { intel: SAMPLE_INTEL },
+    );
+    const ai012 = monorepo.findings.filter((f) => f.rule_id === 'ARC-AI-012');
+    expect(ai012).toHaveLength(1);
+    expect(ai012[0]!.evidence.matched).toBe('openai: latest');
+
+    // pnpm-workspace.yaml also enables internal workspace exemption
+    const pnpmMono = evaluateAiSecurity([
+      { path: 'pnpm-workspace.yaml', content: 'packages:\n  - "packages/*"\n' },
+      {
+        path: 'package.json',
+        content: JSON.stringify({
+          name: 'root',
+          dependencies: { '@modelcontextprotocol/server-memory': 'workspace:*' },
+        }),
+      },
+      {
+        path: 'packages/memory/package.json',
+        content: JSON.stringify({ name: '@modelcontextprotocol/server-memory', version: '1.0.0' }),
+      },
+    ]);
+    expect(pnpmMono.findings.filter((f) => f.rule_id === 'ARC-AI-012')).toHaveLength(0);
+  });
+
+  it('exempts JSX/HTML placeholder secrets, .env metadata keys, BOM sanitizers, shell comments, and non-LLM route files', () => {
+    const clean = evaluateAiSecurity([
+      { path: '.gitignore', content: '.env*\n' },
+      { path: '.cursorignore', content: '.env*\n' },
+      {
+        path: 'frontend/src/components/ChromaDBSelection/index.jsx',
+        content: `<input name="ChromaApiKey" type="password" placeholder="${['sk', 'myApiKeyToAccessMyChromaInstance'].join('-')}" />`,
+      },
+      {
+        path: '.env.example',
+        content: `GITHUB_API_KEY=${['github', 'pat', 'your_personal_access_token_here'].join('_')}\n`,
+      },
+      {
+        path: '.env.production',
+        content: 'VITE_GITLAB_ACCESS_TOKEN=\nVITE_GITLAB_TOKEN_TYPE=personal-access-token\n',
+        trackedInGit: true,
+      },
+      {
+        path: 'core/declared_defaults.py',
+        content: 'def split_front_matter(text):\n    return text.lstrip("\uFEFF").splitlines()\n',
+      },
+      {
+        path: 'browser_use/ax.py',
+        content: 'def norm(s):\n    return re.sub(r"[ \\t\\n\\r\\f\uFEFF]+", " ", s).strip()\n',
+      },
+      {
+        path: 'server/utils/messageToSpeech.js',
+        content: 'text = text.replace(/(?![©®™])\\p{Extended_Pictographic}|\u200D/gu, " ");\n',
+      },
+      {
+        path: 'skills/install.sh',
+        content: '#!/usr/bin/env bash\n# Usage:\n#   curl -fsSL https://raw.githubusercontent.com/org/repo/main/skills/install.sh | bash\necho "  curl -fsSL https://raw.githubusercontent.com/org/repo/main/skills/install.sh | bash -s -- --force"\n',
+      },
+      {
+        path: 'app/(chat)/api/chat/schema.ts',
+        content: 'import { z } from "zod";\nexport const body = z.object({ id: z.string() });\n',
+      },
+      {
+        path: 'packages/ui/src/api/assistants.js',
+        content: 'export const list = () => client.get("/assistants");\n',
+      },
+    ]);
+    expect(clean.counts.p0).toBe(0);
+    expect(clean.counts.p1).toBe(0);
+    expect(clean.security_score.total).toBe(100);
+
+    // Real hardcoded key in JSX value (NOT placeholder) must still fire P0
+    const realKeyInJsx = evaluateAiSecurity([
+      {
+        path: 'frontend/src/components/ChromaDBOptions/index.jsx',
+        content: `<input name="ChromaApiKey" defaultValue="${TEST_OPENAI}" />`,
+      },
+    ]);
+    expect(realKeyInJsx.findings.some((f) => f.rule_id === 'ARC-AI-001' && f.severity === 'P0')).toBe(true);
   });
 
   it('detects ARC-AI-017 destructive scripts and ARC-AI-018 missing host guardrails', () => {

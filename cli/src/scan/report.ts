@@ -104,7 +104,7 @@ export function renderMarkdownReport(result: CheckResult): string {
     `- **SQL Migrations**: ${cap.database_migrations.files} files · ${cap.database_migrations.tables_created} tables · ${cap.database_migrations.rls_enabled} RLS enabled · ${cap.database_migrations.policies_defined} policies`,
     '',
     `---`,
-    `*Verified locally by [ArchRay v0.8.0](https://archray.dev/) — Zero-Upload AI Code, MCP Supply-Chain & Architecture Security Gate (\`npx -y @archray/cli check --fail-on p0\`).*`,
+    `*Verified locally by [ArchRay v0.8.1](https://archray.dev/) — Zero-Upload AI Code, MCP Supply-Chain & Architecture Security Gate (\`npx -y @archray/cli check --fail-on p0\`).*`,
     '',
   );
 
@@ -222,7 +222,7 @@ export function renderHtmlReport(result: CheckResult): string {
     <li><strong>SQL Migrations:</strong> ${cap.database_migrations.files} files · ${cap.database_migrations.tables_created} tables · ${cap.database_migrations.rls_enabled} RLS enabled · ${cap.database_migrations.policies_defined} policies</li>
   </ul>
   <footer>
-    <span>Verified locally by <a href="https://archray.dev/">ArchRay v0.8.0</a> · Zero-Upload AI Code, MCP &amp; Architecture Security Gate (Redaction-First).</span>
+    <span>Verified locally by <a href="https://archray.dev/">ArchRay v0.8.1</a> · Zero-Upload AI Code, MCP &amp; Architecture Security Gate (Redaction-First).</span>
     <span><code>npx -y @archray/cli check --fail-on p0</code> · Print / Save as PDF ready</span>
   </footer>
 </div>
